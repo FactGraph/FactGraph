@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512">
+  <title>FactGraph</title>
+  <defs>
+    <linearGradient id="horizon" gradientUnits="userSpaceOnUse" x1="81" y1="154" x2="431" y2="355">
+      <stop stop-color="#ffbb62"/>
+      <stop offset=".33" stop-color="#ffe6b9"/>
+      <stop offset=".63" stop-color="#dfedff"/>
+      <stop offset="1" stop-color="#7cbfff"/>
+    </linearGradient>
+    <radialGradient id="dawn">
+      <stop stop-color="#ff992d" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ff992d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dusk">
+      <stop stop-color="#459aff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#459aff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <g id="graph" fill="none" stroke="url(#horizon)" stroke-width="20">
+      <circle cx="258" cy="255" r="173" stroke-width="13"/>
+      <path d="M91 292 240 205 286 413 395 160"/>
+      <g fill="#060911">
+        <circle cx="91" cy="292" r="43"/>
+        <circle cx="240" cy="205" r="43"/>
+        <circle cx="286" cy="413" r="43"/>
+        <circle cx="395" cy="160" r="43"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="#060911"/>
+  <circle cx="126" cy="133" r="176" fill="url(#dawn)"/>
+  <circle cx="408" cy="340" r="166" fill="url(#dusk)"/>
+  <use xlink:href="#graph" filter="url(#glow)" opacity=".33"/>
+  <use xlink:href="#graph"/>
+</svg>
