@@ -1,5 +1,7 @@
-# FactGraph
+[![FactGraph · What is worth knowing?](docs/eclipse.jpg)](https://factgraph.org/)
 
-Documentation and research will be managed in [the Wiki](https://github.com/FactGraph/FactGraph/wiki).
+If a machine discovered something we couldn't have figured out ourselves, could we still follow its reasoning?
 
-Design and development has not yet started. Come back soon!
+FactGraph is an open research project. We're exploring how to trace a conclusion back to its evidence and decide which question to ask next.
+
+[**factgraph.org**](https://factgraph.org/) · [AGPL-3.0](LICENSE)
