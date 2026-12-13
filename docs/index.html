@@ -25,8 +25,12 @@
 <body>
   <main>
     <picture aria-hidden="true">
-      <source media="(max-aspect-ratio: 7/10)" srcset="./dawn.webp">
-      <img src="./corona.webp" alt="" fetchpriority="high">
+      <source media="(max-aspect-ratio: 7/10)"
+              srcset="./dawn-1120.webp 1120w, ./dawn-1680.webp 1680w"
+              sizes="110vw">
+      <img src="./lights-3200.webp"
+           srcset="./lights-2048.webp 2048w, ./lights-3200.webp 3200w, ./lights-5120.webp 5120w"
+           sizes="min(174vh, 251vw)" alt="" fetchpriority="high">
     </picture>
     <h1>FactGraph</h1>
     <a href="https://github.com/FactGraph/FactGraph" aria-label="FactGraph on GitHub">
