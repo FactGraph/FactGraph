@@ -1,13 +1,7 @@
 @font-face {
-  font-family: Newsreader;
-  src: url("./fonts/newsreader.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Newsreader;
-  src: url("./fonts/newsreader-italic.woff2") format("woff2");
-  font-style: italic;
+  font-family: Jost;
+  font-weight: 100 900;
+  src: url("./fonts/jost.woff2") format("woff2");
   font-display: swap;
 }
 
@@ -28,7 +22,7 @@ main {
   place-items: center;
 }
 
-picture, .title {
+picture, h1 {
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
@@ -52,21 +46,16 @@ picture img { display: block; width: 100%; }
   picture { mask-image: radial-gradient(ellipse closest-side, #000 67%, transparent 100%); }
 }
 body { margin: 0; }
-.title {
-  text-align: center;
-  text-shadow: 0 0 32px #070a10;
-}
 h1 {
   margin: 0;
-  font: 400 calc(var(--radius) * .306)/1.18 Newsreader, "Times New Roman", serif;
-  letter-spacing: -.015em;
+  padding-left: .21em;
+  text-align: center;
+  text-transform: uppercase;
+  font: 350 calc(var(--radius) * .19)/1.25 Jost, "Helvetica Neue", sans-serif;
+  letter-spacing: .21em;
+  text-shadow: 0 0 32px #070a10;
 }
-p {
-  margin: .38em 0 0;
-  font: italic 400 clamp(16px, calc(var(--radius) * .094), 36px)/1.36 Newsreader, "Times New Roman", serif;
-  letter-spacing: .014em;
-  color: #b0ada9;
-}
+
 a {
   display: grid;
   place-items: center;
@@ -86,7 +75,6 @@ a:focus-visible { outline: 2px solid #f5c682; }
 @media (prefers-reduced-motion: no-preference) {
   picture img { animation: exposure 4.7s cubic-bezier(.17,.61,.34,1) both; }
   h1 { animation: resolve 2.2s cubic-bezier(.17,.61,.34,1) both; }
-  p { animation: resolve 1.9s .65s cubic-bezier(.17,.61,.34,1) both; }
 }
 @keyframes resolve {
   from { opacity: 0; filter: blur(5px); }
@@ -99,10 +87,4 @@ a:focus-visible { outline: 2px solid #f5c682; }
 @media (forced-colors: active) {
   a { background: white; forced-color-adjust: none; }
   a img { filter: none; }
-}
-@media (max-height: 480px) and (orientation: landscape), (max-width: 345px) {
-  p { font-size: clamp(12px, calc(var(--radius) * .12), 16px); }
-}
-@media (max-height: 320px), (max-width: 265px) {
-  p { max-width: calc(var(--radius) * 1.35); margin-inline: auto; }
 }
