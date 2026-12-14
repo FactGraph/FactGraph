@@ -126,10 +126,12 @@ dialog button {
   width: 48px;
   height: 48px;
   border: 0;
+  border-radius: 50%;
   background: transparent;
   color: #dadada;
   cursor: pointer;
 }
+dialog button:focus-visible { outline-offset: -6px; }
 .screen {
   position: relative;
   width: 100%;
