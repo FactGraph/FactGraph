@@ -2,7 +2,7 @@
 
 Look up 24626 in Charles Babbage's [1827 table, page 35](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PA35). Find 2460 in the left column, go down two rows to the 2 and across to column 6. The last four figures are **3940**. Now look at the first correction [at the end of the preface](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PP20). The reader should use **3939**.
 
-Babbage counted his own tables among those free of six errors he traced to a book published by Adriaan Vlacq in 1628. His [report to the Astronomical Society](https://locomat.loria.fr/babbage1827/babbage1827doc.pdf#page=11) lists 24626 first. Did the 1827 table get it right? A transcription of the printed row and a reader following the correction give different answers.
+Babbage counted his own tables among those free of six errors he traced to a book published by Adriaan Vlacq in 1628. His [paper for the Astronomical Society, page 65](https://books.google.com/books?id=q9eOeHc5pc8C&pg=PA65) lists 24626 first. Did the 1827 table get it right? A transcription of the printed row and a reader following the correction give different answers.
 
 ## A correction that would put the error back
 
@@ -19,7 +19,11 @@ The seven digits follow the decimal point. The whole part is 4 throughout. The 1
 | 63747 | 8044598 | 8044598 | [4598](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP135) | 4598 |
 | 67951 | 8321959 | 8321959 | [1959](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP143) | 1959 |
 
-Following the errata gets all six endings right. Using the meeting report to check that corrected book would put the first mistake back. We have no evidence that a reader did this. The report of the meeting and Babbage's paper are separate texts.
+Following the errata gets all six endings right. Using the meeting report to check that corrected book would put the first mistake back. We have no evidence that a reader did this.
+
+The report and Babbage’s paper are separate texts. In the [last row of the comparison](https://books.google.com/books?id=q9eOeHc5pc8C&pg=PA65), Babbage gives 39 for the sixth and seventh digits under his own name. He dates that row 1826. The two title pages we checked for the first edition say 1827. We do not know how 40 entered the report.
+
+The date on the report identifies a meeting. It does not settle when this copy was printed. In February 1832 the Society [announced a reprint of the first fourteen issues](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1832-02-10_2_10/monthly-notices-of-the-royal-astronomical-society_1832-02-10_2_10.pdf#page=9). This one is number 2.
 
 ## How we looked
 
