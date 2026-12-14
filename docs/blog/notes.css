@@ -199,7 +199,7 @@ legend { font-size: 1.28em; letter-spacing: -.02em; line-height: 1.15; }
 .candidates {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
-  margin: 1em auto 1.2em;
+  margin: 1em auto 0;
   max-width: 33rem;
   font: 1.2rem var(--digits);
 }
@@ -209,10 +209,14 @@ legend { font-size: 1.28em; letter-spacing: -.02em; line-height: 1.15; }
 .candidates input:hover + span { background: #eae5d9; }
 .candidates input:checked + span { background: #723719; color: white; }
 .candidates input:focus-visible + span { outline: 3px solid #32749e; outline-offset: 2px; }
-.test-digit output { display: flex; justify-content: space-evenly; gap: .9em; font: clamp(1.15rem, 2.6vw, 1.95rem) var(--digits); letter-spacing: -.045em; }
+.test-digit output { display: none; grid-column: 1 / -1; order: 1; margin-top: 1.4rem; justify-content: space-evenly; gap: .9em; font: clamp(1.15rem, 2.6vw, 1.95rem) var(--digits); letter-spacing: -.045em; }
 .test-digit small { display: block; font: 420 1rem/1.4 var(--sans); color: var(--sub); letter-spacing: normal; margin: 0 0 .4rem; }
 .test-digit b { color: #83300e; }
-#trial-digit { text-decoration: overline; }
+.candidates label:has(input:checked) + output { display: flex; }
+.candidates output span:first-child b { text-decoration: overline; }
+@supports not selector(:has(*)) {
+  .test-digit { display: none; }
+}
 @media (max-width: 520px) {
   .candidates { grid-template-columns: repeat(5, 1fr); }
   .test-digit output { flex-direction: column; font-size: 1.55rem; gap: .65em; }

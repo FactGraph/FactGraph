@@ -77,48 +77,67 @@
 <p>Babbage had traced <a href="https://books.google.com/books?id=q9eOeHc5pc8C&amp;pg=PA65">six persistent mistakes</a> to a table published by Adriaan Vlacq in 1628. Look at the row for 24626 in Vlacq’s book. Its last five digits are <span class="num">39751</span>.</p>
 
 <figure class="detail">
-  <a href="https://www.e-rara.ch/i3f/v20/2808410/120,1740,890,595/full/0/default.jpg" aria-label="Open the 1628 entry at ETH Zürich"><img src="vlacq.jpg" alt="Vlacq’s row 24626 prints 4,39139,39751." width="890" height="595" loading="lazy"></a>
+  <a href="vlacq.jpg" aria-label="Enlarge the 1628 entry"><img src="vlacq.jpg" alt="Vlacq’s row 24626 prints 4,39139,39751." width="890" height="595" loading="lazy"></a>
   <figcaption>Vlacq’s table, 1628. <a href="https://doi.org/10.3931/e-rara-9467">ETH-Bibliothek Zürich</a>, <span class="shelfmark">Rar 9662: 3</span>.</figcaption>
 </figure>
 
 <p>In the <a href="https://archive.org/download/philosophicalmag01lond/philosophicalmag01lond.pdf#page=316">April magazine</a> a tiny bar over the 9 marks the mistake. Suppose that’s the only digit to change. Could the answer still end in 40?</p>
 
-<fieldset class="test-digit" hidden>
+<fieldset class="test-digit">
   <legend>What if you change the 9?</legend>
-  <div class="candidates"></div>
-  <output aria-live="polite" aria-atomic="true">
-    <span><small>Ten places </small>4.391393<b id="trial-digit">9</b>751</span>
-    <span><small>Rounded to seven </small>4.39139<b id="trial-end">40</b></span>
-  </output>
+  <div class="candidates">
+    <label><input type="radio" name="seventh" value="0" aria-describedby="answer-0"><span>0</span></label>
+    <output id="answer-0">
+      <span><small>Ten places </small>4.391393<b>0</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>31</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="1" aria-describedby="answer-1"><span>1</span></label>
+    <output id="answer-1">
+      <span><small>Ten places </small>4.391393<b>1</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>32</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="2" aria-describedby="answer-2"><span>2</span></label>
+    <output id="answer-2">
+      <span><small>Ten places </small>4.391393<b>2</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>33</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="3" aria-describedby="answer-3"><span>3</span></label>
+    <output id="answer-3">
+      <span><small>Ten places </small>4.391393<b>3</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>34</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="4" aria-describedby="answer-4"><span>4</span></label>
+    <output id="answer-4">
+      <span><small>Ten places </small>4.391393<b>4</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>35</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="5" aria-describedby="answer-5"><span>5</span></label>
+    <output id="answer-5">
+      <span><small>Ten places </small>4.391393<b>5</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>36</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="6" aria-describedby="answer-6"><span>6</span></label>
+    <output id="answer-6">
+      <span><small>Ten places </small>4.391393<b>6</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>37</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="7" aria-describedby="answer-7"><span>7</span></label>
+    <output id="answer-7">
+      <span><small>Ten places </small>4.391393<b>7</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>38</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="8" aria-describedby="answer-8"><span>8</span></label>
+    <output id="answer-8">
+      <span><small>Ten places </small>4.391393<b>8</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>39</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="9" aria-describedby="answer-9" checked><span>9</span></label>
+    <output id="answer-9">
+      <span><small>Ten places </small>4.391393<b>9</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>40</b></span>
+    </output>
+  </div>
 </fieldset>
-<script>
-  {
-    const panel = document.querySelector(".test-digit");
-    const choices = panel.querySelector(".candidates");
-    for (let digit = 0; digit <= 9; digit++) {
-      const label = document.createElement("label");
-      const radio = document.createElement("input");
-      radio.type = "radio";
-      radio.name = "seventh";
-      radio.value = digit;
-      radio.checked = digit === 9;
-      const face = document.createElement("span");
-      face.textContent = digit;
-      label.append(radio, face);
-      choices.append(label);
-    }
-    function roundEntry() {
-      const digit = choices.querySelector(":checked").value;
-      const tail = Number("3" + digit + "751");
-      panel.querySelector("#trial-digit").textContent = digit;
-      panel.querySelector("#trial-end").textContent = Math.round(tail / 1000);
-    }
-    choices.addEventListener("change", roundEntry);
-    window.addEventListener("pageshow", roundEntry);
-    roundEntry();
-    panel.hidden = false;
-  }
-</script>
 
 <p>The next digit is 7, so we round up. Leave the 9 alone and 39 becomes 40. Change it to 8 and 38 becomes 39. Any other choice gives less. To get the magazine’s answer you have to keep the mistake.</p>
 <p>You can work out the right digit from the line above. Take the entry at 24625 and add the step marked <span class="num">1,76359</span> on the right.</p>
