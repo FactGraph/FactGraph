@@ -1,0 +1,33 @@
+{
+  "document": "Universal Declaration of Human Rights",
+  "adoption": "Proclaimed by the United Nations General Assembly in Paris on 10 December 1948 (General Assembly resolution 217 A (III))",
+  "official_url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
+  "resolution_url": "https://undocs.org/en/A/RES/217(III)",
+  "language": "en",
+  "fetched_date": "2026-12-14",
+  "fetched_page_bytes": 106138,
+  "fetched_page_sha256": "6607fee55b3de219c2309984f0ff4cf584251c249d0b61cb48db8a8252825b5c",
+  "fetched_page_sha256_verifies": "SHA-256 of the 106,138-byte HTML snapshot fetched from official_url on 2026-12-14 (recorded provenance snapshot; not verified against live web page markup on subsequent runs).",
+  "scope_disclaimer": "Bounded textual reading experiment on one sentence of the 1948 UDHR English text (Article 13(2)). Scope stops at clause coverage relative to explicit readings; it is not legal advice and states no real legal outcomes or whole-Declaration conclusions.",
+  "primary_passage": {
+    "citation": "Article 13(2)",
+    "text": "Everyone has the right to leave any country, including his own, and to return to his country.",
+    "word_count": 18,
+    "sha256": "d76b90e1880e9fce1572f62c88a94ab49b904a28c13ec880c6e46816bd9e08e2",
+    "sha256_verifies": "SHA-256 of the local UTF-8 bytes of primary_passage.text stored in SOURCE.json (detects local edits; does not verify the live UN web page)."
+  },
+  "context_references": {
+    "article_13_1": {
+      "citation": "Article 13(1)",
+      "summary": "Addresses freedom of movement and residence within the borders of each state (reference summary only; not quoted verbatim)."
+    },
+    "article_15": {
+      "citation": "Article 15(1)-(2)",
+      "summary": "Uses the term 'nationality' rather than 'his country' and addresses arbitrary deprivation or change of nationality (reference summary only; not quoted verbatim)."
+    },
+    "article_29_2": {
+      "citation": "Article 29(2)",
+      "summary": "General limitations clause for rights under the Declaration; lies outside the clause-level scope of this experiment (reference summary only; not quoted verbatim)."
+    }
+  }
+}
