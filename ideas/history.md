@@ -16,17 +16,17 @@ George Boole developed an algebra of logic independently. His 1854 book [*An Inv
 
 Three results in the twentieth century help pin down what a machine could do.
 
-- [Gödel's completeness theorem](https://plato.stanford.edu/entries/goedel/) says that every logically valid first-order sentence has a proof in a complete proof system. A systematic search will eventually find one.
+- [Gödel's completeness theorem](https://plato.stanford.edu/entries/goedel/) says that every logically valid first-order sentence has a formal proof. A systematic search will eventually find one.
 - [His incompleteness theorems](https://plato.stanford.edu/entries/goedel-incompleteness/) concern a different question. In any consistent, effectively axiomatized theory strong enough to express the requisite arithmetic, some sentences can neither be proved nor disproved in that theory.
 - [Church and Turing](https://plato.stanford.edu/entries/church-turing/decision-problem.html) showed that no algorithm can always finish and correctly decide the validity of every first-order sentence. If our proof search is still running, we can't in general tell whether to give it another minute.
 
 ## A machine reads Gödel
 
-Gödel also wrote down an argument for the existence of God. One version of his definition of an *essence* left out a condition. Dana Scott's version required that the individual actually possess the property in question.
+In a manuscript on necessary existence, Gödel defined what it meant for a property to be an *essence*. His definition and a later one differ by just a few words. Dana Scott's version required that the individual actually possess the property in question.
 
 Why would those few words matter? Consider an impossible property. Anything follows from a contradiction. Without that extra condition, a property that nothing could possess could pass the test for being an essence.
 
-[Researchers using automated reasoning found a contradiction](https://ijcai.org/proceedings/2016/0137.pdf) in a formalization of Gödel's version. They could show exactly where the two versions came apart. The theological question remains open to the reader.
+[Researchers using automated reasoning found a contradiction](https://ijcai.org/proceedings/2016/0137.pdf) in a formalization of Gödel's version. They traced it to the difference between the two definitions.
 
 That's one reason the old idea still interests us. Even when a calculation can't settle an argument, it can show us where to look.
 

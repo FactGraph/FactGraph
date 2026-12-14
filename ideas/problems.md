@@ -13,12 +13,12 @@ Number the offices from 1 to 10.
 
 | If you… | First possible world | Second possible world |
 | --- | --- | --- |
-| Send nothing | 1–5 reply | 1–5 reply |
-| Send a reminder | 1–5 reply | 6–10 reply |
+| Send nothing | Offices 1 to 5 reply | Offices 1 to 5 reply |
+| Send a reminder | Offices 1 to 5 reply | Offices 6 to 10 reply |
 
 In the first world, the reminder changes nobody's behaviour. In the second it persuades five offices to reply and puts the other five off. The total is the same either way.
 
-If you believe a reminder could never put anyone off, the first answer follows. That belief is doing real work. You could get the totals exactly right and still miss it.
+If you believe a reminder could never put anyone off, the first answer follows. You could get the totals exactly right and still miss it.
 
 </details>
 
@@ -80,7 +80,7 @@ If you trust that one theory is right and your instrument can tell the predictio
 
 At dawn the observation can't favour one theory over the other if they predict the same distribution of readings. But if the object is somewhere else entirely, you have a problem with **both** theories, the observation or an assumption they share.
 
-Now suppose a third theory predicts the midnight result just as well as the first theory, but puts the object somewhere else at dawn. The value of the dawn observation has changed. The telescope hasn't.
+Now suppose a third theory predicts the midnight result just as well as the first theory, but puts the object somewhere else at dawn. The value of the dawn observation has changed.
 
 </details>
 
