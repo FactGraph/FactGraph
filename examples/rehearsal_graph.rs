@@ -2,6 +2,7 @@
 //! Written for the handoff rehearsal. It changes nothing in the engine.
 //!
 //!     cargo run -q --example rehearsal_graph -- FILE [--without "leaf name"]...
+//!     cargo run -q --example rehearsal_graph -- FILE [--without "leaf name"]... --missing TARGET [--allow "leaf name"]... [--json]
 //!
 //! FILE holds one statement per line. Blank lines and lines that start with
 //! `#` are skipped. Names are free text and must match exactly.
@@ -20,20 +21,49 @@
 //! status and its supports. Each `--without` withdraws one observation or
 //! declines one assumption. The program then prints the second reading and
 //! what changed between the two.
-use factgraph::support::{Graph, Kind, Snapshot, trace};
+//!
+//! With `--missing TARGET`, it applies every `--without` first and then runs
+//! read-only `Graph::missing` on TARGET with the listed `--allow` leaves
+//! (preserving order). Pass `--json` to emit the serialized `Missing` struct.
+use factgraph::support::{Graph, Kind, Missing, Side, Snapshot, trace};
 use std::collections::BTreeMap;
 
 fn main() -> Result<(), String> {
     let mut args = std::env::args().skip(1);
-    let file = args
-        .next()
-        .ok_or("usage: rehearsal_graph FILE [--without NAME]...")?;
+    let file = args.next().ok_or(
+        "usage: rehearsal_graph FILE [--without NAME]... [--missing TARGET [--allow NAME]... [--json]]",
+    )?;
     let mut without = vec![];
+    let mut missing_target: Option<String> = None;
+    let mut allowed = vec![];
+    let mut as_json = false;
     while let Some(flag) = args.next() {
-        if flag != "--without" {
-            return Err(format!("unknown argument: {flag}"));
+        match flag.as_str() {
+            "--without" => {
+                without.push(args.next().ok_or("--without needs a name")?);
+            }
+            "--missing" => {
+                if missing_target.is_some() {
+                    return Err("--missing can be given only once".into());
+                }
+                missing_target = Some(args.next().ok_or("--missing needs a target claim")?);
+            }
+            "--allow" => {
+                allowed.push(args.next().ok_or("--allow needs a leaf name")?);
+            }
+            "--json" => {
+                as_json = true;
+            }
+            _ => return Err(format!("unknown argument: {flag}")),
         }
-        without.push(args.next().ok_or("--without needs a name")?);
+    }
+    if missing_target.is_none() {
+        if !allowed.is_empty() {
+            return Err("--allow requires --missing".into());
+        }
+        if as_json {
+            return Err("--json requires --missing".into());
+        }
     }
     let text = std::fs::read_to_string(&file).map_err(|e| format!("{file}: {e}"))?;
     let mut g = Graph::new();
@@ -68,6 +98,25 @@ fn main() -> Result<(), String> {
         done.map_err(|e| format!("{file}:{}: {e}", n + 1))?;
     }
     let all = assumptions.iter().map(String::as_str).collect::<Vec<_>>();
+    if let Some(target) = missing_target {
+        let mut view = all;
+        for name in &without {
+            match kinds.get(name) {
+                Some(Kind::Assumption) => view.retain(|a| a != name),
+                Some(_) => g.retract(name)?,
+                None => return Err(format!("no observation or assumption named: {name}")),
+            }
+        }
+        let allow_refs = allowed.iter().map(String::as_str).collect::<Vec<_>>();
+        let m = g.missing(&view, &target, &allow_refs)?;
+        if as_json {
+            let out = serde_json::to_string_pretty(&m).map_err(|e| e.to_string())?;
+            println!("{out}");
+        } else {
+            print_missing(&m);
+        }
+        return Ok(());
+    }
     let before = g.snapshot(&all)?;
     if without.is_empty() {
         print(&before);
@@ -127,6 +176,50 @@ fn print(s: &Snapshot) {
         println!("  [{:?}] {}", c.status, c.name);
         for support in &c.support {
             println!("      on: {}", support.join(" + "));
+        }
+    }
+}
+
+fn print_missing(m: &Missing) {
+    println!("Target: [{:?}] {}", m.status, m.target);
+    println!("View: {}", some(&m.view));
+    println!("Allowed: {}", some(&m.allowed));
+    println!(
+        "Note: each addition names premises that would give support if they stood; it predicts no untaken reading."
+    );
+    print_side("Support", &m.support);
+    match &m.opposite {
+        Some(opp) => print_side("Opposite", opp),
+        None => println!("\nOpposite: none declared"),
+    }
+}
+
+fn print_side(label: &str, side: &Side) {
+    println!(
+        "\n{label}: {} (holds={}, declared={}, contradictory={})",
+        side.name, side.holds, side.declared, side.contradictory
+    );
+    if side.additions.is_empty() {
+        println!("  additions: none");
+        return;
+    }
+    for (i, add) in side.additions.iter().enumerate() {
+        println!(
+            "  {}. [->{:?}] obs: {} | asm: {} | avoids_contested_steps={}",
+            i + 1,
+            add.status,
+            some(&add.observations),
+            some(&add.assumptions),
+            add.avoids_contested_steps
+        );
+        for route in &add.routes {
+            println!("      route: {}", route.join(" + "));
+        }
+        for conflict in &add.conflicts {
+            println!("      conflict: {}", conflict.join(" + "));
+        }
+        if !add.disputed.is_empty() {
+            println!("      disputed: {}", add.disputed.join("; "));
         }
     }
 }
