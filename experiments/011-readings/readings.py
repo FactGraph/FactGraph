@@ -690,14 +690,18 @@ SCENARIOS: dict[str, Scenario] = {
 }
 
 
-def build_scenario(scenario_id: str) -> GraphSpec:
-    facts = set(SCENARIOS[scenario_id].facts)
+def build_scenario(scenario_id: str, extra_facts: Iterable[str] = ()) -> GraphSpec:
+    base_facts = list(SCENARIOS[scenario_id].facts)
+    added_facts = [f for f in extra_facts if f not in base_facts]
+    facts = set(base_facts) | set(added_facts)
 
     g = GraphSpec()
     for obs in (OBS_UDHR_13_2, OBS_UDHR_15_REF):
         g.observe(obs, "source")
-    for f in SCENARIOS[scenario_id].facts:
+    for f in base_facts:
         g.observe(f, "invented_case")
+    for f in added_facts:
+        g.observe(f, "potential_case")
     for w in ALL_WARRANTS:
         role = (
             "evidentiary_warrant"
