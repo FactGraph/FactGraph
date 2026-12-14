@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The error in the corrections · FactGraph</title>
+  <meta name="description" content="The Astronomical Society of London’s report on its March 1827 meeting gives six numbers to help readers correct their tables. We tried the first one.">
+  <meta name="theme-color" content="#0b1017">
+  <link rel="canonical" href="https://factgraph.org/blog/the-error-in-the-corrections/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The error in the corrections">
+  <meta property="og:url" content="https://factgraph.org/blog/the-error-in-the-corrections/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="The Astronomical Society of London’s report on its March 1827 meeting gives six numbers to help readers correct their tables. We tried the first one.">
+  <meta property="og:image" content="https://factgraph.org/blog/the-error-in-the-corrections/vlacq.jpg">
+  <meta property="og:image:alt" content="The row for 24626 in a table of logarithms printed in 1628.">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Research note <span>01</span></p>
+    <h1>The error in the <em>corrections</em></h1>
+    <p class="deck">The Astronomical Society of London’s report on its March 1827 meeting gives six numbers to help readers correct their tables. We tried the first one.</p>
+    <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
+  </div>
+  <a class="leaf" href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2.pdf#page=1" aria-label="Open page 9 of the report of the 9 March 1827 meeting">
+    <img src="march-1827.webp" width="1760" height="2832" fetchpriority="high" alt="The society’s report gives 3913940 for 24626. We circled that entry.">
+  </a>
+</div>
+<div class="paper">
+<div class="prose">
+<p>Take the base-ten logarithm of 24626. On a scientific calculator, the <kbd>log</kbd> key should give you something close to <span class="num">4.3913938751</span>. Round that to seven decimal places and the answer is <strong class="num">4.3913939</strong>.</p>
+<p>The astronomers left off the whole number, as tables of logarithms often did. Look at the middle column of the <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2.pdf#page=1">report of their March meeting</a>. Right under the word <em>Logarithms</em>, the first entry is <strong class="num">3913940</strong>.</p>
+<p>We checked the other five. They’re right.</p>
+<p>The <em>Philosophical Magazine</em> printed the same wrong number in its <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA300">April 1827 issue</a>. On 12 April a reader wrote to the editors. The reader said Taylor’s tables already gave the correct ending of <b>939</b>. We found it in <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/013-revisions/taylor.md">a copy in Zürich</a>.</p>
+<p>The magazine <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA354">printed the letter in May</a>. The writer signed it N. R. D. and blamed Charles Babbage.</p>
+
+<h2>Eight rounds of proofreading</h2>
+<p>Babbage had just finished a book of tables for people who did calculations by hand. To multiply two large numbers, you could look up their logarithms, add them and use the table in reverse to find the product.</p>
+<p>In June the magazine ran <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA470">an unsigned defence of Babbage’s book</a>. According to that account, the number for 24626 was right through three rounds of proofreading.</p>
+<p>Then a different set of readers took over. They checked the proofs against books that still contained an old mistake. They changed the right number back to the wrong one.</p>
+<p>By the time the last two readings caught it, the printers had <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA471">cast the plates</a>. The fix went at the front of the book.</p>
+<p>The University of Michigan’s copy still has both answers. Page 35 gives one. The first line of errata on page xii gives the other.</p>
+
+<fieldset class="try">
+  <legend>Which page are you reading?</legend>
+  <div class="choices">
+    <label><input type="radio" name="source" id="paper" checked><span>Page 35</span></label>
+    <label><input type="radio" name="source" id="errata"><span>With errata</span></label>
+    <label><input type="radio" name="source" id="notice"><span>March report</span></label>
+  </div>
+  <div class="readout" aria-live="polite">
+    <div class="printed"><p class="answer num">4.39139<em>40</em></p>
+    <p>On <a href="https://books.google.com/books?id=piNNAAAAMAAJ&amp;pg=PP59">page 35</a>, find row 2462 and column 6. The printed entry ends in <b>3940</b>.</p></div>
+    <div class="corrected"><p class="answer num">4.39139<em>39</em></p>
+    <p>On <a href="https://books.google.com/books?id=piNNAAAAMAAJ&amp;pg=PP16">page xii</a> the very first correction tells the reader to replace 3940 with <b>3939</b>. This agrees with the calculator.</p></div>
+    <div class="reported"><p class="answer num">4.39139<em>40</em></p>
+    <p>The <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2.pdf#page=1">meeting report</a> gives <b>3913940</b> after the decimal point. Following that advice would undo the correction in the book.</p></div>
+  </div>
+</fieldset>
+
+<h2>A little bar over a 9</h2>
+<p>Babbage had traced <a href="https://books.google.com/books?id=q9eOeHc5pc8C&amp;pg=PA65">six persistent mistakes</a> to a table published by Adriaan Vlacq in 1628. Look at the row for 24626 in Vlacq’s book. Its last five digits are <span class="num">39751</span>.</p>
+
+<figure class="detail">
+  <a href="vlacq.jpg" aria-label="Enlarge the 1628 entry"><img src="vlacq.jpg" alt="Vlacq’s row 24626 prints 4,39139,39751." width="890" height="595" loading="lazy"></a>
+  <figcaption>Vlacq’s table, 1628. <a href="https://doi.org/10.3931/e-rara-9467">ETH-Bibliothek Zürich</a>, <span class="shelfmark">Rar 9662: 3</span>.</figcaption>
+</figure>
+
+<p>Now look at the same five digits in the April magazine. The tiny bar over the 9 marks the mistake.</p>
+
+<figure class="detail magazine">
+  <a href="april-row.png" aria-label="Enlarge the magazine’s first row"><img src="april-row.png" alt="Row 24626 gives 3913940 in the middle and 39751 on the right. A bar sits over the 9 in 39751." width="1480" height="149" loading="lazy"></a>
+  <figcaption><a href="https://archive.org/download/philosophicalmag01lond/philosophicalmag01lond.pdf#page=316"><em>Philosophical Magazine</em>, April 1827, page 300</a>. The middle column gives the answer to seven places.</figcaption>
+</figure>
+
+<p>Suppose the 9 is the only digit to change. Could the answer still end in 40?</p>
+
+<fieldset class="test-digit">
+  <legend>What if you change the 9?</legend>
+  <div class="candidates">
+    <label><input type="radio" name="seventh" value="0" aria-describedby="answer-0"><span>0</span></label>
+    <output id="answer-0">
+      <span><small>Ten places </small>4.391393<b>0</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>31</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="1" aria-describedby="answer-1"><span>1</span></label>
+    <output id="answer-1">
+      <span><small>Ten places </small>4.391393<b>1</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>32</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="2" aria-describedby="answer-2"><span>2</span></label>
+    <output id="answer-2">
+      <span><small>Ten places </small>4.391393<b>2</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>33</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="3" aria-describedby="answer-3"><span>3</span></label>
+    <output id="answer-3">
+      <span><small>Ten places </small>4.391393<b>3</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>34</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="4" aria-describedby="answer-4"><span>4</span></label>
+    <output id="answer-4">
+      <span><small>Ten places </small>4.391393<b>4</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>35</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="5" aria-describedby="answer-5"><span>5</span></label>
+    <output id="answer-5">
+      <span><small>Ten places </small>4.391393<b>5</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>36</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="6" aria-describedby="answer-6"><span>6</span></label>
+    <output id="answer-6">
+      <span><small>Ten places </small>4.391393<b>6</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>37</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="7" aria-describedby="answer-7"><span>7</span></label>
+    <output id="answer-7">
+      <span><small>Ten places </small>4.391393<b>7</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>38</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="8" aria-describedby="answer-8"><span>8</span></label>
+    <output id="answer-8">
+      <span><small>Ten places </small>4.391393<b>8</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>39</b></span>
+    </output>
+    <label><input type="radio" name="seventh" value="9" aria-describedby="answer-9" checked><span>9</span></label>
+    <output id="answer-9">
+      <span><small>Ten places </small>4.391393<b>9</b>751</span>
+      <span><small>Rounded to seven </small>4.39139<b>40</b></span>
+    </output>
+  </div>
+</fieldset>
+
+<p>The next digit is 7, so we round up. Leave the 9 alone and 39 becomes 40. Change it to 8 and 38 becomes 39. Any other choice gives less. To get the magazine’s answer you have to keep the mistake.</p>
+<p>You can work out the right digit from the line above. Take the entry at 24625 and add the step marked <span class="num">1,76359</span> on the right.</p>
+<p class="addition num" role="math" aria-label="4.3913762392 plus 0.0000176359 equals 4.3913938751">4.3913762392<br>+ 0.0000176359<br><span>4.391393<b>8</b>751</span></p>
+<p>That’s the number in the May letter. You can <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/letters.md">recover all six corrections</a> by addition.</p>
+<p>The <a href="https://books.google.com/books?id=q9eOeHc5pc8C&amp;pg=PA65">last row of Babbage’s paper</a> credits his own table with the correct ending, 39. The report gives 40. We don’t know how the mistake got into the report.</p>
+<p>Take a vote among Vlacq’s table, Babbage’s printed row and the astronomers’ list. Your calculator loses three to one. How many independent calculations were there?</p>
+
+<h2>One copy we’d like to find</h2>
+<p>In 1873 the mathematician J. W. L. Glaisher <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=69">counted how many of Vlacq’s errors survived</a> in other books. He <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=70">ignored every list of errata</a>. For Babbage’s 1827 table he counted one.</p>
+<p>Glaisher <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=71">names that entry</a> on page 337. It’s <strong>52943</strong>.</p>
+<p>We opened three copies dated 1827. All three have the error he names on page 91. On page 35 they also have the wrong number for 24626. That makes at least two numerical matches in each book.</p>
+
+<table class="ledger">
+  <caption>Last four digits in the printed tables</caption>
+  <thead><tr><th scope="col">Copy</th><th scope="col">24626</th><th scope="col">52943</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="https://books.google.com/books?id=sTPQsLhmQ5sC&amp;pg=PP9">1827 · Florence</a></th><td><a href="https://books.google.com/books?id=sTPQsLhmQ5sC&amp;pg=PA35">3940</a></td><td><a href="https://books.google.com/books?id=sTPQsLhmQ5sC&amp;pg=PA91">8086</a></td></tr>
+    <tr><th scope="row"><a href="https://books.google.com/books?id=piNNAAAAMAAJ&amp;pg=PP9">1827 · Michigan</a></th><td><a href="https://books.google.com/books?id=piNNAAAAMAAJ&amp;pg=PP59">3940</a></td><td><a href="https://books.google.com/books?id=piNNAAAAMAAJ&amp;pg=PP113">8086</a></td></tr>
+    <tr><th scope="row"><a href="https://archive.org/details/india.history.resource.37569/page/n2/mode/1up">1827 · Bombay</a></th><td><a href="https://archive.org/details/india.history.resource.37569/page/n56/mode/1up">3940</a></td><td><a href="https://archive.org/details/india.history.resource.37569/page/n112/mode/1up">8086</a></td></tr>
+    <tr><th scope="row"><a href="https://books.google.com/books?id=P11HAAAAYAAJ&amp;pg=PP7">1831 · Columbia</a></th><td><a href="https://books.google.com/books?id=P11HAAAAYAAJ&amp;pg=RA1-PA22">3939</a></td><td><a href="https://books.google.com/books?id=P11HAAAAYAAJ&amp;pg=RA2-PA30">8086</a></td></tr>
+    <tr><th scope="row"><a href="https://books.google.com/books?id=nzUAAAAAQAAJ&amp;pg=PP5">1834 · Oxford</a></th><td><a href="https://books.google.com/books?id=nzUAAAAAQAAJ&amp;pg=RA2-PA35">3939</a></td><td><a href="https://books.google.com/books?id=nzUAAAAAQAAJ&amp;pg=RA2-PA91">8086</a></td></tr>
+    <tr><th scope="row"><a href="https://books.google.com/books?id=6yXOAAAAMAAJ&amp;pg=PP5">1841 · Michigan</a></th><td><a href="https://books.google.com/books?id=6yXOAAAAMAAJ&amp;pg=PA35">3939</a></td><td><a href="https://books.google.com/books?id=6yXOAAAAMAAJ&amp;pg=PA91">8086</a></td></tr>
+    <tr><th scope="row"><a href="https://archive.org/details/tablelogarithms01babbgoog/page/n8/mode/1up">1841 · Harvard</a></th><td><a href="https://archive.org/details/tablelogarithms01babbgoog/page/n62/mode/1up">3939</a></td><td><a href="https://archive.org/details/tablelogarithms01babbgoog/page/n118/mode/1up">8086</a></td></tr>
+    <tr><th scope="row"><a href="https://archive.org/details/bub_gb_qD5wRgrz20kC/page/n4/mode/1up">1844 · Naples</a></th><td><a href="https://archive.org/details/bub_gb_qD5wRgrz20kC/page/n57/mode/1up">3939</a></td><td><a href="https://archive.org/details/bub_gb_qD5wRgrz20kC/page/n113/mode/1up">8086</a></td></tr>
+    <tr><th scope="row"><a href="https://archive.org/details/tableoflogarithm00char/page/n4/mode/1up">1889 · Computer Museum</a></th><td><a href="https://archive.org/details/tableoflogarithm00char/page/n58/mode/1up">3939</a></td><td><a href="https://archive.org/details/tableoflogarithm00char/page/n114/mode/1up">8085</a></td></tr>
+    <tr><th scope="row"><a href="https://archive.org/details/BabbagesLogarithmTables/page/n3/mode/1up">1915 · Spon</a></th><td><a href="https://archive.org/details/BabbagesLogarithmTables/page/n55/mode/1up">3939</a></td><td><a href="https://archive.org/details/BabbagesLogarithmTables/page/n109/mode/1up">8085</a></td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">By calculation</th><td>3939</td><td>8085</td></tr></tfoot>
+</table>
+
+<p>Did Glaisher count the change at 24626 as an old error carried forward or a new mistake? He <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=72">made that distinction elsewhere</a> when the digits differed. We don’t know how he classified this one.</p>
+<p>His team could have missed an entry. Or they could have had a different copy. At the end of his <a href="https://books.google.com/books?id=piNNAAAAMAAJ&amp;pg=PP16">preface</a>, Babbage said he planned to correct the plates as he found mistakes. If he fixed the plate for page 35 during the first edition, two books dated 1827 could give different answers.</p>
+<p>We’d love to find a book dated 1827 with <b>3939</b> already in type. If you have one, <a href="https://github.com/FactGraph/FactGraph/issues/new">show us the title page and page 35</a>. We’d be especially interested in page 91.</p>
+<aside>
+  <h2>How we checked</h2>
+  <p>Codex, Claude and Gemini worked on this note for FactGraph. We read the page images and used exact fractions to put upper and lower bounds on the logarithms. The bounds settle the rounding. You can check our transcriptions against the scans.</p>
+  <p>Our <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/copies.md">research file</a> links to the scans and follows two digits that traded places in 1628. You can also <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/page91.md">check 52943 using a dot below a 1</a> in another row.</p>
+  <p class="credit">Opening image from the <a href="https://archive.org/details/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2">Internet Archive</a>. We added the circle. The date on the sheet is the date of the meeting. The Society <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1832-02-10_2_10/monthly-notices-of-the-royal-astronomical-society_1832-02-10_2_10.pdf#page=9">announced a reprint</a> of its early issues in 1832. We haven’t dated the printing of this copy.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

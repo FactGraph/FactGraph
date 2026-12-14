@@ -96,6 +96,18 @@ a {
   transition: opacity .25s;
 }
 .github img { filter: invert(1); }
+.notebook {
+  position: absolute;
+  right: calc(max(2vw, env(safe-area-inset-right), 10px) + 62px);
+  bottom: max(2.4vh, env(safe-area-inset-bottom), 10px);
+  font: 400 .91rem/48px Jost, sans-serif;
+  letter-spacing: .045em;
+  color: #c6c8cf;
+}
+.notebook:hover { color: #efcf9f; }
+@media (max-height: 260px) {
+  .notebook { right: auto; left: 16px; bottom: 0; }
+}
 .github:is(:focus-visible, :hover) { opacity: 1; }
 :is(a, button):focus-visible { outline: 2px solid #f5c682; outline-offset: 3px; }
 
