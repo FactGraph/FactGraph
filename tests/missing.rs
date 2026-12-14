@@ -268,12 +268,12 @@ fn a_route_through_a_contested_claim_is_marked_without_a_shared_leaf() {
     assert_eq!(add.status, Status::Supported);
     assert!(add.conflicts.is_empty());
     assert_eq!(add.disputed, ["Q"]);
-    assert!(!add.clean);
+    assert!(!add.avoids_contested_steps);
     // A second rule that avoids Q makes a clean route, and Q is still named.
     g.support("T", &["y"]).unwrap();
     let add = &g.missing(&[], "T", &["y"]).unwrap().support.additions[0];
     assert_eq!(add.disputed, ["Q"]);
-    assert!(add.clean);
+    assert!(add.avoids_contested_steps);
 }
 
 #[test]
@@ -281,12 +281,40 @@ fn an_undisputed_addition_is_clean() {
     let g = letter();
     let m = g.missing(&[], LATE, &[OLD, NEW]).unwrap();
     let add = &m.support.additions[0];
-    assert!(add.disputed.is_empty() && add.clean);
+    assert!(add.disputed.is_empty() && add.avoids_contested_steps);
     // Beside a standing opposite the target itself is contested. That is
     // in `status`. No other claim on the way is in dispute.
     let add = &g.missing(&[OLD], LATE, &[NEW]).unwrap().support.additions[0];
     assert_eq!(add.status, Status::Contested);
-    assert!(add.disputed.is_empty() && add.clean);
+    assert!(add.disputed.is_empty() && add.avoids_contested_steps);
+}
+
+#[test]
+fn a_target_reached_through_its_own_opposite_names_that_opposite() {
+    // An odd rule: T follows from its opposite and y. Adding y supports T
+    // beside the opposite, so T reads contested and has no other way in.
+    let mut g = Graph::new();
+    g.observe("x", 1.).unwrap();
+    g.observe("y", 1.).unwrap();
+    g.claim("T").unwrap();
+    g.claim("not T").unwrap();
+    g.oppose("T or not", "T", "not T").unwrap();
+    g.support("not T", &["x"]).unwrap();
+    g.support("T", &["not T", "y"]).unwrap();
+    g.retract("y").unwrap();
+    let add = &g.missing(&[], "T", &["y"]).unwrap().support.additions[0];
+    assert_eq!(add.routes, [["x", "y"]]);
+    assert_eq!(add.status, Status::Contested);
+    assert_eq!(add.disputed, ["not T"]);
+    assert!(!add.avoids_contested_steps);
+    // A second rule without that antecedent. T is still contested, and
+    // it no longer depends on a contested step.
+    g.support("T", &["y"]).unwrap();
+    let add = &g.missing(&[], "T", &["y"]).unwrap().support.additions[0];
+    assert_eq!(add.routes, [["y"]]);
+    assert_eq!(add.status, Status::Contested);
+    assert_eq!(add.disputed, ["not T"]);
+    assert!(add.avoids_contested_steps);
 }
 
 #[test]

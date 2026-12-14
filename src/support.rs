@@ -519,12 +519,14 @@ pub struct Addition {
     pub conflicts: Vec<Vec<String>>,
     /// Claims that would read as contested and that some firing rule on
     /// the way to this side's claim cites. A redundant rule counts, so a
-    /// name here does not mean every route needs it.
+    /// name here does not mean every route needs it. The claim itself is
+    /// left out. Its own opposite is named when a rule on the way cites it.
     pub disputed: Vec<String>,
     /// The claim would still follow with every other contested claim taken
-    /// out. False means each route to it passes through one of them. This
-    /// says nothing about the conflicts listed by leaf.
-    pub clean: bool,
+    /// out. False means each route to it passes through one of them. True
+    /// is still possible when the claim is itself contested: see `status`.
+    /// This says nothing about the conflicts listed by leaf.
+    pub avoids_contested_steps: bool,
 }
 
 /// The answer to `Graph::check`.
@@ -764,8 +766,8 @@ impl Graph {
             .collect()
     }
 
-    /// Forward chaining for `missing`, with some nodes held off. Kept apart
-    /// from `chain` so that `check` is not touched.
+    /// Forward chaining with some nodes held off. `check` and `missing`
+    /// share this one calculation. It builds no label.
     fn chain_without(&self, leaf_in: &dyn Fn(usize) -> bool, off: &[usize]) -> Vec<bool> {
         let db = &self.db;
         let mut on = (0..self.nodes.len())
@@ -788,22 +790,7 @@ impl Graph {
     /// Which nodes follow from the given leaves, by forward chaining over the
     /// justifications. Polynomial in the size of the graph.
     fn chain(&self, leaf_in: &dyn Fn(usize) -> bool) -> Vec<bool> {
-        let db = &self.db;
-        let mut on = (0..self.nodes.len())
-            .map(|i| self.nodes[i].leaf(db) && leaf_in(i))
-            .collect::<Vec<_>>();
-        let mut grew = true;
-        while grew {
-            grew = false;
-            for (i, node) in self.nodes.iter().enumerate() {
-                let fires = |why: &Vec<Node>| why.iter().all(|a| on[a.id(db)]);
-                if !on[i] && !node.leaf(db) && node.why(db).iter().any(fires) {
-                    on[i] = true;
-                    grew = true;
-                }
-            }
-        }
-        on
+        self.chain_without(leaf_in, &[])
     }
 
     /// The status of one node in one view, with one witness. It builds no
@@ -914,11 +901,17 @@ impl Graph {
     ///
     /// Everything that stands and every granted assumption is kept. Only
     /// the leaves in `allowed` are considered, so a missing leaf left off
-    /// the list is never named. Leaves that already stand do appear in routes. A retracted observation may have been withdrawn as
-    /// wrong or may not have been collected yet. The graph has one state
-    /// for both, and the caller's list is what tells them apart.
+    /// the list is never named. Leaves that already stand do appear in
+    /// routes. A retracted observation may have been withdrawn as wrong or
+    /// may not have been collected yet. The graph has one state for both,
+    /// and the caller's list is what tells them apart.
     ///
-    /// Reads labels only. `check` and `snapshot` are untouched.
+    /// The routes come from labels, as in `snapshot`. In the worst case a
+    /// label grows exponentially with the number of alternative derivations,
+    /// and the labels of every conflict are read, including conflicts that
+    /// have nothing to do with the target. Each addition then takes two
+    /// forward passes over the graph. `snapshot` is untouched, and `check`
+    /// still builds no label.
     pub fn missing(
         &self,
         view: &[&str],
@@ -1057,7 +1050,7 @@ impl Graph {
                     k += 1;
                 }
                 let disputed = torn.iter().filter(|i| seen.contains(i)).map(name).collect();
-                let clean = self.chain_without(&world, &torn)[node];
+                let avoids_contested_steps = self.chain_without(&world, &torn)[node];
                 let pick = |want: bool| {
                     added
                         .iter()
@@ -1078,7 +1071,7 @@ impl Graph {
                         .map(|n| n.iter().map(name).collect())
                         .collect(),
                     disputed,
-                    clean,
+                    avoids_contested_steps,
                 });
             }
             Side {
