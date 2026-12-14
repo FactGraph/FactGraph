@@ -98,13 +98,16 @@ We checked the two entries side by side. Each year links to the title page. For 
 | [1831](https://books.google.com/books?id=P11HAAAAYAAJ&pg=PP7), Columbia | [3939](https://books.google.com/books?id=P11HAAAAYAAJ&pg=RA1-PA22) | Unchecked | [8086](https://books.google.com/books?id=P11HAAAAYAAJ&pg=RA2-PA30) |
 | [1834](https://books.google.com/books?id=nzUAAAAAQAAJ&pg=PP5), Oxford | [3939](https://books.google.com/books?id=nzUAAAAAQAAJ&pg=RA2-PA35) | Unchecked | [8086](https://books.google.com/books?id=nzUAAAAAQAAJ&pg=RA2-PA91) |
 | [1841](https://books.google.com/books?id=6yXOAAAAMAAJ&pg=PP5), Michigan | [3939](https://books.google.com/books?id=6yXOAAAAMAAJ&pg=PA35) | Unchecked | [8086](https://books.google.com/books?id=6yXOAAAAMAAJ&pg=PA91) |
+| [1841](https://archive.org/details/tablelogarithms01babbgoog/page/n8/mode/1up), Harvard | [3939](https://archive.org/details/tablelogarithms01babbgoog/page/n62/mode/1up) | Unchecked | [8086](https://archive.org/details/tablelogarithms01babbgoog/page/n118/mode/1up) |
+| [1844](https://archive.org/details/bub_gb_qD5wRgrz20kC/page/n4/mode/1up), Naples | [3939](https://archive.org/details/bub_gb_qD5wRgrz20kC/page/n57/mode/1up) | Unchecked | [8086](https://archive.org/details/bub_gb_qD5wRgrz20kC/page/n113/mode/1up) |
+| [1889](https://archive.org/details/tableoflogarithm00char/page/n4/mode/1up), Computer Museum | [3939](https://archive.org/details/tableoflogarithm00char/page/n58/mode/1up) | Unchecked | [8085](https://archive.org/details/tableoflogarithm00char/page/n114/mode/1up) |
 | [1915](https://archive.org/details/BabbagesLogarithmTables/page/n3/mode/1up), Spon | [3939](https://archive.org/details/BabbagesLogarithmTables/page/n55/mode/1up) | Unchecked | [8085](https://archive.org/details/BabbagesLogarithmTables/page/n109/mode/1up) |
 
-All three copies dated 1827 match **at least two** of the rounded errors on Glaisher's list. The 1831, 1834 and 1841 copies match one of these two. The 1915 printing matches neither. We have not counted the rest.
+All three copies dated 1827 match **at least two** of the rounded errors on Glaisher's list. The five copies dated from 1831 through 1844 match one of these two. The 1889 and 1915 printings match neither. We have not counted the rest.
 
 A numerical match leaves a historical question open. Glaisher [distinguished inherited errors from fresh misprints](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=72) when the digits differed from Vlacq's. We do not know how he classified the proofreaders' change at 24626, or which copy his team used. Babbage's [preface](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP16) says he intended to correct the plates. A copy dated 1827 with 3939 in type would help explain the count. A missed comparison is also possible.
 
-The years identify title pages. They do not date the first correction to a plate. [Denis Roegel, page 3](https://locomat.loria.fr/babbage1827/babbage1827doc.pdf#page=3) doubts the 1915 printers had the original plates.
+The Harvard and Naples copies both say *fourth impression* on the title page, but they give different years. The years identify title pages. They do not date the first correction to a plate. [Denis Roegel, page 3](https://locomat.loria.fr/babbage1827/babbage1827doc.pdf#page=3) doubts the 1915 printers had the original plates.
 
 ## A dot below the last digit
 
@@ -112,7 +115,7 @@ Babbage used a dot to show he had rounded up. See [rule 8 in the preface](https:
 
 At 24626 both 3940 and 3939 have a dot where we can see the mark. Both the wrong value from 1628 and the calculated one round up. We left the 1827 Michigan mark unrecorded because a line runs under the number.
 
-At 52943, Vlacq's printed **85868** rounds up to the last two digits **86**, with a dot. The calculated **85468** rounds down to **85**, without one. Compare [page 91 in Bombay](https://archive.org/details/india.history.resource.37569/page/n112/mode/1up) and [the 1915 printing](https://archive.org/details/BabbagesLogarithmTables/page/n109/mode/1up). Both the last digit and the mark change. R. Tucker [remarked on Babbage's mark in 1872](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/ADFB0A4C4DAA3970A9A0E01452C2B668/S2046167400044219a.pdf/div-class-title-mr-sang-s-seven-figure-logarithms-div.pdf#page=3). The mark fits the earlier mistake. It cannot identify the source the proofreaders used.
+At 52943, Vlacq's printed **85868** rounds up to the last two digits **86**, with a dot. The calculated **85468** rounds down to **85**, without one. Compare [Naples, 1844](https://archive.org/details/bub_gb_qD5wRgrz20kC/page/n113/mode/1up) with [the Computer Museum copy, 1889](https://archive.org/details/tableoflogarithm00char/page/n114/mode/1up). Both the last digit and the mark change. R. Tucker [remarked on Babbage's mark in 1872](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/ADFB0A4C4DAA3970A9A0E01452C2B668/S2046167400044219a.pdf/div-class-title-mr-sang-s-seven-figure-logarithms-div.pdf#page=3). The mark fits the earlier mistake. It cannot identify the source the proofreaders used.
 
 ## Repeat the arithmetic
 
@@ -121,6 +124,6 @@ python3 -B copies.py
 python3 -B -m unittest
 ```
 
-[entries.csv](entries.csv) records the manual transcriptions. The image numbers identify the Zürich pages at e-rara. The two page columns give the Google Books identifiers for Lausanne and Michigan. The notice column records all seven figures in the March report. [impressions.csv](impressions.csv) locates the two rows by Google Books page ID or Internet Archive leaf number. In the last two columns, 1 means we see a dot and 0 means we see none. A blank cell means we make no reading.
+[entries.csv](entries.csv) records the manual transcriptions. The image numbers identify the Zürich pages at e-rara. The two page columns give the Google Books identifiers for Lausanne and Michigan. The notice column records all seven figures in the March report. [impressions.csv](impressions.csv) locates the two rows by Google Books page ID or Internet Archive viewer index. The viewer index can differ from the number of the image file. In the 1889 scan, for example, index 114 points to image 115. In the last two columns, 1 means we see a dot and 0 means we see none. A blank cell means we make no reading.
 
 [copies.py](copies.py) checks each change against rational bounds on the logarithm. It rounds the bounds directly to seven places to avoid double rounding. It also rounds the ten printed digits to seven to show which errors would carry through into a shorter table. For all six of Babbage's entries they do. The tests check the transcription's consequences. Anyone can challenge a transcription by following the scan links.

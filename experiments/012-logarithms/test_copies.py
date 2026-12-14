@@ -71,6 +71,9 @@ class Pages(unittest.TestCase):
             "P11HAAAAYAAJ": (1831, [52943]),
             "nzUAAAAAQAAJ": (1834, [52943]),
             "6yXOAAAAMAAJ": (1841, [52943]),
+            "tablelogarithms01babbgoog": (1841, [52943]),
+            "bub_gb_qD5wRgrz20kC": (1844, [52943]),
+            "tableoflogarithm00char": (1889, []),
             "BabbagesLogarithmTables": (1915, []),
         }
         self.assertCountEqual([book["volume"] for book in books], matches.keys())
