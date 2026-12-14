@@ -1,5 +1,7 @@
 //! Which listed questions tell the listed views apart, and at what cost.
-use factgraph::questions::{MAX_BUNDLES, MAX_QUESTIONS, MAX_VIEWS, Plan, Question, about, plan};
+use factgraph::questions::{
+    MAX_BUNDLES, MAX_QUESTIONS, MAX_VIEWS, Plan, Question, about, about_in, plan,
+};
 use factgraph::support::{Comparison, Graph, Status};
 
 fn question(name: &str, cost: u32, replies: &[&[&str]]) -> Question {
@@ -492,4 +494,111 @@ fn a_cheaper_bundle_clears_the_truncation_flag() {
     assert_eq!(p.cost, Some(1));
     assert_eq!(p.bundles, [["whole"]]);
     assert!(!p.truncated);
+}
+
+#[test]
+fn a_view_that_rules_an_assumption_out_answers_no() {
+    // Two readings. Each grants a warrant the other cannot take.
+    let mut g = Graph::new();
+    for name in ["nationality is necessary", "a home suffices", "unrelated"] {
+        g.assume(name).unwrap();
+    }
+    g.observe("lifelong home, no nationality", 1.).unwrap();
+    g.claim("covered").unwrap();
+    g.claim("not covered").unwrap();
+    g.oppose("coverage", "covered", "not covered").unwrap();
+    g.support(
+        "covered",
+        &["a home suffices", "lifelong home, no nationality"],
+    )
+    .unwrap();
+    g.support(
+        "not covered",
+        &["nationality is necessary", "lifelong home, no nationality"],
+    )
+    .unwrap();
+    g.conflict("readings", &["nationality is necessary", "a home suffices"])
+        .unwrap();
+    let views: [&[&str]; 3] = [&["nationality is necessary"], &["a home suffices"], &[]];
+    let c = g.compare(&views).unwrap();
+
+    // Read from the comparison alone, the dividing warrant separates nothing.
+    let plain = about(&c, "a home suffices", Some(1)).unwrap();
+    assert_eq!(plain.replies[0], ["yes", "no"]);
+    let asked = about_in(&g, &c, "a home suffices", Some(1)).unwrap();
+    assert_eq!(asked.replies[0], ["no"]);
+    assert_eq!(asked.replies[1], ["yes"]);
+    // The empty view has ruled nothing out.
+    assert_eq!(asked.replies[2], ["yes", "no"]);
+
+    // Between the two readings, the corrected question does the work.
+    let two = g.compare(&views[..2]).unwrap();
+    let plain = about(&two, "a home suffices", Some(1)).unwrap();
+    assert!(plan(&two, "covered", &[plain]).unwrap().bundles.is_empty());
+    let asked = about_in(&g, &two, "a home suffices", Some(1)).unwrap();
+    let p = plan(&two, "covered", &[asked]).unwrap();
+    assert_eq!(p.bundles, [vec!["a home suffices".to_string()]]);
+    assert!(p.indistinguishable.is_empty());
+
+    // An assumption in no conflict is untouched, and so is a claim.
+    assert_eq!(
+        about_in(&g, &c, "unrelated", None).unwrap().replies,
+        about(&c, "unrelated", None).unwrap().replies
+    );
+    assert_eq!(
+        about_in(&g, &c, "covered", None).unwrap().replies,
+        about(&c, "covered", None).unwrap().replies
+    );
+    assert!(about_in(&g, &c, "no such node", None).is_err());
+}
+
+#[test]
+fn a_conflict_that_rests_on_a_record_rules_nothing_out() {
+    let mut g = Graph::new();
+    g.assume("a").unwrap();
+    g.assume("b").unwrap();
+    g.observe("a record", 1.).unwrap();
+    g.conflict("clash", &["a", "b", "a record"]).unwrap();
+    let views: [&[&str]; 2] = [&["a"], &["b"]];
+    let c = g.compare(&views).unwrap();
+    // compare would accept the view [a, b] and report the conflict.
+    assert!(g.compare(&[&["a", "b"]]).is_ok());
+    assert_eq!(
+        about_in(&g, &c, "b", None).unwrap().replies[0],
+        ["yes", "no"]
+    );
+}
+
+#[test]
+fn a_comparison_from_before_a_change_is_refused() {
+    let mut g = Graph::new();
+    g.assume("a").unwrap();
+    g.assume("b").unwrap();
+    g.observe("a record", 1.).unwrap();
+    g.claim("c").unwrap();
+    g.support("c", &["a", "a record"]).unwrap();
+    let views: [&[&str]; 2] = [&["a"], &["b"]];
+    let before = g.compare(&views).unwrap();
+    assert_eq!(
+        about_in(&g, &before, "b", None).unwrap().replies[0],
+        ["yes", "no"]
+    );
+
+    // A conflict added afterwards leaves these two views as they were, so
+    // the old comparison is still the one this graph gives. The exclusion
+    // is read from the graph as it now stands.
+    g.conflict("clash", &["a", "b"]).unwrap();
+    assert_eq!(about_in(&g, &before, "b", None).unwrap().replies[0], ["no"]);
+    let after = g.compare(&views).unwrap();
+    assert_eq!(about_in(&g, &after, "b", None).unwrap().replies[0], ["no"]);
+
+    // A retraction changes what the views support. The old comparison no
+    // longer describes this graph and is refused.
+    g.retract("a record").unwrap();
+    assert_eq!(
+        about_in(&g, &after, "b", None).unwrap_err(),
+        "the comparison does not match this graph"
+    );
+    g.restore("a record").unwrap();
+    assert!(about_in(&g, &after, "b", None).is_ok());
 }
