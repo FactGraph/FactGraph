@@ -403,3 +403,171 @@ fn unrelated_disputes_are_reported_in_every_affected_state() {
     assert_eq!(d.coverage(), Coverage::Unresolved);
     assert_eq!(d.after(&[]).unwrap().unwrap().unresolved, ["deal"]);
 }
+
+fn priced(c: &Comparison, name: &str, cost: u32, rows: &[&[&str]]) -> Question {
+    let mut q = ask(c, name, rows);
+    q.cost = Some(cost);
+    q
+}
+
+#[test]
+fn the_first_reply_decides_which_match_to_check() {
+    // One team beats both others. The match between the two losing
+    // teams may go either way. Every fixed pair can leave a tie.
+    let c = model(&[[S, R, R], [R, S, R], [R, R, S]]);
+    for price in [0, 1, u32::MAX] {
+        let qs = [
+            priced(&c, "AC", price, &[&["A"], &["A", "C"], &["C"]]),
+            priced(&c, "AB", price, &[&["A"], &["B"], &["A", "B"]]),
+            priced(&c, "BC", price, &[&["B", "C"], &["B"], &["C"]]),
+        ];
+        let d = check(&c, &MENU, &qs).unwrap();
+        let strategy = d.strategy().unwrap();
+        assert_eq!(strategy.worst_cost(), 2 * u64::from(price));
+        let form = strategy.fixed();
+        assert_eq!(form.questions, ["AC", "AB", "BC"]);
+        assert_eq!(form.cost, 3 * u64::from(price));
+        let start = strategy.next(&[]).unwrap().unwrap();
+        assert_eq!(start.question, Some("AC"));
+        assert_eq!(start.remaining_cost, strategy.worst_cost());
+        assert_eq!(start.choices.vetoed, MENU);
+        for (first, second) in [("A", "AB"), ("C", "BC")] {
+            let step = strategy.next(&[("AC", first)]).unwrap().unwrap();
+            assert_eq!(step.remaining_cost, u64::from(price));
+            assert_eq!(step.question, Some(second));
+            assert!(step.choices.supported.is_empty());
+            for winner in [first, "B"] {
+                let path = [("AC", first), (second, winner)];
+                let done = strategy.next(&path).unwrap().unwrap();
+                assert_eq!(done.question, None);
+                assert_eq!(done.remaining_cost, 0);
+                assert_eq!(done.choices.supported, [winner]);
+                assert_eq!(d.given(&[path[1], path[0]]).unwrap(), Some(done.choices));
+                assert!(strategy.next(&[path[0], path[1], ("BC", "C")]).is_err());
+            }
+        }
+        assert!(strategy.next(&[("AB", "A")]).is_err());
+        assert!(strategy.next(&[("AC", "C"), ("AB", "B")]).is_err());
+        assert!(strategy.next(&[("AC", "a")]).unwrap().is_none());
+        assert!(d.given(&[("AB", "A"), ("AB", "A")]).is_err());
+        assert!(d.given(&[("unknown", "C")]).is_err());
+        let cycle = [("AB", "A"), ("BC", "B"), ("AC", "C")];
+        assert!(d.given(&cycle).unwrap().is_none());
+    }
+}
+
+#[test]
+fn a_shortfall_explains_the_priced_questions_even_when_unpriced_ones_help() {
+    for (status, all) in [(O, Coverage::Unresolved), (S, Coverage::Covered)] {
+        let c = model(&[[S, R], [status, R], [R, S]]);
+        let mut qs = [
+            ask(&c, "new", &[&["yes"], &["yes"], &["no"]]),
+            priced(&c, "old", 1, &[&["yes"], &["no"], &["yes", "no"]]),
+        ];
+        let d = check(&c, &MENU[..2], &qs).unwrap();
+        assert_eq!(d.coverage(), all);
+        let problem = d.strategy().unwrap_err();
+        assert_eq!(problem.priced_coverage, Coverage::Blocked);
+        assert_eq!(problem.replies.len(), 1);
+        let (name, reply) = &problem.replies[0];
+        assert_eq!(name, "old");
+        assert_eq!(problem.choices.vetoed, ["A", "B"]);
+        assert_eq!(d.given(&[(name, reply)]).unwrap().unwrap(), problem.choices);
+        qs[0].cost = Some(0);
+        let repriced = check(&c, &MENU[..2], &qs).unwrap();
+        if status == S {
+            let s = repriced.strategy().unwrap();
+            assert_eq!(s.fixed().questions, ["new"]);
+            assert_eq!(s.worst_cost(), 0);
+        } else {
+            let unresolved = repriced.strategy().unwrap_err();
+            assert_eq!(unresolved.priced_coverage, Coverage::Unresolved);
+            assert_eq!(unresolved.choices.unresolved, ["A"]);
+        }
+    }
+}
+
+#[test]
+fn a_fixed_form_must_separate_groups_even_if_no_pair_needs_separation() {
+    let c = model(&[[S, S, R], [R, S, S], [S, R, S]]);
+    let triplet = |name, cost| priced(&c, name, cost, &[&["x", "y"], &["y", "z"], &["x", "z"]]);
+    let free = priced(&c, "echo", 0, &[&["x"], &["x", "x"], &["x", "y"]]);
+    let d = check(
+        &c,
+        &MENU,
+        &[free, triplet("expensive", 9), triplet("cheap", 2)],
+    )
+    .unwrap();
+    let strategy = d.strategy().unwrap();
+    assert_eq!(strategy.worst_cost(), 2);
+    assert_eq!(strategy.fixed().questions, ["cheap"]);
+    let step = strategy.next(&[("cheap", "z")]).unwrap().unwrap();
+    assert_eq!(step.choices.states, [1, 2]);
+    assert_eq!(step.choices.supported, ["C"]);
+}
+
+#[test]
+fn stop_immediately_or_explain_a_failure_without_priced_questions() {
+    let c = model(&[[S], [S]]);
+    let d = check(&c, &["A"], &[]).unwrap();
+    let s = d.strategy().unwrap();
+    assert_eq!(s.worst_cost(), 0);
+    assert!(s.fixed().questions.is_empty());
+    assert_eq!(s.next(&[]).unwrap().unwrap().choices.supported, ["A"]);
+    let c = model(&[[O]]);
+    let d = check(&c, &["A"], &[]).unwrap();
+    let problem = d.strategy().unwrap_err();
+    assert!(problem.replies.is_empty());
+    assert_eq!(problem.choices.states, [0]);
+    assert_eq!(problem.priced_coverage, Coverage::Unresolved);
+    let bad = priced(&c, "impossible", 1, &[&[]]);
+    assert!(check(&c, &["A"], &[bad]).is_err());
+}
+
+#[test]
+fn limits_include_fifteen_expensive_checks_and_many_irrelevant_replies() {
+    // A yes identifies one state. All noes leave the last state.
+    let mut g = Graph::new();
+    let states = (0..MAX_VIEWS).map(|i| format!("s{i}")).collect::<Vec<_>>();
+    let choices = (0..MAX_VIEWS)
+        .map(|i| format!("offer{i}"))
+        .collect::<Vec<_>>();
+    for (state, offer) in states.iter().zip(&choices) {
+        g.assume(state).unwrap();
+        g.claim(offer).unwrap();
+        g.support(offer, &[state]).unwrap();
+    }
+    let views = states.iter().map(|s| [s.as_str()]).collect::<Vec<_>>();
+    let c = g
+        .compare(&views.iter().map(|v| v.as_slice()).collect::<Vec<_>>())
+        .unwrap();
+    let qs = (0..MAX_QUESTIONS)
+        .map(|i| {
+            let rows = (0..MAX_VIEWS)
+                .map(|j| {
+                    if i >= MAX_VIEWS - 1 {
+                        states.clone()
+                    } else {
+                        vec![if i == j { "yes" } else { "no" }.into()]
+                    }
+                })
+                .collect();
+            Question::stated(&c, &format!("q{i}"), Some(u32::MAX), rows)
+        })
+        .collect::<Vec<_>>();
+    let menu = choices.iter().map(String::as_str).collect::<Vec<_>>();
+    let d = check(&c, &menu, &qs).unwrap();
+    let s = d.strategy().unwrap();
+    assert_eq!(s.worst_cost(), 15 * u64::from(u32::MAX));
+    let form = s.fixed();
+    assert_eq!(form.cost, s.worst_cost());
+    assert_eq!(form.questions.len(), 15);
+    let path = form
+        .questions
+        .iter()
+        .map(|q| (q.as_str(), "no"))
+        .collect::<Vec<_>>();
+    let last = s.next(&path).unwrap().unwrap();
+    assert_eq!(last.choices.supported, ["offer15"]);
+    assert_eq!(last.question, None);
+}

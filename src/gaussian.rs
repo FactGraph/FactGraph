@@ -48,7 +48,7 @@ impl Family {
             feature,
         }
     }
-    /// Marginalize deleted coordinates U via Q - Q[:,U] Q[U,U]⁻¹ Q[U,:].
+    /// Marginalize deleted coordinates U via `Q - Q[:,U] Q[U,U]⁻¹ Q[U,:]`.
     /// Keeping rows and taking a submatrix of Q would condition on them instead.
     pub fn omit(&self, drop: &[usize]) -> Projection {
         let (n, k, m) = (self.scores.nrows(), self.scores.ncols(), drop.len());

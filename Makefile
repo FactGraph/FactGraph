@@ -34,7 +34,7 @@ research:
 	cargo test --locked --release --example agreement --example clocks --example antalya --example packages
 	python3 -B experiments/010-judges/solve.py
 	python3 -B -m unittest discover -s experiments/010-judges
-	cargo build --locked --release --example rehearsal_graph --example clocks --example shared --example forecasts --example packages --example chair --example calendar
+	cargo build --locked --release --example rehearsal_graph --example clocks --example shared --example forecasts --example packages --example chair --example calendar --example adaptive
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/011-readings
 	python3 -B -m unittest discover -s experiments/012-logarithms
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/013-revisions
@@ -52,6 +52,7 @@ research:
 	python3 -B -m unittest discover -s experiments/024-odds
 	python3 -B -m unittest discover -s experiments/026-recheck
 	python3 -B -m unittest discover -s experiments/027-ash
+	FACTGRAPH_ADAPTIVE="${CARGO_TARGET_DIR:-target}/release/examples/adaptive" python3 -B -m unittest discover -s experiments/028-adaptive
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
