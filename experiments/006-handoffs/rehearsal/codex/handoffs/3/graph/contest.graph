@@ -1,0 +1,46 @@
+# Which prediction won? Run with examples/rehearsal_graph.rs.
+# Each row of forecasts.csv is one observation. "w" is written, "pub" is public. Times are UTC.
+
+observation | row 1: A for 04 Aug, p 0.80, w 03 Aug 17:40, pub 03 Aug 17:55
+observation | row 2: B for 04 Aug, p 0.45, w 03 Aug 17:52, pub 03 Aug 17:53
+observation | row 3: B for 04 Aug, p 0.95, w 03 Aug 17:54, pub 03 Aug 18:02
+observation | row 4: A for 05 Aug, p 0.20, w 04 Aug 13:00, pub 04 Aug 15:00
+observation | row 5: A for 05 Aug, p 0.45, w 04 Aug 17:58, pub 04 Aug 18:00
+observation | row 6: B for 05 Aug, p 0.70, w 04 Aug 17:50, pub 04 Aug 17:52
+observation | row 7: A for 06 Aug, p 0.80, w 05 Aug 17:30, pub 05 Aug 17:31
+observation | row 8: A for 06 Aug, p 0.05, w 05 Aug 17:47, pub 05 Aug 23:50
+observation | row 9: B for 06 Aug, p 0.25, w 05 Aug 17:10, pub 05 Aug 17:45
+observation | row 10: B for 06 Aug, p 0.40, w 05 Aug 17:40, pub 05 Aug 17:44
+observation | outcome 04 Aug: late
+observation | outcome 05 Aug: on time
+observation | outcome 06 Aug: on time
+
+assumption | selection rule: the most recently written row, with no cutoff
+assumption | all historical rows are in forecasts.csv
+assumption | the forecasters' clocks are reliable
+assumption | score rule: mean of (p - event) squared over all three days
+
+# Selections. A selection depends on every competing row for that forecaster and day.
+claim | A for 04 Aug uses row 1
+support | A for 04 Aug uses row 1 | row 1: A for 04 Aug, p 0.80, w 03 Aug 17:40, pub 03 Aug 17:55 ; all historical rows are in forecasts.csv ; selection rule: the most recently written row, with no cutoff
+claim | A for 05 Aug uses row 5
+support | A for 05 Aug uses row 5 | row 4: A for 05 Aug, p 0.20, w 04 Aug 13:00, pub 04 Aug 15:00 ; row 5: A for 05 Aug, p 0.45, w 04 Aug 17:58, pub 04 Aug 18:00 ; all historical rows are in forecasts.csv ; selection rule: the most recently written row, with no cutoff ; the forecasters' clocks are reliable
+claim | A for 06 Aug uses row 8
+support | A for 06 Aug uses row 8 | row 7: A for 06 Aug, p 0.80, w 05 Aug 17:30, pub 05 Aug 17:31 ; row 8: A for 06 Aug, p 0.05, w 05 Aug 17:47, pub 05 Aug 23:50 ; all historical rows are in forecasts.csv ; selection rule: the most recently written row, with no cutoff ; the forecasters' clocks are reliable
+claim | B for 04 Aug uses row 3
+support | B for 04 Aug uses row 3 | row 2: B for 04 Aug, p 0.45, w 03 Aug 17:52, pub 03 Aug 17:53 ; row 3: B for 04 Aug, p 0.95, w 03 Aug 17:54, pub 03 Aug 18:02 ; all historical rows are in forecasts.csv ; selection rule: the most recently written row, with no cutoff ; the forecasters' clocks are reliable
+claim | B for 05 Aug uses row 6
+support | B for 05 Aug uses row 6 | row 6: B for 05 Aug, p 0.70, w 04 Aug 17:50, pub 04 Aug 17:52 ; all historical rows are in forecasts.csv ; selection rule: the most recently written row, with no cutoff
+claim | B for 06 Aug uses row 10
+support | B for 06 Aug uses row 10 | row 9: B for 06 Aug, p 0.25, w 05 Aug 17:10, pub 05 Aug 17:45 ; row 10: B for 06 Aug, p 0.40, w 05 Aug 17:40, pub 05 Aug 17:44 ; all historical rows are in forecasts.csv ; selection rule: the most recently written row, with no cutoff ; the forecasters' clocks are reliable
+
+# Scores.
+claim | A scores 49/600 (0.081667)
+support | A scores 49/600 (0.081667) | A for 04 Aug uses row 1 ; A for 05 Aug uses row 5 ; A for 06 Aug uses row 8 ; outcome 04 Aug: late ; outcome 05 Aug: on time ; outcome 06 Aug: on time ; score rule: mean of (p - event) squared over all three days
+claim | B scores 87/400 (0.217500)
+support | B scores 87/400 (0.217500) | B for 04 Aug uses row 3 ; B for 05 Aug uses row 6 ; B for 06 Aug uses row 10 ; outcome 04 Aug: late ; outcome 05 Aug: on time ; outcome 06 Aug: on time ; score rule: mean of (p - event) squared over all three days
+
+task | compare A and B
+support | compare A and B | A scores 49/600 (0.081667) ; B scores 87/400 (0.217500)
+claim | A wins
+support | A wins | compare A and B

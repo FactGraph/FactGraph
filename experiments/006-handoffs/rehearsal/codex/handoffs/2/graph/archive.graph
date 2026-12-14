@@ -1,0 +1,45 @@
+# The railway sound archive. Run with examples/rehearsal_graph.rs.
+# One observation per token in sources.csv. One task per item and field.
+
+observation | Q: Iris qualifies to read faint station logs
+observation | R: Rui qualifies to read the archive catalogue
+observation | T1: Iris transcript of page 17
+observation | T2: Iris transcript of page 19
+observation | C1: Rui catalogue note for Oak
+observation | L2: dated receipt for Bay
+observation | V3: station imprint on Pine
+observation | M3: archive accession year for Pine
+observation | F1: legible scan of Oak
+observation | F2: legible scan of Bay
+observation | F3: legible scan of Pine
+
+assumption | a field holds if any one listed route stands
+assumption | the scan check is independent of both descriptions
+
+task | Oak location check
+support | Oak location check | T1: Iris transcript of page 17 ; Q: Iris qualifies to read faint station logs ; a field holds if any one listed route stands
+support | Oak location check | C1: Rui catalogue note for Oak ; R: Rui qualifies to read the archive catalogue ; a field holds if any one listed route stands
+task | Oak year check
+support | Oak year check | T1: Iris transcript of page 17 ; Q: Iris qualifies to read faint station logs ; a field holds if any one listed route stands
+task | Oak scan check
+support | Oak scan check | F1: legible scan of Oak ; the scan check is independent of both descriptions
+task | Bay location check
+support | Bay location check | T2: Iris transcript of page 19 ; Q: Iris qualifies to read faint station logs ; a field holds if any one listed route stands
+task | Bay year check
+support | Bay year check | T2: Iris transcript of page 19 ; Q: Iris qualifies to read faint station logs ; a field holds if any one listed route stands
+support | Bay year check | L2: dated receipt for Bay ; a field holds if any one listed route stands
+task | Bay scan check
+support | Bay scan check | F2: legible scan of Bay ; the scan check is independent of both descriptions
+task | Pine location check
+support | Pine location check | V3: station imprint on Pine ; a field holds if any one listed route stands
+task | Pine year check
+support | Pine year check | M3: archive accession year for Pine ; a field holds if any one listed route stands
+task | Pine scan check
+support | Pine scan check | F3: legible scan of Pine ; the scan check is independent of both descriptions
+
+claim | Oak can be scheduled
+support | Oak can be scheduled | Oak location check ; Oak year check ; Oak scan check
+claim | Bay can be scheduled
+support | Bay can be scheduled | Bay location check ; Bay year check ; Bay scan check
+claim | Pine can be scheduled
+support | Pine can be scheduled | Pine location check ; Pine year check ; Pine scan check

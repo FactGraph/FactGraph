@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The missing rule · FactGraph</title>
+  <link rel="stylesheet" href="../001-lalande/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../001-lalande/rule.js"></script>
+  <script defer src="../001-lalande/twins.js"></script>
+  <script defer src="learn.js"></script>
+  <script defer src="skies.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <circle cx="15" cy="15" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M15 0v30M0 15h30" stroke="currentColor"/>
+        <circle cx="23" cy="8" r="3" fill="currentColor"/>
+      </svg>
+      FactGraph
+    </div>
+    <a class="meta" href="../001-lalande/index.html">← Experiment 001</a>
+  </header>
+  <section>
+    <div class="meta">Experiment 002 / simulated skies</div>
+    <h1>The missing rule</h1>
+    <p class="intro">When both predictions fail, do the misses have a pattern?</p>
+    <div class="toolbar">
+      <div id="skies" class="editions" role="group" aria-label="Select a simulated sky">
+        <button data-sky="repeat">Sky A</button>
+        <button data-sky="turn">Sky B</button>
+        <button data-sky="scattered">Sky C</button>
+        <button data-sky="known">Sky D</button>
+      </div>
+      <button id="seed" title="Use the next random seed">New sample</button>
+    </div>
+    <div class="study">
+      <figure>
+        <div id="plot"></div>
+        <figcaption id="key"></figcaption>
+        <div id="pick">
+          <span id="guess" aria-live="polite"></span>
+          <button id="clear">Clear</button>
+        </div>
+      </figure>
+      <div class="story">
+        <div id="narrative" aria-live="polite" aria-atomic="true">
+          <span class="meta" id="stage"></span>
+          <h2 id="headline"></h2>
+          <p id="finding"></p>
+          <p id="hint"></p>
+        </div>
+        <div class="actions">
+          <button id="advance" class="primary">Look for a rule</button>
+          <button id="back">Back</button>
+        </div>
+      </div>
+    </div>
+    <noscript>Enable JavaScript to run this experiment.</noscript>
+  </section>
+  <details>
+    <summary>How to read the plot</summary>
+    <p>Each point represents a different simulated observation on night three. Imagine turning each chart until the first step points right. Zoom until the step is exactly one unit long. Now we can put every case on the same chart.</p>
+    <p>A fixed star with a bad second reading should return to 0. A steady mover should reach 2. A vertical shift means the object moved sideways relative to that first step. We scale the clock and angle readings separately, so these directions describe instrument readings.</p>
+  </details>
+  <details>
+    <summary>What did we give the learner?</summary>
+    <p id="calibration"></p>
+    <p>We chose the kind of rule it can learn. It can stretch the initial step and turn it through any angle. Every miss suggests one such rule. The learner takes the group with the most agreement and fits a rule by least squares. It needs eight agreeing examples to propose a rule.</p>
+    <p>We freeze that proposal. In a fresh batch it must cover over half the misses and at least 5% of all visits, with a minimum of eight matches. We chose those cutoffs for this experiment. Rare patterns can escape detection.</p>
+    <p>We then score the accepted rule on a third batch of 1,000 skies. To see how much we gain from an extra guess, we compare against always adding a prediction halfway between 0 and 2.</p>
+    <p>After we saw the ring in Sky C, we added a separate test for unresolved misses. We fit a circle to the original search misses and give longer steps more weight. We keep its center and radius fixed on the plot. This makes its physical size proportional to each first step.</p>
+    <p>We evaluate distances on 1,000 fresh skies. Both guesses use the fitted center. One scales the radius with each first step. The other uses the median distance from the search misses. We measure each error in the original scaled units of 0.5 clock seconds and 5 arcseconds. Predicting a distance leaves the direction open.</p>
+    <p>The learner receives two measured vectors per visit. We keep the cause labels for scoring. The simulation uses the field selection from <a href="../001-lalande/index.html">One more night</a>. Some skies get no visit.</p>
+  </details>
+  <details>
+    <summary>Reveal what changed in each sky</summary>
+    <p>In A, we sometimes corrupted the first reading. In B, the second step sometimes turned 90° in scaled coordinates. In C, we drew the angle at random for each unusual case. Each change affects about a quarter of the skies. D contains only the two familiar causes.</p>
+    <p>For A we also wrote two possible continuations that agree through night three. One describes a fixed star. The other describes an object that slows and reverses direction. We can check these stories on a fourth night.</p>
+  </details>
+  <p><a href="../003-orbits/index.html">Experiment 003 · The missing explanation</a></p>
+</main>
+</body>
+</html>

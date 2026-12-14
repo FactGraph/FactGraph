@@ -1,0 +1,75 @@
+* { box-sizing: border-box; }
+:root { color: #22241f; background: #f7f6f3; font: 16px/1.55 "Helvetica Neue", Arial, sans-serif; }
+body { margin: 0; }
+main { width: min(1024px, 90%); margin: 0 auto 90px; }
+header, .mode, .actions, .legend, .brand, .editions { display: flex; align-items: center; gap: 12px; }
+header, .mode { justify-content: space-between; }
+header { padding: 22px 0; border-bottom: 1px solid #d5d5ce; }
+.brand { font: 600 21px/1.2 Georgia, serif; letter-spacing: -.04em; }
+.meta, .legend, td, .amount { font: 13px/1.5 "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; }
+.meta { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+section { padding: 46px 0 36px; }
+h1, h2 { font: normal clamp(52px, 7vw, 84px)/1.05 Georgia, serif; letter-spacing: -.045em; margin: 10px 0; }
+h2 { font-size: 34px; }
+p { max-width: 74ch; margin: 8px 0; }
+.intro { font-size: clamp(17px, 2.1vw, 21px); }
+#context { font-size: 15px; min-height: 1.6em; margin: 14px 0; }
+button, summary, a { font: inherit; cursor: pointer; color: inherit; }
+button { border: 1px solid #c8c8c2; border-radius: 5px; background: transparent; font-size: 14px; padding: 10px 16px; min-height: 44px; transition: background .15s, transform .18s; }
+button:enabled:hover { background: #eeeee8; }
+button:enabled:active { transform: scale(.98); }
+button:focus-visible, summary:focus-visible { outline: 3px solid #25668b; outline-offset: 3px; }
+button:disabled { cursor: default; }
+button.primary, .editions button[aria-pressed=true] { background: #1e211f; color: white; border-color: #1e211f; }
+button.primary:enabled:hover, .editions button[aria-pressed=true]:hover { background: #353934; }
+button.primary:disabled { background: #deded9; color: #54544f; border-color: transparent; }
+.editions { gap: 5px; margin-top: 30px; }
+.editions[hidden], [hidden] { display: none; }
+#fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.field { text-align: left; background: white; border: 1px solid #eaeaea; border-radius: 8px; padding: clamp(10px, 1.6vw, 20px); }
+.field[aria-pressed=true] { outline: 2px solid #244d40; outline-offset: -2px; background: #edf3ec; }
+.field:focus-visible { outline: 3px solid #25668b; outline-offset: 2px; }
+.field strong { font: normal 24px Georgia, serif; }
+.field svg { display: block; width: 100%; margin: 10px auto; max-width: 200px; }
+.amount { display: block; font-size: 15px; text-align: center; }
+.legend { color: #51564f; margin: 15px 0 28px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+#scale { margin-left: auto; }
+.dot, .ring { border-radius: 50%; width: 10px; height: 10px; }
+.dot { background: #226452; }
+.ring { border: 1.5px solid #595d59; }
+.actions { flex-wrap: wrap; }
+#result:not(:empty) { padding-top: 26px; }
+#result p { max-width: 68ch; }
+summary { padding: 17px 0; font-size: 18px; font-weight: 500; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; float: right; }
+details[open] summary::after { content: "−"; }
+details { border-top: 1px solid #d5d5ce; }
+details[open] { padding-bottom: 24px; }
+#sensitivity label { display: block; margin-top: 18px; }
+#cutoffValue { font-weight: 600; }
+#cutoff { width: min(100%, 460px); margin: 0; height: 40px; accent-color: #244d40; cursor: pointer; }
+#counts td:first-child { font-family: inherit; font-size: 15px; }
+a { text-underline-offset: 3px; }
+table { width: 100%; max-width: 740px; border-collapse: collapse; margin: 20px 0; }
+td, th { border-bottom: 1px solid #dadad5; text-align: right; padding: 8px 3px; }
+th { font-size: 14px; }
+td:first-child, th:first-child { text-align: left; }
+@media (max-width: 690px) {
+  #fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  header { padding: 14px 0; }
+  .meta { font-size: 10px; }
+  section { padding: 22px 0; }
+  .field strong { font-size: 18px; }
+  .field svg { width: 78%; margin: 2px auto; }
+  .editions { margin-top: 20px; }
+  button { font-size: 13px; padding: 9px; }
+  .amount { font-size: 13px; }
+  td, th, .legend { font-size: 11px; }
+  #scale { margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  section, details[open] > p, #result:not(:empty) { animation: entry .32s ease-out; }
+  @keyframes entry { from { opacity: 0; transform: translateY(6px); } }
+}

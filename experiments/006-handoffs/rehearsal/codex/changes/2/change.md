@@ -1,0 +1,1 @@
+The archive stops relying on Iris's qualification Q. Withdraw Q only. All other tokens stand, including the existence of the transcripts. Identify each field check that needs reopening, the reason any previously at-risk ones may stay closed and what can still be scheduled. Does anything now establish that a description was wrong?

@@ -1,0 +1,37 @@
+h1 { font-size: clamp(45px, 6.5vw, 74px); }
+header a { text-decoration: none; }
+header a:hover { text-decoration: underline; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin: 26px 0 18px; flex-wrap: wrap; gap: 12px; }
+.editions { margin: 0; }
+.study { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr); gap: clamp(20px, 3.5vw, 44px); align-items: center; }
+figure { background: #fff; border: 1px solid #eaeaea; border-radius: 8px; margin: 0; padding: 14px; }
+#plot svg { display: block; width: 100%; }
+#plot text { fill: #505952; font: 12px "SF Mono", Menlo, monospace; }
+#plot .axis { stroke: #a6ada9; }
+#plot .grid { stroke: #e8ebe7; }
+#plot .recovered { fill: #286c5d; }
+#plot .miss { fill: #b74825; }
+#plot .ordinary { fill: #59645e; opacity: .35; }
+#key { border-top: 1px solid #eaeaea; padding-top: 12px; display: flex; gap: 6px 16px; flex-wrap: wrap; color: #474e48; font-size: 13px; }
+#key b { margin-right: 5px; }
+#key .failed { color: #a33a18; }
+#key .found { color: #236456; }
+#plot[role=button] { cursor: crosshair; }
+#plot:focus-visible { outline: 2px solid #374f98; }
+#pick:not([hidden]) { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 9px; color: #374f98; font-size: 14px; }
+#clear { border: 0; text-decoration: underline; padding: 4px; }
+.story h2 { font-size: clamp(28px, 3vw, 39px); margin: 10px 0 18px; }
+#finding { font-size: 17px; }
+#hint { margin-top: 14px; font-size: 15px; color: #535c54; }
+.actions { margin-top: 22px; gap: 7px; }
+#seed { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 810px) {
+  .study { grid-template-columns: minmax(0, 1fr); }
+  .story h2 { margin: 7px 0; }
+  .toolbar { gap: 4px; margin: 15px 0 12px; }
+  #seed { padding: 5px; }
+  .editions { gap: 3px; }
+  .editions button { padding: 8px; }
+  figure { padding: 8px; }
+  #key { font-size: 12px; gap: 5px 10px; }
+}

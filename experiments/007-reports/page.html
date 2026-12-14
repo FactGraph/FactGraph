@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Three reports give the same answer. Change where the reports came from and see how much evidence survives. A fictional case for FactGraph.">
+<title>Three reports, one witness? · FactGraph</title>
+<style>
+@STYLE@
+@SWITCH@
+</style>
+</head>
+<body>
+<nav><a href="https://factgraph.org/">FactGraph</a><span>Fictional case</span></nav>
+<main>
+<header>
+<h1>Three reports, one witness?</h1>
+<p>A depot alarm went off at 9.30 pm. Three reports say the van arrived <em>before</em> the alarm. How much weight should we give their agreement?</p>
+</header>
+<div id="case">
+<fieldset>
+<legend>Where did the reports come from?</legend>
+<div class="choices">@SOURCES@</div>
+</fieldset>
+<div class="diagrams" aria-live="polite" aria-atomic="true">@DIAGRAMS@</div>
+<fieldset>
+<legend>How often is a time judgment right?</legend>
+<p class="hint">These rates are made up. Assume the same accuracy for early and late arrivals.</p>
+<div class="choices rates">@RATES@</div>
+</fieldset>
+<div class="outcomes" role="region" aria-label="Result" aria-live="polite" aria-atomic="true">@RESULTS@</div>
+<p class="caution">The ratio compares how well two timelines explain the reports. To work out the chance the van was early, we’d also need to know how likely each timeline was before seeing them. The reports say nothing about who drove.</p>
+</div>
+<section class="after">
+<h2>What could a juror challenge?</h2>
+<p>Try <b>Independent</b> at 80%. Now switch to <b>One clock</b>. Three people still agree. Their agreement tells us what the clock displayed. We still need another way to check whether it was right.</p>
+<p>Someone could object to the 80% in the first place. Choose <b>No estimate</b> and the calculation stops. When we know the source, we can still trace all three reports back to it. That’s a useful result even if nobody agrees on a number.</p>
+<details>
+<summary>Check the arithmetic</summary>
+<p>Assume the van arrived either before or after the alarm. Exclude exact ties. All three reports were requested in advance and kept whatever they said. Everyone copied the underlying judgments correctly.</p>
+<p>At 80% accuracy, one source says “before” in 800 of every 1,000 early arrivals on average. It also says “before” in 200 of every 1,000 late arrivals. Copying one answer three times leaves that comparison at 800 ÷ 200 = 4.</p>
+<p>If the three judgments are mutually independent within each timeline, the early count becomes 1,000 × 0.8 × 0.8 × 0.8 = 512. The late count becomes 1,000 × 0.2 × 0.2 × 0.2 = 8. That gives 512 ÷ 8 = 64.</p>
+<p>That comparison is a <a href="https://royalsociety.org/-/media/about-us/programmes/science-and-law/science-and-law-statistics-primer.pdf">likelihood ratio</a>. Every rate here is hypothetical. We have no data on the accuracy of actual witnesses.</p>
+</details>
+<details>
+<summary>Why the “Unknown” range is so wide</summary>
+<p>Keep the 80% assumption for each report. Imagine 1,000 early arrivals. Each reporter gets 200 wrong. If they all miss the same arrivals, all three agree on “before” 800 times. If their errors never overlap, they spoil 600 different cases. That leaves only 400 where all three say “before”.</p>
+<p>Out of 1,000 late arrivals, the three could all make the same 200 mistakes. Or the mistakes could fall on different days, leaving zero cases where all three say “before”.</p>
+<p>So the smallest early count is still twice the largest late count. At 90% accuracy that factor is seven. At 60% something stranger happens.</p>
+</details>
+<details>
+<summary>Three witnesses can each be right 60% of the time and still point the wrong way</summary>
+<p>Try <b>Unknown</b> and <b>60%</b>. Here’s one way it could happen.</p>
+<p>Take ten early arrivals. All three witnesses get the time right once. Two get it right on six occasions. Just one gets it right on the other three. Rotate the names evenly and each witness gets six right out of ten.</p>
+<p>Now take ten late arrivals. This time all three make the same four mistakes. Each witness still gets six right.</p>
+<p>Three “before” reports turn up once in the early group and four times in the late group. Here those words actually favour a <em>late</em> arrival. Switch to <b>Independent</b> and they favour an early one.</p>
+<p>I chose these errors to show what’s possible. We’d need evidence that the witnesses really did make different kinds of mistakes depending on when the van came.</p>
+</details>
+<details>
+<summary>What FactGraph actually checked</summary>
+<p>The Rust prototype checks which assumptions a calculation needs. Take away the independence assumption and the multiplication loses its support. The recorded words survive. A separate calculation works out the numbers under each model.</p>
+<p>I checked all 16 combinations on this page and removed individual premises in 33 tests. This graph has no rule for deciding when the van actually arrived or reaching a verdict. Both questions stayed open throughout.</p>
+<p>The page shows precomputed results. Your choices stay in the browser.</p>
+<p><a href="three-reports.zip">Download the model and checks</a></p>
+</details>
+</section>
+<section class="after">
+<h2>Would it help a real jury?</h2>
+<p>We don’t know. A persuasive diagram could make one bad assumption harder to notice. I’d start with fictional cases where we can check what actually happened.</p>
+<p>Give every mock jury the same evidence and the same questions from a judge. Give a randomly chosen half the graph too. Then reveal that the witnesses used the same clock. Did the group notice what changed? Could it still name the evidence that survived?</p>
+<p>I’d measure mistakes about the timeline, double counting and unwarranted certainty. I’d also try a deliberately misleading chart. If people trust it over a correct record, we’ve found a way the tool could make things worse.</p>
+<details>
+<summary>Rootclaim, Scott Alexander and a harder test</summary>
+<p><a href="https://www.rootclaim.com/how-rootclaim-works">Rootclaim</a> already considers shared evidence. The question is how someone outside the analysis could challenge the assumptions and see what difference each makes.</p>
+<p><a href="https://www.astralcodexten.com/p/practically-a-book-review-rootclaim">Scott Alexander proposed</a> having five trained analysts work on hard questions independently. Would their results agree? I’d add a second check. If all five used the same mistaken source, would anyone spot it?</p>
+<p>In our <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/006-handoffs/rehearsal/RESULTS.md">nine handoffs</a>, both versions carried forward a correct discovery about a timing error. One author had found it once. A mistaken discovery could have travelled just as easily.</p>
+</details>
+<details>
+<summary>What already exists</summary>
+<p>People have drawn maps of courtroom evidence for more than a century. A <a href="https://academic.oup.com/lpr/article/24/1/mgaf002/8171465">comparison using one case</a> shows how a diagram of arguments, a probability model and a tree of possible events answer different questions.</p>
+<p>New Zealand judges already <a href="https://www.justice.govt.nz/courts/jury-service/role-as-juror/">often give juries a list of questions</a>. That’s a fair starting point for a comparison. A <a href="https://researchportalplus.anu.edu.au/en/publications/effectiveness-of-question-trails-as-jury-decision-aids-the-jurys-/">study of 92 mock jurors</a> found limited benefits from such a list. A <a href="https://www.gov.scot/publications/methods-conveying-information-jurors-evidence-review-research-findings/">wider review of jury aids</a> gives more context.</p>
+</details>
+<p class="foot">This is a research sketch. In a real New Zealand trial, <a href="https://www.justice.govt.nz/courts/jury-service/role-as-juror/">jurors must rely on the evidence presented in court</a>. Any proposed court tool would need the judge’s approval and a way for both sides to challenge every input. I’d keep deliberations private and unrecorded.</p>
+</section>
+</main>
+<footer><a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/007-reports">Source and checks</a><a href="#case">Try another assumption ↑</a></footer>
+</body>
+</html>

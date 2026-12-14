@@ -1,0 +1,12 @@
+item,field,all_tokens_in_this_route
+Oak,location,T1 Q
+Oak,location,C1 R
+Oak,year,T1 Q
+Oak,scan,F1
+Bay,location,T2 Q
+Bay,year,T2 Q
+Bay,year,L2
+Bay,scan,F2
+Pine,location,V3
+Pine,year,M3
+Pine,scan,F3

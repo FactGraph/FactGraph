@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The missing explanation · FactGraph</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../core/inference.js"></script>
+  <script defer src="cases.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <circle cx="15" cy="15" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M15 0v30M0 15h30" stroke="currentColor"/>
+        <circle cx="23" cy="8" r="3" fill="currentColor"/>
+      </svg>FactGraph
+    </div>
+    <a class="tag previous" href="../002-missing-rule/index.html">← Experiment 002</a>
+  </header>
+  <main>
+    <div class="titlebar">
+      <div>
+        <div class="tag">Experiment 003 &nbsp; / &nbsp; Orbits</div>
+        <h1>The missing explanation</h1>
+      </div>
+      <div class="toolbar">
+        <div class="switch" role="group" aria-label="Select an orbit">
+          <button data-case="uranus"><i class="disc uranus"></i>Uranus</button>
+          <button data-case="mercury"><i class="disc mercury"></i>Mercury</button>
+        </div>
+        <button id="reset" title="Reset this case">↺&ensp;Reset</button>
+      </div>
+    </div>
+    <div class="studio">
+      <section class="paper" aria-label="Inference graph">
+        <div class="hint">
+          <span>Choose a node to edit it. All probabilities are illustrative.</span>
+          <button id="arrange" hidden>Restore layout</button>
+        </div>
+        <div id="viewport">
+          <div id="graph">
+            <svg id="links" aria-hidden="true"></svg>
+            <div id="nodes"></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i></i>In use</span>
+          <span><i class="dashed"></i>Withheld</span>
+          <span><b class="dot"></b>Below cutoff</span>
+        </div>
+      </section>
+      <aside id="inspector" aria-label="Selected node" tabindex="-1"></aside>
+    </div>
+    <div class="foot"><span>Historical observations. Invented probabilities.</span>
+      <button id="explain">How the numbers work ↗</button>
+    </div>
+    <dialog id="method">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <div class="tag">Experiment 003</div>
+      <h2>How the numbers work</h2>
+      <p>This is a toy model. We chose the probabilities to illustrate a puzzle. We neither fitted them to historical records nor calculated any orbits.</p>
+      <p>Each model starts with a weight. For every observation in use, multiply that weight by the chance the model gave the recorded outcome. Divide by the sum of all the resulting weights. This gives the model’s share of the probability among the candidates on screen.</p>
+      <p>The calculation assumes exactly one candidate is true and distinct observations are independent given that candidate. It counts a repeated observation ID once. The arrows show which calculations use which inputs.</p>
+      <p>We flag a gap if every candidate gives at least one recorded outcome a probability below the cutoff. We show each minimal group of observations that does this. Remove any one member and that group alone no longer rules out every candidate at the cutoff. This is a diagnostic. It cannot tell us that a new law is needed.</p>
+      <p>The expected information gain measures how much observing a result would reduce uncertainty about which candidate is true, on average. A test can score zero bits if every candidate makes the same prediction. They can still all be wrong.</p>
+      <p>Each observation links to its historical source. The <a href="../core/inference.js" target="_blank" rel="noopener">inference code</a> and <a href="../core/Mercury.lean" target="_blank" rel="noopener">Lean checks</a> are separate. The checks cover the stated arithmetic and assumptions.</p>
+    </dialog>
+    <noscript>Enable JavaScript to explore this graph.</noscript>
+  </main>
+</body>
+</html>

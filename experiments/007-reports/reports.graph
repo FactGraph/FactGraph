@@ -1,0 +1,24 @@
+# Three reports. Fill this template with replay.py.
+# This file expresses dependencies only. Rates belong in model.py.
+observation | Report A says before
+observation | Report B says before
+observation | Report C says before
+claim | The three reports agree
+support | The three reports agree | Report A says before ; Report B says before ; Report C says before
+
+assumption | All reports were kept regardless of the answer
+assumption | No copy or transcription errors
+assumption | Exclude exact ties with the alarm
+assumption | The rate applies separately before and after
+# Fill this block with one stated provenance model, never a union of rivals.
+{{ORIGIN}}
+claim | Marginal error rates are available
+support | Marginal error rates are available | The rate applies separately before and after ; All reports were kept regardless of the answer ; No copy or transcription errors ; Exclude exact ties with the alarm
+claim | A single likelihood ratio is licensed by this model
+support | A single likelihood ratio is licensed by this model | The three reports agree ; A model for how the reports depend on one another is specified ; Marginal error rates are available
+task | Check the relationship between the reports
+support | Check the relationship between the reports | A model for how the reports depend on one another is specified
+task | Check the proposed error rate
+support | Check the proposed error rate | The rate applies separately before and after
+claim | The van actually arrived before the alarm
+claim | A verdict follows

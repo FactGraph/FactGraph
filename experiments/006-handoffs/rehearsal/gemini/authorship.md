@@ -1,0 +1,5 @@
+Codex wrote these six packets in G1 N2 G3 N1 G2 N3 order. The first read was at 02:51:55 UTC and all six passed their local checks at 02:54:51 on 14 Dec 2026. That 176-second span includes messages, review, reading inputs, reusing the first analysis and creating the three Cargo example wrappers. It excludes scoring and this log. Token counts and separate hands-on timings are unavailable.
+
+Approximate cumulative wall-clock boundaries were 02:52:45 (G1), 02:53:03 (N2), 02:53:49 (G3), 02:54:05 (N1), 02:54:28 after G2 ran and 02:54:51 after the G2 text and N3 checks. G3 included a coordination interruption. G2 and N3 times cannot be separated. Reusing a case in the second pass saved rereading. All graph arms reuse the same engine, compiler and build cache.
+
+I ran each Cargo example and each check.py, including withdrawals for both versions of cases 1 and 3, plus M10 for G2. All three examples passed Clippy with warnings denied. Each graph packet uses an examples/rehearsal_gmN.rs wrapper. No case change or hidden key was available.

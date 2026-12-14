@@ -1,0 +1,9 @@
+take,stage,offset,unit
+K11,Harbour,3.2,ms
+K12,Harbour,-4.0,ms
+K13,Harbour,0.009,s
+K14,Harbour,1.1,ms
+K21,Hill,-3.5,ms
+K22,Hill,5.0,ms
+K23,Hill,4.5,ms
+K24,Hill,0.1,ms

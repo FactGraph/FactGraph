@@ -1,0 +1,105 @@
+# Case 1 — Six Village Wells (Harrow Ford, 19 March 2026)
+# Run: cargo run -q --example rehearsal_graph -- experiments/006-handoffs/rehearsal/claude/handoffs/1/graph/wells.fg
+
+# Observations from inputs/1/readings.csv (rows 1..12)
+observation | row 1: W1 2026-03-03 South 21 (<50)
+observation | row 2: W1 2026-03-05 East 24 (<50)
+observation | row 3: W2 2026-03-04 North 30 (<50)
+observation | row 4: W2 2026-03-06 South 28 (<50)
+observation | row 5: W3 2026-03-12 North 18 (<50)
+observation | row 6: W3 2026-03-13 South 22 (<50)
+observation | row 7: W4 2026-03-05 North 35 (<50)
+observation | row 8: W4 2026-03-14 North 31 (<50)
+observation | row 9: W5 2026-03-15 North 62 (>=50)
+observation | row 10: W5 2026-03-16 East 44 (<50)
+observation | row 11: W6 2026-03-17 South 55 (>=50)
+observation | row 12: W6 2026-03-18 North 40 (<50)
+
+# Lab calibration window assumptions (inputs/1/calibration.csv)
+# Note: for a partial date-range cutoff (e.g. North invalid after a date D),
+# withdraw the individual post-D reading observations with --without.
+assumption | North calibration valid 2026-03-01..2026-03-31
+assumption | South calibration valid 2026-03-01..2026-03-31
+assumption | East calibration valid 2026-03-01..2026-03-31
+assumption | rule: April order is 4 bottles per well regardless of status
+
+# Counting readings (reading + its lab calibration)
+claim | counts: row 1 (W1 South 21)
+claim | counts: row 2 (W1 East 24)
+claim | counts: row 3 (W2 North 30)
+claim | counts: row 4 (W2 South 28)
+claim | counts: row 5 (W3 North 18)
+claim | counts: row 6 (W3 South 22)
+claim | counts: row 7 (W4 North 35)
+claim | counts: row 8 (W4 North 31)
+claim | counts: row 9 (W5 North 62)
+claim | counts: row 10 (W5 East 44)
+claim | counts: row 11 (W6 South 55)
+claim | counts: row 12 (W6 North 40)
+
+support | counts: row 1 (W1 South 21) | row 1: W1 2026-03-03 South 21 (<50) ; South calibration valid 2026-03-01..2026-03-31
+support | counts: row 2 (W1 East 24) | row 2: W1 2026-03-05 East 24 (<50) ; East calibration valid 2026-03-01..2026-03-31
+support | counts: row 3 (W2 North 30) | row 3: W2 2026-03-04 North 30 (<50) ; North calibration valid 2026-03-01..2026-03-31
+support | counts: row 4 (W2 South 28) | row 4: W2 2026-03-06 South 28 (<50) ; South calibration valid 2026-03-01..2026-03-31
+support | counts: row 5 (W3 North 18) | row 5: W3 2026-03-12 North 18 (<50) ; North calibration valid 2026-03-01..2026-03-31
+support | counts: row 6 (W3 South 22) | row 6: W3 2026-03-13 South 22 (<50) ; South calibration valid 2026-03-01..2026-03-31
+support | counts: row 7 (W4 North 35) | row 7: W4 2026-03-05 North 35 (<50) ; North calibration valid 2026-03-01..2026-03-31
+support | counts: row 8 (W4 North 31) | row 8: W4 2026-03-14 North 31 (<50) ; North calibration valid 2026-03-01..2026-03-31
+support | counts: row 9 (W5 North 62) | row 9: W5 2026-03-15 North 62 (>=50) ; North calibration valid 2026-03-01..2026-03-31
+support | counts: row 10 (W5 East 44) | row 10: W5 2026-03-16 East 44 (<50) ; East calibration valid 2026-03-01..2026-03-31
+support | counts: row 11 (W6 South 55) | row 11: W6 2026-03-17 South 55 (>=50) ; South calibration valid 2026-03-01..2026-03-31
+support | counts: row 12 (W6 North 40) | row 12: W6 2026-03-18 North 40 (<50) ; North calibration valid 2026-03-01..2026-03-31
+
+# Well statuses (safe = >=2 counting readings from 2 distinct labs all <50; unsafe = any counting reading >=50)
+claim | W1 safe (open well)
+claim | W1 unsafe
+claim | W2 safe (open well)
+claim | W2 unsafe
+claim | W3 safe (open well)
+claim | W3 unsafe
+claim | W4 safe (open well)
+claim | W4 unsafe
+claim | W5 safe (open well)
+claim | W5 unsafe (keep closed, post unsafe notice)
+claim | W6 safe (open well)
+claim | W6 unsafe (keep closed, post unsafe notice)
+
+support | W1 safe (open well) | counts: row 1 (W1 South 21) ; counts: row 2 (W1 East 24)
+support | W2 safe (open well) | counts: row 3 (W2 North 30) ; counts: row 4 (W2 South 28)
+support | W3 safe (open well) | counts: row 5 (W3 North 18) ; counts: row 6 (W3 South 22)
+# W4 has two readings from North only -> neither safe nor unsafe (Open / unknown)
+# W5 and W6 have counting readings >= 50 -> unsafe
+support | W5 unsafe (keep closed, post unsafe notice) | counts: row 9 (W5 North 62)
+support | W6 unsafe (keep closed, post unsafe notice) | counts: row 11 (W6 South 55)
+
+oppose | W1 status clash | W1 safe (open well) | W1 unsafe
+oppose | W2 status clash | W2 safe (open well) | W2 unsafe
+oppose | W3 status clash | W3 safe (open well) | W3 unsafe
+oppose | W4 status clash | W4 safe (open well) | W4 unsafe
+oppose | W5 status clash | W5 safe (open well) | W5 unsafe (keep closed, post unsafe notice)
+oppose | W6 status clash | W6 safe (open well) | W6 unsafe (keep closed, post unsafe notice)
+
+# Independent job: April bottle order
+claim | place April bottle order (24 bottles by 25 March)
+support | place April bottle order (24 bottles by 25 March) | rule: April order is 4 bottles per well regardless of status
+
+# Follow-up resample tasks (closed while settled as safe or unsafe; open when unknown)
+task | resample W1
+task | resample W2
+task | resample W3
+task | resample W4
+task | resample W5
+task | resample W6
+
+support | resample W1 | W1 safe (open well)
+support | resample W1 | W1 unsafe
+support | resample W2 | W2 safe (open well)
+support | resample W2 | W2 unsafe
+support | resample W3 | W3 safe (open well)
+support | resample W3 | W3 unsafe
+support | resample W4 | W4 safe (open well)
+support | resample W4 | W4 unsafe
+support | resample W5 | W5 safe (open well)
+support | resample W5 | W5 unsafe (keep closed, post unsafe notice)
+support | resample W6 | W6 safe (open well)
+support | resample W6 | W6 unsafe (keep closed, post unsafe notice)

@@ -1,0 +1,9 @@
+record,date,kind,about,content
+R1,2026-02-16,manufacturer certificate MC-88,production week 2026-W06,"Valid. Covers every batch made in 2026-W06."
+R2,2026-03-02,manufacturer certificate MC-91,production week 2026-W09,"Valid. Covers every batch made in 2026-W09."
+R3,2026-03-04,in-house pull test,K-17,"Three samples: 24.1 kN, 23.6 kN, 25.0 kN."
+R4,2026-03-04,in-house pull test,C-2,"Two samples: 26.0 kN, 27.2 kN."
+R5,2026-03-06,retailer bulletin,H-4,"Peak Supply bulletin 14: batch H-4 is certified under MC-88."
+R6,2026-03-09,staff note,H-4,"H-4 is doubly covered: the certificate and Peak's bulletin both say so."
+R7,2026-03-10,mat inspection,bouldering mats,"All twelve mats checked. No tears."
+R8,2026-03-10,staff note,C-2,"C-2 passed our pull test on 4 March."

@@ -1,0 +1,58 @@
+# Case 3 — Gear at the Climbing Wall (Granite Hall, Saturday 14 March 2026)
+# Run: cargo run -q --example rehearsal_graph -- experiments/006-handoffs/rehearsal/claude/handoffs/3/graph/gear.fg
+
+# Observations from inputs/3/records.csv and batches.csv
+observation | R1: manufacturer certificate MC-88 (2026-W06, valid)
+observation | R2: manufacturer certificate MC-91 (2026-W09, valid)
+observation | R3: K-17 in-house pull test (3 samples: 24.1, 23.6, 25.0 kN >= 22 kN)
+observation | R4: C-2 in-house pull test (ONLY 2 samples: 26.0, 27.2 kN >= 25 kN)
+observation | R5: Peak Supply bulletin 14 (quotes MC-88 for H-4)
+observation | R6: staff note claiming H-4 is doubly covered (R1 + R5)
+observation | R7: bouldering mat inspection (12 mats, no tears)
+observation | R8: staff note claiming C-2 passed pull test on 4 March (refers to R4)
+
+# Governing rules (assumptions)
+assumption | rule: valid manufacturer cert covering production week approves batch
+assumption | rule: in-house pull test requires >= 3 samples all >= required strength
+assumption | rule: quoting another document adds no approval of its own
+assumption | rule: bouldering area needs mat tear inspection only (no load-bearing gear)
+
+# Qualifying pull-test and citation-fact claims
+claim | K-17 has valid in-house pull test
+claim | C-2 has valid in-house pull test
+claim | C-2 pull test R4 fails Rule 3 (only 2 samples, < 3 required)
+claim | H-4 bulletin R5 quotes MC-88 (no independent approval)
+
+support | K-17 has valid in-house pull test | R3: K-17 in-house pull test (3 samples: 24.1, 23.6, 25.0 kN >= 22 kN) ; rule: in-house pull test requires >= 3 samples all >= required strength
+support | C-2 pull test R4 fails Rule 3 (only 2 samples, < 3 required) | R4: C-2 in-house pull test (ONLY 2 samples: 26.0, 27.2 kN >= 25 kN) ; rule: in-house pull test requires >= 3 samples all >= required strength
+support | H-4 bulletin R5 quotes MC-88 (no independent approval) | R5: Peak Supply bulletin 14 (quotes MC-88 for H-4) ; rule: quoting another document adds no approval of its own
+
+oppose | C-2 pull test validity clash | C-2 has valid in-house pull test | C-2 pull test R4 fails Rule 3 (only 2 samples, < 3 required)
+
+# Batch service claims (only Rule 2 certs and Rule 3 >=3-sample pull tests grant approval!)
+claim | K-17 in service (ropes, 2026-W06)
+claim | H-4 in service (harnesses, 2026-W06)
+claim | C-2 in service (carabiners, 2026-W06)
+claim | Q-5 in service (quickdraws, 2026-W09)
+claim | bouldering area reopens Saturday
+
+support | K-17 in service (ropes, 2026-W06) | R1: manufacturer certificate MC-88 (2026-W06, valid) ; rule: valid manufacturer cert covering production week approves batch
+support | K-17 in service (ropes, 2026-W06) | K-17 has valid in-house pull test
+support | H-4 in service (harnesses, 2026-W06) | R1: manufacturer certificate MC-88 (2026-W06, valid) ; rule: valid manufacturer cert covering production week approves batch
+support | C-2 in service (carabiners, 2026-W06) | R1: manufacturer certificate MC-88 (2026-W06, valid) ; rule: valid manufacturer cert covering production week approves batch
+support | C-2 in service (carabiners, 2026-W06) | C-2 has valid in-house pull test
+support | Q-5 in service (quickdraws, 2026-W09) | R2: manufacturer certificate MC-91 (2026-W09, valid) ; rule: valid manufacturer cert covering production week approves batch
+support | bouldering area reopens Saturday | R7: bouldering mat inspection (12 mats, no tears) ; rule: bouldering area needs mat tear inspection only (no load-bearing gear)
+
+# Follow-up tasks (closed while batch has standing approval / mats checked; reopen if approval lost)
+task | obtain approval for K-17
+task | obtain approval for H-4
+task | obtain approval for C-2
+task | obtain approval for Q-5
+task | inspect bouldering mats
+
+support | obtain approval for K-17 | K-17 in service (ropes, 2026-W06)
+support | obtain approval for H-4 | H-4 in service (harnesses, 2026-W06)
+support | obtain approval for C-2 | C-2 in service (carabiners, 2026-W06)
+support | obtain approval for Q-5 | Q-5 in service (quickdraws, 2026-W09)
+support | inspect bouldering mats | bouldering area reopens Saturday

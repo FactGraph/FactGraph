@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p pantheon desi
+sn=https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon+_Data/4_DISTANCES_AND_COVAR
+bao=https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb
+fetch() {
+  curl -fsSL --retry 3 -o "$2.part" "$1"
+  mv "$2.part" "$2"
+}
+for path in README Pantheon+SH0ES.dat Pantheon+SH0ES_STAT+SYS.cov; do
+  fetch "$sn/$path" "pantheon/$path"
+done
+for part in mean cov; do
+  fetch "${bao}_$part.txt" "desi/$part.txt"
+done
+shasum -a 256 -c SHA256SUMS

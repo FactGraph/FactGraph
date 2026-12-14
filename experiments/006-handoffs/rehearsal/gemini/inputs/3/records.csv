@@ -1,0 +1,10 @@
+record_id,clinic,kind,value,unit,humidity_pct,sample_n,source_ref,notes
+K01,All,saline_sterility,0,colonies_48h,45,10,micro_lab_2026-12-12,Direct 48h sterility plate on Lot-B saline buffer vials (threshold == 0)
+K02,East,pcr_validation,98,concordance_pct,42,80,east_lab_2026-12-11,Direct benchtop PCR concordance study at East clinic
+K03,Central,pcr_validation,96,concordance_pct,45,60,central_lab_2026-12-11,Direct benchtop PCR concordance study at Central clinic
+K04,West,site_profile,unvalidated,status,81,0,west_intake_2026-12-12,West clinic ambient humidity record (no direct PCR study yet)
+K05,East,cold_chain,4,deg_c,42,1,east_fridge_2026-12-13,Cold-chain temperature log (4 C <= 8 C) and ambient room humidity (42%) at East
+K06,Central,cold_chain,5,deg_c,45,1,central_fridge_2026-12-13,Cold-chain temperature log (5 C <= 8 C) and ambient room humidity (45%) at Central
+K07,West,cold_chain,4,deg_c,81,1,west_fridge_2026-12-13,Cold-chain temperature log (4 C <= 8 C) and ambient room humidity (81%) at West
+K08,East,vendor_brochure,98,concordance_pct,42,80,vendor_brochure_v2,Vendor brochure citing K02
+K09,East,regional_memo,98,concordance_pct,42,80,regional_memo_2026-12-12,Regional QA memo citing K02

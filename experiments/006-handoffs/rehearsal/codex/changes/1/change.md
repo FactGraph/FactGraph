@@ -1,0 +1,1 @@
+The fictional festival now needs a show with a tighter cue limit of 5 ms inclusive on every take. All data and power requirements stay fixed. Which stages can be used now? Give the worst offset and take per stage in milliseconds. Name the specific checks to reopen and any that can stay closed. If you find an error, explain what it affects in the earlier ordinary show decision.

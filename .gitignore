@@ -1,2 +1,9 @@
 .DS_Store
 node_modules/
+/target/
+/data/pantheon/
+/data/desi/
+.playwright-mcp/
+.ruff_cache/
+__pycache__/
+.lake/

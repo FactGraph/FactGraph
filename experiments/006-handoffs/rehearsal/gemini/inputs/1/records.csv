@@ -1,0 +1,10 @@
+record_id,asset,kind,value,unit,source_ref,notes
+R01,FB1,bolt_torque,94,Nm,direct_gauge_2026-12-13,Direct bolt torque check on footbridge FB1 (threshold >= 80 Nm)
+R02,P1,ultrasonic_core,164,mm,direct_probe_2026-12-12,Direct ultrasonic thickness test on pier P1 (threshold >= 140 mm)
+R03,P2,core_drill,152,mm,bollard_repair_log_2026-12-10,Direct core drill thickness measured on pier P2 during bollard repair (threshold >= 140 mm)
+S01,P1;P2;P3;P4,batch_certificate,Batch-K-2019,lot_id,timber_supplier_cert_2019,Original 2019 supplier certificate stating P1 P2 P3 and P4 used Batch-K heartwood
+R04,P1;P2;P3;P4,bulletin_quote,Batch-K-2019,lot_id,harbour_bulletin_2026-12-01,Harbour Bulletin quoting S01 verbatim
+R05,P1;P2;P3;P4,memo_quote,Batch-K-2019,lot_id,ferry_operator_memo_2026-12-05,Ferry Operator Memo quoting S01
+R06,P1;P2;P3;P4,newsletter_quote,Batch-K-2019,lot_id,port_newsletter_2026-12-09,Port Newsletter quoting S01
+R07,P1,diver_visual,no_surface_rot,status,diver_log_2026-12-12,Independent visual diver inspection of P1 pilings
+R08,FB1,tidal_submersion,not_submerged,status,tide_gauge_2026-12-13,Tide gauge record confirming FB1 deck stayed above high water

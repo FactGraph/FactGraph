@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FactGraph · Cosmic acceleration</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 36 36" width="31" height="31" aria-hidden="true">
+          <path
+            d="M8 27 4 13 17 5 30 12 26 28 8 27 18 18 30 12M18 18 17 5M18 18 4 13"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          />
+          <g fill="currentColor">
+            <circle cx="8" cy="27" r="3.8" />
+            <circle cx="4" cy="13" r="3" />
+            <circle cx="17" cy="5" r="3.6" />
+            <circle cx="30" cy="12" r="3" />
+            <circle cx="26" cy="28" r="2.6" />
+            <circle cx="18" cy="18" r="3" />
+          </g></svg
+        >FactGraph
+      </div>
+      <span class="crumb">/</span
+      ><span class="project">Cosmic acceleration</span>
+      <nav aria-label="Explorer">
+        <button data-view="map" aria-pressed="true">Graph</button>
+        <button data-view="curves">Predictions</button>
+        <button data-view="tests">DESI tests</button>
+        <button data-view="conflicts">Conflicts</button
+        ><button data-view="audit">Audit</button>
+      </nav>
+      <div class="headact">
+        <button id="reset" title="Reset the experiment">
+          <span aria-hidden="true">↺</span> Reset</button
+        ><button
+          id="save"
+          title="Save the current assumptions and results as JSON"
+        >
+          Export <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="workspace">
+        <div id="map">
+          <div id="mapbar">
+            <div class="find">
+              <svg viewBox="0 0 20 20" width="16" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.5" />
+                <path d="m12 12 5 5" /></svg
+              ><input
+                id="search"
+                type="search"
+                placeholder="Find a supernova"
+                aria-label="Find a supernova, survey, or redshift"
+                autocomplete="off"
+              /><kbd>/</kbd>
+              <div id="hits" hidden></div>
+            </div>
+            <div class="legend">
+              <i></i> Light curve <i class="gold"></i> BAO test
+            </div>
+          </div>
+          <canvas
+            id="space"
+            aria-label="Interactive evidence graph. Find any source with search or choose one of the surveys below."
+          ></canvas>
+          <div id="tip" hidden></div>
+          <div id="mapfoot">
+            <button id="mode">Color by residual</button>
+            <div id="zoom">
+              <button data-zoom="0.8" aria-label="Zoom out">−</button
+              ><button data-zoom="1" aria-label="Fit graph to viewport">
+                Fit</button
+              ><button data-zoom="1.25" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+        <div id="detail" hidden></div>
+      </section>
+      <aside id="side"><p id="loading">Loading the sky…</p></aside>
+    </main>
+    <footer>
+      <span id="nodeCount"></span><span id="stat" role="status"></span
+      ><button id="trace">Query trace ↗</button>
+    </footer>
+    <div id="error" role="alert" hidden></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

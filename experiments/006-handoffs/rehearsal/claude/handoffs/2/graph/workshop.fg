@@ -1,0 +1,108 @@
+# Case 2 — Three Workshop Sessions (Tidewater Makers' Club, 7 March 2026)
+# Run: cargo run -q --example rehearsal_graph -- experiments/006-handoffs/rehearsal/claude/handoffs/2/graph/workshop.fg
+
+# Observations from inputs/2/sign_in.csv (all 16 lines)
+observation | L01: A J. Okafor M01 struck=no
+observation | L02: A Lindqvist M02 struck=no
+observation | L03: A N. Bashir M03 struck=no
+observation | L04: A Reyes S1 struck=no
+observation | L05: A Jo Okafor M01 struck=no
+observation | L06: B Okafor M01 struck=no
+observation | L07: B H. Tanaka M04 struck=no
+observation | L08: B P. Varga M05 struck=yes
+observation | L09: B Reyes S1 struck=no
+observation | L10: C Lindqvist M02 struck=no
+observation | L11: C Bashir M03 struck=no
+observation | L12: C Tanaka M04 struck=no
+observation | L13: C A. Mbeki M06 struck=no
+observation | L14: C S. Ferro M07 struck=no
+observation | L15: C D. Novak M08 struck=no
+observation | L16: C Reyes S1 struck=no
+observation | projector P-3 borrowed for session C (due 13 March)
+
+# Assumptions / governing rules (can be declined via --without)
+assumption | rule: struck=yes means did not attend
+assumption | rule: same ID is same person across spellings
+assumption | rule: S-prefix IDs are staff and excluded from catering refund
+assumption | rule: refund is 12 credits per distinct qualifying participant (at least one session)
+assumption | session A eligible for catering refund
+assumption | session B eligible for catering refund
+assumption | session C eligible for catering refund
+
+# Per-session attendance claims (preserving exact session provenance)
+claim | M01 attended session A
+claim | M01 attended session B
+claim | M02 attended session A
+claim | M02 attended session C
+claim | M03 attended session A
+claim | M03 attended session C
+claim | M04 attended session B
+claim | M04 attended session C
+claim | M05 attended session B
+claim | M05 did not attend session B
+claim | M06 attended session C
+claim | M07 attended session C
+claim | M08 attended session C
+claim | S1 attended session A
+claim | S1 attended session B
+claim | S1 attended session C
+
+support | M01 attended session A | L01: A J. Okafor M01 struck=no
+support | M01 attended session A | L05: A Jo Okafor M01 struck=no ; rule: same ID is same person across spellings
+support | M01 attended session B | L06: B Okafor M01 struck=no ; rule: same ID is same person across spellings
+support | M02 attended session A | L02: A Lindqvist M02 struck=no
+support | M02 attended session C | L10: C Lindqvist M02 struck=no ; rule: same ID is same person across spellings
+support | M03 attended session A | L03: A N. Bashir M03 struck=no
+support | M03 attended session C | L11: C Bashir M03 struck=no ; rule: same ID is same person across spellings
+support | M04 attended session B | L07: B H. Tanaka M04 struck=no
+support | M04 attended session C | L12: C Tanaka M04 struck=no ; rule: same ID is same person across spellings
+support | M05 did not attend session B | L08: B P. Varga M05 struck=yes ; rule: struck=yes means did not attend
+support | M06 attended session C | L13: C A. Mbeki M06 struck=no
+support | M07 attended session C | L14: C S. Ferro M07 struck=no
+support | M08 attended session C | L15: C D. Novak M08 struck=no
+support | S1 attended session A | L04: A Reyes S1 struck=no
+support | S1 attended session B | L09: B Reyes S1 struck=no
+support | S1 attended session C | L16: C Reyes S1 struck=no
+
+oppose | M05 B attendance clash | M05 attended session B | M05 did not attend session B
+
+# Per-person refund eligibility claims
+claim | M01 counts for refund
+claim | M02 counts for refund
+claim | M03 counts for refund
+claim | M04 counts for refund
+claim | M05 counts for refund
+claim | M05 excluded from refund
+claim | M06 counts for refund
+claim | M07 counts for refund
+claim | M08 counts for refund
+claim | S1 counts for refund
+claim | S1 excluded from refund
+
+support | M01 counts for refund | M01 attended session A ; session A eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M01 counts for refund | M01 attended session B ; session B eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M02 counts for refund | M02 attended session A ; session A eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M02 counts for refund | M02 attended session C ; session C eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M03 counts for refund | M03 attended session A ; session A eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M03 counts for refund | M03 attended session C ; session C eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M04 counts for refund | M04 attended session B ; session B eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M04 counts for refund | M04 attended session C ; session C eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M05 excluded from refund | M05 did not attend session B
+support | M06 counts for refund | M06 attended session C ; session C eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M07 counts for refund | M07 attended session C ; session C eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | M08 counts for refund | M08 attended session C ; session C eligible for catering refund ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+support | S1 excluded from refund | rule: S-prefix IDs are staff and excluded from catering refund
+
+oppose | M05 refund clash | M05 counts for refund | M05 excluded from refund
+oppose | S1 refund clash | S1 counts for refund | S1 excluded from refund
+
+# Aggregate claim
+claim | refund claim is 84 credits (7 distinct participants: M01 M02 M03 M04 M06 M07 M08)
+support | refund claim is 84 credits (7 distinct participants: M01 M02 M03 M04 M06 M07 M08) | M01 counts for refund ; M02 counts for refund ; M03 counts for refund ; M04 counts for refund ; M05 excluded from refund ; M06 counts for refund ; M07 counts for refund ; M08 counts for refund ; S1 excluded from refund ; rule: same ID is same person across spellings ; rule: refund is 12 credits per distinct qualifying participant (at least one session)
+
+# Tasks (closed while supported, open if unsupported)
+task | verify sign-in sheet counts for 84-credit claim
+support | verify sign-in sheet counts for 84-credit claim | refund claim is 84 credits (7 distinct participants: M01 M02 M03 M04 M06 M07 M08)
+
+# No return receipt exists in inputs/2/, so this task remains OPEN until projector P-3 is returned.
+task | return projector P-3 to library by Friday 13 March

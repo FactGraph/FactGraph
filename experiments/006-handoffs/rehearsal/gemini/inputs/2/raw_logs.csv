@@ -1,0 +1,11 @@
+reading_id,greenhouse,sensor_id,time,temp_c,calibrated,max_error_c,heater_state
+M01,North,N-A,02:00,11.0,yes,0.0,on
+M02,North,N-A,03:00,11.4,yes,0.0,on
+M03,North,N-B,04:00,11.2,yes,0.0,on
+M04,North,N-A,05:00,11.1,yes,0.0,on
+M05,North,N-B,06:00,11.3,yes,0.0,on
+M06,South,S-A,02:00,14.5,yes,0.0,on
+M07,South,S-A,03:00,14.0,yes,0.0,on
+M08,South,S-B,04:00,7.5,yes,0.0,off
+M09,South,S-A,05:00,13.5,yes,0.0,on
+M10,South,S-B,06:00,13.5,no,3.0,on

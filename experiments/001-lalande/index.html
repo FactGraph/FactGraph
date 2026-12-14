@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One more night · FactGraph</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="observations.js"></script>
+  <script defer src="rule.js"></script>
+  <script defer src="twins.js"></script>
+  <script defer src="orbit.js"></script>
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <circle cx="15" cy="15" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M15 0v30M0 15h30" stroke="currentColor"/>
+        <circle cx="23" cy="8" r="3" fill="currentColor"/>
+      </svg>
+      FactGraph
+    </div>
+    <span class="meta">Experiment 001</span>
+  </header>
+  <section>
+    <div class="mode">
+      <span class="meta" id="place">Paris / May 1795</span>
+      <button id="change">Try a simulation</button>
+    </div>
+    <h1>One more night</h1>
+    <p class="intro">You have time to check one object. Which would you observe again?</p>
+    <div class="editions" role="group" aria-label="Available records" id="editions">
+      <button data-mode="both" aria-pressed="true">Both nights</button>
+      <button data-mode="omit" aria-pressed="false">Omit one reading</button>
+      <button data-mode="marked" aria-pressed="false">Keep the doubt mark</button>
+    </div>
+    <p id="context"></p>
+    <div id="fields" role="group" aria-label="Choose an object"></div>
+    <div class="legend">
+      <span><b class="ring"></b><span id="first">May 8</span></span>
+      <span><b class="dot"></b><span id="second">May 10</span></span>
+      <span id="scale"></span>
+    </div>
+    <div class="actions">
+      <button class="primary" id="observe" disabled>Choose an object</button>
+      <button id="skip">Pass this time</button>
+    </div>
+    <div id="result" role="status" aria-live="polite"></div>
+    <noscript>Turn on JavaScript to compare the observations.</noscript>
+  </section>
+  <details id="sensitivity">
+    <summary>How picky should the observer be?</summary>
+    <p>Replay 1,000 simulated sets of four fields. Each set has three versions that look identical at first. One has a moving object. The other two have a recording error on different nights. We also run a quiet control with four fixed stars. This cutoff only affects these simulations.</p>
+    <label for="cutoff">Minimum score for a visit <output id="cutoffValue" for="cutoff">5</output></label>
+    <input id="cutoff" type="range" min="1" max="10" step="1" value="5">
+    <table>
+      <thead><tr><th>Count per 1,000</th><th>Two explanations</th><th>Three explanations</th></tr></thead>
+      <tbody id="counts" aria-live="polite"></tbody>
+    </table>
+    <p>Both rules choose the same fields. After a visit, the first rule tests motion against a bad entry on night two. The second rule also allows night one to be wrong. Each rule picks the prediction closest to the third reading.</p>
+  </details>
+  <details>
+    <summary>Inspect the readings</summary>
+    <p id="drift"></p>
+    <table>
+      <thead><tr><th>Object</th><th>Time shift (s)</th><th>Zenith shift (″)</th><th>Score</th></tr></thead>
+      <tbody id="readings"></tbody>
+    </table>
+    <p>The scores use the shifts after we subtract the median on each axis. Divide the two residuals by 0.5 seconds and 5 arcseconds, then take the length of that vector. These scales are assumptions. The score measures how unusual a pair looks.</p>
+    <p>FactGraph chooses the highest score if it reaches 5. It passes on a tie. If every score falls below 5, a single doubt mark can prompt a check. Positions in each plot are relative to the first sighting. North is up and west is right.</p>
+    <div id="sourceRows">
+      <table>
+        <thead><tr><th>Object</th><th>May</th><th>Transit (h m s)</th><th>Zenith (° ′ ″)</th></tr></thead>
+        <tbody id="raw"></tbody>
+      </table>
+    </div>
+  </details>
+  <details>
+    <summary>Where the evidence comes from</summary>
+    <p><a id="tables">Newcomb’s tables, p. 48</a> give the middle-wire times and observed zenith distances. We used the four objects with both measurements on both nights. Newcomb selected comparison stars after the discovery. We already know which observations belong together.</p>
+    <p><a id="letter">An 1847 letter</a> records the omission and the two dots marking doubt. The switches reproduce those edits on this small sample. <a id="account">E. M. Standish</a> describes the notes in the margins.</p>
+    <p>We add independent Gaussian noise to the synthetic readings. The standard deviations are 0.35 seconds of time and 3.5 arcseconds. The second night also has a shared offset. The simulated third reading assumes a calibrated instrument. <a id="elements">Modern JPL orbital elements</a> only enter the historical comparison after you choose.</p>
+  </details>
+  <p><a href="../002-missing-rule/index.html">Experiment 002 · Can we find the missing rule?</a></p>
+</main>
+</body>
+</html>

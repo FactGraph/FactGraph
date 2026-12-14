@@ -1,0 +1,42 @@
+# Two stages, ordinary show. Run with examples/rehearsal_graph.rs.
+# Offsets are absolute and in milliseconds after applying the unit column.
+
+observation | K11 Harbour 3.2 ms
+observation | K12 Harbour 4.0 ms (recorded -4.0 ms)
+observation | K13 Harbour 9.0 ms (recorded 0.009 s)
+observation | K14 Harbour 1.1 ms
+observation | K21 Hill 3.5 ms (recorded -3.5 ms)
+observation | K22 Hill 5.0 ms
+observation | K23 Hill 4.5 ms
+observation | K24 Hill 0.1 ms
+observation | Harbour power inspection signed by Jo
+observation | Hill power inspection signed by Tai
+
+assumption | the limit is 12 ms inclusive (ordinary show)
+assumption | the takes listed in cues.csv are all the takes
+assumption | the unit column is honoured (s converted to ms)
+assumption | a power inspection stays valid across types of show
+
+claim | Harbour worst offset is 9.0 ms at K13
+support | Harbour worst offset is 9.0 ms at K13 | K11 Harbour 3.2 ms ; K12 Harbour 4.0 ms (recorded -4.0 ms) ; K13 Harbour 9.0 ms (recorded 0.009 s) ; K14 Harbour 1.1 ms ; the takes listed in cues.csv are all the takes ; the unit column is honoured (s converted to ms)
+
+claim | Hill worst offset is 5.0 ms at K22
+support | Hill worst offset is 5.0 ms at K22 | K21 Hill 3.5 ms (recorded -3.5 ms) ; K22 Hill 5.0 ms ; K23 Hill 4.5 ms ; K24 Hill 0.1 ms ; the takes listed in cues.csv are all the takes
+
+task | Harbour timing check
+support | Harbour timing check | Harbour worst offset is 9.0 ms at K13 ; the limit is 12 ms inclusive (ordinary show)
+
+task | Hill timing check
+support | Hill timing check | Hill worst offset is 5.0 ms at K22 ; the limit is 12 ms inclusive (ordinary show)
+
+task | Harbour power check
+support | Harbour power check | Harbour power inspection signed by Jo ; a power inspection stays valid across types of show
+
+task | Hill power check
+support | Hill power check | Hill power inspection signed by Tai ; a power inspection stays valid across types of show
+
+claim | Harbour qualifies
+support | Harbour qualifies | Harbour timing check ; Harbour power check
+
+claim | Hill qualifies
+support | Hill qualifies | Hill timing check ; Hill power check

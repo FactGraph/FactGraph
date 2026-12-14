@@ -1,0 +1,11 @@
+name = "CyrusFit"
+version = "0.1.0"
+defaultTargets = ["CyrusFit"]
+
+[[lean_lib]]
+name = "CyrusFit"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.25.2"
