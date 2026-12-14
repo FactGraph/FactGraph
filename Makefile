@@ -103,7 +103,7 @@ proof-influence:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset
 	cd experiments/004-cyrus && lake env lean ../../proof/Influence.lean
 	cargo build --locked --release --example refit
-	FACTGRAPH_REFIT="${CARGO_TARGET_DIR:-target}/release/examples/refit" uv run --no-project --with numpy --with scipy python -B experiments/025-calibration/verify_influence.py
+	FACTGRAPH_REFIT="$${CARGO_TARGET_DIR:-target}/release/examples/refit" uv run --no-project --with numpy --with scipy python -B experiments/025-calibration/verify_influence.py
 
 verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence
 	cargo build --locked --release
