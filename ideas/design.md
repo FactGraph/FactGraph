@@ -29,6 +29,8 @@ What if the guard had simply read the gate display? Then the agreement between t
 
 Our [witness example](../examples/witness.rs) implements part of this story. The graph can track the dependencies someone gives it. A missing connection, such as the guard having read the display, can still fool us.
 
+How much could learning the clock setting change your confidence in the guard? [Some answers rule out a forecast before anyone checks the clock.](../experiments/017-forecasts/)
+
 ## Give a calculation a precise job
 
 A proof might settle the arithmetic. To estimate which clock setting is more likely, we'd need a model of how the readings and reports arose. To decide whether to retrieve an old backup, we'd need to know the cost and what we'd do with the answer.

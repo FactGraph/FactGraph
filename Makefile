@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts research
+.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-forecasts research
 
 serve:
 	cargo run --locked --release -- serve
@@ -21,13 +21,14 @@ research:
 	cargo test --locked --release --example agreement --example clocks
 	python3 -B experiments/010-judges/solve.py
 	python3 -B -m unittest discover -s experiments/010-judges
-	cargo build --locked --release --example rehearsal_graph --example clocks --example shared
+	cargo build --locked --release --example rehearsal_graph --example clocks --example shared --example forecasts
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/011-readings
 	python3 -B -m unittest discover -s experiments/012-logarithms
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/013-revisions
 	python3 -B -m unittest discover -s experiments/014-agreement
 	FACTGRAPH_CLOCKS="$${CARGO_TARGET_DIR:-target}/release/examples/clocks" python3 -B -m unittest discover -s experiments/015-clocks
 	FACTGRAPH_SHARED="$${CARGO_TARGET_DIR:-target}/release/examples/shared" python3 -B -m unittest discover -s experiments/016-shared
+	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" python3 -B -m unittest discover -s experiments/017-forecasts
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -50,6 +51,12 @@ proof-cuts:
 	cargo build --locked --release --example shared
 	FACTGRAPH_SHARED="$${CARGO_TARGET_DIR:-target}/release/examples/shared" python3 -B experiments/016-shared/prove.py
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts
+proof-forecasts:
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
+	cargo build --locked --release --example forecasts
+	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" python3 -B experiments/017-forecasts/prove.py
+
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-forecasts
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
+	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py
