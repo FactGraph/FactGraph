@@ -22,7 +22,9 @@
 //! Omitting a possible reply can create a false guarantee even if the
 //! reply is listed for another state.
 mod announcement;
+mod odds;
 pub use announcement::{Announcement, Likelihood, Lottery, announce};
+pub use odds::{Band, Policy, announce_for_all_priors};
 
 use crate::questions::{Question, aligned, validate};
 use crate::support::{Comparison, Kind, Status};

@@ -144,7 +144,8 @@ def generate(calendar, chair):
     return proof + "".join(instance(i, report, menu) for i, (report, menu) in enumerate(reports))
 
 
-def check(code):
+def check(code, extra=("Calendar.floor", "Calendar.best", "Calendar.noSignal", "Calendar.coin"),
+          count=COUNT):
     proc = subprocess.run(["lake", "env", "lean", "-DwarningAsError=true", "--stdin"],
                           cwd=ROOT / "experiments/004-cyrus", input=code,
                           text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -153,10 +154,9 @@ def check(code):
         proc.check_returncode()
     audit = re.findall(r"^'([^']+)' depends on axioms: \[([^\]\n]+)\]$", proc.stdout, re.MULTILINE)
     expected = {
-        "Calendar.floor", "Calendar.best", "Calendar.noSignal", "Calendar.coin",
-        "Announcement.upper", "Announcement.lower", "Announcement.optimal",
+        *extra, "Announcement.upper", "Announcement.lower", "Announcement.optimal",
         "Announcement.necessary", "Announcement.protected_choice",
-        "Announcement.whole", "Announcement.normalized", *(f"report{i}" for i in range(COUNT)),
+        "Announcement.whole", "Announcement.normalized", *(f"report{i}" for i in range(count)),
     }
     require(len(audit) == len(expected) and {name for name, _ in audit} == expected,
             "incomplete axiom report")

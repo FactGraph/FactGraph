@@ -2,7 +2,7 @@
 //! Each view is a possible complete list for Arden. All four delegations
 //! remain at the table in every view. The other three accept both offers.
 
-use factgraph::decisions::{Decisions, announce, check};
+use factgraph::decisions::{Decisions, announce, announce_for_all_priors, check};
 use factgraph::questions::{Question, about};
 use factgraph::support::{Comparison, Graph};
 use serde_json::json;
@@ -109,23 +109,29 @@ fn main() -> Result<(), String> {
     let c = comparison(&lists)?;
     let reports = reports(&c)?;
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args == ["--announcements"] {
+    if args == ["--announcements"] || args == ["--odds"] {
         // A different question from the original exercise. Suppose Arden
         // knows the list, sends one name, and the observer weights lists
         // equally. Which fact does Arden want to keep to itself?
-        let mut rules = [OFFERS[0], OFFERS[1], FLEXIBLE]
-            .map(|fact| announce(&c, &OFFERS, fact, |_| 1))
-            .into_iter()
-            .collect::<Result<Vec<_>, _>>()?;
-        // Now count the lone list that rules out joint review twice.
         let index = lists
             .iter()
             .position(|s| !s.contains(&WITH))
             .ok_or("expected one refusal")?;
         let twice = format!("Arden list {}", index + 1);
-        rules.push(announce(&c, &OFFERS, FLEXIBLE, |view| {
-            if view[0] == twice { 2 } else { 1 }
-        })?);
+        let mut rules = vec![];
+        for fact in [OFFERS[0], OFFERS[1], FLEXIBLE, FLEXIBLE] {
+            // Only the fourth run doubles the weight of the one list
+            // that rules out joint review.
+            let skew = rules.len() == 3;
+            let weight = |v: &[String]| {
+                if skew && v[0] == twice { 2 } else { 1 }
+            };
+            if args == ["--odds"] {
+                rules.push(json!(announce_for_all_priors(&c, &OFFERS, fact, weight)?));
+            } else {
+                rules.push(json!(announce(&c, &OFFERS, fact, weight)?));
+            }
+        }
         println!("{}", json!(rules));
     } else if args == ["--decisions"] {
         println!("{}", json!(reports));
@@ -173,7 +179,7 @@ fn main() -> Result<(), String> {
             }
         }
     } else {
-        return Err("usage: chair [--json | --decisions | --announcements]".into());
+        return Err("usage: chair [--json | --decisions | --announcements | --odds]".into());
     }
     Ok(())
 }

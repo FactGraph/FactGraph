@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement research
+.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds prepare-announcements research
 
 serve:
 	cargo run --locked --release -- serve
@@ -36,6 +36,7 @@ research:
 	python3 -B -m unittest discover -s experiments/021-counts
 	python3 -B -m unittest discover -s experiments/022-disclosure
 	python3 -B -m unittest discover -s experiments/023-calendar
+	python3 -B -m unittest discover -s experiments/024-odds
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -78,12 +79,17 @@ proof-counts:
 proof-disclosure:
 	python3 -B experiments/022-disclosure/prove.py
 
-proof-announcement:
+prepare-announcements:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset
 	cargo build --locked --release --example calendar --example chair
+
+proof-announcement: prepare-announcements
 	python3 -B experiments/023-calendar/prove.py
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement
+proof-odds: prepare-announcements
+	python3 -B experiments/024-odds/check.py
+
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py

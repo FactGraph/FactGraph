@@ -45,6 +45,8 @@ There’s no lottery that protects everyone. On AB the team has to name one of t
 
 [What can a single announcement protect?](methods.md) gives the sharp bound for seven observers. It also shows how a negotiator can name a draft without changing the odds that a second draft would work.
 
+[What if you already think Thursday is busy?](../024-odds/) Two booking rules that tie at even odds can come apart.
+
 ## Check it
 
 From the repository root, run the independent enumeration and the two graph examples.

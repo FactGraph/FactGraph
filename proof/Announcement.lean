@@ -51,7 +51,7 @@ private theorem if_sum (p : Prop) [Decidable p] (n : ℕ) (f : ℕ → ℝ) :
     (if p then ∑ i ∈ range n, f i else 0) = ∑ i ∈ range n, if p then f i else 0 := by
   rw [sum_ite_irrel, sum_const_zero]
 
-private theorem columns (s : Model) (t : Tickets) (b : Bool) (e : Event) :
+theorem columns (s : Model) (t : Tickets) (b : Bool) (e : Event) :
     chance s (chosen t) b e =
     ∑ j ∈ range s.m, if e j then (column s t b j : ℝ) else 0 := by
   simp only [chance, chosen, column, Nat.cast_sum, Nat.cast_ite, Nat.cast_zero]

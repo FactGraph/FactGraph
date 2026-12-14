@@ -81,6 +81,48 @@ pub fn announce(
     fact: &str,
     weight: impl Fn(&[String]) -> u32,
 ) -> Result<Announcement, String> {
+    let (comparison_sha256, mut rows) = inputs(comparison, offers, fact, weight)?;
+    let (yes, no) = weights(&rows);
+    let scale = yes * no;
+    let (gap, event) = distribute(&mut rows, yes, no);
+    let mut totals = BTreeMap::<String, Likelihood>::new();
+    for row in &rows {
+        for (name, count) in &row.tickets {
+            let out = totals.entry(name.clone()).or_default();
+            if row.holds {
+                out.given_true += *count;
+            } else {
+                out.given_false += *count;
+            }
+        }
+    }
+    let revealing = totals
+        .iter()
+        .filter_map(|(name, t)| match (t.given_true, t.given_false) {
+            (0, 0) => None,
+            (0, _) => Some((name.clone(), false)),
+            (_, 0) => Some((name.clone(), true)),
+            _ => None,
+        })
+        .collect();
+    Ok(Announcement {
+        comparison_sha256,
+        fact: fact.to_owned(),
+        rows,
+        scale,
+        gap,
+        event,
+        totals,
+        revealing,
+    })
+}
+
+pub(super) fn inputs(
+    comparison: &Comparison,
+    offers: &[&str],
+    fact: &str,
+    weight: impl Fn(&[String]) -> u32,
+) -> Result<(String, Vec<Lottery>), String> {
     let comparison_sha256 = validate(comparison, &[])?;
     let menu = offer_table(comparison, offers)?;
     aligned(comparison, fact)?;
@@ -116,17 +158,26 @@ pub fn announce(
             tickets,
         });
     }
+    let (yes, no) = weights(&rows);
+    let scale = yes.checked_mul(no).ok_or("weight product exceeds u64")?;
+    if scale == 0 {
+        return Err(format!("the fact needs states on both sides: {fact}"));
+    }
+    Ok((comparison_sha256, rows))
+}
+
+pub(super) fn weights(rows: &[Lottery]) -> (u64, u64) {
     let total = |holds| {
         rows.iter()
             .filter(|r| r.holds == holds)
             .map(|r| u64::from(r.weight))
             .sum::<u64>()
     };
-    let (yes, no) = (total(true), total(false));
-    let scale = yes.checked_mul(no).ok_or("weight product exceeds u64")?;
-    if scale == 0 {
-        return Err(format!("the fact needs states on both sides: {fact}"));
-    }
+    (total(true), total(false))
+}
+
+pub(super) fn distribute(rows: &mut [Lottery], yes: u64, no: u64) -> (u64, Vec<String>) {
+    let scale = yes * no;
     // Reduce the two sets of weights separately. The one-ticket moves
     // in cover must mean the same thing if a user changes units.
     let divisor = |holds| {
@@ -140,39 +191,14 @@ pub fn announce(
         .iter()
         .map(|r| (u64::from(r.weight) * if r.holds { no } else { yes }) / unit)
         .collect();
-    let (unpaired, event) = allocate(&mut rows, &mut left, scale / unit);
+    let (unpaired, event) = allocate(rows, &mut left, scale / unit);
     let gap = unpaired * unit;
-    let mut totals = BTreeMap::<String, Likelihood>::new();
-    for row in &mut rows {
-        for (name, count) in &mut row.tickets {
+    for row in rows {
+        for count in row.tickets.values_mut() {
             *count *= unit;
-            let out = totals.entry(name.clone()).or_default();
-            if row.holds {
-                out.given_true += *count;
-            } else {
-                out.given_false += *count;
-            }
         }
     }
-    let revealing = totals
-        .iter()
-        .filter_map(|(name, t)| match (t.given_true, t.given_false) {
-            (0, 0) => None,
-            (0, _) => Some((name.clone(), false)),
-            (_, 0) => Some((name.clone(), true)),
-            _ => None,
-        })
-        .collect();
-    Ok(Announcement {
-        comparison_sha256,
-        fact: fact.to_owned(),
-        rows,
-        scale,
-        gap,
-        event,
-        totals,
-        revealing,
-    })
+    (gap, event)
 }
 
 fn gcd(mut a: u64, mut b: u64) -> u64 {

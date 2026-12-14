@@ -53,6 +53,8 @@ In a [contingent agreement](https://www.pon.harvard.edu/daily/dealmaking-daily/c
 
 [Koperberg’s account of Strassen’s theorem](https://arxiv.org/pdf/2202.02092#page=8) gives a way to tell how much probability can be paired across two lists. Two calendars can pair if they share a day. When the pairing falls short, which announcement gives the private fact away?
 
+A related problem in [robust hypothesis testing](https://arxiv.org/pdf/1910.04610#page=12) asks which two distributions make a pair of explanations hardest to tell apart. We used [a second calendar](../experiments/024-odds/) to try a rule for people who start with different odds.
+
 ## Where does the next hour go?
 
 [OpenCog's AtomSpace](https://github.com/opencog/atomspace) represents knowledge in a hypergraph. [Pei Wang's NARS](https://cis.temple.edu/~pwang/NARS-Intro.html) starts from a constraint no researcher escapes. Time and knowledge are both limited.

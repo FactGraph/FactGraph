@@ -1,6 +1,6 @@
-use factgraph::decisions::{Announcement, announce};
+use factgraph::decisions::{Announcement, announce, announce_for_all_priors};
 use factgraph::support::{Comparison, Graph};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 const OFFERS: [&str; 3] = ["A", "B", "C"];
 
@@ -149,7 +149,9 @@ fn every_nonempty_menu_in_four_states() {
             (2, [7, 2, 5, 13]),
             (3, [2, 1, 1, 3]),
         ] {
-            let a = choose(&model(&menu, yes), &weights);
+            let c = model(&menu, yes);
+            check_policy(&c, &menu, yes, &weights);
+            let a = choose(&c, &weights);
             verify(&a, &menu, yes, &weights);
         }
     }
@@ -269,4 +271,130 @@ fn no_implicit_states_weights_or_offers() {
     let mut corrupt = c;
     corrupt.snapshots[0].nogoods.push(vec!["unrelated".into()]);
     assert!(announce(&corrupt, &OFFERS, "fact", |_| 1).is_err());
+}
+
+// Rebuild the observer's payoffs from the tickets. The test weights
+// here are small enough for a product of all row denominators.
+fn check_policy(c: &Comparison, menu: &[u8], yes: usize, weights: &[u32]) {
+    let rule = announce_for_all_priors(c, &OFFERS, "fact", |view| {
+        weights[view[0]
+            .strip_prefix("state ")
+            .unwrap()
+            .parse::<usize>()
+            .unwrap()]
+    })
+    .unwrap();
+    let sum = |ws: &[u32]| ws.iter().map(|&x| u128::from(x)).sum::<u128>();
+    let (p, q) = (sum(&weights[..yes]), sum(&weights[yes..]));
+    assert_eq!(
+        (rule.true_weight as u128, rule.false_weight as u128),
+        (p, q)
+    );
+    let rows: Vec<_> = rule.bands.iter().flat_map(|b| &b.rows).collect();
+    let denominator: u128 = rows
+        .iter()
+        .map(|r| u128::from(r.tickets.values().sum::<u64>()))
+        .product();
+    let mut seen = vec![false; menu.len()];
+    let mut emitted = BTreeSet::new();
+    let mut cols = [[0u128; 2]; 3];
+    for band in &rule.bands {
+        let mut used = BTreeSet::new();
+        let mut side = [0u64; 2];
+        for row in &band.rows {
+            let i: usize = row.view[0].strip_prefix("state ").unwrap().parse().unwrap();
+            assert!(!seen[i]);
+            seen[i] = true;
+            assert_eq!(row.weight, weights[i]);
+            assert_eq!(row.holds, i < yes);
+            side[usize::from(row.holds)] += u64::from(row.weight);
+            let size = u128::from(row.tickets.values().sum::<u64>());
+            assert!(size > 0);
+            assert_eq!(row.tickets.len(), menu[i].count_ones() as usize);
+            for (j, &offer) in OFFERS.iter().enumerate() {
+                assert_eq!(row.tickets.contains_key(offer), menu[i] & (1 << j) != 0);
+                if let Some(&n) = row.tickets.get(offer).filter(|&&n| n > 0) {
+                    used.insert(offer.to_owned());
+                    cols[j][usize::from(row.holds)] +=
+                        u128::from(row.weight) * u128::from(n) * (denominator / size);
+                }
+            }
+        }
+        assert_eq!(side, [band.false_weight, band.true_weight]);
+        assert!(emitted.is_disjoint(&used));
+        emitted.extend(used.iter().cloned());
+        assert_eq!(band.offers, used.into_iter().collect::<Vec<_>>());
+        for offer in &band.offers {
+            let j = OFFERS.iter().position(|x| x == offer).unwrap();
+            assert_eq!(
+                cols[j][1] * u128::from(side[0]),
+                cols[j][0] * u128::from(side[1])
+            );
+        }
+    }
+    assert!(seen.into_iter().all(|x| x));
+    for w in rule.bands.windows(2) {
+        assert!(w[0].true_weight * w[1].false_weight > w[1].true_weight * w[0].false_weight);
+    }
+    // A fixed guesser says yes on all offers in its mask. Count the
+    // states where even the most adverse choice must make it right.
+    for (a, b) in [
+        (0, 1),
+        (1, 0),
+        (1, 1),
+        (2, 1),
+        (1, 2),
+        (3, 5),
+        (5, 3),
+        (1, 100),
+        (100, 1),
+    ] {
+        let (score, scale) = rule.best_guess(a, b).unwrap();
+        let (a, b) = (u128::from(a), u128::from(b));
+        let lower = (0u8..8)
+            .map(|mask| {
+                menu.iter()
+                    .enumerate()
+                    .map(|(i, &available)| {
+                        let payoff = if i < yes && available & !mask == 0 {
+                            a * q
+                        } else if i >= yes && available & mask == 0 {
+                            b * p
+                        } else {
+                            0
+                        };
+                        payoff * u128::from(weights[i])
+                    })
+                    .sum::<u128>()
+            })
+            .max()
+            .unwrap();
+        let actual = cols
+            .iter()
+            .map(|&[f, t]| (a * t * q).max(b * f * p))
+            .sum::<u128>();
+        assert_eq!(lower * denominator, actual);
+        assert_eq!(score, lower);
+        assert_eq!(scale, (a + b) * p * q);
+    }
+}
+
+#[test]
+fn guessing_across_priors() {
+    let c = model(&[1, 2, 4, 3, 4], 3);
+    let weights = [2, 1, 1, 1, 3];
+    let policy = announce_for_all_priors(&c, &OFFERS, "fact", |v| {
+        weights[v[0]
+            .strip_prefix("state ")
+            .unwrap()
+            .parse::<usize>()
+            .unwrap()]
+    })
+    .unwrap();
+    assert_eq!(policy.bands.len(), 2);
+    assert_eq!(policy.bands[0].offers, ["A", "B"]);
+    assert_eq!(policy.best_guess(1, 1), Some((24, 32)));
+    assert_eq!(policy.best_guess(1, 4), Some((64, 80)));
+    assert_eq!(policy.best_guess(0, 0), None);
+    check_policy(&c, &[1, 2, 4, 3, 4], 3, &weights);
 }
