@@ -33,6 +33,12 @@ A hard case for all of us is a list of perfectly sourced statements selected to 
 
 [ProbLog](https://dtai.cs.kuleuven.be/problog/) combines logic programs with probability. The [Bayesian workflow](https://arxiv.org/abs/2011.01808) literature asks how to build, check and revise statistical models. [Judea Pearl's introduction to causal inference](https://proceedings.mlr.press/v6/pearl10a.html) explains why predicting an outcome after an intervention can require assumptions beyond what we observe.
 
+## Can people agree on a decision while they still disagree about the facts?
+
+In a [contingent agreement](https://www.pon.harvard.edu/daily/dealmaking-daily/contingent-contract/), people choose what they’ll do for each possible outcome. What do they have to measure to use such an agreement?
+
+[Javdani and colleagues](https://proceedings.mlr.press/v33/javdani14.html) describe how a decision can work for several possible explanations at once. Their question is how to choose tests until one decision works across the remaining possibilities. In [our two towns example](../experiments/014-agreement/), the answer depends on whether a town can pay half a credit.
+
 ## Where does the next hour go?
 
 [OpenCog's AtomSpace](https://github.com/opencog/atomspace) represents knowledge in a hypergraph. [Pei Wang's NARS](https://cis.temple.edu/~pwang/NARS-Intro.html) starts from a constraint no researcher escapes. Time and knowledge are both limited.

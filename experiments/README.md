@@ -34,6 +34,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [One sentence, nine cases](011-readings/) asks what changes when two readers agree on the facts and disagree about a word.
 - [A pair of digits](012-logarithms/) checks a seventeenth-century table by addition. Can the numbers tell us what happened at the printing press?
 - [Which sentence needs changing?](013-revisions/) follows a claim about five books as the list grows to ten.
+- [Can the towns agree?](014-agreement/) asks whether a meter can settle how to pay for a project when it can’t tell us which town benefits more.
 
 ## Check the code
 
@@ -43,4 +44,13 @@ Run `make fetch` first if you haven’t downloaded the data. The checks use GNU 
 make check
 ```
 
-Run `make research` to replay the judges calculation and run the Python tests for experiments 010 through 013. They need no external data. The Lean checks run separately with `make proof` for the fitting problem, `make proof-judges` for the forecasts and `make proof-tables` for the logarithms. The [website source](../docs/) is independent of the experiments.
+For just the research checks in 010 through 014, run `make research`. These checks need no external data.
+
+| Lean check | Command |
+| --- | --- |
+| Fitting problem | `make proof` |
+| Forecasts | `make proof-judges` |
+| Logarithms | `make proof-tables` |
+| Two towns | `make proof-agreement` |
+
+The [website source](../docs/) is independent of the experiments.

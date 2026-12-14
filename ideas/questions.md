@@ -24,7 +24,7 @@ Here are some places we'd like to try. A useful first step is often to find two 
 ## What could people decide together?
 
 - Can a jury agree on a timeline? Three witnesses give different times. Two looked at the same clock. Which sequences of events are still possible if that clock ran fast? Could people compare their timelines without delegating the verdict?
-- Where is a climate negotiation stuck? Two delegations use different forecasts and disagree about who should bear the cost. If they swapped forecasts, would either change its offer? Could they agree on what to do if a particular measurement crosses a threshold?
+- Where is a climate negotiation stuck? Two delegations use different forecasts and disagree about who should bear the cost. If they swapped forecasts, would either change its offer? Could they agree on what to do if a particular measurement crosses a threshold? Try [splitting a bill between two towns](../experiments/014-agreement/).
 - Did a donation pay for more mosquito nets? How many arrived? How many would have arrived anyway? What happened to the money another funder might have spent there? Which of those answers should change when we change how much we value an outcome?
 - What makes a country home? Who counts as returning to a country? Consider a lifelong resident without citizenship and a citizen who has never set foot there. What evidence would settle each question, and where would we still need to agree on the meaning of a word?
 - Can we tell when a democracy is in danger? Could we pick warning signs using only records available at the time? How often would those same signs have sounded a false alarm?

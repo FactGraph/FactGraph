@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof proof-judges proof-tables research
+.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement research
 
 serve:
 	cargo run --locked --release -- serve
@@ -18,6 +18,7 @@ check:
 
 # The reading trial calls the binary directly for each view. Build once.
 research:
+	cargo test --locked --release --example agreement
 	python3 -B experiments/010-judges/solve.py
 	python3 -B -m unittest discover -s experiments/010-judges
 	cargo build --locked --release --example rehearsal_graph
@@ -38,6 +39,9 @@ proof-tables:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
 	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Tables.lean
 
-verify: check proof proof-judges proof-tables
+proof-agreement:
+	cd experiments/004-cyrus && lean -DwarningAsError=true ../../proof/Agreement.lean
+
+verify: check proof proof-judges proof-tables proof-agreement
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
