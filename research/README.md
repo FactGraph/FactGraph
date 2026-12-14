@@ -5,6 +5,7 @@ Our [first decision](rounds/001/) gave a pencil calculation and a planner the sa
 * [See the bids](rounds/001/forecast.json), [work it out on paper](rounds/001/table.md) or [change the budget](rounds/001/choice.md).
 * [Read what happened](rounds/001/results.md). The first round stopped when our objective changed. The journal preserves the forecast.
 * [Our second decision](rounds/002/) spent eleven minutes looking for a more precise number. We found two ways to reconstruct the same event counts and [a reason to leave the question open](rounds/002/results.md).
+* [The third attempt](rounds/003/) tried to distinguish theories of consciousness by changing a report scale. [The same answers fit two different brain maps](rounds/003/results.md).
 * [Run FactGraph on this project](project/). Check what happens to a proof, a worksheet or a claim about a reader’s influence when the evidence changes.
 * [Backtest a cost forecast](costs/). The test uses project history available before each run.
 
