@@ -1,0 +1,53 @@
+# Readings of A/79/PV.71. The first leaf is the roll, even when the
+# delegation also recounts its own vote. See votes.csv for all 149 rows.
+observation | Paragraph 8 roll on page 7
+observation | Iran joins consensus on pages 7 and 8
+observation | Argentina supports consensus on page 8
+observation | Russia joins consensus on page 9
+observation | Belarus supports adoption on page 9
+observation | Argentina dissociates from paragraph 8 on page 9
+observation | Belarus dissociates from paragraph 8 on page 9
+observation | US dissociates from paragraph 8 on pages 9 and 10
+claim | At least one no on the roll came from a delegation that backed the whole in its statement
+claim | At least one speaker backed the whole and dissociated from paragraph 8
+claim | A speaker dissociated from paragraph 8
+claim | The US said it backed adoption
+claim | Argentina opposed giving the Assembly the final decision
+support | A speaker dissociated from paragraph 8 | Argentina dissociates from paragraph 8 on page 9
+support | A speaker dissociated from paragraph 8 | Belarus dissociates from paragraph 8 on page 9
+support | A speaker dissociated from paragraph 8 | US dissociates from paragraph 8 on pages 9 and 10
+support | At least one no on the roll came from a delegation that backed the whole in its statement | Paragraph 8 roll on page 7 ; Iran joins consensus on pages 7 and 8
+support | At least one no on the roll came from a delegation that backed the whole in its statement | Paragraph 8 roll on page 7 ; Argentina supports consensus on page 8
+support | At least one no on the roll came from a delegation that backed the whole in its statement | Paragraph 8 roll on page 7 ; Russia joins consensus on page 9
+support | At least one no on the roll came from a delegation that backed the whole in its statement | Paragraph 8 roll on page 7 ; Belarus supports adoption on page 9
+support | At least one speaker backed the whole and dissociated from paragraph 8 | Argentina supports consensus on page 8 ; Argentina dissociates from paragraph 8 on page 9
+support | At least one speaker backed the whole and dissociated from paragraph 8 | Belarus supports adoption on page 9 ; Belarus dissociates from paragraph 8 on page 9
+
+# Check the four lists with sources.py. The two letters and their links
+# identify the attachments. Each leaf stands for a reading, not a vote.
+observation | List linked with the 1 July letter
+observation | List linked with the 16 July letter
+observation | Draft decision L.105 and annex
+observation | Decision 79/565 and annex
+observation | Names in the record of Canada's motion on page 24
+observation | Vote and outcome on page 26
+claim | The second attachment drops ten names
+claim | All ten are missing from the draft and back in their original positions in the decision
+claim | The Assembly adopted the oral amendment to L.105
+support | The second attachment drops ten names | List linked with the 1 July letter ; List linked with the 16 July letter
+support | All ten are missing from the draft and back in their original positions in the decision | The second attachment drops ten names ; Draft decision L.105 and annex ; Decision 79/565 and annex
+support | The Assembly adopted the oral amendment to L.105 | Vote and outcome on page 26
+
+# These are five judgments about the wording of the motion. None is
+# needed for comparing the printed lists. Numbers refer to ten.csv.
+assumption | Match 141 despite the extra acronym
+assumption | Match 149 despite the apostrophe and acronym
+assumption | Match 160 despite the extra acronym
+assumption | Match 171 despite the typography and ampersand
+assumption | Match 218 despite Parley versus Parli
+claim | The ten names in the record of Canada’s motion refer to the ten omitted entries
+support | The ten names in the record of Canada’s motion refer to the ten omitted entries | The second attachment drops ten names ; Names in the record of Canada's motion on page 24 ; Match 141 despite the extra acronym ; Match 149 despite the apostrophe and acronym ; Match 160 despite the extra acronym ; Match 171 despite the typography and ampersand ; Match 218 despite Parley versus Parli
+claim | The oral amendment that passed proposed those ten entries
+support | The oral amendment that passed proposed those ten entries | The ten names in the record of Canada’s motion refer to the ten omitted entries ; The Assembly adopted the oral amendment to L.105
+claim | All ten organizations attended the meeting in September
+claim | A Member State objected to number 218

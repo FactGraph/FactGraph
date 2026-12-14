@@ -31,6 +31,7 @@ research:
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" python3 -B -m unittest discover -s experiments/017-forecasts
 	python3 -B -m unittest discover -s experiments/018-antalya
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/018-antalya/response
+	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/019-paragraph
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

@@ -1,0 +1,150 @@
+country,amendment,paragraph,restore
+Albania,N,Y,Y
+Algeria,A,A,A
+Andorra,N,Y,Y
+Angola,A,Y,A
+Argentina,,N,
+Armenia,N,Y,N
+Australia,N,Y,Y
+Austria,N,Y,Y
+Bahamas,,,Y
+Bahrain,A,A,A
+Bangladesh,A,A,A
+Belarus,Y,N,N
+Belgium,N,Y,Y
+Bhutan,A,Y,A
+Bosnia and Herzegovina,N,Y,Y
+Brazil,N,Y,Y
+Brunei Darussalam,A,A,A
+Bulgaria,N,Y,Y
+Cabo Verde,N,Y,
+Cambodia,A,A,
+Cameroon,Y,A,N
+Canada,N,Y,Y
+Central African Republic,,,A
+Chile,N,Y,Y
+China,Y,N,A
+Colombia,N,Y,Y
+Congo,A,A,A
+Costa Rica,N,Y,Y
+Croatia,N,Y,Y
+Cuba,A,A,A
+Cyprus,N,Y,N
+Czechia,N,Y,Y
+Côte d’Ivoire,A,Y,A
+Democratic People’s Republic of Korea,Y,N,A
+Democratic Republic of the Congo,,A,
+Denmark,N,Y,Y
+Djibouti,A,A,A
+Dominican Republic,N,Y,Y
+Ecuador,N,Y,Y
+Egypt,A,A,A
+El Salvador,N,Y,Y
+Equatorial Guinea,Y,N,
+Eritrea,Y,N,N
+Estonia,N,Y,Y
+Ethiopia,Y,A,A
+Fiji,N,Y,Y
+Finland,N,Y,Y
+France,N,Y,Y
+Gabon,A,Y,
+Gambia,A,,A
+Georgia,N,Y,Y
+Germany,N,Y,Y
+Ghana,A,A,A
+Greece,N,Y,A
+Grenada,,Y,A
+Guatemala,N,Y,Y
+Guyana,A,Y,A
+Hungary,N,Y,Y
+Iceland,N,Y,Y
+India,A,A,N
+Indonesia,A,A,A
+Iran (Islamic Republic of),Y,N,N
+Iraq,A,A,A
+Ireland,N,Y,Y
+Israel,N,Y,
+Italy,N,Y,Y
+Jamaica,N,Y,A
+Japan,N,Y,Y
+Jordan,A,Y,A
+Kazakhstan,A,A,
+Kenya,,,A
+Kiribati,,,Y
+Kuwait,A,A,A
+Lao People’s Democratic Republic,Y,A,A
+Latvia,N,Y,Y
+Lebanon,A,Y,A
+Lesotho,,A,
+Libya,A,A,Y
+Liechtenstein,N,Y,Y
+Lithuania,N,Y,Y
+Luxembourg,N,Y,Y
+Malawi,N,Y,
+Malaysia,A,A,A
+Maldives,A,Y,A
+Malta,N,Y,Y
+Marshall Islands,N,Y,Y
+Mauritania,A,A,A
+Mauritius,A,Y,A
+Mexico,N,Y,Y
+Micronesia (Federated States of),N,Y,
+Monaco,N,Y,Y
+Mongolia,A,A,A
+Montenegro,N,Y,Y
+Mozambique,A,,
+Myanmar,A,Y,A
+Nepal,A,Y,A
+Netherlands (Kingdom of the),N,Y,Y
+New Zealand,N,Y,Y
+Nicaragua,Y,N,
+Nigeria,,,A
+North Macedonia,N,Y,Y
+Norway,N,Y,Y
+Oman,A,A,A
+Pakistan,A,A,Y
+Palau,N,Y,Y
+Panama,N,Y,Y
+Papua New Guinea,N,Y,Y
+Paraguay,N,Y,A
+Peru,N,Y,A
+Philippines,A,Y,Y
+Poland,N,Y,Y
+Portugal,N,Y,Y
+Qatar,A,A,A
+Republic of Moldova,N,Y,Y
+Romania,N,Y,Y
+Russian Federation,Y,N,A
+Saint Kitts and Nevis,A,A,
+Saint Lucia,,Y,
+San Marino,N,Y,Y
+Saudi Arabia,A,A,A
+Senegal,,,A
+Singapore,A,A,A
+Slovakia,N,Y,Y
+Slovenia,N,Y,Y
+South Africa,N,Y,Y
+South Sudan,Y,,
+Spain,N,Y,Y
+Sri Lanka,A,A,Y
+Sudan,Y,N,A
+Suriname,A,Y,A
+Sweden,N,Y,Y
+Switzerland,N,Y,Y
+Thailand,N,Y,Y
+Timor-Leste,N,Y,
+Tonga,N,Y,
+Trinidad and Tobago,A,Y,A
+Tunisia,N,Y,Y
+Türkiye,Y,N,A
+Uganda,A,A,A
+Ukraine,N,Y,Y
+United Arab Emirates,A,A,A
+United Kingdom of Great Britain and Northern Ireland,N,Y,Y
+United Republic of Tanzania,A,,
+United States of America,N,N,N
+Uruguay,N,Y,Y
+Vanuatu,N,Y,
+Viet Nam,Y,A,A
+Yemen,A,A,A
+Zimbabwe,A,A,

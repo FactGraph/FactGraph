@@ -34,6 +34,8 @@ One danger is that the exercise itself changes a person's mind. Keep the origina
 
 At COP31, two groups backed the idea of a separate ocean decision. [One proposed paragraph](../experiments/018-antalya/) combined action on the ocean with a carbon capture proposal that Fiji opposed.
 
+At the UN General Assembly, [four delegations voted against paragraph 8](../experiments/019-paragraph/) and explicitly backed the resolution as a whole. How much agreement would we miss if we treated each objection as a refusal to let a deal pass?
+
 Ask the participants to mark the passages they could accept and which other passages they need in return. Let each side review the short text that remains. Would they agree that the shorter version preserves what they meant? Record where they needed to rewrite a sentence or restore something they had offered in exchange.
 
 ## Can a result tell us where it stops applying?

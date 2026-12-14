@@ -1,0 +1,72 @@
+{
+  "proposal": {
+    "title": "A/79/L.86",
+    "location": "page 3, paragraph 8 and note 1",
+    "url": "https://documents.un.org/api/symbol/access?s=A/79/L.86&l=en&t=pdf",
+    "sha256": "b89b40f46c4ef67e197c476f9d3892089db0b6c4c8416360b2c4ec9d63d251c8"
+  },
+  "amendment": {
+    "title": "A/79/L.88",
+    "location": "page 1, replacement text and note 1",
+    "url": "https://documents.un.org/api/symbol/access?s=A/79/L.88&l=en&t=pdf",
+    "sha256": "51df6bfc5d3c8561f9d774be827dafd6db1bb8010a9681c8f6b1a79161426bac"
+  },
+  "adopted": {
+    "title": "A/RES/79/289",
+    "location": "page 3, paragraph 8 and note 1",
+    "url": "https://documents.un.org/api/symbol/access?s=A/RES/79/289&l=en&t=pdf",
+    "sha256": "6eb5cb9a8074158798e1cb3f0d20aa50699fc0cd5e3b18e2e6828cd94b8242e7"
+  },
+  "may": {
+    "title": "A/79/PV.71",
+    "location": "pages 3 to 10, especially the rolls on pages 6 and 7",
+    "url": "https://documents.un.org/api/symbol/access?s=A/79/PV.71&l=en&t=pdf",
+    "sha256": "566c9bf9bc6292de50ddb92d3a685b81affe4b7ebdbf8e28c564652f492f3d0a"
+  },
+  "original": {
+    "title": "Letter from the President, 1 July 2025",
+    "location": "pages 1 and 2",
+    "url": "https://www.un.org/pga/wp-content/uploads/sites/109/2025/07/2025-07-01_PGA-letter_HLM-on-Youth_List-special-accreditation.pdf",
+    "sha256": "651a7fe222b0f73c876c4500c512520f924af7acf0be0f9cf9fcb62f1574496b",
+    "linked_from": "https://www.un.org/pga/79/2025/07/02/letter-from-the-president-of-the-general-assembly-on-the-hlm-on-youth-list-of-ngos/"
+  },
+  "originalList": {
+    "title": "Attachment to the 1 July letter",
+    "location": "pages 1 to 3, rows 1 to 223",
+    "url": "https://www.un.org/pga/wp-content/uploads/sites/109/2025/07/SpecialAccreditation_Youth_2025.pdf",
+    "sha256": "8eba11f715489c3a2b83a65f2104ef021198b6a620471ac1031e3a74784ed627",
+    "linked_from": "https://www.un.org/pga/79/2025/07/02/letter-from-the-president-of-the-general-assembly-on-the-hlm-on-youth-list-of-ngos/"
+  },
+  "invite": {
+    "title": "A/79/L.105",
+    "location": "page 1 and annex on pages 2 to 8",
+    "url": "https://documents.un.org/api/symbol/access?s=A/79/L.105&l=en&t=pdf",
+    "sha256": "02965d5eb892bebfe41762bd193108bac5cc225002b90bcb8f663694c6034536"
+  },
+  "final": {
+    "title": "Letter from the President, 16 July 2025",
+    "location": "page 1",
+    "url": "https://www.un.org/pga/wp-content/uploads/sites/109/2025/07/2025-07-PGA-Letter-High-level-Plenary-meeting-of-the-General-Assembly-to-commemorate-the-thirtieth-anniversary-of-the-world-programme-of-action-for-youth.pdf",
+    "sha256": "154996e9deaf6fb7570ac555edbb79abe6dd4c9df071692e9512b135992a2472",
+    "linked_from": "https://www.un.org/pga/79/2025/07/17/letter-from-the-president-of-the-general-assembly-on-high-level-plenary-meeting-of-the-general-assembly-to-commemorate-the-thirtieth-anniversary-of-the-world-programme-of-action-for-youth/"
+  },
+  "finalList": {
+    "title": "Attachment to the 16 July letter",
+    "location": "pages 1 to 3, organization names",
+    "url": "https://www.un.org/pga/wp-content/uploads/sites/109/2025/07/SpecialAccreditation_Youth_2025_FINAL-List.pdf",
+    "sha256": "1c6c9f90b9b200e17ea0f301925c213d8b6f0d2c4fc52dd5a982dfe6dad6143a",
+    "linked_from": "https://www.un.org/pga/79/2025/07/17/letter-from-the-president-of-the-general-assembly-on-high-level-plenary-meeting-of-the-general-assembly-to-commemorate-the-thirtieth-anniversary-of-the-world-programme-of-action-for-youth/"
+  },
+  "july": {
+    "title": "A/79/PV.86",
+    "location": "pages 24 to 26, including the oral amendment to A/79/L.105",
+    "url": "https://documents.un.org/api/symbol/access?s=A/79/PV.86&l=en&t=pdf",
+    "sha256": "bbe677a0f54074cfebb4e9e1f6dd1858881c3319a96ba32a7bf80dbbcdf2effd"
+  },
+  "compilation": {
+    "title": "A/79/49 (Vol. III)",
+    "location": "Resolution 79/289 on PDF page 85 and decision 79/565 on printed pages 302 to 309, PDF pages 306 to 313",
+    "url": "https://documents.un.org/api/symbol/access?s=A/79/49%28Vol.III%29&l=en&t=pdf",
+    "sha256": "18aea3d101e8c3d648d5531669ea2122e1918eae7790fc9dc75e665d1e457a07"
+  }
+}
