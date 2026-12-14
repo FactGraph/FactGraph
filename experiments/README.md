@@ -61,6 +61,7 @@ For just the research checks in 010 through 017, run `make research`. These chec
 | Two judges | `make proof-judges` |
 | Logarithms | `make proof-tables` |
 | Two towns | `make proof-agreement` |
+| Choices in the towns and clocks examples | `make proof-decisions` |
 | Minimal sets of missing files | `make proof-cuts` |
 | The clock and the guard | `make proof-forecasts` |
 

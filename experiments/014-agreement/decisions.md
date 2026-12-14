@@ -65,3 +65,13 @@ In Rust, call `decisions::check` on a comparison, a menu of claim names and a fi
 The Rust implementation visits all subsets of up to 16 states. It handles up to 20 questions without multiplying out the possible replies. The tests compare it with explicit replies for all 729 tables of three states and two offers. Each table is tested with 27 binary questions, first alone and then with a second question.
 
 This is a small case of [decision region determination](https://proceedings.mlr.press/v33/javdani14.html). We check questions someone has already chosen. We assign no probabilities and make no claim about which tests would be best to buy.
+
+## What the proof covers
+
+Run `make proof-decisions` to check the 21 reports above. The [Python check](prove_decisions.py) builds the table of offers and possible readings again from the net gains in credits and the four pairs of UTC times. It also checks which questions separate each group and replays each counterexample.
+
+The [Lean proof](../../proof/Decisions.lean) uses a result about [missing files](../016-shared/). Write down the states where each offer fails. For the first test, an offer fails wherever it lacks support. For the second, it fails only where it has a veto.
+
+An offer survives if we can rule out every state on its failure list. Think of each offer as a check that needs a list of files. A state left possible plays the part of a missing file. To defeat **every** offer, the remaining states must hit **every** list.
+
+For each report, Lean checks that both lists of minimal groups are complete and that the verdict follows from the tables. It checks the translated numbers. It doesn't verify the translation, the Rust implementation of `after` or whether a real meter could produce an unlisted reading.

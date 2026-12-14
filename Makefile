@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-forecasts research
+.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts research
 
 serve:
 	cargo run --locked --release -- serve
@@ -56,7 +56,11 @@ proof-forecasts:
 	cargo build --locked --release --example forecasts
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" python3 -B experiments/017-forecasts/prove.py
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-forecasts
+proof-decisions:
+	cargo build --locked --release --example agreement --example clocks
+	python3 -B experiments/014-agreement/prove_decisions.py
+
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py
