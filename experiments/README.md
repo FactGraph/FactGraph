@@ -14,6 +14,10 @@ Three reports repeat one guard’s statement. A gate log agrees or disagrees dep
 
 The [question planner](../src/questions.rs) compares a list of views. Given possible answers and costs, it finds the cheapest set of questions that can distinguish views with different conclusions. It can also tell you when none of the questions will do.
 
+A door opens if exactly one of two switches is on. We once sorted the four settings by whether the door was open. We left the predicted answers in the old order. FactGraph now claimed it could tell whether the door was open by checking just one switch.
+
+[The regression test](../tests/questions.rs) tries all 24 orders. The planner now rejects old answers after a reorder. Rebuild questions derived from the graph after changing evidence or rules. To supply your own replies, use `Question::stated` in the comparison’s view order. You’re responsible for the initial match. You can inspect the rows with `views()` and `replies()`.
+
 ## Explore the sky
 
 The [sky explorer](../web/) compares two explanations for the same supernova observations. Both predict identical brightnesses by construction. Switch DESI distance measurements on and off to see which ones distinguish the models.

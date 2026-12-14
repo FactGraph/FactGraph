@@ -229,17 +229,17 @@ fn all_joint_forecasts_count_in_the_reply_sets() {
     assert_eq!(inquiry.with_uncertain_replies.indistinguishable, [(0, 1)]);
     let ad = &inquiry.candidates[2];
     let dd = &inquiry.candidates[3];
-    assert!(ad.replies.iter().all(|r| r.contains(&"0".to_string())));
+    assert!(ad.replies().iter().all(|r| r.contains(&"0".to_string())));
     let parse = |v: &Vec<String>| {
         v.iter()
             .map(|s| s.parse::<u16>().unwrap())
             .collect::<Vec<_>>()
     };
     assert_eq!(
-        parse(&dd.replies[0]),
+        parse(&dd.replies()[0]),
         (4..=36).step_by(2).collect::<Vec<_>>()
     );
-    assert_eq!(parse(&dd.replies[1]), [0, 2]);
+    assert_eq!(parse(&dd.replies()[1]), [0, 2]);
     let [lo, hi] = inquiry.examples;
     assert_ne!(lo[0][1], hi[0][1]);
     let counter: Table = [[16, 0, 64], [18, 0, 22], [46, 40, 194]];

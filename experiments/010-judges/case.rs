@@ -151,18 +151,21 @@ pub fn inquiry(run: &Checked<Verified>, mut g: Graph, view: &[&str]) -> Result<I
         g.support(target, &[names[k], SCALE])?;
     }
     let comparison = g.compare(&[&views[0], &views[1]])?;
-    let question = |name: &str, cost, answer: fn(&Table) -> u16| Question {
-        name: name.into(),
-        cost: Some(cost),
-        replies: classes
-            .iter()
-            .map(|tables| {
-                let mut counts: Vec<_> = tables.iter().map(|t| answer(t)).collect();
-                counts.sort_unstable();
-                counts.dedup();
-                counts.iter().map(u16::to_string).collect()
-            })
-            .collect(),
+    let question = |name: &str, cost, answer: fn(&Table) -> u16| {
+        Question::stated(
+            &comparison,
+            name,
+            Some(cost),
+            classes
+                .iter()
+                .map(|tables| {
+                    let mut counts: Vec<_> = tables.iter().map(|t| answer(t)).collect();
+                    counts.sort_unstable();
+                    counts.dedup();
+                    counts.iter().map(u16::to_string).collect()
+                })
+                .collect(),
+        )
     };
     let candidates = vec![
         question("How often does judge A vote against per 400?", 1, |t| {
@@ -180,12 +183,16 @@ pub fn inquiry(run: &Checked<Verified>, mut g: Graph, view: &[&str]) -> Result<I
         }),
         question("How many double votes for per 400?", 4, |t| t[2][2]),
     ];
-    let mut uncertain = candidates.clone();
-    for q in &mut uncertain {
-        for answers in &mut q.replies {
-            answers.push("missing".into());
-        }
-    }
+    let uncertain = candidates
+        .iter()
+        .map(|q| {
+            let mut replies = q.replies().to_vec();
+            for answers in &mut replies {
+                answers.push("missing".into());
+            }
+            Question::stated(&comparison, q.name(), q.cost, replies)
+        })
+        .collect::<Vec<_>>();
     let ends = &run.value().output.rows[3].negative;
     Ok(Inquiry {
         record: run.id().into(),

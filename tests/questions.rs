@@ -4,15 +4,16 @@ use factgraph::questions::{
 };
 use factgraph::support::{Comparison, Graph, Status};
 
-fn question(name: &str, cost: u32, replies: &[&[&str]]) -> Question {
-    Question {
-        name: name.into(),
-        cost: Some(cost),
-        replies: replies
+fn question(c: &Comparison, name: &str, cost: u32, replies: &[&[&str]]) -> Question {
+    Question::stated(
+        c,
+        name,
+        Some(cost),
+        replies
             .iter()
             .map(|view| view.iter().map(|r| r.to_string()).collect())
             .collect(),
-    }
+    )
 }
 
 // A door with two switches. It opens when exactly one switch is on. Each
@@ -48,13 +49,16 @@ fn door() -> Graph {
 }
 
 fn switches(cost_a: u32, cost_b: u32) -> [Question; 2] {
+    let c = door().compare(&BOTH).unwrap();
     [
         question(
+            &c,
             "look at switch A",
             cost_a,
             &[&["on"], &["on"], &["off"], &["off"]],
         ),
         question(
+            &c,
             "look at switch B",
             cost_b,
             &[&["on"], &["off"], &["on"], &["off"]],
@@ -86,8 +90,10 @@ fn an_exclusive_or_needs_both_switches() {
 
 #[test]
 fn a_combined_question_can_be_cheaper_or_dearer() {
+    let c = door().compare(&BOTH).unwrap();
     let agree = |cost| {
         question(
+            &c,
             "do the switches agree?",
             cost,
             &[&["yes"], &["no"], &["no"], &["yes"]],
@@ -117,7 +123,7 @@ fn a_combined_question_can_be_cheaper_or_dearer() {
 fn about_reads_replies_from_the_graph() {
     let c = door().compare(&BOTH).unwrap();
     let try_door = about(&c, OPEN, Some(1)).unwrap();
-    assert_eq!(try_door.replies, [["no"], ["yes"], ["yes"], ["no"]]);
+    assert_eq!(try_door.replies(), [["no"], ["yes"], ["yes"], ["no"]]);
     let p = plan(&c, OPEN, &[try_door]).unwrap();
     assert_eq!((p.cost, p.bundles.len()), (Some(1), 1));
     assert!(about(&c, "no such node", Some(1)).is_err());
@@ -152,12 +158,12 @@ fn withholding_is_not_denial() {
     let c = parcel();
     let asked = about(&c, POSTED, Some(1)).unwrap();
     assert_eq!(
-        asked.replies,
+        asked.replies(),
         [vec!["yes"], vec!["yes", "no"], vec!["yes", "no"]]
     );
     let on_target = about(&c, SENT, Some(1)).unwrap();
     assert_eq!(
-        on_target.replies,
+        on_target.replies(),
         [vec!["yes"], vec!["no"], vec!["yes", "no"]]
     );
     let p = plan(&c, SENT, &[asked, on_target]).unwrap();
@@ -194,7 +200,7 @@ fn contested_is_a_status_of_its_own() {
     assert_eq!(p.statuses, [Status::Supported, Status::Contested]);
     assert_eq!(p.indistinguishable, [(0, 1)]);
     // A question with a reply the first view rules out does separate them.
-    let receipt = question("is there a signed receipt?", 2, &[&["yes"], &["no"]]);
+    let receipt = question(&c, "is there a signed receipt?", 2, &[&["yes"], &["no"]]);
     let p = plan(&c, SENT, &[on_target, receipt]).unwrap();
     assert_eq!(p.cost, Some(2));
     assert_eq!(p.bundles, [["is there a signed receipt?"]]);
@@ -223,7 +229,8 @@ fn two_views() -> Comparison {
 #[test]
 fn a_shared_possible_reply_does_not_separate() {
     let c = two_views();
-    let weigh = |second: &[&str]| question("weigh the shelf", 1, &[&["light", "medium"], second]);
+    let weigh =
+        |second: &[&str]| question(&c, "weigh the shelf", 1, &[&["light", "medium"], second]);
     let p = plan(&c, SENT, &[weigh(&["medium", "heavy"])]).unwrap();
     assert_eq!(p.indistinguishable, [(0, 1)]);
     let p = plan(&c, SENT, &[weigh(&["heavy"])]).unwrap();
@@ -240,14 +247,15 @@ fn tied_replies_are_missed_unless_combined() {
     let c = two_views();
     let either: &[&str] = &["yes", "no"];
     let clerks = [
-        question("ask the first clerk", 1, &[either, either]),
-        question("ask the second clerk", 1, &[either, either]),
+        question(&c, "ask the first clerk", 1, &[either, either]),
+        question(&c, "ask the second clerk", 1, &[either, either]),
     ];
     let p = plan(&c, SENT, &clerks).unwrap();
     assert_eq!(p.cost, None);
     assert_eq!(p.indistinguishable, [(0, 1)]);
     let mut all = clerks.to_vec();
     all.push(question(
+        &c,
         "ask both clerks and compare",
         2,
         &[&["they agree"], &["they differ"]],
@@ -260,16 +268,16 @@ fn tied_replies_are_missed_unless_combined() {
 #[test]
 fn free_questions_count_and_never_pad_a_bundle() {
     let c = two_views();
-    let free = question("read the label", 0, &[&["posted"], &["kept"]]);
-    let idle = question("check the weather", 0, &[&["dry"], &["dry"]]);
-    let paid = question("call the depot", 5, &[&["yes"], &["no"]]);
+    let free = question(&c, "read the label", 0, &[&["posted"], &["kept"]]);
+    let idle = question(&c, "check the weather", 0, &[&["dry"], &["dry"]]);
+    let paid = question(&c, "call the depot", 5, &[&["yes"], &["no"]]);
     let p = plan(&c, SENT, &[paid, idle, free]).unwrap();
     assert_eq!(p.cost, Some(0));
     assert_eq!(p.bundles, [["read the label"]]);
     // Two free questions that each do the job are two bundles, not one of
     // both.
-    let other = question("read the stamp", 0, &[&["inked"], &["blank"]]);
-    let free = question("read the label", 0, &[&["posted"], &["kept"]]);
+    let other = question(&c, "read the stamp", 0, &[&["inked"], &["blank"]]);
+    let free = question(&c, "read the label", 0, &[&["posted"], &["kept"]]);
     let p = plan(&c, SENT, &[free, other]).unwrap();
     assert_eq!(p.bundles, [["read the label"], ["read the stamp"]]);
 }
@@ -279,14 +287,14 @@ fn free_questions_count_and_never_pad_a_bundle() {
 #[test]
 fn an_unknown_cost_is_not_free() {
     let c = two_views();
-    let mut unpriced = question("search the archive", 0, &[&["found"], &["missing"]]);
+    let mut unpriced = question(&c, "search the archive", 0, &[&["found"], &["missing"]]);
     unpriced.cost = None;
     let p = plan(&c, SENT, std::slice::from_ref(&unpriced)).unwrap();
     assert_eq!(p.cost, None);
     assert!(p.bundles.is_empty());
     assert!(p.indistinguishable.is_empty());
     assert_eq!(p.unpriced, [(0, 1)]);
-    let paid = question("call the depot", 5, &[&["yes"], &["no"]]);
+    let paid = question(&c, "call the depot", 5, &[&["yes"], &["no"]]);
     let p = plan(&c, SENT, &[unpriced, paid]).unwrap();
     assert_eq!(p.cost, Some(5));
     assert_eq!(p.bundles, [["call the depot"]]);
@@ -315,18 +323,21 @@ fn the_search_is_exact_not_greedy() {
         .compare(&[&["red"], &["green"], &["blue"], &["white"]])
         .unwrap();
     // Statuses: supported, open, refuted, refuted. Five pairs differ.
-    let wide = question("a spectrometer", 5, &[&["r"], &["g"], &["b"], &["w"]]);
+    let wide = question(&c, "a spectrometer", 5, &[&["r"], &["g"], &["b"], &["w"]]);
     let first = question(
+        &c,
         "a red filter",
         1,
         &[&["pass"], &["stop"], &["stop"], &["stop"]],
     );
     let second = question(
+        &c,
         "a green filter",
         1,
         &[&["stop"], &["pass"], &["stop"], &["stop"]],
     );
     let extra = question(
+        &c,
         "a blue filter",
         1,
         &[&["stop"], &["stop"], &["pass"], &["stop"]],
@@ -364,8 +375,8 @@ fn nothing_to_separate_costs_nothing() {
 fn large_costs_add_without_overflow() {
     let c = parcel();
     let big = u32::MAX;
-    let first = question("first", big, &[&["a"], &["b"], &["a"]]);
-    let second = question("second", big, &[&["a"], &["a"], &["b"]]);
+    let first = question(&c, "first", big, &[&["a"], &["b"], &["a"]]);
+    let second = question(&c, "second", big, &[&["a"], &["a"], &["b"]]);
     let p = plan(&c, SENT, &[first, second]).unwrap();
     assert_eq!(p.cost, Some(2 * u64::from(big)));
 }
@@ -373,7 +384,7 @@ fn large_costs_add_without_overflow() {
 #[test]
 fn malformed_input_and_limits_are_refused() {
     let c = two_views();
-    let good = question("call the depot", 5, &[&["yes"], &["no"]]);
+    let good = question(&c, "call the depot", 5, &[&["yes"], &["no"]]);
     let err = |questions: &[Question]| plan(&c, SENT, questions).unwrap_err();
     assert!(
         plan(&c, "no such target", &[])
@@ -381,15 +392,15 @@ fn malformed_input_and_limits_are_refused() {
             .contains("unknown target")
     );
     assert!(err(&[good.clone(), good.clone()]).contains("empty or taken"));
-    assert!(err(&[question("", 1, &[&["a"], &["b"]])]).contains("empty or taken"));
-    assert!(err(&[question("short", 1, &[&["a"]])]).contains("replies for every view"));
-    assert!(err(&[question("silent", 1, &[&["a"], &[]])]).contains("at least one reply"));
+    assert!(err(&[question(&c, "", 1, &[&["a"], &["b"]])]).contains("empty or taken"));
+    assert!(err(&[question(&c, "short", 1, &[&["a"]])]).contains("replies for every view"));
+    assert!(err(&[question(&c, "silent", 1, &[&["a"], &[]])]).contains("at least one reply"));
     let many = (0..=MAX_QUESTIONS)
-        .map(|k| question(&format!("q{k}"), 1, &[&["a"], &["b"]]))
+        .map(|k| question(&c, &format!("q{k}"), 1, &[&["a"], &["b"]]))
         .collect::<Vec<_>>();
     assert!(err(&many).contains("at most 20 questions"));
     assert!(plan(&c, SENT, &many[..MAX_QUESTIONS]).is_ok());
-    assert!(err(&[question("blank", 1, &[&["a"], &[""]])]).contains("a reply needs a label"));
+    assert!(err(&[question(&c, "blank", 1, &[&["a"], &[""]])]).contains("a reply needs a label"));
     let mut none = c.clone();
     none.views.clear();
     assert!(
@@ -424,7 +435,7 @@ fn malformed_input_and_limits_are_refused() {
 fn ties_are_all_listed_up_to_the_cap() {
     let c = two_views();
     let many = (0..MAX_QUESTIONS)
-        .map(|k| question(&format!("q{k}"), 1, &[&["a"], &["b"]]))
+        .map(|k| question(&c, &format!("q{k}"), 1, &[&["a"], &["b"]]))
         .collect::<Vec<_>>();
     let p = plan(&c, SENT, &many).unwrap();
     assert_eq!(p.bundles.len(), MAX_QUESTIONS);
@@ -443,8 +454,18 @@ fn ties_are_all_listed_up_to_the_cap() {
     let c = g.compare(&[&["x"], &["y"], &["z"]]).unwrap();
     let mut halves = vec![];
     for k in 0..10 {
-        halves.push(question(&format!("left{k}"), 1, &[&["a"], &["b"], &["b"]]));
-        halves.push(question(&format!("right{k}"), 1, &[&["a"], &["a"], &["b"]]));
+        halves.push(question(
+            &c,
+            &format!("left{k}"),
+            1,
+            &[&["a"], &["b"], &["b"]],
+        ));
+        halves.push(question(
+            &c,
+            &format!("right{k}"),
+            1,
+            &[&["a"], &["a"], &["b"]],
+        ));
     }
     let p = plan(&c, "t", &halves).unwrap();
     assert_eq!(p.cost, Some(2));
@@ -459,7 +480,7 @@ fn ties_are_all_listed_up_to_the_cap() {
 fn many_free_questions_stay_quick() {
     let c = two_views();
     let free = (0..MAX_QUESTIONS)
-        .map(|k| question(&format!("free{k}"), 0, &[&["a"], &["b"]]))
+        .map(|k| question(&c, &format!("free{k}"), 0, &[&["a"], &["b"]]))
         .collect::<Vec<_>>();
     let started = std::time::Instant::now();
     let p = plan(&c, SENT, &free).unwrap();
@@ -486,10 +507,20 @@ fn a_cheaper_bundle_clears_the_truncation_flag() {
     let c = g.compare(&[&["x"], &["y"], &["z"]]).unwrap();
     let mut listed = vec![];
     for k in 0..9 {
-        listed.push(question(&format!("left{k}"), 1, &[&["a"], &["b"], &["b"]]));
-        listed.push(question(&format!("right{k}"), 1, &[&["a"], &["a"], &["b"]]));
+        listed.push(question(
+            &c,
+            &format!("left{k}"),
+            1,
+            &[&["a"], &["b"], &["b"]],
+        ));
+        listed.push(question(
+            &c,
+            &format!("right{k}"),
+            1,
+            &[&["a"], &["a"], &["b"]],
+        ));
     }
-    listed.push(question("whole", 1, &[&["a"], &["b"], &["c"]]));
+    listed.push(question(&c, "whole", 1, &[&["a"], &["b"], &["c"]]));
     let p = plan(&c, "t", &listed).unwrap();
     assert_eq!(p.cost, Some(1));
     assert_eq!(p.bundles, [["whole"]]);
@@ -524,12 +555,12 @@ fn a_view_that_rules_an_assumption_out_answers_no() {
 
     // Read from the comparison alone, the dividing warrant separates nothing.
     let plain = about(&c, "a home suffices", Some(1)).unwrap();
-    assert_eq!(plain.replies[0], ["yes", "no"]);
+    assert_eq!(plain.replies()[0], ["yes", "no"]);
     let asked = about_in(&g, &c, "a home suffices", Some(1)).unwrap();
-    assert_eq!(asked.replies[0], ["no"]);
-    assert_eq!(asked.replies[1], ["yes"]);
+    assert_eq!(asked.replies()[0], ["no"]);
+    assert_eq!(asked.replies()[1], ["yes"]);
     // The empty view has ruled nothing out.
-    assert_eq!(asked.replies[2], ["yes", "no"]);
+    assert_eq!(asked.replies()[2], ["yes", "no"]);
 
     // Between the two readings, the corrected question does the work.
     let two = g.compare(&views[..2]).unwrap();
@@ -542,12 +573,12 @@ fn a_view_that_rules_an_assumption_out_answers_no() {
 
     // An assumption in no conflict is untouched, and so is a claim.
     assert_eq!(
-        about_in(&g, &c, "unrelated", None).unwrap().replies,
-        about(&c, "unrelated", None).unwrap().replies
+        about_in(&g, &c, "unrelated", None).unwrap().replies(),
+        about(&c, "unrelated", None).unwrap().replies()
     );
     assert_eq!(
-        about_in(&g, &c, "covered", None).unwrap().replies,
-        about(&c, "covered", None).unwrap().replies
+        about_in(&g, &c, "covered", None).unwrap().replies(),
+        about(&c, "covered", None).unwrap().replies()
     );
     assert!(about_in(&g, &c, "no such node", None).is_err());
 }
@@ -564,7 +595,7 @@ fn a_conflict_that_rests_on_a_record_rules_nothing_out() {
     // compare would accept the view [a, b] and report the conflict.
     assert!(g.compare(&[&["a", "b"]]).is_ok());
     assert_eq!(
-        about_in(&g, &c, "b", None).unwrap().replies[0],
+        about_in(&g, &c, "b", None).unwrap().replies()[0],
         ["yes", "no"]
     );
 }
@@ -580,17 +611,19 @@ fn a_comparison_from_before_a_change_is_refused() {
     let views: [&[&str]; 2] = [&["a"], &["b"]];
     let before = g.compare(&views).unwrap();
     assert_eq!(
-        about_in(&g, &before, "b", None).unwrap().replies[0],
+        about_in(&g, &before, "b", None).unwrap().replies()[0],
         ["yes", "no"]
     );
 
-    // A conflict added afterwards leaves these two views as they were, so
-    // the old comparison is still the one this graph gives. The exclusion
-    // is read from the graph as it now stands.
+    // The conflict is inactive in both views. It still changes a reply
+    // when we try to grant b alongside a, so the comparison is stale.
     g.conflict("clash", &["a", "b"]).unwrap();
-    assert_eq!(about_in(&g, &before, "b", None).unwrap().replies[0], ["no"]);
+    assert!(about_in(&g, &before, "b", None).is_err());
     let after = g.compare(&views).unwrap();
-    assert_eq!(about_in(&g, &after, "b", None).unwrap().replies[0], ["no"]);
+    assert_eq!(
+        about_in(&g, &after, "b", None).unwrap().replies()[0],
+        ["no"]
+    );
 
     // A retraction changes what the views support. The old comparison no
     // longer describes this graph and is refused.
@@ -613,13 +646,194 @@ fn exclusions_follow_the_whole_view_and_require_an_intact_comparison() {
         .unwrap();
     let c = g.compare(&[&["A"], &["B", "A"], &["C"]]).unwrap();
     let q = about_in(&g, &c, "C", None).unwrap();
-    assert_eq!(q.replies[0], ["yes", "no"]);
-    assert_eq!(q.replies[1], ["no"]);
-    assert_eq!(q.replies[2], ["yes"]);
+    assert_eq!(q.replies()[0], ["yes", "no"]);
+    assert_eq!(q.replies()[1], ["no"]);
+    assert_eq!(q.replies()[2], ["yes"]);
     let mut missing = c.clone();
     missing.snapshots.pop();
     assert!(about_in(&g, &missing, "C", None).is_err());
     let mut mixed = c;
     mixed.snapshots[0].view = vec!["C".into()];
     assert!(about_in(&g, &mixed, "C", None).is_err());
+}
+
+/// Sorting a report cannot make one switch tell us the state of the other.
+#[test]
+fn reordering_the_views_after_asking_does_not_buy_a_solution() {
+    let graph = door();
+    let original = graph.compare(&BOTH).unwrap();
+    let ask_a = about_in(&graph, &original, A_ON, Some(1)).unwrap();
+    assert_eq!(
+        plan(&original, OPEN, std::slice::from_ref(&ask_a))
+            .unwrap()
+            .cost,
+        None
+    );
+    let sorted = graph
+        .compare(&[BOTH[0], BOTH[3], BOTH[1], BOTH[2]])
+        .unwrap();
+    let rebuilt = about_in(&graph, &sorted, A_ON, Some(1)).unwrap();
+    assert_eq!(plan(&sorted, OPEN, &[rebuilt]).unwrap().cost, None);
+    let stale = plan(&sorted, OPEN, &[ask_a]);
+    assert!(
+        stale.is_err(),
+        "reused replies with a different order: {stale:?}"
+    );
+}
+
+/// Sort all 24 ways. Old answers must never gain explanatory power.
+/// A fresh copy of the same comparison is fine even on a cache hit.
+#[test]
+fn switch_answers_survive_replay_but_cannot_move_to_a_different_row() {
+    let graph = door();
+    let original = graph.compare(&BOTH).unwrap();
+    let question = about_in(&graph, &original, A_ON, Some(1)).unwrap();
+    let [given, _] = switches(1, 1);
+    let mut permutations = 0;
+    for a in 0..4 {
+        for b in 0..4 {
+            for c in 0..4 {
+                if a == b || b == c || a == c {
+                    continue;
+                }
+                let order = [a, b, c, 6 - a - b - c];
+                let updated = graph.compare(&order.map(|i| BOTH[i])).unwrap();
+                for old in [&given, &question] {
+                    let result = plan(&updated, OPEN, std::slice::from_ref(old));
+                    if updated.views == original.views {
+                        assert_eq!(result.unwrap().cost, None);
+                    } else {
+                        assert!(result.unwrap_err().contains("different order"));
+                    }
+                }
+                let both = [A_ON, B_ON].map(|k| about_in(&graph, &updated, k, Some(1)).unwrap());
+                assert_eq!(plan(&updated, OPEN, &both[..1]).unwrap().cost, None);
+                let p = plan(&updated, OPEN, &both).unwrap();
+                assert_eq!(p.cost, Some(2));
+                assert_eq!(p.views, updated.views);
+                permutations += 1;
+            }
+        }
+    }
+    assert_eq!(permutations, 24);
+}
+
+#[test]
+fn a_withdrawn_report_changes_a_prediction_even_when_the_target_does_not_move() {
+    let mut g = Graph::new();
+    g.assume(POSTED).unwrap();
+    g.assume(KEPT).unwrap();
+    g.observe("report", 1.0).unwrap();
+    for name in [SENT, "label present", "label absent"] {
+        g.claim(name).unwrap();
+    }
+    g.support(SENT, &[POSTED]).unwrap();
+    g.support("label present", &[POSTED, "report"]).unwrap();
+    g.support("label absent", &[KEPT]).unwrap();
+    g.oppose("one label", "label present", "label absent")
+        .unwrap();
+    let views: [&[&str]; 2] = [&[POSTED], &[KEPT]];
+    let before = g.compare(&views).unwrap();
+    let old = about(&before, "label present", Some(1)).unwrap();
+    assert_eq!(old.replies(), [["yes"], ["no"]]);
+    let external = question(&before, "external receipt", 3, &[&["yes"], &["no"]]);
+    let was = plan(&before, SENT, std::slice::from_ref(&old)).unwrap();
+    assert_eq!(was.cost, Some(1));
+
+    g.retract("report").unwrap();
+    let after = g.compare(&views).unwrap();
+    assert_eq!(after.views, before.views);
+    assert!(
+        plan(&after, SENT, std::slice::from_ref(&old))
+            .unwrap_err()
+            .contains("rebuild")
+    );
+    let new = about(&after, "label present", Some(1)).unwrap();
+    assert_eq!(new.replies()[0], ["yes", "no"]);
+    let now = plan(&after, SENT, &[new]).unwrap();
+    assert_eq!(now.statuses, was.statuses);
+    assert_eq!(now.cost, None);
+    assert_ne!(now.comparison_sha256, was.comparison_sha256);
+    // Only the label relied on the report. The stated receipt model stands.
+    assert_eq!(plan(&after, SENT, &[external]).unwrap().cost, Some(3));
+    // A frozen comparison can still answer the original question.
+    assert_eq!(
+        plan(&before, SENT, std::slice::from_ref(&old)).unwrap(),
+        was
+    );
+    g.restore("report").unwrap();
+    assert_eq!(
+        plan(&g.compare(&views).unwrap(), SENT, &[old]).unwrap(),
+        was
+    );
+}
+
+#[test]
+fn an_inactive_conflict_can_change_the_only_way_to_separate_two_views() {
+    let mut g = Graph::new();
+    g.assume("a").unwrap();
+    g.assume("b").unwrap();
+    g.claim("target").unwrap();
+    g.support("target", &["a"]).unwrap();
+    let views: [&[&str]; 2] = [&["a"], &["b"]];
+    let before = g.compare(&views).unwrap();
+    let either = about_in(&g, &before, "b", Some(1)).unwrap();
+    g.conflict("either a or b", &["a", "b"]).unwrap();
+    let after = g.compare(&views).unwrap();
+    let sharp = about_in(&g, &after, "b", Some(1)).unwrap();
+    assert_eq!(after.claims, before.claims);
+    assert_eq!(after.views, before.views);
+    assert_eq!(
+        plan(&before, "target", std::slice::from_ref(&either))
+            .unwrap()
+            .cost,
+        None
+    );
+    assert_eq!(
+        plan(&after, "target", std::slice::from_ref(&sharp))
+            .unwrap()
+            .cost,
+        Some(1)
+    );
+    assert!(plan(&before, "target", &[sharp]).is_err());
+    assert!(plan(&after, "target", &[either]).is_err());
+}
+
+#[test]
+fn exported_pairs_have_view_labels_and_the_receipt_ignores_query_counters() {
+    let mut c = parcel();
+    let ask = about(&c, SENT, Some(1)).unwrap();
+    for s in &mut c.snapshots {
+        s.calls.insert("test", 999);
+    }
+    let p = plan(&c, SENT, std::slice::from_ref(&ask)).unwrap();
+    let (question, report) = (serde_json::json!(ask), serde_json::json!(p));
+    assert_eq!(question["views"], report["views"]);
+    assert_eq!(report["views"], serde_json::json!(c.views));
+    assert_eq!(question["comparison_sha256"], report["comparison_sha256"]);
+    assert_eq!(p.comparison_sha256.len(), 64);
+
+    let mut bad = c.clone();
+    bad.snapshots.swap(0, 1);
+    assert!(plan(&bad, SENT, &[]).is_err());
+    assert!(about(&bad, SENT, None).is_err());
+    let row = c.claims.iter_mut().find(|q| q.name == SENT).unwrap();
+    row.verdicts.swap(0, 1);
+    assert!(plan(&c, SENT, &[]).is_err());
+    assert!(about(&c, SENT, None).is_err());
+}
+
+#[test]
+fn a_graph_answer_requires_fresh_evidence_even_when_the_change_is_unrelated() {
+    let mut graph = door();
+    graph.observe("weather report", 0.9).unwrap();
+    let clear = graph.compare(&BOTH).unwrap();
+    let old = about(&clear, OPEN, Some(1)).unwrap();
+    graph.retract("weather report").unwrap();
+    let updated = graph.compare(&BOTH).unwrap();
+    let new = about(&updated, OPEN, Some(1)).unwrap();
+    assert_eq!(old.replies(), new.replies());
+    assert_eq!(old.views(), new.views());
+    assert!(plan(&updated, OPEN, &[old]).is_err());
+    assert_eq!(plan(&updated, OPEN, &[new]).unwrap().cost, Some(1));
 }

@@ -97,23 +97,25 @@ fn forecasts(g: &Graph, rule: &str) -> Result<Comparison, String> {
     g.compare(&views.each_ref().map(|v| v.as_slice()))
 }
 
-fn questions(blank: bool) -> [Question; 3] {
-    let q = |name: &str, hours, answers: [&[&str]; 3]| Question {
-        name: name.into(),
-        cost: Some(hours),
-        replies: answers
-            .map(|xs| xs.iter().map(|&s| s.to_owned()).collect())
-            .into(),
+fn questions(cmp: &Comparison, blank: bool) -> [Question; 3] {
+    let q = |name: &str, hours, answers: [&[&str]; 3]| {
+        Question::stated(
+            cmp,
+            name,
+            Some(hours),
+            answers
+                .map(|xs| xs.iter().map(|&s| s.to_owned()).collect())
+                .into(),
+        )
     };
-    let mut meter = q("meter", 1, [&["S"], &["S", "N"], &["N"]]);
-    if blank {
-        for possible in &mut meter.replies {
-            possible.push("blank".into());
-        }
-    }
+    let answers: [&[&str]; 3] = if blank {
+        [&["S", "blank"], &["S", "N", "blank"], &["N", "blank"]]
+    } else {
+        [&["S"], &["S", "N"], &["N"]]
+    };
     [
         q("no test", 0, [&["no reading"]; 3]),
-        meter,
+        q("meter", 1, answers),
         q(
             "assessment",
             4,
@@ -154,7 +156,8 @@ fn status(answers: impl Iterator<Item = Status>) -> Status {
 /// fixed order. Replies the model did not predict have no prescribed split.
 fn choices(comparison: &Comparison, q: &Question, halves: bool) -> Responses {
     assert_eq!(comparison.views.len(), PROFILES.len());
-    assert_eq!(comparison.snapshots.len(), q.replies.len());
+    assert_eq!(comparison.views, q.views());
+    assert_eq!(comparison.snapshots.len(), q.replies().len());
     for ((n, s, _, _), snap) in PROFILES.iter().zip(&comparison.snapshots) {
         assert!(
             snap.view.iter().any(|k| k == n || k == s),
@@ -162,7 +165,7 @@ fn choices(comparison: &Comparison, q: &Question, halves: bool) -> Responses {
         );
     }
     let mut replies = BTreeMap::<String, Vec<_>>::new();
-    for (s, labels) in comparison.snapshots.iter().zip(&q.replies) {
+    for (s, labels) in comparison.snapshots.iter().zip(q.replies()) {
         assert!(!labels.is_empty());
         for label in labels {
             replies.entry(label.clone()).or_default().push(s);
@@ -214,18 +217,18 @@ fn export(g: &Graph) -> Result<serde_json::Value, String> {
     let mut rows = vec![];
     for (rule, halves) in TERMS {
         let cmp = forecasts(g, rule)?;
-        let menu = questions(false);
+        let menu = questions(&cmp, false);
         let equal = plan(&cmp, &offer(BILL / 2), &menu)?;
         let cases = |q: &Question| {
             let branches = choices(&cmp, q, halves);
-            json!({"hours":q.cost,"replies":q.replies,"choices":branches,
+            json!({"hours":q.cost,"replies":q.replies(),"choices":branches,
                 "complete_rules": count(&branches)})
         };
         rows.push(json!({
             "rule":rule,"step": if halves {1} else {2},
             "views":cmp.views, "equal_split":equal,
             "unconditional":cases(&menu[0]),"meter":cases(&menu[1]),
-            "assessment":cases(&menu[2]),"meter_with_blank":cases(&questions(true)[1]),
+            "assessment":cases(&menu[2]),"meter_with_blank":cases(&questions(&cmp, true)[1]),
         }));
     }
     Ok(json!({
@@ -255,7 +258,7 @@ fn main() -> Result<(), String> {
     println!("An unlisted reply stops the process for review.");
     for (rule, halves) in TERMS {
         let cmp = forecasts(&g, rule)?;
-        let menu = questions(false);
+        let menu = questions(&cmp, false);
         let equal = plan(&cmp, &offer(BILL / 2), &menu)?;
         println!(
             "\n{rule}. {}",
@@ -274,11 +277,11 @@ fn main() -> Result<(), String> {
             let policies = count(&branches).expect("complete fixture");
             println!(
                 "  {} ({} h) gives {policies} complete payment {}.",
-                q.name,
+                q.name(),
                 q.cost.unwrap(),
                 if policies == 1 { "rule" } else { "rules" }
             );
-            if q.name == "meter" {
+            if q.name() == "meter" {
                 for (reply, cell) in branches {
                     let shares = cell.accepted.into_iter().map(credits).collect::<Vec<_>>();
                     if shares.is_empty() {
@@ -289,7 +292,7 @@ fn main() -> Result<(), String> {
                 }
             }
         }
-        let failure = choices(&cmp, &questions(true)[1], halves);
+        let failure = choices(&cmp, &questions(&cmp, true)[1], halves);
         let cancel = match failure["blank"].cancellation {
             Status::Supported => "Both would accept cancelling.",
             Status::Refuted => "Cancelling would give no gain.",

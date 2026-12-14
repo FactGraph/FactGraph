@@ -21,6 +21,11 @@
 //! neither separates alone, and this rule misses that. State such a tie as
 //! one combined question.
 //!
+//! Reply rows belong to ordered views. A change of order requires new
+//! questions. Graph-derived replies also depend on the evidence and rules
+//! at the time of the comparison. Rebuild them after a change. The planner
+//! only sees the comparison supplied to it. Old inputs still give the old plan.
+//!
 //! A cost is a whole number or unknown. Unknown is not zero. A question
 //! with no known cost still counts towards whether two views can be told
 //! apart, and it is never put in a priced bundle.
@@ -32,27 +37,114 @@
 //! limits below are small.
 use crate::support::{Comparison, Graph, Kind, Status};
 use serde::Serialize;
+use sha2::{Digest, Sha256};
 
 /// The most views a plan will take. Sixteen views make 120 pairs.
 pub const MAX_VIEWS: usize = 16;
 /// The most candidate questions. Twenty make about a million subsets.
 pub const MAX_QUESTIONS: usize = 20;
-/// The most cheapest bundles listed before `truncated` is set.
+/// Limit on how many cheapest bundles are listed before `truncated` is set.
 pub const MAX_BUNDLES: usize = 64;
 
-/// A candidate question. `replies[k]` lists every reply possible under
-/// listed view `k`. A view that cannot predict the reply lists them all.
+/// A candidate question. `replies()[k]` lists every reply possible under
+/// `views()[k]`. A view that cannot predict the reply lists them all.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Question {
-    pub name: String,
+    name: String,
     /// None when nobody has priced the question.
     pub cost: Option<u32>,
-    pub replies: Vec<Vec<String>>,
+    // Costs may change. The order and the replies must travel together.
+    views: Vec<Vec<String>>,
+    replies: Vec<Vec<String>>,
+    /// Present for replies derived by `about` and `about_in`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    comparison_sha256: Option<String>,
+}
+
+impl Question {
+    /// Supply a reply model in the order of this comparison's views.
+    ///
+    /// The caller vouches for each row. We can catch reuse after reordering
+    /// the views, but cannot detect a table already in the wrong order here.
+    /// This model stays in force across changes to evidence in those views.
+    /// For replies calculated from the graph use [`about`] or [`about_in`].
+    pub fn stated(
+        comparison: &Comparison,
+        name: &str,
+        cost: Option<u32>,
+        replies: Vec<Vec<String>>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            cost,
+            views: comparison.views.clone(),
+            replies,
+            comparison_sha256: None,
+        }
+    }
+
+    pub fn name(&self) -> &str {
+        &self.name
+    }
+
+    pub fn views(&self) -> &[Vec<String>] {
+        &self.views
+    }
+
+    /// Copying these rows to [`Self::stated`] takes responsibility for
+    /// them. That new question loses any link to the original evidence.
+    pub fn replies(&self) -> &[Vec<String>] {
+        &self.replies
+    }
+}
+
+/// The facts and rules used for replies. Include inactive links because
+/// granting another assumption can activate a previously dormant conflict.
+/// Exclude query counters and other details of how the snapshot was built.
+/// The digest says nothing about the truth of a prediction.
+fn basis(c: &Comparison) -> Result<String, String> {
+    let inputs = c
+        .snapshots
+        .iter()
+        .map(|s| (&s.view, &s.leaves, &s.nogoods, &s.links))
+        .collect::<Vec<_>>();
+    let mut digest = Sha256::new();
+    serde_json::to_writer(
+        &mut digest,
+        &(
+            "factgraph.questions.v1",
+            c.scope,
+            &c.views,
+            &c.claims,
+            inputs,
+        ),
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(format!("{:x}", digest.finalize()))
+}
+
+/// Catch a caller sorting just one list in an edited Comparison. This
+/// checks row labels only. It cannot verify hand-written verdicts.
+fn aligned(c: &Comparison, node: &str) -> Result<(), String> {
+    if c.snapshots.iter().map(|s| &s.view).ne(&c.views) {
+        return Err("snapshot order does not match the views".into());
+    }
+    if let Some(row) = c.claims.iter().find(|row| row.name == node)
+        && row.verdicts.iter().map(|v| &v.view).ne(&c.views)
+    {
+        return Err(format!("verdict order does not match the views: {node}"));
+    }
+    Ok(())
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Plan {
     pub target: String,
+    /// The ordered view labels for every index in this answer.
+    pub views: Vec<Vec<String>>,
+    /// Identifies the comparison inputs used here. Does not cover the
+    /// question menu, prices or any assumptions in an outside model.
+    pub comparison_sha256: String,
     /// The target's status in each listed view, in the caller's order.
     pub statuses: Vec<Status>,
     /// Pairs of views, by position, whose target status differs.
@@ -83,6 +175,7 @@ const NO: &str = "no";
 /// be wrong, and a claim can be supported in a view and still false. Write
 /// the replies by hand when the check is less than ideal.
 pub fn about(comparison: &Comparison, node: &str, cost: Option<u32>) -> Result<Question, String> {
+    aligned(comparison, node)?;
     let either = || vec![YES.to_string(), NO.to_string()];
     let replies = if let Some(row) = comparison.claims.iter().find(|r| r.name == node) {
         if row.kind != Kind::Claim {
@@ -114,11 +207,9 @@ pub fn about(comparison: &Comparison, node: &str, cost: Option<u32>) -> Result<Q
         }
         replies
     };
-    Ok(Question {
-        name: node.into(),
-        cost,
-        replies,
-    })
+    let mut question = Question::stated(comparison, node, cost, replies);
+    question.comparison_sha256 = Some(basis(comparison)?);
+    Ok(question)
 }
 
 /// Like `about`, but a view that cannot take an assumption answers no.
@@ -128,10 +219,8 @@ pub fn about(comparison: &Comparison, node: &str, cost: Option<u32>) -> Result<Q
 /// view's own assumptions would make a declared conflict hold. `compare`
 /// refuses such a view, so here the reply is no.
 ///
-/// Listed verdicts, leaves and active conflicts must still match this graph.
-/// An edit can leave all of those unchanged. For example, two assumptions
-/// never granted together may now conflict. The reply about granting both
-/// uses the current graph in that case.
+/// The comparison must match the graph, including rules that have
+/// not fired. An inactive conflict can rule out a proposed assumption.
 ///
 /// A conflict that also rests on an observation does not count. `compare`
 /// accepts that view and reports the conflict, because the record may be
@@ -150,18 +239,10 @@ pub fn about_in(
     let views: Vec<&[&str]> = views.iter().map(Vec::as_slice).collect();
     // Cache counters and proof paths can change without changing a reply.
     let current = graph.compare(&views)?;
-    let same = current.scope == comparison.scope
-        && current.claims == comparison.claims
-        && current.snapshots.len() == comparison.snapshots.len()
-        && current
-            .snapshots
-            .iter()
-            .zip(&comparison.snapshots)
-            .all(|(a, b)| a.view == b.view && a.leaves == b.leaves && a.nogoods == b.nogoods);
-    if !same {
+    let mut question = about(comparison, node, cost)?;
+    if question.comparison_sha256.as_ref() != Some(&basis(&current)?) {
         return Err("the comparison does not match this graph".into());
     }
-    let mut question = about(comparison, node, cost)?;
     if comparison.claims.iter().any(|r| r.name == node) {
         return Ok(question);
     }
@@ -186,6 +267,10 @@ pub fn about_in(
 
 /// The cheapest bundles of `questions` that separate every pair of listed
 /// views whose status for `target` differs.
+///
+/// Rebuild questions after reordering or replacing views. Rebuild any
+/// derived by [`about`] or [`about_in`] after changing a rule or evidence,
+/// even if it seems unrelated. You can replay the old comparison unchanged.
 pub fn plan(comparison: &Comparison, target: &str, questions: &[Question]) -> Result<Plan, String> {
     let views = comparison.views.len();
     if views == 0 {
@@ -208,8 +293,22 @@ pub fn plan(comparison: &Comparison, target: &str, questions: &[Question]) -> Re
     if row.verdicts.len() != views {
         return Err(format!("the target has no status for some view: {target}"));
     }
+    aligned(comparison, target)?;
+    let comparison_sha256 = basis(comparison)?;
     for (k, question) in questions.iter().enumerate() {
         let name = &question.name;
+        if question.views != comparison.views {
+            return Err(format!(
+                "question belongs to different views or a different order: {name}"
+            ));
+        }
+        if question
+            .comparison_sha256
+            .as_ref()
+            .is_some_and(|source| source != &comparison_sha256)
+        {
+            return Err(format!("rebuild the question for this comparison: {name}"));
+        }
         if name.is_empty() || questions[..k].iter().any(|q| &q.name == name) {
             return Err(format!("question name is empty or taken: {name}"));
         }
@@ -262,6 +361,8 @@ pub fn plan(comparison: &Comparison, target: &str, questions: &[Question]) -> Re
     };
     let mut plan = Plan {
         target: target.into(),
+        views: comparison.views.clone(),
+        comparison_sha256,
         statuses,
         indistinguishable: listed(all & !reachable),
         unpriced: listed(reachable & !priced),
