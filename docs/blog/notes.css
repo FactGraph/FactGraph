@@ -177,6 +177,49 @@ legend { font-size: 1.28em; letter-spacing: -.02em; line-height: 1.15; }
 .try:has(input:checked) .readout { display: grid; }
 .try:has(input:checked) .readout > div { grid-area: 1 / 1; visibility: hidden; }
 .try:has(#paper:checked) .printed, .try:has(#errata:checked) .corrected, .try:has(#notice:checked) .reported { visibility: visible; }
+.shelfmark { white-space: nowrap; }
+.prose .addition {
+  width: fit-content;
+  margin: 1.25em auto;
+  padding-right: 1.1ch;
+  font-size: clamp(1.14rem, 3vw, 1.6rem);
+  line-height: 1.55;
+  text-align: right;
+  letter-spacing: .015em;
+}
+.addition span { display: block; margin-top: .1em; padding-top: .1em; border-top: 1px solid var(--sub); }
+.test-digit {
+  min-inline-size: 0;
+  margin: 1.8em 0 1.45em;
+  padding: 0 0 1.3em;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.candidates {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin: 1em auto 1.2em;
+  max-width: 33rem;
+  font: 1.2rem var(--digits);
+}
+.candidates label { position: relative; }
+.candidates span { display: grid; place-items: center; min-height: 46px; }
+.candidates input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.candidates input:hover + span { background: #eae5d9; }
+.candidates input:checked + span { background: #723719; color: white; }
+.candidates input:focus-visible + span { outline: 3px solid #32749e; outline-offset: 2px; }
+.test-digit output { display: flex; justify-content: space-evenly; gap: .9em; font: clamp(1.15rem, 2.6vw, 1.95rem) var(--digits); letter-spacing: -.045em; }
+.test-digit small { display: block; font: 420 1rem/1.4 var(--sans); color: var(--sub); letter-spacing: normal; margin: 0 0 .4rem; }
+.test-digit b { color: #83300e; }
+#trial-digit { text-decoration: overline; }
+@media (max-width: 520px) {
+  .candidates { grid-template-columns: repeat(5, 1fr); }
+  .test-digit output { flex-direction: column; font-size: 1.55rem; gap: .65em; }
+}
+@media (forced-colors: active) {
+  .candidates input:checked + span { outline: 2px solid Highlight; text-decoration: underline; }
+}
 .detail { margin: 1.6em 0 1.25em; }
 .detail img { width: 100%; }
 .detail a:has(img) { display: block; }
@@ -234,7 +277,7 @@ footer nav { min-height: 7rem; }
 @media print {
   :root, nav, h1 em, .eyebrow, .byline, .deck { background: white; color: black; }
   .spread { min-height: auto; }
-  .leaf, .choices, footer, .notes { display: none; }
+  .leaf, .choices, .test-digit, footer, .notes { display: none; }
   h1 { font-size: 2.8rem; }
   .spread { display: block; }
   .try .readout, .try .readout > div { display: block !important; visibility: visible !important; }
