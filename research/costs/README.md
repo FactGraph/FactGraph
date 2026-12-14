@@ -23,7 +23,7 @@ A forecast here uses earlier runs and nothing else. [A test](forecast.py) replac
 | Median of all earlier runs | 40.3 s | 41.8 s | 67.3 s |
 | Same as the last run | 9.8 s | 10.4 s | 28.8 s |
 
-The median of earlier runs does badly. The suite grew from 249 tests to 433 over these 19 runs and the time grew from 80 to 206 seconds. A median of the past always trails a rising series.
+The median of earlier runs does badly. The suite grew from 250 tests to 433 over these 19 runs and the time grew from 80 to 206 seconds. A median of the past always trails a rising series.
 
 ### Would knowing the size help?
 
@@ -31,14 +31,14 @@ The next two rules multiply a cost per test by the test count of the run being p
 
 | Using the new test count | Median error | Mean | Worst |
 | --- | ---: | ---: | ---: |
-| Median seconds per test so far | 19.4 s | 20.3 s | 34.2 s |
-| Last run's seconds per test | 7.2 s | 9.1 s | 25.3 s |
+| Median seconds per test so far | 19.7 s | 20.4 s | 34.2 s |
+| Last run's seconds per test | 7.0 s | 9.1 s | 25.3 s |
 
 Even with the true size, the better rule gains under three seconds on copying the last run. Estimating the size beforehand isn't worth much yet.
 
 Seconds per test rose from about 0.32 to 0.48. The newer checks cost more each than the older ones. A fixed cost per test falls behind for the same reason the median does.
 
-The test count is the number of Rust tests reported as passed, plus the Python tests reported as run, plus the 32 JavaScript tests reported by every complete log.
+The test count is the number of Rust tests reported as passed, plus the Python tests reported as run, plus the 32 JavaScript tests reported by every complete log. Count "Ran 1 test" as well as "Ran N tests". One log has a result line split in two by interleaved output, on the run at 8089540. We counted that one test by hand.
 
 ### Which machine?
 
