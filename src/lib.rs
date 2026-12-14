@@ -1,3 +1,4 @@
+pub mod computation;
 pub mod data;
 pub mod gaussian;
 pub mod sky;
