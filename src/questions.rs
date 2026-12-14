@@ -30,7 +30,7 @@
 //! before any reply arrives, so it never plans a second question from the
 //! first reply. The search is exact over every subset, which is why the
 //! limits below are small.
-use crate::support::{Comparison, Kind, Status};
+use crate::support::{Comparison, Graph, Kind, Status};
 use serde::Serialize;
 
 /// The most views a plan will take. Sixteen views make 120 pairs.
@@ -119,6 +119,45 @@ pub fn about(comparison: &Comparison, node: &str, cost: Option<u32>) -> Result<Q
         cost,
         replies,
     })
+}
+
+/// Like `about`, but a view that cannot take an assumption answers no.
+///
+/// `about` reads a withheld assumption as "either reply". That is wrong
+/// when the view already rules the assumption out: granting it beside the
+/// view's own assumptions would make a declared conflict hold. `compare`
+/// refuses such a view, so here the reply is no.
+///
+/// A conflict that also rests on an observation does not count. `compare`
+/// accepts that view and reports the conflict, because the record may be
+/// the member that gives way.
+pub fn about_in(
+    graph: &Graph,
+    comparison: &Comparison,
+    node: &str,
+    cost: Option<u32>,
+) -> Result<Question, String> {
+    let mut question = about(comparison, node, cost)?;
+    if comparison.claims.iter().any(|r| r.name == node) {
+        return Ok(question);
+    }
+    for (view, replies) in comparison.views.iter().zip(&mut question.replies) {
+        if replies.len() == 1 {
+            continue;
+        }
+        let mut wider: Vec<&str> = view.iter().map(String::as_str).collect();
+        wider.push(node);
+        let granted = |name: &String| wider.contains(&name.as_str());
+        if graph
+            .snapshot(&wider)?
+            .nogoods
+            .iter()
+            .any(|n| n.iter().all(granted))
+        {
+            *replies = vec![NO.to_string()];
+        }
+    }
+    Ok(question)
 }
 
 /// The cheapest bundles of `questions` that separate every pair of listed
