@@ -174,3 +174,22 @@ fn displayed_conditions_come_from_the_graph() {
         include_str!("../experiments/012-logarithms/rules.css")
     );
 }
+
+#[test]
+fn the_strict_gap_excludes_8086_even_if_the_intervals_touch() {
+    // At 52944 the greatest upper bound from the digits alone is
+    // 8167.50. The true gap is strictly above 82, hence the target is
+    // strictly below 8085.50. That is the exact lower end for 8086.
+    let mut g = graph(&read()).unwrap();
+    for i in [0, 1, 2, 5, 6] {
+        g.retract(EVIDENCE[i]).unwrap();
+    }
+    for view in VIEWS {
+        let s = g.snapshot(view).unwrap();
+        assert_eq!(s.claim(CLAIMS[0]).status, Supported);
+        assert_eq!(s.claim(CLAIMS[0]).support.len(), 1);
+        assert!(CLAIMS[1..].iter().all(|c| s.claim(c).status == Open));
+    }
+    g.retract(EVIDENCE[4]).unwrap();
+    assert_eq!(g.check(VIEWS[1], CLAIMS[0]).unwrap().status, Open);
+}

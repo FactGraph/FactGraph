@@ -4,44 +4,53 @@ mod page;
 
 use factgraph::support::{Graph, Status};
 use page::{CLAIMS, EVIDENCE, SOURCE, TASK, VIEWS};
+use std::io::{self, Write};
 
 fn report(g: &Graph, view: usize, label: &str) -> Result<(), String> {
     let s = g.snapshot(VIEWS[view])?;
-    println!("\n{label}");
+    output(&format!("\n{label}\n"))?;
     for name in CLAIMS {
         let r = s.claim(name);
-        println!("{:?}  {name} ({} routes)", r.status, r.support.len());
+        let count = r.support.len();
+        let noun = if count == 1 { "route" } else { "routes" };
+        output(&format!("{:?}  {name} ({count} {noun})\n", r.status))?;
     }
-    println!("{:?}  {TASK}", s.claim(TASK).status);
+    output(&format!("{:?}  {TASK}\n", s.claim(TASK).status))?;
     assert_eq!(s.claim(SOURCE).status, Status::Open);
     Ok(())
+}
+
+fn output(payload: &str) -> Result<(), String> {
+    // A reader may stop a large JSON export early, e.g. through head.
+    match io::stdout().lock().write_all(payload.as_bytes()) {
+        Ok(()) => Ok(()),
+        Err(e) if e.kind() == io::ErrorKind::BrokenPipe => Ok(()),
+        Err(e) => Err(e.to_string()),
+    }
 }
 
 fn main() -> Result<(), String> {
     match std::env::args().nth(1).as_deref() {
         Some("--css") => {
-            print!("{}", page::stylesheet()?);
-            return Ok(());
+            return output(&page::stylesheet()?);
         }
         Some("--json") => {
-            println!("{}", page::exhibit()?);
-            return Ok(());
+            return output(&format!("{}\n", page::exhibit()?));
         }
         Some("--reasons") => {
             let all = page::graph(&page::read())?.compare(&VIEWS)?;
-            println!(
-                "{}",
+            return output(&format!(
+                "{}\n",
                 serde_json::to_string_pretty(&all).map_err(|e| e.to_string())?
-            );
-            return Ok(());
+            ));
         }
         Some(s) => return Err(format!("unexpected option {s}")),
         None => {}
     }
     let mut g = page::graph(&page::read())?;
-    println!(
-        "Page 91. Only the selected readings and the bounds on their differences enter this check."
-    );
+    output(
+        "Page 91. Only the selected readings and the bounds on their differences enter this check.\n",
+    )?;
     report(&g, 0, "No limit on errors")?;
     report(
         &g,
@@ -62,6 +71,5 @@ fn main() -> Result<(), String> {
     g.restore(EVIDENCE[5])?;
     g.restore(EVIDENCE[6])?;
     report(&g, 2, "All readings, allowing two bad entries")?;
-    println!("\nOpen in every view: {SOURCE}");
-    Ok(())
+    output(&format!("\nOpen in every view: {SOURCE}\n"))
 }

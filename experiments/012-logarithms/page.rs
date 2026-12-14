@@ -30,11 +30,11 @@ pub const ONE: &str = "At most one of the five entries is wrong";
 pub const TWO: &str = "At most two of the five entries are wrong";
 pub const CLAIMS: [&str; 4] = [
     "The readings cannot all be correct",
-    "The printed 8086 at 52943 is wrong",
+    "The reading 8086 at 52943 is not the correct ending",
     "The correct ending at 52943 is 8085",
     "The correct entry at 52943 is 8085 without a dot",
 ];
-pub const SOURCE: &str = "A proofreader copied this error from Vlacq";
+pub const SOURCE: &str = "The error descends from Vlacq’s 1628 table";
 pub const TASK: &str = "Settle both the ending and the mark";
 const SPACING: &str = "The gap bounds apply to the printed units";
 

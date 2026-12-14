@@ -104,9 +104,8 @@ figcaption a { margin-left: .25em; white-space: nowrap; }
 .result .no, .answer dd .no { color: #c8d3cd; }
 .answer dl { font-size: 15px; line-height: 1.25; flex-grow: 1; max-width: 230px; }
 .answer dl div { gap: 9px; }
-.answer dd { min-width: 2.4em; text-align: right; }
+.answer dd { min-width: 2.4em; text-align: right; font-weight: 550; }
 .answer dl div + div { margin-top: 9px; padding-top: 9px; border-top: solid 1px #3a524d; }
-.answer dd { font-weight: 550; }
 .answer dd .yes { color: #f9ca86; }
 .digit.yes { display: var(--digit,none); }
 .digit.no { display: var(--no-digit,inline); }
@@ -116,6 +115,7 @@ figcaption a { margin-left: .25em; white-space: nowrap; }
 .clash.no { display: var(--no-clash,inline); }
 .wrong.yes { display: var(--wrong,none); }
 .wrong.no { display: var(--no-wrong,inline); }
+form:has(#n43:checked) .wrong .out, form:has(#n43:not(:checked)) .wrong .in { display: none; }
 fieldset { border: 0; padding: 0; margin-top: 19px; min-inline-size: 0; }
 legend { font-weight: 550; font-size: 18px; padding: 0; margin-bottom: 8px; }
 label { cursor: pointer; position: relative; }

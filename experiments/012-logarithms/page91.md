@@ -1,6 +1,6 @@
 # The dot under the 1
 
-The last four digits in Charles Babbage’s table for 52943 are **8086**. In the [Bombay copy of 1827](https://archive.org/details/india.history.resource.37569/page/n112/mode/1up), you can find them in row 5294 and column 3. Can we work out what belongs there from the other numbers in the book?
+We read **8086** as the last four digits of the entry for 52943 in Charles Babbage’s table. In the [Bombay copy of 1827](https://archive.org/details/india.history.resource.37569/page/n112/mode/1up), you can find them in row 5294 and column 3. Can we work out what belongs there from the other numbers in the book?
 
 ![Part of page 91. In the row above 8086, the last digit of 7101 has a dot underneath.](page91.jpg)
 
@@ -38,11 +38,13 @@ The gap from an argument n is 10⁷ log₁₀(52943 / n). The [proof in Lean](..
 
 For every way to set aside up to the allowed number of entries we intersect the remaining ranges. A wrong digit and a wrong mark at the same number cost one entry. A mark only counts when its digits are in use. The readings clash if the ranges have no point in common before we set any entry aside. Without a limit on mistakes we can still report that clash.
 
-The answer gives only what holds throughout the surviving ranges. If we lose 8086 itself, four other entries can still predict 8085 under the one-error limit. The claim that the book got it wrong needs evidence of what the book prints.
+The answer gives only what holds throughout the surviving ranges. If we lose the reading of 8086 itself, four other entries can still predict 8085 under the one-error limit. To challenge the reading of an entry, we need to have that reading. If 8086 fails the test, it still takes a look at the page to tell a printing error from a transcription error. We can also [compare three copies](copies.md#a-dot-below-the-last-digit).
 
-An open answer means that the selected bounds do not settle a question. It might still have a unique answer from a more precise calculation. The question of whether a proofreader copied [an older table’s mistake](copies.md#a-dot-below-the-last-digit) stays open even with all the figures in hand.
+An open answer means that the selected bounds do not settle a question. It might still have a unique answer from a more precise calculation. The question of whether this mistake descends from [an older table](copies.md#a-dot-below-the-last-digit) stays open even with all the figures in hand.
 
 ## What the graph does
+
+We chose the five entries after checking the value. The one-error limit is an assumption to try. We don’t use the example to estimate error rates in the book.
 
 The [Rust example](../../examples/page91.rs) records the four proved bounds together. Their use requires the seven-place scale and the common prefix. A reason that depends on a mark also depends on the rounding convention. The two error limits are separate assumptions. There’s no probability model.
 
@@ -61,4 +63,4 @@ make proof-tables
 
 The [independent Python check](test_page91.py) calculates the absolute logarithms with rational bounds. It verifies the gap estimates and the correction. Those absolute answers never enter the graph. Lean checks the inequalities about real numbers. The reading of the page and the Rust implementation are separate things to check.
 
-The [original crop](https://iiif.archive.org/image/iiif/3/india.history.resource.37569%2F37569_jp2.zip%2F37569_jp2%2F37569_0112.jp2/317,2059,754,504/max/0/default.jpg) comes from the Bombay Branch of the Royal Asiatic Society’s copy on the Internet Archive. [readings.json](readings.json) lists exactly the evidence we took from it. A blank mark means we chose to use the digits alone for that entry.
+The [original crop](https://iiif.archive.org/image/iiif/3/india.history.resource.37569%2F37569_jp2.zip%2F37569_jp2%2F37569_0112.jp2/317,2059,754,504/max/0/default.jpg) comes from the Bombay Branch of the Royal Asiatic Society’s copy on the Internet Archive. [readings.json](readings.json) lists exactly the evidence we took from it. A blank mark means we chose to use the digits alone for that entry. The 6 in 8086 has a visible dot. Leaving that mark out tests the reading 8086 either way.

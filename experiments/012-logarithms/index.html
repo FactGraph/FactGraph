@@ -47,8 +47,8 @@
             </div>
           </div>
           <dl>
-            <div><dt>Do the readings clash?</dt><dd><span class="clash yes">Yes</span><span class="clash no">Open</span></dd></div>
-            <div><dt>Error in print at 52943?</dt><dd><span class="wrong yes">Yes</span><span class="wrong no">Open</span></dd></div>
+            <div><dt>Do the entries clash?</dt><dd><span class="clash yes">Yes</span><span class="clash no">Open</span></dd></div>
+            <div><dt>Reading at 52943</dt><dd><span class="wrong yes">Wrong</span><span class="wrong no"><span class="in">Open</span><span class="out">Hidden</span></span></dd></div>
           </dl>
         </div>
         <fieldset class="entries">
@@ -81,13 +81,14 @@
       <h2 id="why">How can a dot decide it?</h2>
       <p>Start with the four selected entries and allow one mistake. The gap between the true values at 52943 and 52944 is a little over 82 in the last printed place. But 8086 and 8167 differ by 81. Rounding can’t hide the whole gap. One of those numbers has to go.</p>
       <p>Now look at 7101. The dot tells us that the true ending was below 7101. Add the distance to 52943, just under 984.49. That puts us below 8085.49. To round up to 8086 we’d have to reach 8085.5.</p>
-      <p>We’ve caught two disagreements. Only <strong>8086</strong> appears in both. The 3 in 8003 has no dot. That gives a lower bound of 8003 there. One step of just over 82 brings us above 8085. The last digit should be 5 with no dot.</p>
-      <p>If we can’t make out the dot, <strong>6362</strong> gives us another check. Even with both marks hidden, all five sets of digits together pin down the replacement.</p>
+      <p>If only one entry is wrong, it must be the one in both disagreements. That’s <strong>8086</strong>. The 3 in 8003 has no dot. That gives a lower bound of 8003 there. One step of just over 82 brings us above 8085. The last digit should be 5 with no dot.</p>
+      <p>If we can’t make out the dot, <strong>6362</strong> gives us another check. With at most one mistake, all five sets of digits together pin down the replacement even if we ignore both marks.</p>
       <details>
         <summary>Where do the distances come from?</summary>
         <p>Dividing two arguments and taking the base-ten logarithm gives the gap between their logarithms. We multiply by ten million so that one unit means a step in the last printed place. This lets us bound four gaps without looking up the answer for 52943.</p>
-        <p>The controls use rules that FactGraph generated from these five entries. A mark only counts if you’ve selected its digits. A bad digit and a bad mark in the same entry count as one mistake. The answer includes only what follows across every way to allow that many mistakes.</p>
-        <p>To separate what the book prints from what it should print, switch on all five entries and then hide <strong>8086</strong>. The other four still give 8085 if at most one is wrong and we trust the dot under 7101. We can’t say the printer got it wrong if we can’t read what’s there.</p>
+        <p>We chose these five entries after checking the answer. Try allowing two mistakes or removing the limit altogether. The graph can still spot a disagreement without knowing which entry to change.</p>
+        <p>The controls use rules that FactGraph generated from the readings. A mark only counts if you’ve selected its digits. A bad digit and a bad mark in the same entry count as one mistake. We keep an answer only if every allowed explanation gives that answer. “Open” means the clues leave room for doubt. Overlapping ranges alone can’t establish that two readings are right.</p>
+        <p>To separate what the book prints from what it should print, switch on all five entries and then hide <strong>8086</strong>. The other four still give 8085 if at most one is wrong and we trust the dot under 7101. If we can’t read that entry, we can’t compare it with the answer. Even a clear disagreement leaves us to check how much to trust our reading of the scan.</p>
         <p><a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/page91.md">Follow the bounds and the evidence behind each answer ↗</a></p>
       </details>
     </section>
