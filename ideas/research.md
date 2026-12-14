@@ -34,7 +34,7 @@ One danger is that the exercise itself changes a person's mind. Keep the origina
 
 Suppose somebody proves a property of a small piece of software. A hundred other proofs use it. Now the author changes the implementation but proves the same property again. Which of those hundred proofs can we keep?
 
-Try it again with the implementation unchanged. This time a historian finds a better scan and changes one digit in an input file. Which parts of the proof still apply? Which sentences in the final report should change? [The tables of logarithms](../experiments/012-logarithms/copies.md) give us a real distinction to test. A claim about the number in print can change while a proof about the correct number survives.
+Try it again with the implementation unchanged. This time a historian finds a better scan and changes one digit in an input file. Which parts of the proof still apply? Which sentences in the final report should change? [The tables of logarithms](../experiments/012-logarithms/copies.md) give us a real distinction to test. In [the experiment on page 91](../experiments/012-logarithms/page91.md) you can hide a number in the scan. The graph can still tell you what it should be. The claim about what the printer got wrong loses its support.
 
 ## When would we trust FactGraph?
 

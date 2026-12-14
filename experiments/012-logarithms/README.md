@@ -6,6 +6,8 @@ We [compared six copies](copies.md). One has corrections in the margin. Followin
 
 [Could a reader spot a bad digit with only one book?](sang.md) In 1873 Edward Sang gave a rule of thumb and named a single exception. We checked every entry from 10000 to 200000. The exception is exactly where he said. A mistake can also set off an alarm next door.
 
+A dot under the last digit of 7101 helps settle a different entry in Babbage’s table. [Try withdrawing it](page91.md) to see which conclusions still hold. The [pencil test](pencil.md) shows how a second mistake can fool a reader into making a third.
+
 Adriaan Vlacq's *Arithmetica logarithmica* (Gouda, 1628) prints logarithms to ten decimals. Beside each pair of rows the table also prints the difference between them. That second column lets a reader check the first with addition alone.
 
 Five rows from one scanned copy are typed into `check.py`. The scan is at [e-rara](https://www.e-rara.ch/i3f/v20/2808630/220,1915,675,380/full/0/default.jpg). The copy is [ETH-Bibliothek Zürich, Rar 9662: 3](https://doi.org/10.3931/e-rara-9467).

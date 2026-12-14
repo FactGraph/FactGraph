@@ -1,0 +1,10 @@
+{
+  "scan": "https://archive.org/details/india.history.resource.37569/page/n112/mode/1up",
+  "entries": [
+    {"n":52922, "ending":6362, "dot":null,  "offset":[172297, 172299]},
+    {"n":52931, "ending":7101, "dot":true,  "offset":[98447, 98449]},
+    {"n":52942, "ending":8003, "dot":false, "offset":[8200, 8204]},
+    {"n":52943, "ending":8086, "dot":null,  "offset":[0, 0]},
+    {"n":52944, "ending":8167, "dot":null,  "offset":[-8204, -8200]}
+  ]
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The dot under the 1 · FactGraph</title>
+  <meta name="description" content="Can you correct a number in Charles Babbage’s table of logarithms? Try it with and without a speck of ink on page 91.">
+  <link rel="icon" href="../../docs/favicon.svg">
+  <link rel="stylesheet" href="page91.css">
+  <link rel="stylesheet" href="rules.css">
+</head>
+<body>
+  <nav aria-label="FactGraph">
+    <a class="brand" href="https://factgraph.org/"><img src="../../docs/mark.svg" width="32" height="32" alt="">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/page91.md">Research notes <span aria-hidden="true">↗</span></a>
+  </nav>
+  <main>
+    <header>
+      <h1>The dot under the 1</h1>
+      <p>Charles Babbage’s table of logarithms gives <strong>8086</strong> as the last four digits for <strong>52943</strong>. Can the other entries on the page tell us if that’s right?</p>
+    </header>
+    <p class="warning">The controls need a browser that supports CSS <code>:has()</code>. You can still <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/page91.md">read the calculation</a>.</p>
+    <form autocomplete="off">
+      <div class="plate">
+        <figure>
+          <div class="scan">
+            <img src="page91.jpg" alt="In the 1827 table, row 4 of the 5290 block reads 7839, 7921, 8003, 8086, 8167, 8250. In the row above, 7101 has a small dot beneath the 1." width="754" height="504">
+            <label for="n22" class="box b22" aria-hidden="true" title="52922 · 6362"></label>
+            <label for="n31" class="box b31" aria-hidden="true" title="52931 · 7101"></label>
+            <label for="n42" class="box b42" aria-hidden="true" title="52942 · 8003"></label>
+            <label for="n43" class="box b43" aria-hidden="true" title="52943 · 8086"></label>
+            <label for="n44" class="box b44" aria-hidden="true" title="52944 · 8167"></label>
+          </div>
+          <figcaption><cite>Table of Logarithms</cite>, London, 1827. <a href="https://archive.org/details/india.history.resource.37569/page/n112/mode/1up">Bombay copy, p. 91 ↗</a></figcaption>
+        </figure>
+        <div class="guide">
+          <div class="loupe" aria-hidden="true"></div>
+          <p>Babbage put a dot below the last digit when he rounded up. <strong>Untick the dot under 7101.</strong> Can you still tell which entry is wrong? Now add <strong>6362</strong>.</p>
+        </div>
+      </div>
+      <div class="work">
+        <div role="status" aria-live="polite" aria-atomic="true" class="answer">
+          <div class="value">
+            <div class="eyebrow">Ending for 52943</div>
+            <div class="result"><span class="digit yes">8085</span><span class="digit no">Open</span>
+              <span class="mark yes">No dot</span><span class="mark no">Mark open</span>
+            </div>
+          </div>
+          <dl>
+            <div><dt>Do the readings clash?</dt><dd><span class="clash yes">Yes</span><span class="clash no">Open</span></dd></div>
+            <div><dt>Error in print at 52943?</dt><dd><span class="wrong yes">Yes</span><span class="wrong no">Open</span></dd></div>
+          </dl>
+        </div>
+        <fieldset class="entries">
+          <legend>Which entries should we use?</legend>
+          <div class="cells">
+            <label><input type="checkbox" id="n22"><span>52922</span><b>6362</b></label>
+            <label><input type="checkbox" id="n31" checked><span>52931</span><b>7101</b></label>
+            <label><input type="checkbox" id="n42" checked><span>52942</span><b>8003</b></label>
+            <label class="subject"><input type="checkbox" id="n43" checked><span>52943</span><b>8086</b></label>
+            <label><input type="checkbox" id="n44" checked><span>52944</span><b>8167</b></label>
+          </div>
+        </fieldset>
+        <fieldset class="marks">
+          <legend>Which marks do you trust?</legend>
+          <label><input type="checkbox" id="dot31" checked> <span>Dot under the 1 in <b>7101</b></span><em>Digits off</em></label>
+          <label><input type="checkbox" id="dot42" checked> <span>No dot under the 3 in <b>8003</b></span><em>Digits off</em></label>
+        </fieldset>
+        <fieldset class="caps">
+          <legend>How many entries could be wrong?</legend>
+          <div class="modes">
+            <label><input type="radio" id="one" name="limit" checked>At most one</label>
+            <label><input type="radio" id="two" name="limit">At most two</label>
+            <label><input type="radio" id="any" name="limit">No limit</label>
+          </div>
+        </fieldset>
+        <div class="reset"><p>Open means these clues don’t settle it.</p><button type="reset">Start over</button></div>
+      </div>
+    </form>
+    <section aria-labelledby="why">
+      <h2 id="why">How can a dot decide it?</h2>
+      <p>Start with the four selected entries and allow one mistake. The gap between the true values at 52943 and 52944 is a little over 82 in the last printed place. But 8086 and 8167 differ by 81. Rounding can’t hide the whole gap. One of those numbers has to go.</p>
+      <p>Now look at 7101. The dot tells us that the true ending was below 7101. Add the distance to 52943, just under 984.49. That puts us below 8085.49. To round up to 8086 we’d have to reach 8085.5.</p>
+      <p>We’ve caught two disagreements. Only <strong>8086</strong> appears in both. The 3 in 8003 has no dot. That gives a lower bound of 8003 there. One step of just over 82 brings us above 8085. The last digit should be 5 with no dot.</p>
+      <p>If we can’t make out the dot, <strong>6362</strong> gives us another check. Even with both marks hidden, all five sets of digits together pin down the replacement.</p>
+      <details>
+        <summary>Where do the distances come from?</summary>
+        <p>Dividing two arguments and taking the base-ten logarithm gives the gap between their logarithms. We multiply by ten million so that one unit means a step in the last printed place. This lets us bound four gaps without looking up the answer for 52943.</p>
+        <p>The controls use rules that FactGraph generated from these five entries. A mark only counts if you’ve selected its digits. A bad digit and a bad mark in the same entry count as one mistake. The answer includes only what follows across every way to allow that many mistakes.</p>
+        <p>To separate what the book prints from what it should print, switch on all five entries and then hide <strong>8086</strong>. The other four still give 8085 if at most one is wrong and we trust the dot under 7101. We can’t say the printer got it wrong if we can’t read what’s there.</p>
+        <p><a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/page91.md">Follow the bounds and the evidence behind each answer ↗</a></p>
+      </details>
+    </section>
+  </main>
+  <footer><a href="https://factgraph.org/">FactGraph.org</a><a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/page.rs">Source on GitHub ↗</a></footer>
+</body>
+</html>

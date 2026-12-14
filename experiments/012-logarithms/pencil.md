@@ -27,7 +27,7 @@ Try [page 91](https://archive.org/details/india.history.resource.37569/page/n112
 | First possibility | **8085** | 8167 | 8250 |
 | Second possibility | 8086 | **8168** | 8250 |
 
-The table [from 1628](copies.md#how-many-of-vlacqs-errors-were-still-in-the-book) gives a way to choose between them by addition. Could we still choose with only page 91?
+The table [from 1628](copies.md#how-many-of-vlacqs-errors-were-still-in-the-book) gives a way to choose between them by addition. [Four gaps on page 91](page91.md) let us choose without a second book.
 
 ## How far can we trust this?
 

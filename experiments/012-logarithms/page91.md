@@ -1,0 +1,64 @@
+# The dot under the 1
+
+The last four digits in Charles Babbage’s table for 52943 are **8086**. In the [Bombay copy of 1827](https://archive.org/details/india.history.resource.37569/page/n112/mode/1up), you can find them in row 5294 and column 3. Can we work out what belongs there from the other numbers in the book?
+
+![Part of page 91. In the row above 8086, the last digit of 7101 has a dot underneath.](page91.jpg)
+
+Open [index.html](index.html) from a local checkout to try this. The page runs offline. Its controls use the [minimal sets of premises](page.rs) for each answer, including alternatives of different sizes. Removing any premise from one such set breaks that route to the answer.
+
+1. Start with 7101, 8003, 8086 and 8167. Allow one bad entry. You should see **8085 without a dot**.
+2. Ignore the dot under the 1 in 7101. There’s still a contradiction. We can no longer say which entry to change.
+3. Add 6362. We can give the full correction again.
+4. Lose the information about the mark under 8003 as well. The digits still follow. The question of the dot reopens.
+
+## Two ways to rule out 8086
+
+Work in units of the last printed place. The entries all start with 4.723, so we can leave that part out. The [rule on page x](https://archive.org/details/india.history.resource.37569/page/n11/mode/1up) says a dot below the last digit means the table rounded up.
+
+* From 8167, step back a little over 82. Even starting at 8167.5 you come in below 8085.5. You can’t round to 8086.
+* From 7101, step forward a little under 984.49. We know where to start because of the dot. The original value was below 7101, so we end up below 8085.49. Again we can’t round to 8086.
+
+With at most one bad entry, the same entry must explain both clashes. It’s 8086. Now 8003 has to be right. There’s no dot below its 3, so the true value there is at least 8003. Step forward a little over 82. That leaves us above 8085 and below 8085.5. We need **8085 without a dot**.
+
+Take away the dot evidence for 7101 and our starting point could be as high as 7101.5. The second argument no longer works. But we can step forward from 6362 instead. Even 6362.5 + 1722.99 falls short of 8085.5.
+
+## What each reading buys us
+
+Here are the ranges we use for the true ending at 52943. Each includes the lower end and excludes the upper end. The inequalities for the gaps are strict. We give up a little precision at the lower end so we can use the same convention throughout.
+
+| Number | Ending | Allowed gap to 52943 | Digits alone | Including a mark reading |
+| ---: | ---: | ---: | ---: | ---: |
+| 52922 | 6362 | 1722.97 to 1722.99 | [8084.47, 8085.49) | |
+| 52931 | 7101 | 984.47 to 984.49 | [8084.97, 8085.99) | [8084.97, 8085.49) |
+| 52942 | 8003 | 82 to 82.04 | [8084.50, 8085.54) | [8085.00, 8085.54) |
+| 52943 | 8086 | 0 | [8085.50, 8086.50) | |
+| 52944 | 8167 | −82.04 to −82 | [8084.46, 8085.50) | |
+
+The gap from an argument n is 10⁷ log₁₀(52943 / n). The [proof in Lean](../../proof/Tables.lean) bounds the four gaps using the first two terms of a series and an allowance for the rest. This takes more precision than [the check with addition alone](pencil.md). That check left us with two possible edits.
+
+For every way to set aside up to the allowed number of entries we intersect the remaining ranges. A wrong digit and a wrong mark at the same number cost one entry. A mark only counts when its digits are in use. The readings clash if the ranges have no point in common before we set any entry aside. Without a limit on mistakes we can still report that clash.
+
+The answer gives only what holds throughout the surviving ranges. If we lose 8086 itself, four other entries can still predict 8085 under the one-error limit. The claim that the book got it wrong needs evidence of what the book prints.
+
+An open answer means that the selected bounds do not settle a question. It might still have a unique answer from a more precise calculation. The question of whether a proofreader copied [an older table’s mistake](copies.md#a-dot-below-the-last-digit) stays open even with all the figures in hand.
+
+## What the graph does
+
+The [Rust example](../../examples/page91.rs) records the four proved bounds together. Their use requires the seven-place scale and the common prefix. A reason that depends on a mark also depends on the rounding convention. The two error limits are separate assumptions. There’s no probability model.
+
+The interval calculation supplies the reasons once. FactGraph tracks which ones survive as we withdraw a reading. With all five numbers and both marks there are seven minimal ways to infer the digits under the one-error limit. Four disappear if the dot below 7101 becomes illegible. Losing 6362 as well breaks the other three. These reasons share inputs from the same page. Counting them gives no measure of confidence.
+
+```sh
+cargo run --locked --release --example page91
+cargo run --locked --release --example page91 -- --reasons
+cargo run --locked --release --example page91 -- --json
+cargo test --locked --release --test page91
+python3 -B -m unittest discover -s experiments/012-logarithms -p test_page91.py
+make proof-tables
+```
+
+[The tests](../../tests/page91.rs) check all 384 combinations of seven readings and three error policies. A second calculation walks the number line and counts how many readings each point violates. The test checks the saved [display rules](rules.css) against a fresh export. To regenerate them, run `cargo run -q --locked --release --example page91 -- --css > experiments/012-logarithms/rules.css` from the project root.
+
+The [independent Python check](test_page91.py) calculates the absolute logarithms with rational bounds. It verifies the gap estimates and the correction. Those absolute answers never enter the graph. Lean checks the inequalities about real numbers. The reading of the page and the Rust implementation are separate things to check.
+
+The [original crop](https://iiif.archive.org/image/iiif/3/india.history.resource.37569%2F37569_jp2.zip%2F37569_jp2%2F37569_0112.jp2/317,2059,754,504/max/0/default.jpg) comes from the Bombay Branch of the Royal Asiatic Society’s copy on the Internet Archive. [readings.json](readings.json) lists exactly the evidence we took from it. A blank mark means we chose to use the digits alone for that entry.
