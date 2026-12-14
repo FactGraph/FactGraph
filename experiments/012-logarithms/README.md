@@ -33,14 +33,14 @@ python3 -m unittest test_check.py
 
 ## What this cannot tell us
 
-Lardner gave a cause. He wrote that the type was first set correctly, that the 4 and the 8 came loose and stuck to the inking balls, and that the pressmen put them back in each other's places. He also wrote that later tables copied the error, and he wished someone could compare every copy of the 1628 edition. He cites no copy that shows the digits in the right order.
+Lardner gave a cause. He wrote that the type was first set correctly, that the 4 and the 8 came loose and stuck to the inking balls, and that the pressmen put them back in each other's places. He also wrote that later tables copied the error, and he wished someone could compare every copy of the 1628 edition. He expected that some copies of the edition would show the digits in the right order, and he cites none.
 
 Our arithmetic shows that the two digits are exchanged in the page this scan shows, given our reading of the scan. It supports none of Lardner's account of how that happened.
 
 - It cannot say when the digits changed places. The exchange could have been set that way from the start, or two sorts could have been pulled and put back wrong during the print run. One copy cannot separate those.
 - It cannot say whether other copies of the 1628 edition have the same error, or whether later editions and reprints do.
 - It cannot say who made the error or why.
-- It does not show that Vlacq's calculation was wrong. The printed differences and the rebuilt values are right to the last digit, which suggests the numbers reached the printer correct. That is an inference about one page.
+- It does not show that Vlacq's calculation was wrong. The printed differences and the rebuilt values are right to the last digit. Lardner took the error for a printing accident, and this is consistent with that reading without proving it.
 - The readings were typed by hand from an image. A misreading by us would look the same as a misprint. Two of us read the crop and agree on all five rows, and the rows that matter can be checked against the link above.
 
 In the scan the 8 in row 57628 sits slightly higher than its neighbours. We note it and draw nothing from it.
