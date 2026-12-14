@@ -53,6 +53,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [Who can guess whether Thursday is free?](024-odds/) Two rules tie at even odds. One gives a better clue to somebody who starts at one chance in five.
 - [Eleven rows before, eleven after](025-calibration/) follows a published correction into the sky explorer. A supernova whose brightness stayed the same comes off a list of observations to recheck.
 - [One more row to check](026-recheck/) asks how much of a partial import someone needs to see. [Seven line numbers](026-recheck/questions.md) settle one choice. Asking one by one takes at most six answers.
+- [What happened to row 232?](027-ash/) compares two sets of rock ages. Matching entries by row number suggests 652 pairs changed order. Matching the source records gives zero. [Two places in Alberta](027-ash/beds.md) show why the name of a rock layer can also mislead us.
 
 ## Check the code
 
@@ -62,7 +63,7 @@ Run `make fetch` first if you haven’t downloaded the data. If you have the ori
 make check
 ```
 
-Run `make research` for the checks in 010 through 024 and the offline part of 026. These checks skip the sky data. Use `make check-recheck` to compare the short handoff in 026 with the full fit. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
+Run `make research` for the checks in 010 through 024, the offline part of 026 and the age extract in 027. These checks skip the sky data. Use `make check-recheck` to compare the short handoff in 026 with the full fit. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
 
 | Lean check | Command |
 | --- | --- |
@@ -79,5 +80,6 @@ Run `make research` for the checks in 010 through 024 and the offline part of 02
 | How much one announcement can hide | `make proof-announcement` |
 | One rule for every starting probability | `make proof-odds` |
 | How many changes can move a row across a threshold | `make proof-influence` |
+| Why the order of rock ages survives a change of scale | `make proof-ages` |
 
 The [website source](../docs/) is independent of the experiments.

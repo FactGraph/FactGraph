@@ -54,6 +54,8 @@ Try it again with the implementation unchanged. This time a historian finds a be
 
 We [tried it with a paragraph we had to revise](../experiments/013-revisions/). The sentence still holds for the five books we first checked. It fails for today's list. Can a report carry enough information that the next reader knows which claim to keep?
 
+[Two versions of a spreadsheet](../experiments/027-ash/) keep the same age order for 191 entries. The same proof says nothing about a comparison with a date from a different method. Could a reader ask a graph to tell them which comparisons still need doing before they open the new file?
+
 ## When would we trust FactGraph?
 
 We'd like someone to be able to ask FactGraph whether it's suitable for a particular job. An answer should point to the trials that tested that job, the failures we know about and the differences between the trials and the proposed use.
