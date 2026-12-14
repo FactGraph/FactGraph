@@ -15,13 +15,17 @@ We chose 1997bq after seeing [both lists](README.md). Each time we fit flat ΛCD
 
 ## Three questions for the next reader
 
-**What if we undo one correction?** Of the 113 single rows, only ASASSN-15uv restores the flag. If we undo all the observations of one supernova together, there's a second answer. Reverting the three [2007ca rows](https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat#L166-L168) gives −3.0015σ. Reverting any one of the three leaves the flag off.
+**What if we undo one correction?** The revised fit clears the threshold by 0.0166σ. Reversing ASASSN-15uv moves the residual back by 0.0282σ. None of the other 112 single reversions takes it far enough. The starting point matters. We haven't singled out a cause of the original discrepancy.
+
+If we undo all the observations of one supernova together, there's a second answer. Reverting the three [2007ca rows](https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat#L166-L168) gives −3.0015σ. Reverting any one of the three leaves the flag off.
 
 **How many corrections would suffice, starting from the original?** Any 43 leave the flag on. We found 44 that clear it by just 0.000092σ. Counting supernova identifiers instead, we need 44 of the 101 identifiers. Our example uses 50 rows. These are artificial mixtures of the two files. We can even leave out ASASSN-15uv and clear the flag if we apply only the other changes that push the residual towards zero.
 
-**What if we vary just the offset in the [calibration](calibration.md)?** This keeps the two fitted curves fixed. As the offset rises from zero to the published value, we apply each change when the galaxy's log mass crosses 10. The three observations of 2007ca share a mass of 9.44451. At an offset of exactly 0.55549 the test still fails because the sum must exceed 10. Just above it all three rows change together. The count in our fit goes from 105 to 108. The residual goes from −3.0172σ to −2.9992σ. This is the only crossing of the flag threshold along that path.
+**What if we vary just the offset in the [calibration](calibration.md)?** This is our test. Hoyt and colleagues published one offset. We keep the two fitted curves fixed. As the offset rises from zero to the published value, we apply each change when the galaxy's log mass crosses 10. The three observations of 2007ca share a mass of 9.44451. At an offset of exactly 0.55549 the test still fails because the sum must exceed 10. Just above it all three rows change together. The count in our fit goes from 105 to 108. The residual goes from −3.0172σ to −2.9992σ. This is the only crossing of the flag threshold along that path. It falls below even the low end of the [range we tried from the reported median uncertainties](calibration.md#where-we-relied-on-the-authors).
 
 ## How stable is 44?
+
+The count depends on the grid. Our 44 changes pick point 152, counting from zero. At the next point, 153, even the 45 largest effects fall short. The following check holds the grid fixed.
 
 Allow each of the 1,590 magnitudes to move independently by up to 0.00005 mag. Give a row the same movement in both files. Keep the increments, redshifts and covariance fixed. This tests one scale of numerical sensitivity. It doesn't model measurement errors.
 
@@ -38,7 +42,7 @@ The two complete lists stay exactly as they were. The minimum number of changes 
 
 The table shows rounded results. For these six examples we moved only the 1,477 rows whose magnitudes matched across the two files. A positive number in the table moves each reading in the direction that increases the 1997bq residual. A negative number moves it the other way. We used the sign of the corresponding weight in the formula below.
 
-This robustness result is specific to magnitudes. In the revised fit, change only the Hubble diagram redshift of 1997bq from 0.01079 to 0.010794. Both print as 0.01079 at five decimal places. The residual goes to −3.0057σ and the flag returns. This is a constructed input. We have no evidence that the extra digit was 4.
+This robustness result is specific to magnitudes. In the revised fit, change only the Hubble diagram redshift of 1997bq from 0.01079 to 0.010794. Both print as 0.01079 at five decimal places. The residual goes to −3.0057σ and the flag returns. This is a constructed input. We have no evidence that the extra digit was 4. We also haven't bounded the effects of rounding the covariance matrix.
 
 ## How we ruled out every smaller set
 
@@ -50,7 +54,7 @@ $$
 
 The 113 individual effects in the sum are the same at every grid point. Of these, 86 are positive and 27 negative. The starting value depends on which grid point wins.
 
-To check the winner, compare each point with point 152, counting from zero. The change to the log score contains a quadratic term in the selected increments. The same term appears at every grid point and cancels in the difference. The gain of point $j$ relative to point 152 is
+To check the winner, compare each point with point 152. The change to the log score contains a quadratic term in the selected increments. The same term appears at every grid point and cancels in the difference. The gain of point $j$ relative to point 152 is
 
 $$
 \sum_{i\in S} d_i \left[(Qx_{152})_i - (Qx_j)_i\right].
@@ -70,6 +74,6 @@ After `make fetch`, run `make proof-influence`. To see every selected file line,
 uv run --no-project --with numpy --with scipy python -B experiments/025-calibration/influence.py --json
 ```
 
-[Lean](../../proof/Influence.lean) proves the bounds for real coefficients. [Python](influence.py) computes the coefficients numerically. It rounds the individual bounds outwards in units of $2^{-32}$ before adding them. This step covers the sums given those coefficients. Lean doesn't check the input files, the covariance solves or the floating-point calculations that produced the coefficients.
+[Lean](../../proof/Influence.lean) proves the cancellation for a symmetric matrix and the counting step for real coefficients. It also bounds the effect of perturbing the inputs to a linear sum. [Python](influence.py) computes the coefficients numerically. It rounds the individual bounds outwards in units of $2^{-32}$ before adding them. This step covers the sums given those coefficients. Lean doesn't check the input files, the covariance solves or the floating-point calculations that produced the coefficients.
 
-[The tests](verify_influence.py) also give [Rust](../../examples/refit.rs) 23 complete catalogues to fit from scratch. They compare every conditional residual and the winning index with the calculation above.
+[The tests](verify_influence.py) also give [Rust](../../examples/refit.rs) 23 complete catalogues to fit from scratch. They compare every conditional residual and the winning index with the calculation above. The largest absolute difference in 36,570 residuals on our machine was 0.00000018σ. This is a cross-check on those fits. It doesn't bound the numerical error for every possible subset.

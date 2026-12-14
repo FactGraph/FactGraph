@@ -100,7 +100,7 @@ proof-odds: prepare-announcements
 
 proof-influence:
 	cd data && shasum -a 256 -c SHA256SUMS Hoyt.sha256
-	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset
 	cd experiments/004-cyrus && lake env lean ../../proof/Influence.lean
 	cargo build --locked --release --example refit
 	FACTGRAPH_REFIT="${CARGO_TARGET_DIR:-target}/release/examples/refit" uv run --no-project --with numpy --with scipy python -B experiments/025-calibration/verify_influence.py

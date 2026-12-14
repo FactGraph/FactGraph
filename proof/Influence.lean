@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
@@ -45,12 +46,51 @@ theorem rounding (rows : Finset I) (w delta : I → ℝ) (eps : ℝ)
   rw [abs_mul]
   exact mul_le_mul_of_nonneg_left (small i hi) (abs_nonneg _)
 
-/-- In a fixed quadratic fit all interactions between the changes go in
-the common term. Only contrasts between grid scores affect the winner. -/
-theorem contrast (chosen : Finset I) (base ref common : ℝ) (a b : I → ℝ) :
-    (base + ∑ i ∈ chosen, a i + common) - (ref + ∑ i ∈ chosen, b i + common)
-      = base - ref + ∑ i ∈ chosen, (a i - b i) := by
-  rw [sum_sub_distrib]
+/-- Expand the quadratic part of a Gaussian log score. -/
+noncomputable def applyRow (rows : Finset I) (Q : I → I → ℝ) (x : I → ℝ) (i : I) : ℝ :=
+  ∑ j ∈ rows, Q i j * x j
+
+noncomputable def cost (rows : Finset I) (Q : I → I → ℝ) (x : I → ℝ) : ℝ :=
+  (∑ i ∈ rows, x i * applyRow rows Q x i) / 2
+
+private theorem expansion (rows : Finset I) (Q : I → I → ℝ)
+    (symm : ∀ i j, Q i j = Q j i) (x d : I → ℝ) :
+    cost rows Q (fun i => x i + d i) =
+      cost rows Q x + (∑ i ∈ rows, d i * applyRow rows Q x i) + cost rows Q d := by
+  have cross : ∑ i ∈ rows, x i * applyRow rows Q d i =
+      ∑ i ∈ rows, d i * applyRow rows Q x i := by
+    simp only [applyRow, mul_sum]
+    rw [sum_comm]
+    apply sum_congr rfl
+    intro i _
+    apply sum_congr rfl
+    intro j _
+    rw [symm j i]
+    ring
+  have dist : ∀ i, applyRow rows Q (fun j => x j + d j) i =
+      applyRow rows Q x i + applyRow rows Q d i := by
+    intro i
+    simp only [applyRow, mul_add, sum_add_distrib]
+  simp only [cost, dist, add_mul, mul_add, sum_add_distrib]
+  linarith
+
+/-- For a common symmetric precision matrix, changing a subset of the
+observations shifts the score difference by a sum of individual effects.
+Here x and y are residual vectors at two grid points. -/
+theorem contrast [DecidableEq I] (rows chosen : Finset I) (h : chosen ⊆ rows)
+    (Q : I → I → ℝ) (symm : ∀ i j, Q i j = Q j i) (x y d : I → ℝ) :
+    let shift := fun i => if i ∈ chosen then d i else 0
+    (cost rows Q (fun i => y i + shift i) - cost rows Q (fun i => x i + shift i))
+      - (cost rows Q y - cost rows Q x) =
+        ∑ i ∈ chosen, d i * (applyRow rows Q y i - applyRow rows Q x i) := by
+  intro shift
+  have part (v : I → ℝ) : (∑ i ∈ rows, shift i * applyRow rows Q v i) =
+      ∑ i ∈ chosen, d i * applyRow rows Q v i := by
+    rw [← sum_subset h (f := fun i => shift i * applyRow rows Q v i)]
+    · exact sum_congr rfl fun i hi => by simp [shift, hi]
+    · exact fun i _ hi => by simp [shift, hi]
+  rw [expansion rows Q symm y shift, expansion rows Q symm x shift, part, part]
+  simp only [mul_sub, sum_sub_distrib]
   linarith
 
 /-- A certificate may exclude a grid point even when its statistic would

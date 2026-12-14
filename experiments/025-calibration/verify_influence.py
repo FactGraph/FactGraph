@@ -55,6 +55,21 @@ def rust_refits(inputs):
 
 
 class Influence(unittest.TestCase):
+    def test_choose_grid_without_target(self):
+        fit = Replay()
+        for shift in (0, fit.delta[:, None]):
+            x = fit.x + shift
+            residuals = fit.weights @ x
+            for ruler in (0, fit.ruler):
+                scores = ruler - (x * (fit.precision @ x)).sum(axis=0) / 2
+                # Divide by each conditional Gaussian density. Its variance
+                # is independent of the grid point, so only the square matters.
+                left_out = np.argmax(scores[None, :] + residuals**2 / 2, axis=1)
+                prediction = residuals[np.arange(len(left_out)), left_out]
+                np.testing.assert_array_equal(
+                    abs(prediction) > LIMIT, abs(residuals[:, scores.argmax()]) > LIMIT
+                )
+
     def test_redshift_counterexample(self):
         fit = Replay()
         z = sky.z.copy()
@@ -70,6 +85,10 @@ class Influence(unittest.TestCase):
         fit = Replay()
         self.assertEqual((np.sum(fit.effect > 0), np.sum(fit.effect < 0)), (86, 27))
         self.assertEqual(fit.lines[fit.effect.argmax()], 302)
+        self.assertAlmostEqual(fit.effect.max(), 0.0282, places=4)
+        by_size = np.sort(fit.effect)[::-1].cumsum()
+        self.assertLess(fit.original[153] + by_size[44], -LIMIT)
+        self.assertGreater(fit.original[153] + by_size[45], -LIMIT)
         self.assertAlmostEqual(result["largest_alone"], -3.286265, places=5)
         self.assertGreater(result["stress"]["radius"], 0.0056)
         self.assertLess(result["stress"]["radius"], 0.0057)
@@ -105,6 +124,7 @@ class Influence(unittest.TestCase):
             trials.append((change, offset == Fraction("0.55549")))
 
         outcomes = rust_refits((sky.mag + d, sky.z, sky.hel) for d, _ in trials)
+        worst = 0
         for run, ((change, flag), (j, residuals)) in enumerate(
             zip(trials, outcomes, strict=True)
         ):
@@ -112,9 +132,14 @@ class Influence(unittest.TestCase):
                 mode, target = fit.evaluate([], change)
                 self.assertEqual(mode, j)
                 predicted = fit.weights @ (fit.x[:, mode] + change)
+                worst = max(worst, abs(predicted - residuals).max())
                 np.testing.assert_allclose(predicted, residuals, atol=2e-6, rtol=0)
                 self.assertAlmostEqual(target, residuals[fit.target], places=5)
                 self.assertEqual(abs(residuals[fit.target]) > LIMIT, flag)
+
+        print(
+            f"Compared {len(outcomes)} whole fits. Largest residual difference {worst:.3g}"
+        )
 
 
 if __name__ == "__main__":
