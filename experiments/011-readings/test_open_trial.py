@@ -211,7 +211,15 @@ class OpenTrialTests(unittest.TestCase):
         self.assertEqual(s7_4["support"]["additions"], [])
         self.assertEqual(s7_4["opposite"]["additions"], [])
 
-    def test_s4_potential_graphs_preserve_original_snapshots(self) -> None:
+    def test_potential_records_use_existing_types_once(self) -> None:
+        extra = [r.OBS_NAT_NONE, r.OBS_NAT_NONE, r.OBS_SEEKING_ENTRY]
+        spec = r.build_scenario("S4_nadia", extra)
+        more = [name for name, role in spec.observations if role == "potential_case"]
+        self.assertEqual(more, [r.OBS_NAT_NONE])
+        with self.assertRaisesRegex(ValueError, "unknown potential reading"):
+            r.build_scenario("S4_nadia", [r.W_REG_A_RELIABLE])
+
+    def test_s4_potential_graphs_preserve_statuses_and_supports(self) -> None:
         s4_orig = r.build_scenario("S4_nadia")
         s4_v2a, ret_a = ot.build_s4_potential_direct()
         s4_v2b, ret_b = ot.build_s4_potential_registries()

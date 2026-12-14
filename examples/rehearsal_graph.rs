@@ -98,8 +98,10 @@ fn main() -> Result<(), String> {
         done.map_err(|e| format!("{file}:{}: {e}", n + 1))?;
     }
     let all = assumptions.iter().map(String::as_str).collect::<Vec<_>>();
-    if let Some(target) = missing_target {
-        let mut view = all;
+    // Run both modes against the same view. Only a trace needs a snapshot
+    // before withdrawing the leaves.
+    let apply_withdrawals = |g: &mut Graph| -> Result<_, String> {
+        let mut view = all.clone();
         for name in &without {
             match kinds.get(name) {
                 Some(Kind::Assumption) => view.retain(|a| a != name),
@@ -107,6 +109,10 @@ fn main() -> Result<(), String> {
                 None => return Err(format!("no observation or assumption named: {name}")),
             }
         }
+        Ok(view)
+    };
+    if let Some(target) = missing_target {
+        let view = apply_withdrawals(&mut g)?;
         let allow_refs = allowed.iter().map(String::as_str).collect::<Vec<_>>();
         let m = g.missing(&view, &target, &allow_refs)?;
         if as_json {
@@ -122,14 +128,7 @@ fn main() -> Result<(), String> {
         print(&before);
         return Ok(());
     }
-    let mut view = all.clone();
-    for name in &without {
-        match kinds.get(name) {
-            Some(Kind::Assumption) => view.retain(|a| a != name),
-            Some(_) => g.retract(name)?,
-            None => return Err(format!("no observation or assumption named: {name}")),
-        }
-    }
+    let view = apply_withdrawals(&mut g)?;
     let after = g.snapshot(&view)?;
     println!("Before");
     print(&before);

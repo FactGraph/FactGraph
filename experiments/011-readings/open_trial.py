@@ -18,6 +18,7 @@ import json
 import subprocess
 import sys
 import tempfile
+from itertools import combinations
 from pathlib import Path
 from typing import Iterable
 
@@ -246,30 +247,11 @@ def _bruteforce_minimal_additions(
 
     minimal_found: list[frozenset[str]] = []
 
-    def _gen_subsets(k: int, start: int, current: list[str], cur_set: frozenset[str]) -> Iterable[frozenset[str]]:
-        # Prune any branch that already contains a strictly smaller minimal set.
-        if any(m.issubset(cur_set) for m in minimal_found):
-            return
-        if len(current) == k:
-            yield cur_set
-            return
-        remaining_needed = k - len(current)
-        limit = len(missing_pool) - remaining_needed + 1
-        for i in range(start, limit):
-            item = missing_pool[i]
-            current.append(item)
-            yield from _gen_subsets(k, i + 1, current, cur_set | {item})
-            current.pop()
-
     for k in range(1, len(missing_pool) + 1):
-        # Also short-circuit if the remaining elements cannot avoid all found minimal sets.
-        any_candidate = False
-        for cand in _gen_subsets(k, 0, [], frozenset()):
-            any_candidate = True
-            if _holds_with(cand):
+        for subset in combinations(missing_pool, k):
+            cand = frozenset(subset)
+            if not any(m <= cand for m in minimal_found) and _holds_with(cand):
                 minimal_found.append(cand)
-        if not any_candidate:
-            break
 
     return minimal_found
 

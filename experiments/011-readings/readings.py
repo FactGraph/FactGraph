@@ -692,7 +692,11 @@ SCENARIOS: dict[str, Scenario] = {
 
 def build_scenario(scenario_id: str, extra_facts: Iterable[str] = ()) -> GraphSpec:
     base_facts = list(SCENARIOS[scenario_id].facts)
-    added_facts = [f for f in extra_facts if f not in base_facts]
+    added_facts = [f for f in dict.fromkeys(extra_facts) if f not in base_facts]
+    known = {f for case in SCENARIOS.values() for f in case.facts}
+    for f in added_facts:
+        if f not in known:
+            raise ValueError(f"unknown potential reading: {f}")
     facts = set(base_facts) | set(added_facts)
 
     g = GraphSpec()
