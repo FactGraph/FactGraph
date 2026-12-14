@@ -1,6 +1,6 @@
 # How long will the next verification run take?
 
-We have enough history to forecast it. The best simple rule missed by a median of 8 seconds on runs that took two to three and a half minutes.
+We have enough history to forecast it. Copying the time of the last run missed by a median of 9.8 seconds on runs that took two to three and a half minutes.
 
 Round 001 asked for at least ten comparable completed runs with start and end times, and at least five forecasts scored in order using only earlier runs. [The table](runs.csv) has 26 logged runs of the full check on public revisions. Nineteen of them completed on one machine without waiting in a queue. Fourteen of those were held out.
 
@@ -16,18 +16,33 @@ Three weaknesses come with that choice.
 
 ## What we found
 
-| Rule, using earlier runs only | Median error | Mean | Worst |
+A forecast here uses earlier runs and nothing else. [A test](forecast.py) replaces the run being predicted with nonsense and checks that the forecast stays the same.
+
+| Forecast | Median error | Mean | Worst |
 | --- | ---: | ---: | ---: |
 | Median of all earlier runs | 40.3 s | 41.8 s | 67.3 s |
 | Same as the last run | 9.8 s | 10.4 s | 28.8 s |
-| Median seconds per test, times the new test count | 16.5 s | 18.5 s | 31.5 s |
-| Last run's seconds per test, times the new test count | 7.8 s | 9.0 s | 25.0 s |
 
-The expanding median is the worst rule here. The suite grew from 217 tests to 401 over these 19 runs and the time grew from 80 to 206 seconds. A median of the past always trails a rising series.
+The median of earlier runs does badly. The suite grew from 249 tests to 433 over these 19 runs and the time grew from 80 to 206 seconds. A median of the past always trails a rising series.
 
-Copying the last run does almost as well as scaling by size. Size helps by about two seconds. The test count is only known after the run, so the size rule needs a guess at the new count first.
+### Would knowing the size help?
 
-Seconds per test also rose, from about 0.37 to 0.51. The newer checks cost more each than the older ones. A rule that assumes a fixed cost per test will fall behind for the same reason the median does.
+The next two rules multiply a cost per test by the test count of the run being predicted. We read that count from the finished log, so these are illustrations of what a size estimate could buy. They are not forecasts.
+
+| Using the new test count | Median error | Mean | Worst |
+| --- | ---: | ---: | ---: |
+| Median seconds per test so far | 19.4 s | 20.3 s | 34.2 s |
+| Last run's seconds per test | 7.2 s | 9.1 s | 25.3 s |
+
+Even with the true size, the better rule gains under three seconds on copying the last run. Estimating the size beforehand isn't worth much yet.
+
+Seconds per test rose from about 0.32 to 0.48. The newer checks cost more each than the older ones. A fixed cost per test falls behind for the same reason the median does.
+
+The test count is the number of Rust tests reported as passed, plus the Python tests reported as run, plus the 32 JavaScript tests reported by every complete log.
+
+### Which machine?
+
+The file names suggest two machines and the logs only partly confirm it. Each of the three runs we call B names its host and a Linux toolchain in the log. None of the logs we call A names a host or a platform. Three of them, all excluded, mention a queue for a laptop build slot. We treat A as one machine on that evidence and on the steady timings. The table marks which rows have a host named in the log.
 
 ## The next forecast
 
@@ -39,7 +54,7 @@ We froze these numbers before the next delivery run.
 | On the second machine with a cold build | 430 s | 380 to 520 s |
 | On the first machine with a warm build | 220 s | 195 to 260 s |
 
-The second machine has three runs, one of them cold. The first two rows copy its last warm and its only cold run. The ranges there are judgement. The first machine's last clean run was at 401 tests, seven revisions ago. Its row scales that run to about 430 tests.
+The second machine has three runs, one of them cold. The first two rows copy its last warm and its only cold run. The ranges there are judgement. The first machine's last clean run was at 433 tests, seven revisions ago. Its row scales that run to the 462 tests of the latest revision.
 
 Score the forecast by the absolute error in seconds against the row that matches the run. A queued run doesn't count.
 
