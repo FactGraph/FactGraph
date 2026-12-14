@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The van arrived at 02:04. The bell rang at 02:30. Which came first in Auckland’s repeated hour?">
+  <title>The hour that happened twice · FactGraph</title>
+  <link rel="icon" href="../../docs/favicon.svg">
+  <link rel="stylesheet" href="clocks.css">
+  <link rel="stylesheet" href="rules.css">
+</head>
+<body>
+<nav aria-label="FactGraph">
+  <a class="brand" href="https://factgraph.org/" target="_blank" rel="noopener"><img src="../../docs/mark.svg" width="30" height="30" alt="">FactGraph</a>
+  <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/015-clocks" target="_blank" rel="noopener">Research notes ↗</a>
+</nav>
+<main>
+<header>
+  <div class="intro">
+    <p class="place">Auckland <span>·</span> 5 April 2026</p>
+    <h1>The hour that<br> happened twice</h1>
+    <p>A van arrives at <b>02:04</b>. A bell rings at <b>02:30</b>. On this night the clocks go back an hour. Which came first?</p>
+  </div>
+  <svg class="timeline" role="img" aria-labelledby="title desc" viewBox="0 0 508 206">
+    <title id="title">Two possible hours for each event</title>
+    <desc id="desc">At the end of the first hour, UTC plus 13, the clock returns to 02:00 for a second hour at UTC plus 12. Both 02:04 and 02:30 occur twice.</desc>
+    <defs>
+      <g id="hour" stroke="currentColor" fill="none">
+        <path d="M104 0H464 M104 -8v16m30 -13v10m30 -10v10m30 -10v10m30 -10v10m30 -10v10m30 -13v16m30 -13v10m30 -10v10m30 -10v10m30 -10v10m30 -10v10m30 -13v16" stroke-width="1.5"/>
+        <circle cx="128" r="7" fill="currentColor"/>
+        <path d="M284 -9l9 9-9 9-9-9z" fill="currentColor"/>
+      </g>
+    </defs>
+    <g text-anchor="middle">
+      <text x="128" y="20">Van</text><text x="284" y="20">Bell</text>
+      <text x="128" y="41" class="num">02:04</text><text x="284" y="41" class="num">02:30</text>
+      <text x="462" y="41" class="num">03:00</text>
+    </g>
+    <g class="one">
+      <text x="9" y="58" class="hour">First</text><text x="9" y="80" class="num">UTC+13</text>
+      <use href="#hour" y="64"/>
+    </g>
+    <path class="loop" d="M464 64 C500 64 500 109 464 109H125 C97 109 104 134 104 146 M98 137l6 10 6-10"/>
+    <rect x="197" y="95" width="174" height="28" rx="14"/>
+    <text text-anchor="middle" x="284" y="115" class="return">Back to 02:00</text>
+    <g class="two">
+      <text x="9" y="145" class="hour">Second</text><text x="9" y="167" class="num">UTC+12</text>
+      <use href="#hour" y="155"/>
+    </g>
+    <g text-anchor="middle" class="num">
+      <text x="128" y="188">02:04</text><text x="284" y="188">02:30</text><text x="462" y="188">03:00</text>
+    </g>
+  </svg>
+</header>
+<form autocomplete="off" aria-label="Test the three reports">
+  <div class="controls">
+    <div class="control-head"><h2>Three reports</h2><button type="reset">Reset</button></div>
+    <p>Two records say which hour each event fell in. A third says whether the hours matched.</p>
+    <fieldset class="field">
+      <legend>Van at 02:04</legend>
+      <div>
+        <label><input type="radio" id="v0" name="v" value="First" checked><span>First</span></label>
+        <label><input type="radio" id="v1" name="v" value="Second"><span>Second</span></label>
+        <label><input type="radio" id="vx" name="v" value="Unknown"><span>Unknown</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Bell at 02:30</legend>
+      <div>
+        <label><input type="radio" id="b0" name="b" value="First"><span>First</span></label>
+        <label><input type="radio" id="b1" name="b" value="Second" checked><span>Second</span></label>
+        <label><input type="radio" id="bx" name="b" value="Unknown"><span>Unknown</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="field">
+      <legend>Hour comparison</legend>
+      <div>
+        <label><input type="radio" id="r0" name="r" value="Same" checked><span>Same</span></label>
+        <label><input type="radio" id="r1" name="r" value="Different"><span>Different</span></label>
+        <label><input type="radio" id="rx" name="r" value="Unknown"><span>Unknown</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="errors">
+      <legend>At most this many reports are wrong</legend>
+      <div>
+        <label><input type="radio" id="e0" name="e" value="0"><span>0</span></label>
+        <label><input type="radio" id="e1" name="e" value="1" checked><span>1</span></label>
+        <label><input type="radio" id="e2" name="e" value="2"><span>2</span></label>
+        <label><input type="radio" id="e3" name="e" value="3"><span>3</span></label>
+      </div>
+    </fieldset>
+    <p class="hint">Unknown answers don’t count. You set the limit. It stays put when the reports clash.</p>
+  </div>
+  <section class="panel" aria-label="Which histories fit?">
+    <div class="decision" role="status" aria-atomic="true">
+      <div data-fit="none" data-order="no_fit" style="display:var(--answer-none,none)">
+        <h2>No history fits</h2><p>The reports clash. At least one of them must be wrong.</p>
+      </div>
+      <div data-fit="0" data-order="van_first" style="display:var(--answer-0,none)">
+        <h2>The van arrived first</h2><p>Both events fell in the first hour. The van arrived 26 minutes before the bell.</p>
+      </div>
+      <div data-fit="1" data-order="van_first" style="display:var(--answer-1,none)">
+        <h2>The van arrived first</h2><p>The clock went back between the two events. The gap was 86 minutes.</p>
+      </div>
+      <div data-fit="2" data-order="bell_first" style="display:var(--answer-2,none)">
+        <h2>The bell rang first</h2><p>The clock went back after the bell. The van arrived 34 minutes later.</p>
+      </div>
+      <div data-fit="3" data-order="van_first" style="display:var(--answer-3,none)">
+        <h2>The van arrived first</h2><p>Both events fell in the second hour. The van arrived 26 minutes before the bell.</p>
+      </div>
+      <div data-fit="01" data-order="van_first" style="display:var(--answer-01,none)">
+        <h2>The van arrived first</h2><p>The van came in the first hour. The bell could have rung 26 or 86 minutes later.</p>
+      </div>
+      <div data-fit="02" data-order="unsettled" style="display:var(--answer-02,none)">
+        <h2>Either could come first</h2><p>The bell rang in the first hour. The van could have arrived 26 minutes before it or 34 minutes after.</p>
+      </div>
+      <div data-fit="03" data-order="van_first" style="display:var(--answer-03,none)">
+        <h2>The van arrived first</h2><p>The events share an hour. Whichever hour it was, the van came 26 minutes before the bell.</p>
+      </div>
+      <div data-fit="12" data-order="unsettled" style="display:var(--answer-12,none)">
+        <h2>Either could come first</h2><p>The clock went back between the events. Which event came before the change?</p>
+      </div>
+      <div data-fit="13" data-order="van_first" style="display:var(--answer-13,none)">
+        <h2>The van arrived first</h2><p>The bell rang in the second hour. The van could have arrived 26 or 86 minutes earlier.</p>
+      </div>
+      <div data-fit="23" data-order="unsettled" style="display:var(--answer-23,none)">
+        <h2>Either could come first</h2><p>The van came in the second hour. The bell could have rung 34 minutes earlier or 26 minutes later.</p>
+      </div>
+      <div data-fit="012" data-order="unsettled" style="display:var(--answer-012,none)">
+        <h2>Either could come first</h2><p>One of the three possibilities puts the bell first. We don’t know how likely each one is.</p>
+      </div>
+      <div data-fit="013" data-order="van_first" style="display:var(--answer-013,none)">
+        <h2>The van arrived first</h2><p>All three possibilities put the van first. The bell rang either 26 or 86 minutes later.</p>
+      </div>
+      <div data-fit="023" data-order="unsettled" style="display:var(--answer-023,none)">
+        <h2>Either could come first</h2><p>The van could have arrived 26 minutes before the bell or 34 minutes after.</p>
+      </div>
+      <div data-fit="123" data-order="unsettled" style="display:var(--answer-123,none)">
+        <h2>Either could come first</h2><p>One of the three possibilities puts the bell first. We don’t know how likely each one is.</p>
+      </div>
+      <div data-fit="0123" data-order="unsettled" style="display:var(--answer-0123,none)">
+        <h2>Either could come first</h2><p>All four histories fit. To put the bell first, it must ring in the first hour and the van must arrive in the second.</p>
+      </div>
+    </div>
+    <table>
+      <caption>Four possible histories</caption>
+      <thead><tr><th scope="col">Van</th><th scope="col">Bell</th><th scope="col">Hours</th><th scope="col">First event</th><th scope="col">Fits?</th></tr></thead>
+      <tbody>
+      <tr data-row="0" style="color:var(--ink-0,var(--muted))">
+        <td class="v0">First</td><td class="b0">First</td><td class="r0">Same</td>
+        <td>Van by 26 min</td><td><span class="fits" style="display:var(--fits-0,none)">Fits</span><span style="display:var(--out-0,inline)">Out</span></td>
+      </tr>
+      <tr data-row="1" style="color:var(--ink-1,var(--muted))">
+        <td class="v0">First</td><td class="b1">Second</td><td class="r1">Different</td>
+        <td>Van by 86 min</td><td><span class="fits" style="display:var(--fits-1,none)">Fits</span><span style="display:var(--out-1,inline)">Out</span></td>
+      </tr>
+      <tr data-row="2" style="color:var(--ink-2,var(--muted))">
+        <td class="v1">Second</td><td class="b0">First</td><td class="r1">Different</td>
+        <td>Bell by 34 min</td><td><span class="fits" style="display:var(--fits-2,none)">Fits</span><span style="display:var(--out-2,inline)">Out</span></td>
+      </tr>
+      <tr data-row="3" style="color:var(--ink-3,var(--muted))">
+        <td class="v1">Second</td><td class="b1">Second</td><td class="r0">Same</td>
+        <td>Van by 26 min</td><td><span class="fits" style="display:var(--fits-3,none)">Fits</span><span style="display:var(--out-3,inline)">Out</span></td>
+      </tr>
+      </tbody>
+    </table>
+    <p class="legend"><span>Underlined</span> entries disagree with a report. A row fits if it has no more disagreements than you allow.</p>
+  </section>
+</form>
+<p class="fallback">To change the reports, open this page in a browser that supports CSS :has().</p>
+<aside>
+  <h2>Try changing one report</h2>
+  <p>Reset the page. Allow <b>two</b> wrong reports. The only way for the bell to ring first would contradict all three reports.</p>
+  <p>Now change <b>Same</b> to <b>Different</b>. The reports agree with each other. Can you still say which event came first?</p>
+  <p>Change the van to <b>Second</b> too. The reports clash again. This time they leave the order open.</p>
+</aside>
+<details>
+  <summary>Why does that first clash settle the order?</summary>
+  <p>The van report says first hour. The bell report says second hour. The comparison says same hour. Drop any one of the three and the other two put the van first.</p>
+  <p>Look across the table. Any two histories differ in exactly two columns out of the first three. If all three reports agree with one row, each other row needs two errors. If the reports clash, each row needs either one error or three.</p>
+  <p>So going from one allowed error to two brings no rows back when the reports clash. When they agree, it brings back all three other rows. Only one of the four ways the reports can clash rules out the bell ringing first.</p>
+</details>
+<details open>
+  <summary>How can 02:04 come after 02:30?</summary>
+  <p>The first 02:30 in Auckland was 13:30 UTC on 4 April. The second 02:04 was 14:04 UTC on the same date. The bell rang 34 minutes before the van arrived.</p>
+  <p>The <a href="https://www.timeanddate.com/time/change/new-zealand/auckland?year=2026" target="_blank" rel="noopener">clock change</a> was real. We made up the logs. We assume both clocks followed the local rule and both logs give the correct date and minute.</p>
+</details>
+<details>
+  <summary>What if the reports all came from one file?</summary>
+  <p>If you calculate “Same” or “Different” from the two hour reports, the three answers must agree. A clash means the comparison came from elsewhere or something changed.</p>
+  <p>One damaged file could make all three answers wrong. Allow three errors and every history fits. We’ve counted fields here. We’d need to know how the records were made to count independent sources of error.</p>
+  <p>Two rows giving the same answer don’t make it twice as likely. We haven’t assigned any probabilities to these histories.</p>
+</details>
+</main>
+<footer><a href="https://factgraph.org/" target="_blank" rel="noopener">FactGraph</a><a href="https://github.com/FactGraph/FactGraph/blob/main/examples/clocks.rs" target="_blank" rel="noopener">See the calculation ↗</a></footer>
+</body>
+</html>

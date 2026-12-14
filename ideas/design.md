@@ -39,7 +39,9 @@ Some checks are easier than others. We can compare two files byte for byte. We c
 
 ## Give the next person a place to start
 
-If the same device recorded both the arrival and the alarm, the unknown time zone may cancel out. Before spending a week on clock settings, look for the alarm entry.
+If the same device recorded both the arrival and the alarm, look for the alarm entry. When the two readings have the same offset from UTC, we can subtract them without knowing that offset.
+
+Does using one clock guarantee the same offset? [On the night the clocks go back](../experiments/015-clocks/), the very same device can record 02:30 and then 02:04.
 
 That is the kind of suggestion we'd like FactGraph to make. The current [question planner](../src/questions.rs) can compare checks someone has already listed. Discovering a better question is still a [research problem](research.md).
 

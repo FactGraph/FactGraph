@@ -39,6 +39,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [A pair of digits](012-logarithms/) checks a seventeenth-century table by addition. Can the numbers tell us what happened at the printing press?
 - [Which sentence needs changing?](013-revisions/) follows a claim about five books as the list grows to ten.
 - [Can the towns agree?](014-agreement/) asks whether a meter can settle how to pay for a project when it can’t tell us which town benefits more.
+- [The hour that happened twice](015-clocks/) asks whether a van arrived before a bell. You can settle the order even when three reports contradict one another.
 
 ## Check the code
 
@@ -48,7 +49,7 @@ Run `make fetch` first if you haven’t downloaded the data. The checks use GNU 
 make check
 ```
 
-For just the research checks in 010 through 014, run `make research`. These checks need no external data.
+For just the research checks in 010 through 015, run `make research`. These checks skip the sky data. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
 
 | Lean check | Command |
 | --- | --- |
