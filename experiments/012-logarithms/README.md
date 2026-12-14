@@ -2,6 +2,8 @@
 
 [Charles Babbage reported the two wrong entries in 1827](https://locomat.loria.fr/babbage1827/babbage1827doc.pdf#page=12). He suggested that two pieces of type had fallen out during printing. In 1834 [Dionysius Lardner](https://www.gutenberg.org/files/71292/71292-h/71292-h.htm#:~:text=35875) described a way to test that idea. He expected some copies to have the right digits.
 
+We [compared six copies](copies.md). One has corrections in the margin. Following those marks led us to a list of six correct answers from 1827. The first answer is wrong.
+
 Adriaan Vlacq's *Arithmetica logarithmica* (Gouda, 1628) prints logarithms to ten decimals. Beside each pair of rows the table also prints the difference between them. That second column lets a reader check the first with addition alone.
 
 Five rows from one scanned copy are typed into `check.py`. The scan is at [e-rara](https://www.e-rara.ch/i3f/v20/2808630/220,1915,675,380/full/0/default.jpg). The copy is [ETH-Bibliothek Zürich, Rar 9662: 3](https://doi.org/10.3931/e-rara-9467).

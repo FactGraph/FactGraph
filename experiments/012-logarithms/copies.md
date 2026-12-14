@@ -1,0 +1,101 @@
+# What is printed and what a reader would use
+
+Look up 24626 in Charles Babbage's [1827 table, page 35](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PA35). Find 2460 in the left column, go down two rows to the 2 and across to column 6. The last four figures are **3940**. Now look at the first correction [at the end of the preface](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PP20). The reader should use **3939**.
+
+Babbage counted his own tables among those free of six errors he traced to a book published by Adriaan Vlacq in 1628. His [report to the Astronomical Society](https://locomat.loria.fr/babbage1827/babbage1827doc.pdf#page=11) lists 24626 first. Did the 1827 table get it right? A transcription of the printed row and a reader following the correction give different answers.
+
+## A correction that would put the error back
+
+The [report of the meeting on 9 March 1827, page 9](https://archive.org/details/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2) gives six values that readers could use to fix their tables. Look at the middle column headed *Logarithms*. The first row gives **3913940**. We checked the [page image](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2.pdf#page=1) because the searchable text misreads some of the figures.
+
+The seven digits follow the decimal point. The whole part is 4 throughout. The 1827 Michigan copy of Babbage's book prints the same last four digits as the meeting report in all six cases.
+
+| Number | March report | Calculated | Last four in the book | After applying the listed correction |
+| ---: | ---: | ---: | ---: | ---: |
+| 24626 | 3913940 | 3913939 | [3940](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP59) | [3939](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP16) |
+| 38962 | 5906412 | 5906412 | [6412](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP87) | 6412 |
+| 57628 | 7606335 | 7606335 | [6335](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP123) | 6335 |
+| 57629 | 7606411 | 7606411 | [6411](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP123) | 6411 |
+| 63747 | 8044598 | 8044598 | [4598](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP135) | 4598 |
+| 67951 | 8321959 | 8321959 | [1959](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP143) | 1959 |
+
+Following the errata gets all six endings right. Using the meeting report to check that corrected book would put the first mistake back. We have no evidence that a reader did this. The report of the meeting and Babbage's paper are separate texts.
+
+## How we looked
+
+We first checked [two adjacent entries](README.md) by addition. In one scan we noticed marks beside both. Before opening the other four pages of that copy, we wrote down a prediction. If somebody had corrected all six entries, the remaining four should have marks too. We also chose two entries listed in the book's own corrections for comparison.
+
+These were targeted lookups. We have no estimate of how commonly other rows were marked or how many surviving books were corrected. We know of no way to date the marks from these scans.
+
+## The same two rows in six books
+
+The 1628 publication had versions with Latin and French introductions. The numerical tables have an earlier history in Ezechiel de Decker's work. See [Denis Roegel's account, section 1.4](https://locomat.loria.fr/vlacq1628/vlacq1628doc.pdf#page=5).
+
+In each image, look for the heading *Chilias 58* and the first block on the left. The last five digits printed at 57628 and 57629 read **35875** and **10436** in all six. The calculations give **35475** and **10836**.
+
+| Holding | Page or detail | What we can see at this pair |
+| --- | --- | --- |
+| ETH-Bibliothek Zürich, [Rar 9662: 3](https://doi.org/10.3931/e-rara-9467) | [Latin](https://www.e-rara.ch/i3f/v20/2808630/220,1915,675,380/full/0/default.jpg) | Printed pair |
+| ETH-Bibliothek Zürich, [Rar 9058](https://doi.org/10.3931/e-rara-9075) | [French](https://www.e-rara.ch/i3f/v20/2650308/95,1790,780,545/full/0/default.jpg) | Printed pair |
+| University of Amsterdam, digitized through the National Library of the Netherlands | [Page](https://books.google.com/books?id=7kdnAAAAcAAJ&pg=RA13-PA5) | Printed pair |
+| Austrian National Library | [Page](https://books.google.com/books?id=aX5LAAAAcAAJ&pg=RA11-PA51) | Printed pair |
+| National Central Library of Rome | [Page](https://books.google.com/books?id=LEfQ3BbFD3UC&pg=RA10-PT16) | Printed pair |
+| University of Lausanne | [Page](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA9-PA9) | Strokes through the printed 8 and 4. A 4 and an 8 appear in the right margin. |
+
+The [Madrid scan](https://books.google.com/books?id=-XR-2oDEb9oC&pg=RA8-PT6) only goes to 20000 in this part of the table. We excluded it. A second website showing one of the same scans would add no book to the list.
+
+Babbage suggested two pieces of type came out and went back in the wrong places. [Lardner's 1834 account](https://www.gutenberg.org/files/71292/71292-h/71292-h.htm#:~:text=35875) predicts that some sheets printed earlier would be correct. None of these six shows the pair **printed** correctly. That leaves the prediction open. A correct impression would establish that two states existed. We would still need evidence of their order.
+
+## What else did someone mark?
+
+Each row links to the printed figures in Zürich and to the page in Lausanne. At times the replacement digit is on the far side of the page, level with the row. Look for a small cross or stroke at the entry. Ink obscures some of the underlying type in Lausanne. We keep the two sources separate.
+
+| Row | Last five in Zürich | Last five by calculation | Digit in the Lausanne margin |
+| ---: | ---: | ---: | ---: |
+| [24626](https://www.e-rara.ch/i3f/v20/2808410/120,1740,890,595/full/0/default.jpg) | 39751 | 38751 | [8](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA6-PA28-IA3) |
+| [38962](https://www.e-rara.ch/i3f/v20/2808505/1550,760,1015,615/full/0/default.jpg) | 13420 | 12420 | [2](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA7-PA10) |
+| [57628](https://www.e-rara.ch/i3f/v20/2808630/220,1915,675,380/full/0/default.jpg) | 35875 | 35475 | [4](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA9-PA9) |
+| [57629](https://www.e-rara.ch/i3f/v20/2808630/220,1915,675,380/full/0/default.jpg) | 10436 | 10836 | [8](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA9-PA9) |
+| [63747](https://www.e-rara.ch/i3f/v20/2808670/1510,3140,1090,625/full/0/default.jpg) | 97412 | 97512 | [5](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA11-PA5) |
+| [67951](https://www.e-rara.ch/i3f/v20/2808699/95,165,898,745/full/0/default.jpg) | 58424 | 58524 | [5](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA12-PP8) |
+
+All four follow-up rows have a mark and a digit that fits the calculated change. There are other marks too. The very next row, 67952, has a 4 in the margin. Both 67951 and 67952 are low by 100 in the last place. Babbage [mentions the extra error immediately after 67951](https://locomat.loria.fr/babbage1827/babbage1827doc.pdf#page=12). Only the first survives rounding to seven places.
+
+The published lists of corrections in [Zürich, Latin](https://www.e-rara.ch/i3f/v20/2808162/full/1100,/0/default.jpg), [Zürich, French](https://www.e-rara.ch/i3f/v20/2649836/full/1100,/0/default.jpg) and [Lausanne](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=PP13) skip directly from 49880 to 60400. Both [49880](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA8-PA27) and [60400](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA10-PA11) have marks in Lausanne. The printed list alone could not supply the changes at 57628 and 57629. The difference column could.
+
+We also read a handwritten “60844” beside the Lausanne list. At [that row in Lausanne](https://books.google.com/books?id=vSc_AAAAcAAJ&pg=RA11-PP2) a digit is struck through. The [Zürich row](https://www.e-rara.ch/i3f/v20/2808651/730,2810,1040,815/full/0/default.jpg) ends in 72577 and the calculation gives 77577. We have left the replacement digit blank in the data because its location is less clear. The marks give us no date, no name and no way to identify which sources the reader used.
+
+## Another table, another way to correct it
+
+A [June 1827 note, pages 470](https://books.google.com/books?id=fyBKAQAAMAAJ&pg=PA470) [and 471](https://books.google.com/books?id=fyBKAQAAMAAJ&pg=PA471) in the *Philosophical Magazine* recounts what happened to 24626. According to the note, the first three proof checks used corrected tables and got the entry right. The next three used copies that still carried the mistake. The readers changed the entry back. The last two checks caught the error after the plates had been made. The pages let us verify what a reader saw. They cannot establish that sequence in the print shop.
+
+## How many of Vlacq's errors were still in the book?
+
+In 1873 J. W. L. Glaisher compared dozens of tables. His [list of errors, page 333](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=67) puts **3913940** in the error column at 24626. That is the number the meeting report gives as correct.
+
+Glaisher [counts one match in Babbage's 1827 table](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=69). He [says he ignored errata lists](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=70) and [names the surviving error](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=71). The error occurs at **52943**. The [1628 entry](https://www.e-rara.ch/i3f/v20/2808598/1490,2830,850,670/full/0/default.jpg) gives 4.7238085868. Round that to seven decimal places and it ends in 8086. Calculating the logarithm directly gives 4.7238085.
+
+We checked the two entries side by side. Each year links to the title page. For 52943, go to page 91 and find row 5294, column 3.
+
+| Year and holding | 24626 in type | 24626 in errata | 52943 in type |
+| --- | --- | --- | --- |
+| [1827](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PP9), Florence | [3940](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PA35) | [3939](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PP20) | [8086](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PA91) |
+| [1827](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP9), Michigan | [3940](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP59) | [3939](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP16) | [8086](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP113) |
+| [1831](https://books.google.com/books?id=P11HAAAAYAAJ&pg=PP7), Columbia | [3939](https://books.google.com/books?id=P11HAAAAYAAJ&pg=RA1-PA22) | Unchecked | [8086](https://books.google.com/books?id=P11HAAAAYAAJ&pg=RA2-PA30) |
+| [1834](https://books.google.com/books?id=nzUAAAAAQAAJ&pg=PP5), Oxford | [3939](https://books.google.com/books?id=nzUAAAAAQAAJ&pg=RA2-PA35) | Unchecked | [8086](https://books.google.com/books?id=nzUAAAAAQAAJ&pg=RA2-PA91) |
+| [1841](https://books.google.com/books?id=6yXOAAAAMAAJ&pg=PP5), Michigan | [3939](https://books.google.com/books?id=6yXOAAAAMAAJ&pg=PA35) | Unchecked | [8086](https://books.google.com/books?id=6yXOAAAAMAAJ&pg=PA91) |
+
+Both copies dated 1827 reproduce **at least two** of the rounded errors on Glaisher's list in print. The three later copies show just one of these two. We have not counted the rest.
+
+Which copy did Glaisher's team examine? Babbage's [preface](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP16) says he intended to correct the printing plates. An impression dated 1827 with 3939 already in type would show how the counts could differ. A missed comparison would also account for it. The five scans leave this question open.
+
+## Repeat the arithmetic
+
+```sh
+python3 -B copies.py
+python3 -B -m unittest
+```
+
+[entries.csv](entries.csv) records the manual transcriptions. The image numbers identify the Zürich pages at e-rara. The two page columns give the Google Books identifiers for Lausanne and Michigan. The notice column records all seven figures in the March report. [impressions.csv](impressions.csv) locates the two rows in each of the five books. Blank cells mean we make no reading.
+
+[copies.py](copies.py) checks each change against rational bounds on the logarithm. It rounds the bounds directly to seven places to avoid double rounding. It also rounds the ten printed digits to seven to show which errors would carry through into a shorter table. For all six of Babbage's entries they do. The tests check the transcription's consequences. Anyone can challenge a transcription by following the scan links.
