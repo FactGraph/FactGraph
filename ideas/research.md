@@ -36,6 +36,8 @@ Suppose somebody proves a property of a small piece of software. A hundred other
 
 Try it again with the implementation unchanged. This time a historian finds a better scan and changes one digit in an input file. Which parts of the proof still apply? Which sentences in the final report should change? [The tables of logarithms](../experiments/012-logarithms/copies.md) give us a real distinction to test. In [the experiment on page 91](../experiments/012-logarithms/page91.md) you can hide a number in the scan. The graph can still tell you what it should be. The claim that the figure we read disagrees with the answer loses its support.
 
+We [tried it with a paragraph we had to revise](../experiments/013-revisions/). The sentence still holds for the five books we first checked. It fails for today's list. Can a report carry enough information that the next reader knows which claim to keep?
+
 ## When would we trust FactGraph?
 
 We'd like someone to be able to ask FactGraph whether it's suitable for a particular job. An answer should point to the trials that tested that job, the failures we know about and the differences between the trials and the proposed use.

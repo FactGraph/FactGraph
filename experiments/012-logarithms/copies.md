@@ -86,7 +86,7 @@ Vlacq's other column gives us a check on 52943. Start with the preceding row on 
 4.7238167498 − 0.0000082030 = 4.7238085468
 ```
 
-The eighth digit is a 4. The printer set an 8. Those four units in the eighth place change how a seven-place book should round the number.
+The eighth digit should be a 4. The Zürich copy shows an 8. Those four units in the eighth place change how a seven-place book should round the number.
 
 We checked the two entries side by side. Each year links to the title page. For 52943, go to page 91 and find row 5294, column 3.
 
@@ -103,7 +103,7 @@ We checked the two entries side by side. Each year links to the title page. For 
 | [1889](https://archive.org/details/tableoflogarithm00char/page/n4/mode/1up), Computer Museum | [3939](https://archive.org/details/tableoflogarithm00char/page/n58/mode/1up) | Unchecked | [8085](https://archive.org/details/tableoflogarithm00char/page/n114/mode/1up) |
 | [1915](https://archive.org/details/BabbagesLogarithmTables/page/n3/mode/1up), Spon | [3939](https://archive.org/details/BabbagesLogarithmTables/page/n55/mode/1up) | Unchecked | [8085](https://archive.org/details/BabbagesLogarithmTables/page/n109/mode/1up) |
 
-All three copies dated 1827 match **at least two** of the rounded errors on Glaisher's list. The five copies dated from 1831 through 1844 match one of these two. The 1889 and 1915 printings match neither. We have not counted the rest.
+In this list, all three copies dated 1827 match **at least two** of the rounded errors on Glaisher's list. The five copies dated from 1831 through 1844 match one of these two. The Computer Museum copy (1889) and the Spon copy (1915) match neither. We have not counted the other entries on Glaisher's list.
 
 A numerical match leaves a historical question open. Glaisher [distinguished inherited errors from fresh misprints](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=72) when the digits differed from Vlacq's. We do not know how he classified the proofreaders' change at 24626, or which copy his team used. Babbage's [preface](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP16) says he intended to correct the plates. A copy dated 1827 with 3939 in type would help explain the count. A missed comparison is also possible.
 
@@ -116,6 +116,8 @@ Babbage used a dot to show he had rounded up. See [rule 8 in the preface](https:
 At 24626 both 3940 and 3939 have a dot where we can see the mark. Both the wrong value from 1628 and the calculated one round up. We left the 1827 Michigan mark unrecorded because a line runs under the number.
 
 At 52943, Vlacq's printed **85868** rounds up to the last two digits **86**, with a dot. The calculated **85468** rounds down to **85**, without one. Compare [Naples, 1844](https://archive.org/details/bub_gb_qD5wRgrz20kC/page/n113/mode/1up) with [the Computer Museum copy, 1889](https://archive.org/details/tableoflogarithm00char/page/n114/mode/1up). Both the last digit and the mark change. R. Tucker [remarked on Babbage's mark in 1872](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/ADFB0A4C4DAA3970A9A0E01452C2B668/S2046167400044219a.pdf/div-class-title-mr-sang-s-seven-figure-logarithms-div.pdf#page=3). The mark fits the earlier mistake. It cannot identify the source the proofreaders used.
+
+[Which sentence needs changing?](../013-revisions/) follows the comparison as our list grew from five copies to ten.
 
 ## Repeat the arithmetic
 
