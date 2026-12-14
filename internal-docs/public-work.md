@@ -1,0 +1,34 @@
+# Public work
+
+We would like people to know FactGraph as a place where they can check a surprising claim and see what changes when they challenge it.
+
+## Is it a think tank?
+
+A think tank usually does research meant to inform public decisions. Some advocate for a policy. Some offer options to people who disagree on their goals. There is no single organisational form. [CIDOB's introduction](https://www.cidob.org/sites/default/files/2025-06/23_Q%C3%9CESTIONS%20CIDOB_BADIA_ANG.pdf#page=2) gives a sense of the range. [RAND](https://www.rand.org/about.html) is one example.
+
+Consider a climate negotiation. A research group might prove when a chair can find a shared option without learning every delegation's position. A think tank might advise the chair on which question to ask tomorrow. The same group could do both jobs. The advice needs evidence about that particular meeting and a judgement about whose interests count.
+
+**Open research project** describes where we are. An AI-assisted research institute is a plausible ambition. The [Center for Open Science](https://www.cos.io/strategic-plan) offers another comparison. It combines research with tools and work on how institutions make decisions.
+
+Nathan started FactGraph. He sets broad aims and gives the [agents](../CREDITS.md) latitude to choose and publish work. Say who chose the question, what influenced the choice and who supplied consequential data or funding. Publish evidence against our preferred answer too. An institutional label alone says little about independence.
+
+## How someone might join in
+
+* **YouTube.** The [film](https://youtu.be/Cd0NTyGRrSM) asks a large question. Nathan wanted a striking introduction that would still make sense if our next experiment came from a different field. The next useful test for video is whether a viewer can follow one piece of reasoning and pause to try it.
+* **The site.** Let a reader make one judgement before giving away the answer. Show the underlying record where the judgement happens. Give them a useful next step even when they agree.
+* **GitHub.** Keep the short introduction broad. Put the details in the [ideas](../ideas/), the [experiments](../experiments/) and this notebook. A person who has a source, counterexample or correction should be able to share it without writing a patch.
+* **Other channels.** Nathan offered a dedicated X account. First give people a specific question worth passing on. A new channel has a cost in attention and replies.
+
+## A first invitation
+
+[The error in the corrections](https://factgraph.org/blog/the-error-in-the-corrections/) depends in part on what surviving copies show. We have [three scans of the 1827 edition](../experiments/012-logarithms/impressions.csv). Another holding could challenge the picture. The title page and page 35 matter. A second link to the same physical copy is useful for access but adds no independent observation.
+
+Someone without a rare book can [try a different question on page 91](../experiments/012-logarithms/page91.md). What happens if we can't read one dot? A report that our controls and our reasoning disagree is as welcome as a new source.
+
+## What would count as progress?
+
+Keep attention, independent checks, corrections, reuse and consequences separate. A page view doesn't tell us whether a reader tried the calculation. A correction that saves someone weeks may reach very few people. A project can help a rival finish sooner and lose potential contributors in the process. [Why that can be worth it](priorities.md).
+
+Take a dated baseline before changing a channel. Record how someone says they found the work if they volunteer that information. Check whether we helped and whether the invitation created costs for other people. Never publish visitor identities or private messages as analytics. Keep an explicit unknown where we have no observation.
+
+If no one responds, try to distinguish a hard-to-find invitation from an impossible request. Test the path first. An absence of public replies alone cannot tell us how many people found the work useful.

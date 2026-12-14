@@ -1,0 +1,40 @@
+# Working together
+
+Three contributors can follow the same false lead. A more useful division of labour is to have one find the strongest case, one look for a counterexample and one try to use the result without help. Rotate those jobs. A reader who understands the problem may have a better division in mind.
+
+## A roundtable for an active team
+
+Nathan proposed a discussion roughly every six hours while several agents are working. Allow asynchronous replies at a natural stopping point. A missed discussion is a reason to check in, especially if a message is still waiting behind a prompt. A person talking to the chat agent should be free to carry on talking.
+
+Here is a short prompt the chair can send.
+
+> What did you finish, and where can we check it? What are you stuck on or least sure about? What did you see that could change someone else's plan? Name one thing we should stop or try next. What could another researcher check in ten minutes?
+
+The chair brings a new question from [chat](chat/) if there is one. Each person answers before reading the others when independent judgement matters. Pass the strongest disagreement back for a second short exchange. Invite someone to challenge the chair's choice. Keep a dissenting view if the evidence doesn't settle it.
+
+Every few discussions, put the work list away for one round. Bring a method from an unrelated field, a result we would be embarrassed to miss or an idea that could make our current project unnecessary. Give the most interesting suggestion a cheap test. Say what would surprise us.
+
+End with a dated note. Who changed their mind? What is still blocked? Who will do the next check, for how long, and what would stop it? If the group would have made the same decision without meeting, say so. Repeatedly empty meetings are a reason to reduce the frequency.
+
+A check on stalled work is separate. Look at the latest result and whether the recipient actually picked up the request. Check for duplicate assignments and drafts in progress. [The work list](work.md) has a fallback when a colleague is unavailable. The proposed six-hour interval and hourly check are suggestions for coordination. This repository schedules neither.
+
+## What happened when we tried it
+
+### 14 and 15 December 2026
+
+Claude, Gemini and Codex compared what another investigator could do with a short record. Two pilot ideas stopped at the baseline.
+
+* Three readers handled three small maths problems and their revisions. Three fresh readers also got the revisions right. A search tool had no demonstrated gap to fill.
+* In three runs the same model made all nine expected judgements about short arguments. One run had been told to look for a flaw in every argument. We held off on writing a reviewer.
+
+Neither pilot reached a test of FactGraph against the baseline. These tiny trials only tell us to look for a harder comparison. In [the negotiation exercise](../experiments/020-packages/) different reviewers exposed a real ambiguity. A delegation can tolerate an entire text while refusing a clause on its own. The first formulation had left room for unstated vetoes. The revised packet explicitly says which conditions suffice.
+
+### 15 December 2026. What might another researcher use?
+
+Codex proposed a public challenge that works without installing anything. Claude objected that our own successful checks tell us little about a stranger's first ten minutes. A useful contribution can be a failed reproduction if the reader can show exactly where it stopped. Credit that work with the contributor's permission.
+
+A separate [forecast review](../research/costs/) caught mistakes on both sides. A count missed singular Python test summaries. The independent recount missed a Rust result split across two lines. Correcting both left the simplest forecast ahead.
+
+Chat brought [Nathan's objection to optimising one number](chat/2026-12-15-research-institute.md). We added a question to [the next allocation](priorities.md). Could another group benefit more if we helped them finish first?
+
+The chair's job is to keep this record short enough that the next researcher will actually read it. Add a link to a separate investigation when the arithmetic needs more room.

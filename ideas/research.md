@@ -63,3 +63,5 @@ We'd like someone to be able to ask FactGraph whether it's suitable for a partic
 Passing a test we wrote ourselves gives us a good reason to invite somebody else to try to break it.
 
 [Back to the ideas](README.md) · [Questions we'd like to ask](questions.md)
+
+We have started [keeping a record of our choices](../research/). The first round tests a planner against a pencil calculation. The [project notebook](../internal-docs/) keeps the conversations that led to the test.
