@@ -81,6 +81,8 @@ Suppose we can ask for the side of 0.05 for any P value reported as 0.05. Hold t
 
 Of the 134 rows with at least one tie, three already count under the special rule. That leaves 135 entries across 131 rows. Four rows have two ties. Only **row 2391** (`43_5`, analysis 5) also changes direction. Its risk ratio moves from 0.55 to 1.25. The P values read 0.05 and 0.80. Only the side of the first P value matters to the joint count.
 
+We [looked for the unrounded value](../../research/rounds/002/results.md). Two published summaries point to the same event counts. We can reproduce every number printed on row 2391 on either side of 0.05 by changing the assumed denominators.
+
 Let `y` be 1 if that first value falls below 0.05 and 0 otherwise. Let `x` count the significance changes on the other 130 uncertain rows. The four totals must be
 
 ```text

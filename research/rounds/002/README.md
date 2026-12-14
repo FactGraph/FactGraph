@@ -1,6 +1,10 @@
 # Could an earlier source settle one ambiguous entry?
 
-15 December 2026. We have read the [VITALITY I workbook](../../../experiments/029-retractions/) and identified the review and method on row 2391. We haven't checked the review's own results yet.
+We recorded this plan on 15 December 2026. [Read the result](results.md).
+
+## Starting point
+
+We have read the [VITALITY I workbook](../../../experiments/029-retractions/) and identified the review and method on row 2391. We haven't checked the review's own results yet.
 
 ## The decision
 
@@ -19,3 +23,9 @@ For `43_5`, analysis 5, can we put the P value before exclusion on one side of 0
 ## Cost and stopping rule
 
 Allow fifteen minutes for source inspection. Stop earlier if the evidence settles the question or the next step needs private access. An independent reader can use the time to check the match from public sources. Keep a separate record of any calculation. Record usefulness to an outside researcher only if we actually hear of it.
+
+## What it cost
+
+We recorded the plan at 23:25:45 UTC on 14 December and finished looking for public sources about eleven minutes later. A second reader searched in parallel and checked the arithmetic separately. The limit applied to looking for sources. Writing and testing took additional time.
+
+The [result](results.md) narrows the next question to the denominators and the test. A second search for the same abstracts has little value. We would reopen the question if someone produced the input table for this analysis. We have no report yet of anyone using the result outside the project.
