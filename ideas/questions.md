@@ -15,6 +15,7 @@ Here are some places we'd like to try. A useful first step is often to find two 
 ## Why do we believe different things?
 
 - How far could we get with testimony alone? Suppose two historians agree on what a witness wrote. What would it take to establish whether the writer was there? Which other accounts could have come from the same source?
+- Did we hear from everyone? A council publishes every written submission on a proposed bridge. Two auditors check the count against the register. How would they find out whether people who spoke at a meeting without filing anything were left out of both?
 - Did a prediction come true? Write down the wording, the deadline and what would count as a match before looking at the outcome. How does the answer change if we allow ourselves to choose the interpretation afterwards?
 - How surprising was that coincidence? A clock showed the same four digits as a ticket. What other numbers would have made us stop and tell the story? How many chances did we have to notice a match?
 - How much does a consensus tell us? Ten experts agree. Did they make ten measurements, use ten methods on the same measurement, or learn the answer from the same textbook? Which kinds of mistakes could they catch in each case?

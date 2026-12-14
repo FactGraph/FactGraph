@@ -54,6 +54,25 @@ The word “complete” matters. An empty page can also mean nobody filled it in
 
 </details>
 
+## Can an extra bus ride cost you a point?
+
+A travel contest classifies each ride by power (diesel or electric) and surface (road or rail). The rule says “Award a point if both the power source and the surface are new. Compare each ride only with rides that have earned a point.”
+
+You submit two tickets, first for a diesel bus and then for an electric train. Later you find a third ticket. That morning you took an electric bus to the diesel bus stop.
+
+Both judges accept all three rides. One gives you a point. The other gives you two. How?
+
+<details>
+<summary>Give the judges the tickets in a different order</summary>
+
+One judge sorts the tickets by departure time. The electric bus scores. The diesel bus uses the same surface. The train uses the same power source. **One point.**
+
+The other judge reads the tickets in the order you submitted them. The diesel bus and the electric train both score. The extra ticket adds nothing. **Two points.**
+
+Suppose the organisers want a score that can never go down when you find another ticket. They could let you choose the largest set of rides that share neither a surface nor a power source. You can always keep your old set. That rule gives two points in all six orders.
+
+</details>
+
 ## How often will the program finish?
 
 A loop flips a fair coin until it gets heads. Each flip is independent. Is the loop guaranteed to finish?
