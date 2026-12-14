@@ -35,6 +35,27 @@ Naples matches one error. It passes the third test whether it belongs to that gr
 
 The words *fourth impression* alone give no year. The [Harvard and Naples title pages](../012-logarithms/copies.md) both say that. Their actual dates differ. Inferring that one year rules out another would need a premise about how the publishers numbered and dated impressions.
 
+## Which title pages would you ask for?
+
+Take both numbers in each scan as printed. We’ll reconsider that assumption below. Erase all ten years before building the graph. Here are two possible sentences for an editor.
+
+1. Every listed book dated 1827 has both errors.
+2. There is at least one listed book dated 1827, and every such book has both errors.
+
+To establish the first sentence, **skip the three books with both errors**. Those books pass the test whatever their dates. Check the other seven. They must all bear a year other than 1827. A single 1827 title among those seven refutes the sentence.
+
+The second sentence needs an eighth reading. One of the three matching books must bear 1827. We also gained a way to refute the sentence. If those three books all bear other years, there's no possible witness. We can stop without inspecting any of the seven.
+
+This depends on a closed list. Allow an extra book and a single counterexample still refutes both sentences. Even ten readings can't establish either. We also have to trust that each title page belongs to the book we attach it to.
+
+[The graph](titles.py) lists ways to support or refute each sentence. Try dropping any reading from one of the options. The rest of that option no longer suffices. The graph only knows the rules we wrote. We deliberately dropped the rule about having no possible witness in one test. The eighth way to refute the second sentence disappeared without a warning.
+
+We ask the graph four times with all the dates hidden. We try both sentences on a closed list and again on an open one. [An independent count](test_titles.py) tries all 1,024 assignments of the ten dates to “1827” or “another year”. It also allows for an extra book when the list is open.
+
+Now consider all **59,049 partial lists**. Each title can fall in either category or still be unread. For each list we check which options from the four queries we’ve satisfied. The answers agree with what holds in every completion of that list.
+
+We assume a legible year goes in the right category. A reader could still mistake 1837 for 1827. The count assumes one true year per title page. If we ask the graph again after supplying a reading, it can offer an option that contradicts that reading. It marks the conflict. Such an option falls outside this count.
+
 ## What if someone wrote over the number?
 
 Now restore the dates. Suppose a closer inspection of the Computer Museum copy finds a handwritten 8085 over a printed 8086. The inspection also finds a dot under the printed 6. On the surface, the final 5 has no dot. This is hypothetical.
@@ -52,13 +73,16 @@ From the repository root, with Python 3.10 or later and Rust installed, run
 ```sh
 cargo build --release --locked --example rehearsal_graph
 python3 -B experiments/013-revisions/revisions.py --evidence
+python3 -B experiments/013-revisions/titles.py
 python3 -B -m unittest discover -s experiments/013-revisions
 ```
 
-The first three columns refer to the published lists. The next two answer the two versions of the date question. The last one applies the ink example alone. A period means we didn't ask that question. The extra output traces the evidence for and against the sentence about the later copies.
+In the output of `revisions.py`, the first three columns refer to the published lists. The next two answer the two versions of the date question. The last one applies the ink example alone. A period means we didn't ask that question. The extra output traces the evidence for and against the sentence about the later copies.
 
 [revisions.py](revisions.py) rebuilds each list from the [ten rows](../012-logarithms/impressions.csv) and checks its SHA-256 against the published file. We chose the sentences and wrote down their meanings by hand. The [Rust engine](../../src/support.rs) follows the resulting rules. A claim about all the books depends on which books we included. Counting three witnesses against a limit of two also requires knowing the witnesses are distinct. You can drop the assumption that the list is complete and still have three witnesses.
 
 [The tests](test_revisions.py) run a separate calculation over the rows. They hide each title date in turn. For each missing date they try the years mentioned in the comparisons and a representative of each gap and each end of the range. These comparisons only use equality and order. The two answers about scope and the two readings of the ink give 40 cases.
 
-This was a replay. We knew the revisions before writing the rules. In the date test we withdrew a known reading. Someone with the graph can still find that reading. The check cannot tell which meaning the original writer intended. The direct counting code is much shorter. The part we found useful was being able to see which fact a particular reading needed and where we had silently changed the question.
+We knew the revisions before writing the rules. There's a difference between withdrawing a reading and never entering one. In `revisions.py` we withdrew a known reading for Naples. The graph can suggest restoring 1844. In `titles.py` we remove the date before making the graph and supply two possible answers instead. Neither answer predicts what the next scan will show. The book identifiers still point to public scans.
+
+The check cannot tell which meaning the original writer intended. The direct counting code is much shorter. The part we found useful was being able to see which fact a particular reading needed and where we had silently changed the question.

@@ -8,6 +8,7 @@ import argparse
 import csv
 import hashlib
 import io
+import json
 from itertools import chain, combinations
 import os
 from pathlib import Path
@@ -113,6 +114,11 @@ class Paragraph:
             self.rule(no, self.scope, *witnesses)
 
     def every(self, text, group, prop):
+        def membership(b):
+            return (date(b), None) if group(int(b["year"])) else (None, date(b))
+        return self.universal(text, membership, prop)
+
+    def universal(self, text, membership, prop):
         """A book outside the group or one satisfying the predicate passes.
 
         A single definite counterexample refutes the generalisation. It
@@ -125,19 +131,29 @@ class Paragraph:
             checks.append(ok)
             self.add("claim", ok)
             self.rule(ok, prop(b, True))
-            if group(int(b["year"])):
-                self.rule(no, date(b), prop(b, False))
-            else:
-                self.rule(ok, date(b))
+            inside, outside = membership(b)
+            if inside:
+                self.rule(no, inside, prop(b, False))
+            if outside:
+                self.rule(ok, outside)
         self.rule(yes, self.scope, *checks)
+        return yes, no
 
-    def run(self, without=(), *, evidence=False):
-        without = [*self.withdrawn, *without]
+    def invoke(self, without, *options):
         with tempfile.TemporaryDirectory() as directory:
             file = Path(directory) / "readings.graph"
             file.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
             flags = [s for key in without for s in ("--without", key)]
-            out = subprocess.check_output([runner(), file, *flags], text=True)
+            return subprocess.check_output([runner(), file, *flags, *options], text=True)
+
+    def missing(self, target, allowed, *, without=()):
+        allow = [s for key in allowed for s in ("--allow", key)]
+        out = self.invoke([*self.withdrawn, *without], "--missing", target, "--json", *allow)
+        return json.loads(out)
+
+    def run(self, without=(), *, evidence=False):
+        without = [*self.withdrawn, *without]
+        out = self.invoke(without)
         if without:
             out = out.split("\nWithout: ", 1)[1]
         statuses, routes = {}, {}
@@ -179,7 +195,8 @@ ERRORS = {24626: "3940", 52943: "8086"}
 
 
 def add_book(p, b, annotation):
-    p.add("observation", date(b))
+    if "year" in b:
+        p.add("observation", date(b))
     for n, error in ERRORS.items():
         p.add("observation", reading(b, n))
         for positive in (True, False):
