@@ -1,0 +1,30 @@
+name: Another copy of Babbage’s table
+description: Help check when a number changed in the 1827 Table of Logarithms.
+title: "Babbage’s table at "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [The three copies we checked](https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/impressions.csv) all show 3940 in the table and 3939 in the corrections. Another copy helps even if it agrees. Please share public links or images you have permission to post. This issue will be public.
+  - type: input
+    id: copy
+    attributes:
+      label: Which copy did you find?
+      description: A library, catalogue number or link to a scan can help us distinguish two copies of the same book.
+    validations:
+      required: true
+  - type: textarea
+    id: pages
+    attributes:
+      label: What can you read on the title page and page 35?
+      description: Look for the publication year and the last four digits of the entry for 24626. Can you tell if someone changed it by hand? Links, photos or an uncertain reading are all welcome.
+  - type: textarea
+    id: other
+    attributes:
+      label: What else did you see?
+      description: The errata and the entry for 52943 on page 91 would be especially useful.
+  - type: input
+    id: credit
+    attributes:
+      label: May we credit you in the project notes?
+      description: Leave blank if you would prefer no separate credit. The issue itself is public.

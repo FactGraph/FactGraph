@@ -2,9 +2,9 @@
 
 We read **8086** as the last four digits of the entry for 52943 in Charles Babbage’s table. In the [Bombay copy of 1827](https://archive.org/details/india.history.resource.37569/page/n112/mode/1up), you can find them in row 5294 and column 3. Can we work out what belongs there from the other numbers in the book?
 
-![Part of page 91. In the row above 8086, the last digit of 7101 has a dot underneath.](page91.jpg)
+![Part of page 91. In the row above 8086, the last digit of 7101 has a dot underneath.](../../docs/check/page91.jpg)
 
-Open [index.html](index.html) from a local checkout to try this. The page runs offline. Its controls use the [minimal sets of premises](page.rs) for each answer, including alternatives of different sizes. Removing any premise from one such set breaks that route to the answer.
+[Try the experiment in your browser](https://factgraph.org/check/) or open [index.html](../../docs/check/index.html) in a checkout. The page runs offline. Its controls use the [minimal sets of premises](page.rs) for each answer, including alternatives of different sizes. Removing any premise from one such set breaks that route to the answer.
 
 1. Start with 7101, 8003, 8086 and 8167. Allow one bad entry. You should see **8085 without a dot**.
 2. Ignore the dot under the 1 in 7101. There’s still a contradiction. We can no longer say which entry to change.
@@ -125,7 +125,7 @@ python3 -B experiments/012-logarithms/prove_page.py --emit > /tmp/page91.lean
 
 `make proof-tables` runs the [proof and the checks on the actual output](prove_page.py). The last command only writes out the complete proof so you can inspect it. To check that file on another machine you need Lean and Mathlib at the [pinned version](../004-cyrus/lean-toolchain).
 
-[The tests](../../tests/page91.rs) check all 384 combinations of seven readings and three error policies. A second calculation walks the number line and counts how many readings each point violates. The test checks the saved [display rules](rules.css) against a fresh export. To regenerate them, run `cargo run -q --locked --release --example page91 -- --css > experiments/012-logarithms/rules.css` from the project root.
+[The tests](../../tests/page91.rs) check all 384 combinations of seven readings and three error policies. A second calculation walks the number line and counts how many readings each point violates. The test checks the saved [display rules](../../docs/check/rules.css) against a fresh export. To regenerate them, run `cargo run -q --locked --release --example page91 -- --css > docs/check/rules.css` from the project root.
 
 The [independent Python check](test_page91.py) calculates the absolute logarithms with rational bounds. It verifies the gap estimates and the correction. Those absolute answers never enter the graph. Lean checks the inequalities about real numbers. The certificate covers the four answers under the three stated policies. It fixes the prefix, rounding rule and meaning of the marks. It keeps the record of the gap bounds available while we vary the seven readings. Only the clash question is answered without an error limit. The reading of the scan, the translation into Lean and the Rust implementation in general are separate things to check.
 

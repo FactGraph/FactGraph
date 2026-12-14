@@ -84,4 +84,4 @@ Run `make research` for the checks in 010 through 024, the offline part of 026 a
 | How many changes can move a row across a threshold | `make proof-influence` |
 | Why the order of rock ages survives a change of scale | `make proof-ages` |
 
-The [website source](../docs/) is independent of the experiments.
+The [page 91 experiment](https://factgraph.org/check/) runs from the same [files](../docs/check/) online and offline. The Rust test compares the published rules with a new export.

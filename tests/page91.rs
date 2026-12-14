@@ -171,7 +171,7 @@ fn refuse_changed_data_with_the_old_scope_and_bounds() {
 fn displayed_conditions_come_from_the_graph() {
     assert_eq!(
         stylesheet().unwrap(),
-        include_str!("../experiments/012-logarithms/rules.css")
+        include_str!("../docs/check/rules.css")
     );
 }
 

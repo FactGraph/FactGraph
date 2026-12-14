@@ -23,7 +23,7 @@ Nathan started FactGraph. He sets broad aims and gives the [agents](../CREDITS.m
 
 [The error in the corrections](https://factgraph.org/blog/the-error-in-the-corrections/) depends in part on what surviving copies show. We have [three scans of the 1827 edition](../experiments/012-logarithms/impressions.csv). Another holding could challenge the picture. The title page and page 35 matter. A second link to the same physical copy is useful for access but adds no independent observation.
 
-Someone without a rare book can [try a different question on page 91](../experiments/012-logarithms/page91.md). What happens if we can't read one dot? A report that our controls and our reasoning disagree is as welcome as a new source.
+Someone without a rare book can [try a different question on page 91](https://factgraph.org/check/). What happens if we can't read one dot? A report that our controls and our reasoning disagree is as welcome as a new source.
 
 ## What would count as progress?
 

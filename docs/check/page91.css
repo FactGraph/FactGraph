@@ -2,7 +2,13 @@
   font-family: Jost;
   font-weight: 100 900;
   font-display: swap;
-  src: url("../../docs/fonts/jost.woff2") format("woff2");
+  src: url("../fonts/jost.woff2") format("woff2");
+}
+@font-face {
+  font-family: Newsreader;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/newsreader.woff2") format("woff2");
 }
 * { box-sizing: border-box; }
 :root {
@@ -13,7 +19,7 @@
   --paper: #f8f6ef;
   --line: #c6cbc2;
   --red: #943518;
-  --serif: Georgia, "Times New Roman", serif;
+  --serif: Newsreader, Georgia, "Times New Roman", serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   font-family: Jost, sans-serif;
   background: var(--paper);
@@ -39,8 +45,8 @@ a:hover, button:hover { color: var(--red); text-decoration: underline; }
 a:focus-visible, button:focus-visible, summary:focus-visible,
 label:has(input:focus-visible) { outline: 2px solid var(--red); outline-offset: 3px; z-index: 3; }
 header { margin: clamp(28px,3vw,54px) 0 34px; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 5%; }
-h1,h2 { font-family: var(--serif); font-weight: 400; line-height: 1.06; }
-h1 { font-size: clamp(44px,5.5vw,76px); letter-spacing: -.052em; }
+h1,h2 { text-wrap: balance; font-family: var(--serif); font-weight: 400; line-height: 1.06; }
+h1 { font-size: clamp(42px,4.95vw,69px); letter-spacing: -.05em; }
 header p { font-size: clamp(17px,1.52vw,20px); line-height: 1.42; text-wrap: pretty; }
 header strong, .guide strong { font-weight: 575; }
 .warning { color: var(--red); font-size: 19px; }
@@ -181,7 +187,7 @@ form:has(#n44:checked) .use44::before { content: "✓"; color: var(--green); fon
   body { width: min(91%,670px); }
   header { display: block; margin: 26px auto 22px; }
   header p { margin-top: 15px; max-width: 610px; }
-  h1 { font-size: clamp(38px,9.1vw,63px); }
+  h1 { font-size: clamp(32px,9.5vw,63px); }
   form { grid-template-columns: 1fr; gap: 22px; }
   .guide { margin-top: 20px; }
   .work { position: relative; }

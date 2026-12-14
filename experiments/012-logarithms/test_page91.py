@@ -22,7 +22,7 @@ class Page91(unittest.TestCase):
 
     def test_transcription_and_crop(self):
         self.assertEqual(self.data["scan"], SCAN)
-        self.assertEqual(sha256((HERE / "page91.jpg").read_bytes()).hexdigest(), CROP)
+        self.assertEqual(sha256((HERE.parents[1] / "docs/check/page91.jpg").read_bytes()).hexdigest(), CROP)
         printed = {52922: 6362}
         for line in copies.read("bombay.csv"):
             if line["page"] == "91":

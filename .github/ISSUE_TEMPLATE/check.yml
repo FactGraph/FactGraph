@@ -1,0 +1,32 @@
+name: Check a result
+description: Share a counterexample, a reproduction or the point where you got stuck.
+title: "Checking "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A single example helps. A link and the steps you took are enough to start. You can also tell us if a check worked. This is a public discussion. Keep private material out.
+  - type: input
+    id: claim
+    attributes:
+      label: Which result did you check?
+      description: Link to the page, calculation or revision, or describe the claim.
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: What happened?
+      description: What did you expect? What did you see? For the dot on page 91, include the entries, marks and error limit you used.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: What could we use to check it?
+      description: A source, a worked example or a screenshot we can compare would help.
+  - type: input
+    id: credit
+    attributes:
+      label: May we credit you in the project notes?
+      description: Leave blank if you would prefer no separate credit. The issue itself is public.
