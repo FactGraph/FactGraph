@@ -13,7 +13,7 @@ Two entries on the list of jobs for the next reader changed.
 | [1997bq](https://github.com/PantheonPlusSH0ES/DataRelease/blob/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES.dat#L124) | 13.81530 | [13.81530](https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat#L124) | −3.3144σ | −2.9834σ |
 | [2017ciy](https://github.com/PantheonPlusSH0ES/DataRelease/blob/82af1443540fa9e046c317545c9b93cbbad573f8/Pantheon%2B_Data/4_DISTANCES_AND_COVAR/Pantheon%2BSH0ES.dat#L584) | 17.26470 | [17.33563](https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat#L584) | +2.7802σ | +3.1229σ |
 
-1997bq came off the list by just 0.0166σ. Its own measurement didn't change.
+1997bq came off the list by just 0.0166σ. Its own measurement didn't change. [Which corrections took it off the list?](which.md)
 
 Some rows share a great deal of their uncertainty. In the published covariance matrix, 1997bq has a correlation of 0.93 with 2021hpr and 0.84 with 2008fv. None of those three magnitudes changed. The fit also estimates a common brightness scale. A change elsewhere can shift what the other rows predict for 1997bq.
 
