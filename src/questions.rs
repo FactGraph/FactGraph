@@ -87,6 +87,12 @@ impl Question {
         &self.name
     }
 
+    /// True if the caller supplied the replies. In the JSON this is
+    /// indicated by the absence of a question's comparison_sha256.
+    pub fn is_stated(&self) -> bool {
+        self.comparison_sha256.is_none()
+    }
+
     pub fn views(&self) -> &[Vec<String>] {
         &self.views
     }
@@ -125,7 +131,7 @@ fn basis(c: &Comparison) -> Result<String, String> {
 
 /// Catch a caller sorting just one list in an edited Comparison. This
 /// checks row labels only. It cannot verify hand-written verdicts.
-fn aligned(c: &Comparison, node: &str) -> Result<(), String> {
+pub(crate) fn aligned(c: &Comparison, node: &str) -> Result<(), String> {
     if c.snapshots.iter().map(|s| &s.view).ne(&c.views) {
         return Err("snapshot order does not match the views".into());
     }
@@ -265,13 +271,9 @@ pub fn about_in(
     Ok(question)
 }
 
-/// The cheapest bundles of `questions` that separate every pair of listed
-/// views whose status for `target` differs.
-///
-/// Rebuild questions after reordering or replacing views. Rebuild any
-/// derived by [`about`] or [`about_in`] after changing a rule or evidence,
-/// even if it seems unrelated. You can replay the old comparison unchanged.
-pub fn plan(comparison: &Comparison, target: &str, questions: &[Question]) -> Result<Plan, String> {
+// Both the question planner and the decision check use these same limits,
+// ordered rows and rules for reusing a reply table.
+pub(crate) fn validate(comparison: &Comparison, questions: &[Question]) -> Result<String, String> {
     let views = comparison.views.len();
     if views == 0 {
         return Err("no views listed".into());
@@ -285,15 +287,6 @@ pub fn plan(comparison: &Comparison, target: &str, questions: &[Question]) -> Re
             questions.len()
         ));
     }
-    let row = comparison
-        .claims
-        .iter()
-        .find(|r| r.name == target)
-        .ok_or_else(|| format!("unknown target: {target}"))?;
-    if row.verdicts.len() != views {
-        return Err(format!("the target has no status for some view: {target}"));
-    }
-    aligned(comparison, target)?;
     let comparison_sha256 = basis(comparison)?;
     for (k, question) in questions.iter().enumerate() {
         let name = &question.name;
@@ -322,6 +315,27 @@ pub fn plan(comparison: &Comparison, target: &str, questions: &[Question]) -> Re
             return Err(format!("a reply needs a label: {name}"));
         }
     }
+    Ok(comparison_sha256)
+}
+
+/// The cheapest bundles of `questions` that separate every pair of listed
+/// views whose status for `target` differs.
+///
+/// Rebuild questions after reordering or replacing views. Rebuild any
+/// derived by [`about`] or [`about_in`] after changing a rule or evidence,
+/// even if it seems unrelated. You can replay the old comparison unchanged.
+pub fn plan(comparison: &Comparison, target: &str, questions: &[Question]) -> Result<Plan, String> {
+    let comparison_sha256 = validate(comparison, questions)?;
+    let views = comparison.views.len();
+    let row = comparison
+        .claims
+        .iter()
+        .find(|r| r.name == target)
+        .ok_or_else(|| format!("unknown target: {target}"))?;
+    if row.verdicts.len() != views {
+        return Err(format!("the target has no status for some view: {target}"));
+    }
+    aligned(comparison, target)?;
     let statuses = row.verdicts.iter().map(|v| v.status).collect::<Vec<_>>();
     let mut pairs = vec![];
     for i in 0..views {
