@@ -94,21 +94,39 @@ private theorem estimate {a b l u : ℝ} (r : ℝ) (ha : 0 < a) (hb : 0 < b)
   · apply (div_lt_iff₀ tenpos).mpr
     linarith [mul_lt_mul_of_pos_left ten.1 hu]
 
+/-- Tighter bounds to test questions about marks on other rows. -/
+theorem fine22 : 1722.979 < units 52943 - units 52922 ∧
+    units 52943 - units 52922 < 1722.988 := by
+  apply estimate (21/52943) <;> norm_num
+
+theorem fine31 : 984.476 < units 52943 - units 52931 ∧
+    units 52943 - units 52931 < 984.481 := by
+  apply estimate (12/52943) <;> norm_num
+
+theorem fine42 : 82.031 < units 52943 - units 52942 ∧
+    units 52943 - units 52942 < 82.032 := by
+  apply estimate (1/52943) <;> norm_num
+
+theorem fine44 : 82.029 < units 52944 - units 52943 ∧
+    units 52944 - units 52943 < 82.03 := by
+  apply estimate (1/52944) <;> norm_num
+
+-- The graph uses the original wider bounds.
 theorem from22 : 1722.97 < units 52943 - units 52922 ∧
     units 52943 - units 52922 < 1722.99 := by
-  apply estimate (21/52943) <;> norm_num
+  constructor <;> linarith [fine22]
 
 theorem from31 : 984.47 < units 52943 - units 52931 ∧
     units 52943 - units 52931 < 984.49 := by
-  apply estimate (12/52943) <;> norm_num
+  constructor <;> linarith [fine31]
 
 theorem from42 : 82 < units 52943 - units 52942 ∧
     units 52943 - units 52942 < 82.04 := by
-  apply estimate (1/52943) <;> norm_num
+  constructor <;> linarith [fine42]
 
 theorem to44 : 82 < units 52944 - units 52943 ∧
     units 52944 - units 52943 < 82.04 := by
-  apply estimate (1/52944) <;> norm_num
+  constructor <;> linarith [fine44]
 
 /-- A correct reading of either of two other entries rules out 8086. -/
 theorem digit_conflicts :

@@ -43,6 +43,34 @@ class Page91(unittest.TestCase):
                 self.assertLess(left, (low - hi) * 10**9)
                 self.assertLess((high - lo) * 10**9, right)
 
+    def test_three_heights_in_the_counting_argument(self):
+        # Shift every value by the same amount. Check the digits and mark
+        # separately, including cases where the digits alone would agree.
+        low, high = check.log10_bounds(52943)
+        for height, wrong, marks in [
+            ("8085.51", {52922, 52944}, {52931}),
+            ("8084.49", {52931, 52942, 52943}, set()),
+            ("8084.99", {52943}, {52942}),
+            ("8085.25", {52943}, set()),
+        ]:
+            digits_wrong = set()
+            only_mark = set()
+            for row in self.entries:
+                n = row["n"]
+                a, b = check.log10_bounds(n)
+                answers = set()
+                for shift in (a - high, b - low):
+                    exact = Fraction(height) + shift * 10**7
+                    digits = int(exact + Fraction(1, 2))
+                    answers.add((digits, digits > exact))
+                self.assertEqual(len(answers), 1)
+                (digits, dot), = answers
+                if digits != row["ending"]:
+                    digits_wrong.add(n)
+                elif row["dot"] is not None and dot != row["dot"]:
+                    only_mark.add(n)
+            self.assertEqual((digits_wrong, only_mark), (wrong, marks), height)
+
     def test_prediction_and_the_two_marks_against_the_true_values(self):
         wrong = {}
         for row in self.entries:

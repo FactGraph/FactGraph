@@ -40,7 +40,8 @@ proof-judges:
 
 proof-tables:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
-	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Tables.lean
+	cargo build --locked --release --example page91
+	FACTGRAPH_PAGE91="$${CARGO_TARGET_DIR:-target}/release/examples/page91" python3 -B experiments/012-logarithms/prove_page.py
 
 proof-agreement:
 	cd experiments/004-cyrus && lean -DwarningAsError=true ../../proof/Agreement.lean

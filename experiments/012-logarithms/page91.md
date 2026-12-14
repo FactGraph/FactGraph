@@ -67,6 +67,43 @@ The three pairs give all the minimal ways to get the full correction from this l
 
 The [tests](../../tests/page91.rs) try three choices for each reading. We can use it now, consider restoring it, or leave it out entirely. Across three error policies that gives 6,561 cases. For each case we check all four claims against a separate search through every subset we’re willing to add. We also check that allowing two errors leaves the mark open even with every reading present.
 
+## How do we know the graph didn’t miss a reason?
+
+Imagine we forgot to tell the graph that dotted 7101 and 8086 clash. It would still list two ways to spot the problem. Check 8086 against 6362 or against 8167. It would say that hiding 6362 and 8167 removes the evidence of a clash. You could verify every step against the recorded rules and miss the omission.
+
+We can check the graph against the arithmetic directly. Keep the logarithms at their exact distances apart and slide the scale up and down. Count an entry once if its digits, its mark or both are wrong. Only count a mark when you can see the digits too.
+
+| Suppose the value at 52943 is | Each of these visible entries would have to be wrong | A value that gets every other entry right |
+| --- | --- | ---: |
+| At least 8085.50 | 6362, dotted 7101, 8167 | 8085.51 |
+| Below 8084.50 | 7101, 8003, 8086 | 8084.49 |
+| Below 8085 | Undotted 8003, 8086 | 8084.99 |
+
+Take the first row. With one error allowed, seeing any two of those three entries rules out 8086. If you see just one, try 8085.51. It agrees with every other reading, including 8086. The middle row gives the other end of the rounding interval for 8085. The last row tells us when the digits fix the mark too.
+
+The examples in the right column use the actual distances between entries. The [proof](../../proof/Page91.lean) goes further. Choose any four gaps strictly inside the original bounds. The example values may have to move slightly, but **the same three counts still work**. We check the program’s reasons against those counts for every selection of readings. We also check every minimal way to remove support under the selected assumptions.
+
+In the example where we deliberately forgot about dotted 7101, the [check on the two lists](../016-shared/#can-the-list-itself-be-checked) passes. The comparison with the arithmetic fails.
+
+## What if we cover 7101 instead?
+
+Keep 6362, undotted 8003, 8086 and 8167. Allow one mistake. The clashes with 6362 and 8167 force the mistake to be 8086. Now we can trust 8003 and 8167.
+
+We can work out that 52931 should end in **7101 with a dot**. We’d already seen that dot on the page. This checks the reasoning after the fact.
+
+The four gap bounds used by the graph are precise enough for all four original questions. They’re too loose for this one. For example, try the following gaps from 52943. All four lie strictly inside the original bounds.
+
+| Number | Starting at 8085.48 | Implied ending |
+| --- | ---: | ---: |
+| 52922 | subtract 1722.985 | 6362.495 |
+| 52931 | subtract 984.475 | 7101.005 |
+| 52942 | subtract 82.02 | 8003.46 |
+| 52944 | add 82.01 | 8167.49 |
+
+These invented gaps fit everything we kept except 8086 and give **7101 without a dot**. With [tighter bounds](../../proof/Tables.lean), 8167 puts the target below 8085.471. Step back more than 984.476 and you land below 7101. Undotted 8003 puts the target above 8085.031. Step back less than 984.481 and you stay above 7100.55. That fixes the rounding and the mark.
+
+What did 6362 contribute? Without it, the error could be 8167. Both versions of 7101 fit again, even with the exact gaps. The extra question uses a separate proof. The offline page still uses the original four bounds.
+
 ## What the graph does
 
 We chose the five entries after checking the value. The one-error limit is an assumption to try. We don’t use the example to estimate error rates in the book.
@@ -83,10 +120,13 @@ cargo run --locked --release --example page91 -- --json
 cargo test --locked --release --test page91
 python3 -B -m unittest discover -s experiments/012-logarithms -p test_page91.py
 make proof-tables
+python3 -B experiments/012-logarithms/prove_page.py --emit > /tmp/page91.lean
 ```
+
+`make proof-tables` runs the [proof and the checks on the actual output](prove_page.py). The last command only writes out the complete proof so you can inspect it. To check that file on another machine you need Lean and Mathlib at the [pinned version](../004-cyrus/lean-toolchain).
 
 [The tests](../../tests/page91.rs) check all 384 combinations of seven readings and three error policies. A second calculation walks the number line and counts how many readings each point violates. The test checks the saved [display rules](rules.css) against a fresh export. To regenerate them, run `cargo run -q --locked --release --example page91 -- --css > experiments/012-logarithms/rules.css` from the project root.
 
-The [independent Python check](test_page91.py) calculates the absolute logarithms with rational bounds. It verifies the gap estimates and the correction. Those absolute answers never enter the graph. Lean checks the inequalities about real numbers. The reading of the page and the Rust implementation are separate things to check.
+The [independent Python check](test_page91.py) calculates the absolute logarithms with rational bounds. It verifies the gap estimates and the correction. Those absolute answers never enter the graph. Lean checks the inequalities about real numbers. The certificate covers the four answers under the three stated policies. It fixes the prefix, rounding rule and meaning of the marks. It keeps the record of the gap bounds available while we vary the seven readings. Only the clash question is answered without an error limit. The reading of the scan, the translation into Lean and the Rust implementation in general are separate things to check.
 
 The [original crop](https://iiif.archive.org/image/iiif/3/india.history.resource.37569%2F37569_jp2.zip%2F37569_jp2%2F37569_0112.jp2/317,2059,754,504/max/0/default.jpg) comes from the Bombay Branch of the Royal Asiatic Society’s copy on the Internet Archive. [readings.json](readings.json) lists exactly the evidence we took from it. A blank mark means we chose to use the digits alone for that entry. The 6 in 8086 has a visible dot. Leaving that mark out tests the reading 8086 either way.

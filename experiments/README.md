@@ -36,7 +36,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [Three reports](007-reports/) asks how much matching accounts tell us when they trace back to one witness.
 - [Two judges](010-judges/) asks which number in a forecast can settle how often a proposal loses. Try it with `cargo run --release --example judges_bounds`.
 - [One sentence, nine cases](011-readings/) asks what changes when two readers agree on the facts and disagree about a word.
-- [A pair of digits](012-logarithms/) checks a seventeenth-century table by addition. Can the numbers tell us what happened at the printing press?
+- [A pair of digits](012-logarithms/) checks a seventeenth-century table by addition. Can the numbers tell us what happened at the printing press? On [page 91](012-logarithms/page91.md) we check the program’s reasons against the arithmetic, including the ones it could have missed.
 - [Which sentence needs changing?](013-revisions/) follows a claim about five books as the list grows to ten.
 - [Can the towns agree?](014-agreement/) asks whether a meter can settle how to pay for a project when it can’t tell us which town benefits more.
 - [The hour that happened twice](015-clocks/) asks whether a van arrived before a bell. You can settle the order even when three reports contradict one another.
