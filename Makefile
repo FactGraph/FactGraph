@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts research
+.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages research
 
 serve:
 	cargo run --locked --release -- serve
@@ -18,10 +18,10 @@ check:
 
 # Build each example once before the independent Python checks.
 research:
-	cargo test --locked --release --example agreement --example clocks --example antalya
+	cargo test --locked --release --example agreement --example clocks --example antalya --example packages
 	python3 -B experiments/010-judges/solve.py
 	python3 -B -m unittest discover -s experiments/010-judges
-	cargo build --locked --release --example rehearsal_graph --example clocks --example shared --example forecasts
+	cargo build --locked --release --example rehearsal_graph --example clocks --example shared --example forecasts --example packages
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/011-readings
 	python3 -B -m unittest discover -s experiments/012-logarithms
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/013-revisions
@@ -32,6 +32,7 @@ research:
 	python3 -B -m unittest discover -s experiments/018-antalya
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/018-antalya/response
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/019-paragraph
+	FACTGRAPH_PACKAGES="$${CARGO_TARGET_DIR:-target}/release/examples/packages" python3 -B -m unittest discover -s experiments/020-packages
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -63,7 +64,11 @@ proof-decisions:
 	cargo build --locked --release --example agreement --example clocks
 	python3 -B experiments/014-agreement/prove_decisions.py
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts
+proof-packages:
+	cargo build --locked --release --example packages
+	FACTGRAPH_PACKAGES="$${CARGO_TARGET_DIR:-target}/release/examples/packages" python3 -B experiments/020-packages/prove.py
+
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py
