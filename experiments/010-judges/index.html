@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The missing total · FactGraph</title>
+  <meta name="description" content="Two judges publish a table that leaves out one number. Change the missing total and see how many proposals could have lost.">
+  <meta name="theme-color" content="#0c141d">
+  <link rel="icon" href="../../docs/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="votes.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="https://factgraph.org/"><img src="../../docs/mark.svg" width="29" height="29" alt="">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/010-judges">Maths and code <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="spread">
+      <div class="lead">
+        <span class="serial">Experiment 010 &nbsp; / &nbsp; A voting puzzle</span>
+        <h1 id="title">The missing total</h1>
+        <p>Two judges considered 1,600 proposals. Each voted for 1,120 and against 320. Each called 160 draws.</p>
+        <p>Their bulletin left out every proposal with a vote against. It gave only the proportions among the rest.</p>
+        <div class="bulletin">
+          <p>Out of every 64 proposals in the bulletin</p>
+          <dl>
+            <div><dt>Both for</dt><dd>49</dd></div>
+            <div><dt>For / draw</dt><dd>7</dd></div>
+            <div><dt>Draw / for</dt><dd>7</dd></div>
+            <div><dt>Both draw</dt><dd>1</dd></div>
+          </dl>
+        </div>
+        <fieldset id="chooser" tabindex="-1">
+          <legend>Choose how many proposals the bulletin covers.</legend>
+          <div class="choices">
+              <label><input id="n960" type="radio" name="total" value="960" checked><span>960</span></label>
+              <label><input id="n1024" type="radio" name="total" value="1024"><span>1,024</span></label>
+              <label><input id="n1088" type="radio" name="total" value="1088"><span>1,088</span></label>
+              <label><input id="n1152" type="radio" name="total" value="1152"><span>1,152</span></label>
+              <label><input id="n1216" type="radio" name="total" value="1216"><span>1,216</span></label>
+              <label><input id="n1280" type="radio" name="total" value="1280"><span>1,280</span></label>
+          </div>
+        </fieldset>
+        <div class="answer" role="status" aria-atomic="true">
+          <strong><span class="v960">5%</span><span class="v1024">8%</span><span class="v1088">11%</span><span class="v1152">14%</span><span class="v1216">17%</span><span class="v1280">20%</span></strong>
+          <span>of all proposals lost<br><small><span class="v960">80</span><span class="v1024">128</span><span class="v1088">176</span><span class="v1152">224</span><span class="v1216">272</span><span class="v1280">320</span> out of 1,600</small></span>
+        </div>
+      </div>
+      <figure>
+        <svg aria-hidden="true" viewBox="0 0 400 400" width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <g id="ten" fill="white">
+              <circle cx="5" cy="5" r="3.14"/>
+              <circle cx="15" cy="5" r="3.14"/>
+              <circle cx="25" cy="5" r="3.14"/>
+              <circle cx="35" cy="5" r="3.14"/>
+              <circle cx="45" cy="5" r="3.14"/>
+              <circle cx="55" cy="5" r="3.14"/>
+              <circle cx="65" cy="5" r="3.14"/>
+              <circle cx="75" cy="5" r="3.14"/>
+              <circle cx="85" cy="5" r="3.14"/>
+              <circle cx="95" cy="5" r="3.14"/>
+            </g>
+            <g id="row">
+              <use href="#ten" x="0"/>
+              <use href="#ten" x="100"/>
+              <use href="#ten" x="200"/>
+              <use href="#ten" x="300"/>
+            </g>
+            <g id="block">
+              <use href="#row" y="0"/>
+              <use href="#row" y="10"/>
+              <use href="#row" y="20"/>
+              <use href="#row" y="30"/>
+              <use href="#row" y="40"/>
+              <use href="#row" y="50"/>
+              <use href="#row" y="60"/>
+              <use href="#row" y="70"/>
+              <use href="#row" y="80"/>
+              <use href="#row" y="90"/>
+            </g>
+            <mask id="points" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+              <use href="#block" y="0"/>
+              <use href="#block" y="100"/>
+              <use href="#block" y="200"/>
+              <use href="#block" y="300"/>
+            </mask>
+          </defs>
+          <g mask="url(#points)">
+            <g class="v960">
+              <path fill="var(--blue)" d="M0 0h400v240H0Z"/>
+              <path fill="var(--grey)" d="M0 240h400v140H0Z"/>
+              <path fill="var(--gold)" d="M0 380h400v20H0Z"/>
+            </g>
+            <g class="v1024">
+              <path fill="var(--blue)" d="M0 0h400v250H0ZM0 250h240v10H0Z"/>
+              <path fill="var(--grey)" d="M240 250h160v10H240ZM0 260h400v100H0ZM0 360h320v10H0Z"/>
+              <path fill="var(--gold)" d="M320 360h80v10H320ZM0 370h400v30H0Z"/>
+            </g>
+            <g class="v1088">
+              <path fill="var(--blue)" d="M0 0h400v270H0ZM0 270h80v10H0Z"/>
+              <path fill="var(--grey)" d="M80 270h320v10H80ZM0 280h400v70H0ZM0 350h240v10H0Z"/>
+              <path fill="var(--gold)" d="M240 350h160v10H240ZM0 360h400v40H0Z"/>
+            </g>
+            <g class="v1152">
+              <path fill="var(--blue)" d="M0 0h400v280H0ZM0 280h320v10H0Z"/>
+              <path fill="var(--grey)" d="M320 280h80v10H320ZM0 290h400v50H0ZM0 340h160v10H0Z"/>
+              <path fill="var(--gold)" d="M160 340h240v10H160ZM0 350h400v50H0Z"/>
+            </g>
+            <g class="v1216">
+              <path fill="var(--blue)" d="M0 0h400v300H0ZM0 300h160v10H0Z"/>
+              <path fill="var(--grey)" d="M160 300h240v10H160ZM0 310h400v20H0ZM0 330h80v10H0Z"/>
+              <path fill="var(--gold)" d="M80 330h320v10H80ZM0 340h400v60H0Z"/>
+            </g>
+            <g class="v1280">
+              <path fill="var(--blue)" d="M0 0h400v320H0Z"/>
+              <path fill="var(--gold)" d="M0 320h400v80H0Z"/>
+            </g>
+          </g>
+        </svg>
+        <figcaption>
+          <p>Each dot represents one proposal.</p>
+          <dl>
+            <div class="seen"><dt>In the bulletin</dt><dd><span class="v960">960</span><span class="v1024">1,024</span><span class="v1088">1,088</span><span class="v1152">1,152</span><span class="v1216">1,216</span><span class="v1280">1,280</span></dd></div>
+            <div class="tied"><dt>One for and one against</dt><dd><span class="v960">560</span><span class="v1024">448</span><span class="v1088">336</span><span class="v1152">224</span><span class="v1216">112</span><span class="v1280">0</span></dd></div>
+            <div class="lost"><dt>Two against, or one against and a draw</dt><dd><span class="v960">80</span><span class="v1024">128</span><span class="v1088">176</span><span class="v1152">224</span><span class="v1216">272</span><span class="v1280">320</span></dd></div>
+          </dl>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="paper" aria-labelledby="what">
+    <div class="spread">
+      <div>
+        <span class="serial">The full count</span>
+        <h2 id="what">Where are the losses?</h2>
+        <p>The orange cells count the losses. One vote against beats a draw. Two votes against also defeat the proposal. A vote for cancels a vote against.</p>
+        <p>All six totals give the same bulletin. When one judge votes for and the other votes against, the pair vanishes from the bulletin. The more often that happens, the fewer proposals lose.</p>
+        <a href="#chooser" class="again">Change the total <span aria-hidden="true">↑</span></a>
+      </div>
+      <div class="matrix">
+        <table>
+          <caption>All 1,600 proposals</caption>
+          <thead>
+            <tr><td></td><th scope="colgroup" colspan="3">Second judge</th><td></td></tr>
+            <tr><th scope="col">First judge</th><th scope="col">Against</th><th scope="col">Draw</th><th scope="col">For</th><th scope="col">Total</th></tr>
+          </thead>
+          <tbody>
+              <tr><th scope="row">Against</th><td class="lost"><span class="v960">0</span><span class="v1024">64</span><span class="v1088">128</span><span class="v1152">192</span><span class="v1216">256</span><span class="v1280">320</span></td><td class="lost"><span class="v960">40</span><span class="v1024">32</span><span class="v1088">24</span><span class="v1152">16</span><span class="v1216">8</span><span class="v1280">0</span></td><td class="tied"><span class="v960">280</span><span class="v1024">224</span><span class="v1088">168</span><span class="v1152">112</span><span class="v1216">56</span><span class="v1280">0</span></td><td>320</td></tr>
+              <tr><th scope="row">Draw</th><td class="lost"><span class="v960">40</span><span class="v1024">32</span><span class="v1088">24</span><span class="v1152">16</span><span class="v1216">8</span><span class="v1280">0</span></td><td class="seen"><span class="v960">15</span><span class="v1024">16</span><span class="v1088">17</span><span class="v1152">18</span><span class="v1216">19</span><span class="v1280">20</span></td><td class="seen"><span class="v960">105</span><span class="v1024">112</span><span class="v1088">119</span><span class="v1152">126</span><span class="v1216">133</span><span class="v1280">140</span></td><td>160</td></tr>
+              <tr><th scope="row">For</th><td class="tied"><span class="v960">280</span><span class="v1024">224</span><span class="v1088">168</span><span class="v1152">112</span><span class="v1216">56</span><span class="v1280">0</span></td><td class="seen"><span class="v960">105</span><span class="v1024">112</span><span class="v1088">119</span><span class="v1152">126</span><span class="v1216">133</span><span class="v1280">140</span></td><td class="seen"><span class="v960">735</span><span class="v1024">784</span><span class="v1088">833</span><span class="v1152">882</span><span class="v1216">931</span><span class="v1280">980</span></td><td>1,120</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total</th><td>320</td><td>160</td><td>1,120</td><td>1,600</td></tr></tfoot>
+        </table>
+        <p class="calculation">Losses &nbsp; <b><span class="v960">0</span><span class="v1024">64</span><span class="v1088">128</span><span class="v1152">192</span><span class="v1216">256</span><span class="v1280">320</span> + <span class="v960">40</span><span class="v1024">32</span><span class="v1088">24</span><span class="v1152">16</span><span class="v1216">8</span><span class="v1280">0</span> + <span class="v960">40</span><span class="v1024">32</span><span class="v1088">24</span><span class="v1152">16</span><span class="v1216">8</span><span class="v1280">0</span> = <span class="v960">80</span><span class="v1024">128</span><span class="v1088">176</span><span class="v1152">224</span><span class="v1216">272</span><span class="v1280">320</span></b></p>
+      </div>
+    </div>
+    <div class="details">
+      <details>
+        <summary>Why are 5% and 20% the limits?</summary>
+        <p>Each judge voted against 320 proposals. If the lists overlap completely, the panel omits 320. If the lists never overlap, it omits 640. That leaves between 960 and 1,280 proposals in the bulletin.</p>
+        <p>The judges cast 2,240 votes in favour. That’s 640 more votes than proposals. Start by assigning one vote to each proposal. Every time you take that vote away from one proposal, another needs a second vote. So there must be 640 more proposals with two votes in favour than with none.</p>
+        <p>Every proposal with no vote in favour lost, except for double draws. For the total you picked, that leaves</p>
+        <p class="formula"><span class="v960">735</span><span class="v1024">784</span><span class="v1088">833</span><span class="v1152">882</span><span class="v1216">931</span><span class="v1280">980</span> − 640 − <span class="v960">15</span><span class="v1024">16</span><span class="v1088">17</span><span class="v1152">18</span><span class="v1216">19</span><span class="v1280">20</span> = <span class="v960">80</span><span class="v1024">128</span><span class="v1088">176</span><span class="v1152">224</span><span class="v1216">272</span><span class="v1280">320</span></p>
+        <p>Each additional block of 64 in the bulletin adds 49 double votes for and one double draw. The loss count rises by 48. Exactly one proposal in 64 got two draws, so the bulletin must cover a multiple of 64. The six buttons cover every possibility. At the two limits we get 80 and 320 losses out of 1,600.</p>
+      </details>
+      <details>
+        <summary>Where does the 8% estimate come from?</summary>
+        <p>Imagine picking a proposal at random. Suppose learning how one judge voted tells you nothing about the other. The chance of a vote against is 20% for each judge. The chance of two votes against is then 20% of 20%, or 4%.</p>
+        <p>That gives 64 proposals with two votes against. The panel leaves out 320 + 320 − 64 proposals, so the bulletin covers 1,024. Choose that total above and you’ll see an 8% loss rate.</p>
+        <p>Independence supplies information the panel left out. The <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/010-judges/README.md">worked example</a> shows two weaker assumptions. Either one is enough for this particular bulletin.</p>
+      </details>
+      <details>
+        <summary>Would the count always be ambiguous?</summary>
+        <p>Try a different bulletin. Imagine one in six published proposals got a draw from the first judge and a vote in favour from the second. The reverse accounts for another one in six. The remaining four in six got two votes in favour.</p>
+        <p>The first judge called only 160 draws. The bulletin can cover at most 6 × 160 = 960 proposals. We already know it has to cover at least 960. The missing total is forced, and the full count gives zero losses.</p>
+      </details>
+    </div>
+  </section>
+</main>
+<footer><span>A fictional panel</span><a href="https://github.com/FactGraph/FactGraph/blob/main/proof/Judges.lean">Read the proof <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>

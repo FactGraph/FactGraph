@@ -65,6 +65,8 @@ The tally includes complements and direct ways of asking for the loss rate. A su
 
 ## The missing total
 
+Open [the interactive example](index.html) from a local checkout in a modern browser. It scales the probabilities to 1,600 proposals so every count is a whole number. Try all six possible totals. [A test](test_exhibit.py) checks the figures against every possible overlap of the two lists of votes against.
+
 Suppose a bulletin omits every case with a vote against. For the remaining outcomes DD, DF, FD and FF it reports proportions of 1, 7, 7 and 49 parts out of 64. It gives no total. The original individual forecasts still apply.
 
 Let R be the amount released per 400. Counting each judge’s votes against gives R = 240 + AA. So R can range from 240 to 320. Substitution into L = FF − DD − 160 gives L = ¾R − 160. Two forecasts with the same bulletin can therefore have loss rates of **5% and 20%**. The lower example needs fractional entries on this scale.
