@@ -32,6 +32,12 @@ One danger is that the exercise itself changes a person's mind. Keep the origina
 
 ## Can a result tell us where it stops applying?
 
+Suppose somebody proves a property of a small piece of software. A hundred other proofs use it. Now the author changes the implementation but proves the same property again. Which of those hundred proofs can we keep?
+
+Try it again with the implementation unchanged. This time a historian finds a better scan and changes one digit in an input file. Which parts of the proof still apply? Which sentences in the final report should change? [The tables of logarithms](../experiments/012-logarithms/copies.md) give us a real distinction to test. A claim about the number in print can change while a proof about the correct number survives.
+
+## When would we trust FactGraph?
+
 We'd like someone to be able to ask FactGraph whether it's suitable for a particular job. An answer should point to the trials that tested that job, the failures we know about and the differences between the trials and the proposed use.
 
 Passing a test we wrote ourselves gives us a good reason to invite somebody else to try to break it.

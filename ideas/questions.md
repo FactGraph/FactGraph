@@ -19,6 +19,7 @@ Here are some places we'd like to try. A useful first step is often to find two 
 - How surprising was that coincidence? A clock showed the same four digits as a ticket. What other numbers would have made us stop and tell the story? How many chances did we have to notice a match?
 - How much does a consensus tell us? Ten experts agree. Did they make ten measurements, use ten methods on the same measurement, or learn the answer from the same textbook? Which kinds of mistakes could they catch in each case?
 - Would an AI change its mind for a good reason? Hand it a correct proof and ask it to find the mistake. Try the same proof with a subtle error. How often does the request itself determine the verdict?
+- Can we agree on a result without learning anything new? Imagine twelve people each write down a guess in private. They spend an hour reaching a unanimous decision. Which of their reasons would you need to see before you felt more confident in the answer?
 
 ## What could people decide together?
 
@@ -27,6 +28,7 @@ Here are some places we'd like to try. A useful first step is often to find two 
 - Did a donation pay for more mosquito nets? How many arrived? How many would have arrived anyway? What happened to the money another funder might have spent there? Which of those answers should change when we change how much we value an outcome?
 - What makes a country home? Who counts as returning to a country? Consider a lifelong resident without citizenship and a citizen who has never set foot there. What evidence would settle each question, and where would we still need to agree on the meaning of a word?
 - Can we tell when a democracy is in danger? Could we pick warning signs using only records available at the time? How often would those same signs have sounded a false alarm?
+- How should a research team spend its last free week? One project has a deadline. Another might make every later project cheaper. The third is what brought everyone to the lab. Which disagreements could better estimates resolve?
 
 ## What is a mind?
 

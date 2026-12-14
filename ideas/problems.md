@@ -1,4 +1,4 @@
-# Five problems you can work through on paper
+# Problems you can work through on paper
 
 These are invented examples. Try giving each one to somebody who hasn't seen your answer.
 
@@ -66,6 +66,40 @@ The chance of still waiting after ten flips is 1 in 1,024. After a hundred flips
 The chance of waiting forever is zero in this model. Yet an infinite sequence of tails would keep the loop running forever. “Finishes with probability one” and “finishes for every possible input stream” are different promises.
 
 If the program has to send an answer by a deadline, you might add a fallback. What happens to the distribution of answers when it uses that fallback?
+
+</details>
+
+## Which island are you on?
+
+Six people are stranded on two islands. Five are on the large island and one is on the small island. A boat can reach either island before dark and take everyone there home. The others will spend the night outside.
+
+You're playing one of the six in a game. You have to tell the boat where to go before you find out which person you play. What's your chance of getting home if you send it to the large island?
+
+<details>
+<summary>Try two ways of putting yourself in the story</summary>
+
+If the computer draws one of six names uniformly, you're on the large island with probability **5/6**. If it flips a fair coin to choose an island first and then picks somebody there, your chance is **1/2**.
+
+Both games have the same six people on the same islands. The missing fact is how you got your part.
+
+If all you want is to get as many people home as possible, choose the large island in either game. Now suppose all six players get to vote on how the computer assigns the parts. What would make a rule fair?
+
+</details>
+
+## Did cheaper computing save the lab any money?
+
+A lab ran 100 simulations at $10 each. It improved the software. The same run now costs $6. The next month it ran 200 simulations.
+
+Did the change save money?
+
+<details>
+<summary>Try three comparisons</summary>
+
+The bill rose from $1,000 to $1,200. Running the new workload at the old price would have cost $2,000. That's a $200 increase on last month's bill and an $800 saving on the new workload.
+
+To tell whether the change caused spending to rise, we need a third number. How many runs would the lab have ordered that month at $10? If the answer is 100, the change cost $200. If it's 150, the change saved $300.
+
+Which records could help? A queue of jobs waiting before the change might tell us more than either invoice.
 
 </details>
 
