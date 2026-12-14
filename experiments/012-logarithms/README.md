@@ -2,7 +2,7 @@
 
 [Charles Babbage reported the two wrong entries in 1827](https://locomat.loria.fr/babbage1827/babbage1827doc.pdf#page=12). He suggested that two pieces of type had fallen out during printing. In 1834 [Dionysius Lardner](https://www.gutenberg.org/files/71292/71292-h/71292-h.htm#:~:text=35875) described a way to test that idea. He expected some copies to have the right digits.
 
-We [compared six copies](copies.md). One has corrections in the margin. Following those marks led us to an account of a meeting in March 1827. It lists six values as correct. The first one is wrong.
+We [compared six copies](copies.md). One has corrections in the margin. Following those marks led us to an account of a meeting in March 1827. It lists six values as correct. The first one is wrong. [A reader pointed this out in May 1827](letters.md).
 
 [Could a reader spot a bad digit with only one book?](sang.md) In 1873 Edward Sang gave a rule of thumb and named a single exception. We checked every entry from 10000 to 200000. The exception is exactly where he said. A mistake can also set off an alarm next door.
 

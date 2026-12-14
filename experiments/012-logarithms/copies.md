@@ -25,6 +25,8 @@ The report and Babbage’s paper are separate texts. In the [last row of the com
 
 The date on the report identifies a meeting. It does not settle when this copy was printed. In February 1832 the Society [announced a reprint of the first fourteen issues](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1832-02-10_2_10/monthly-notices-of-the-royal-astronomical-society_1832-02-10_2_10.pdf#page=9). This one is number 2.
 
+The same wrong figure was already in print in the [April 1827 *Philosophical Magazine*](https://books.google.com/books?id=fyBKAQAAMAAJ&pg=PA300). In May [a reader signing as N. R. D.](https://books.google.com/books?id=fyBKAQAAMAAJ&pg=PA354) pointed it out. [One small bar over a digit](letters.md) lets us check the contradiction without computing a logarithm.
+
 ## How we looked
 
 We first checked [two adjacent entries](README.md) by addition. In one scan we noticed marks beside both. Before opening the other four pages of that copy, we wrote down a prediction. If somebody had corrected all six entries, the remaining four should have marks too. We also chose two entries listed in the book's own corrections for comparison.
@@ -71,7 +73,7 @@ We also read a handwritten “60844” beside the Lausanne list. At [that row in
 
 ## Another table, another way to correct it
 
-A [June 1827 note, pages 470](https://books.google.com/books?id=fyBKAQAAMAAJ&pg=PA470) [and 471](https://books.google.com/books?id=fyBKAQAAMAAJ&pg=PA471) in the *Philosophical Magazine* recounts what happened to 24626. According to the note, the first three proof checks used corrected tables and got the entry right. The next three used copies that still carried the mistake. The readers changed the entry back. The last two checks caught the error after the plates had been made. The pages let us verify what a reader saw. They cannot establish that sequence in the print shop.
+An unsigned [June 1827 note, pages 470](https://books.google.com/books?id=fyBKAQAAMAAJ&pg=PA470) [and 471](https://books.google.com/books?id=fyBKAQAAMAAJ&pg=PA471) in the *Philosophical Magazine* recounts what happened to 24626. According to the note, the first three proof checks used corrected tables and got the entry right. The next three used copies that still carried the mistake. The readers changed the entry back. The last two checks caught the error after the plates had been made. The pages let us verify what a reader saw. They cannot establish that sequence in the print shop.
 
 ## How many of Vlacq's errors were still in the book?
 
