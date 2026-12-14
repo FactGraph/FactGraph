@@ -16,7 +16,7 @@ Here are five invented estimates for this incident.
 
 You give UTC an 80% chance. Treat the estimates as exact and assume that passing checks guarantee a true conclusion. Then someone checks the clock and tells you it was set to local time.
 
-**Your forecast now puts the guard at 100%.** Are you happy with that? If it seems absurd, there’s a reason to revisit your numbers before anyone checks the clock.
+**Your forecast now puts the guard at 100%.** All three papers and the log reach 100% too. Are you happy with that? If it seems absurd, there’s a reason to revisit your numbers before anyone checks the clock.
 
 ## Where the other 20% went
 
@@ -90,7 +90,7 @@ python3 -B -m unittest discover -s experiments/017-forecasts
 make proof-forecasts
 ```
 
-The [Rust example](../../examples/forecasts.rs) asks the graph which conclusions have support. The [Python tests](test_forecast.py) compare all 128 stories and check the construction at 112,211 whole-percentage combinations.
+The [Rust example](../../examples/forecasts.rs) asks the graph which conclusions have support. The [Python tests](test_forecast.py) compare all 128 stories. For the clock, arrival order and chance all three papers misquote, they try 112,211 combinations in whole percentages. The script builds a forecast for 25,751 and rejects the other 86,460.
 
 The [Lean proof](../../proof/Forecasts.lean) covers real probabilities. It checks both the bounds and that forecasts can attain them. The [bridge](prove.py) checks Lean’s rule against the compiled example’s list of 75 possible stories. Pass `--emit` to inspect the statements without running Lean. The proof makes no claim about the actual reliability of any source.
 

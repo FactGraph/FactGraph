@@ -89,16 +89,20 @@ class Depot(unittest.TestCase):
 class Laws(unittest.TestCase):
     def test_whole_percent_grid(self):
         # Test every (z, t, p) on the grid, including the infeasible points.
+        built = rejected = 0
         for z, t, p in product(range(11), range(101), range(101)):
             try:
                 summary = tally(schedule(t * POINT, p * POINT, z * POINT))
             except ValueError:
+                rejected += 1
                 self.assertTrue(p < 60 - z or p + t < 70 or p + t > 130, (z, t, p))
             else:
+                built += 1
                 self.assertTrue(p >= 60 - z and 70 <= t + p <= 130, (z, t, p))
                 self.assertEqual(tuple(summary.values()),
                                  tuple(x * POINT for x in (*RATES, t, p, z, 30 - 3*z)))
                 self.assertLessEqual(summary["mixed"], 3 * (80 - t) * POINT)
+        self.assertEqual((built, rejected), (25751, 86460))
 
     def test_when_the_clock_is_almost_at_the_limit(self):
         self.assertEqual(tally(schedule(79000, 51000, 9000))["mixed"], 3000)

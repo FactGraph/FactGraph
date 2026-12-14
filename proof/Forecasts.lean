@@ -279,6 +279,8 @@ theorem limits {t p z m : ℝ} (h : Law (rates t p z m)) :
 -- Replace a mixed row by half all-pass and half with exactly one
 -- paper passing (picked uniformly). Keep the other four bits fixed.
 -- The rows with zero or three faithful papers stay as they are.
+-- This can change individual rates. In joint we apply it to the law at
+-- maximum m, where it preserves all three 90% rates.
 private noncomputable def thin (x : Key → ℝ) : Key → ℝ
   | wire | herald | courier => x total - x nonePass - x mixed / 3
   | mixed => x mixed / 2

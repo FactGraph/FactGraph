@@ -1,6 +1,6 @@
 # Which forecasts fit?
 
-The [depot example](README.md) is a small instance of probabilistic satisfiability. Assign nonnegative weights to the possible stories, then check whether each event gets the claimed probability. [Hansen and Nguetse, section 2](https://ijcai.org/proceedings/1995/0239.pdf#page=2) describe the method and the related problem of finding sharp bounds.
+The [depot example](README.md) is a small instance of probabilistic satisfiability. Assign nonnegative weights to the possible stories, then check whether each event gets the claimed probability. [Hansen, Jaumard, Douanya Nguetsé and Poggi de Aragão, section 2](https://ijcai.org/proceedings/1995/0239.pdf#page=2) describe the method and the related problem of finding sharp bounds.
 
 We use percentages throughout. Each percentage describes a belief about the same incident.
 
@@ -28,7 +28,7 @@ Whenever the log is good, exactly one of “UTC” and “van first” holds. In
 
 Count missed quotes per hundred cases. There are 30 in total. The cases where all three fail account for 3*z*. Each mixed case accounts for one or two more.
 
-Combining the bounds gives *t* ≤ 80. At a fixed *t* from 0 to 80, *p* ranges from max(50, 70 − *t*) to min(100, 130 − *t*). The largest possible *m* is min(30, 3(80 − *t*)). The smallest is zero if we can choose *z* freely. Holding *z* at 9 fixes the range for *m* at 1.5 to 3.
+Combining the bounds gives *t* ≤ 80. At a fixed *t* from 0 to 80, *p* ranges from max(50, 70 − *t*) to min(100, 130 − *t*). The largest possible *m* is min(30, 3(80 − *t*)). The smallest is zero if we can choose *z* freely. This requires *z* = 10, so every time a paper fails all three fail. Holding *z* at 9 fixes the range for *m* at 1.5 to 3.
 
 ### Building a forecast
 
