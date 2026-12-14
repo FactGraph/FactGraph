@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof proof-judges research
+.PHONY: serve fetch check verify proof proof-judges proof-tables research
 
 serve:
 	cargo run --locked --release -- serve
@@ -33,6 +33,10 @@ proof-judges:
 	python3 -B experiments/010-judges/solve.py
 	python3 -B experiments/010-judges/prove.py
 
-verify: check proof proof-judges
+proof-tables:
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.Complex.ExponentialBounds Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
+	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Tables.lean
+
+verify: check proof proof-judges proof-tables
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py

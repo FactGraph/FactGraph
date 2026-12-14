@@ -66,4 +66,6 @@ Both runs gave the same SHA-256 digest. Each value is an integer in ten-milliont
 85e718212c2a277665dbe696dc5f44296da89574fdff443253131e703718ebbd
 ```
 
+[The follow-up](pencil.md) uses the change in the spacing to find a suspect digit. It also shows how two errors can lead to a confident but wrong correction.
+
 [Python tests](test_series.py) and [Rust tests](../../tests/sang.rs) check the digest and the locations of the alarms. The two calculations start from the same definition of the table. Agreement cannot tell us what anyone printed. See [the scans and errata](copies.md) for that question.

@@ -1,3 +1,6 @@
+#[path = "../experiments/012-logarithms/pencil.rs"]
+mod pencil;
+use pencil::{Page, Tally};
 #[path = "../experiments/012-logarithms/sweep.rs"]
 mod sweep;
 use std::sync::OnceLock;
@@ -85,5 +88,118 @@ fn fast_count_matches_whole_rescans_even_on_an_existing_alarm() {
             }
         }
         assert_eq!(detection(table), reference);
+    }
+}
+
+#[test]
+fn printed_rows_have_different_answers_to_the_repair_question() {
+    let [mut left, mut right] = pencil::bombay();
+    let p35 = left.diagnose(4);
+    assert_eq!(p35.failures.len(), 6);
+    assert_eq!(p35.suspects, [24626]);
+    assert_eq!(p35.repairs, [(24626, 43_913_939)]);
+    let p91 = right.diagnose(4);
+    assert_eq!(p91.failures.len(), 1);
+    assert_eq!(p91.suspects, [52943, 52944, 52945]);
+    assert_eq!(p91.repairs, [(52943, 47_238_085), (52944, 47_238_168)]);
+    // Knowing a cell and knowing a correction are distinct.
+    let short = left.diagnose(2);
+    assert_eq!(short.suspects, [24626]);
+    assert_eq!(short.repairs, [(24626, 43_913_938), (24626, 43_913_939)]);
+}
+
+#[test]
+fn two_slips_can_produce_one_confidently_wrong_repair() {
+    let mut page = Page {
+        first: 10060,
+        values: values()[60..90].to_vec(),
+    };
+    page.values[12] += 1;
+    page.values[13] += 1;
+    let one = page.diagnose(4);
+    assert_eq!(one.repairs, [(10074, seven(10074).unwrap() + 1)]);
+    page.values[14] += 1;
+    assert!(page.diagnose(4).failures.is_empty());
+    assert_eq!(
+        page.values
+            .iter()
+            .zip(&values()[60..90])
+            .filter(|(a, b)| a != b)
+            .count(),
+        3
+    );
+}
+
+#[test]
+fn trials_on_clean_tables_partition_all_edits_and_restore_the_input() {
+    let mut page = Page {
+        first: FIRST,
+        values: values().to_vec(),
+    };
+    assert_eq!(
+        page.trial(1),
+        Tally {
+            silent: 158802,
+            one_repair: 0,
+            several_repairs: 221196,
+            unique_intersection: 15405
+        }
+    );
+    assert_eq!(
+        page.trial(4),
+        Tally {
+            silent: 66905,
+            one_repair: 201902,
+            several_repairs: 111191,
+            unique_intersection: 261308
+        }
+    );
+    assert_eq!(page.values, values());
+}
+
+// An independent oracle. At small sizes we can try changing every entry and
+// then scan all triples afresh. A table with at least one violation can only
+// be repaired by changing one of that violation's entries. The largest
+// possible absolute second difference on values in 0..=3 is 6, so checking
+// replacement values through 11 more than suffices.
+#[test]
+fn exhaustive_replacement_on_all_short_strings() {
+    let ok = |v: &[u32]| {
+        (1..=4).all(|step| {
+            v.windows(2 * step + 1).all(|w| {
+                let outer = w[0] + w[2 * step];
+                let middle = 2 * w[step];
+                outer <= middle + 1 && middle <= outer + 2
+            })
+        })
+    };
+    for mut code in 0..4_u32.pow(9) {
+        let mut page = Page {
+            first: FIRST,
+            values: (0..9)
+                .map(|_| {
+                    let x = code % 4;
+                    code /= 4;
+                    x
+                })
+                .collect(),
+        };
+        let before = page.values.clone();
+        let result = page.diagnose(4);
+        assert_eq!(page.values, before);
+        assert_eq!(result.failures.is_empty(), ok(&before));
+        let mut oracle = vec![];
+        if !ok(&before) {
+            for i in 0..before.len() {
+                let mut trial = before.clone();
+                for r in 0..=11 {
+                    trial[i] = r;
+                    if ok(&trial) {
+                        oracle.push((FIRST + i as u32, r));
+                    }
+                }
+            }
+        }
+        assert_eq!(result.repairs, oracle, "{before:?}");
     }
 }

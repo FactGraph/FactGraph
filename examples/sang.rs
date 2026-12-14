@@ -1,4 +1,6 @@
 //! A check of Edward Sang's claim in the Journal of the Institute of Actuaries.
+#[path = "../experiments/012-logarithms/pencil.rs"]
+mod pencil;
 #[path = "../experiments/012-logarithms/sweep.rs"]
 mod sweep;
 use sweep::{FIRST, LAST, detection, digest, hits, seven};
@@ -31,5 +33,26 @@ fn main() -> Result<(), String> {
     }
     println!("Try each one-unit change separately. Count only new flags.");
     println!("{:?}", detection(&table));
+    println!("\nFollow-up using second differences, with no logarithms in the repair step.");
+    for mut page in pencil::bombay() {
+        let diagnosis = page.diagnose(4);
+        println!(
+            "Starting at {}: {} failed triples. Common rows: {:?}.",
+            page.first,
+            diagnosis.failures.len(),
+            diagnosis.suspects
+        );
+        println!(
+            "Single changes that pass all checks (row, replacement): {:?}",
+            diagnosis.repairs
+        );
+    }
+    let mut clean = pencil::Page {
+        first: FIRST,
+        values: table,
+    };
+    for h in [1, 4] {
+        println!("Spacings 1 through {h}: {:?}", clean.trial(h));
+    }
     Ok(())
 }

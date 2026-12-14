@@ -42,4 +42,4 @@ Run `make fetch` first if you haven’t downloaded the data. The checks use GNU 
 make check
 ```
 
-Run `make research` to replay the judges calculation and run the Python tests for the judges, readings and logarithms. They need no external data. The Lean checks run separately with `make proof` for the fitting problem and `make proof-judges` for the forecasts. The [website source](../docs/) is independent of the experiments.
+Run `make research` to replay the judges calculation and run the Python tests for the judges, readings and logarithms. They need no external data. The Lean checks run separately with `make proof` for the fitting problem, `make proof-judges` for the forecasts and `make proof-tables` for the logarithms. The [website source](../docs/) is independent of the experiments.
