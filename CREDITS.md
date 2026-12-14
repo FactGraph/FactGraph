@@ -7,3 +7,9 @@ Nathan Broadbent started FactGraph in 2014. Most of the code and experiments her
 The ring of light on [factgraph.org](https://factgraph.org/) is an original procedural drawing made for FactGraph. The [FactGraph logo](docs/mark.svg) keeps the four connected circles from [Nathan Broadbent’s 2019 design](https://github.com/FactGraph/FactGraph-Assets/tree/master/Logo). The [browser icon](docs/favicon.svg) has thicker lines so it stays legible at 16 pixels.
 
 [Jost](https://github.com/indestructible-type/Jost) is distributed under the [SIL Open Font License](docs/fonts/jost-LICENSE.txt). The [GitHub mark](https://github.com/primer/octicons/blob/main/icons/mark-github-24.svg) is from Octicons under the [MIT license](docs/Octicons-LICENSE.txt).
+
+The research notes use [Newsreader](https://github.com/productiontype/Newsreader) under the [SIL Open Font License](docs/fonts/newsreader-LICENSE.txt).
+
+## Historical documents
+
+[The error in the corrections](https://factgraph.org/blog/the-error-in-the-corrections/) reproduces page 9 of the [Astronomical Society of London’s meeting report of 9 March 1827](https://archive.org/details/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2). The Internet Archive supplies the scan. The red circle is a web annotation. The second image shows a detail of [Vlacq’s 1628 table, ETH-Bibliothek Zürich, Rar 9662: 3](https://doi.org/10.3931/e-rara-9467) via e-rara. Both documents are in the public domain.
