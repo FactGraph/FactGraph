@@ -66,6 +66,10 @@ Now restore the dates. Suppose a closer inspection of the Computer Museum copy f
 
 We found a wording problem in our own [research note](../012-logarithms/copies.md). We wrote “the 1889 and 1915 printings” after looking at one copy of each. We now name the two copies. Nothing here dates a correction to a printing plate.
 
+## What if the ink is real?
+
+[Five mistakes in six rows](taylor.md) follows corrections in the margin of Michael Taylor’s 1792 table. Two audits give the same total and disagree about which five rows to fix. Use the marginal corrections and the two lists of mistakes agree. Cover one digit and only one audit needs another look.
+
 ## Run the check
 
 From the repository root, with Python 3.10 or later and Rust installed, run
@@ -74,6 +78,7 @@ From the repository root, with Python 3.10 or later and Rust installed, run
 cargo build --release --locked --example rehearsal_graph
 python3 -B experiments/013-revisions/revisions.py --evidence
 python3 -B experiments/013-revisions/titles.py
+python3 -B experiments/013-revisions/taylor.py
 python3 -B -m unittest discover -s experiments/013-revisions
 ```
 

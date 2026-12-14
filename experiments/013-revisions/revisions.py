@@ -68,20 +68,13 @@ def runner():
     return target / "release" / "examples" / name
 
 
-class Paragraph:
-    """Emit the support rules for a single list. Rust evaluates every verdict."""
+class Packet:
+    """Write claims to the rehearsal runner and read its verdicts and supports."""
 
-    def __init__(self, books, lost, legible):
-        self.books = books
-        self.withdrawn = [date(b) for b in books if b["volume"] == lost]
-        self.group = [b for b in books if not legible or b["volume"] != lost]
+    def __init__(self):
+        self.withdrawn = []
         self.lines = []
         self.claims = []
-        ids = ", ".join(b["volume"] for b in self.group)
-        self.scope = f"{READABLE if legible else ROSTER} ({ids})"
-        self.distinct = f"{DISTINCT} ({ids})"
-        self.add("assumption", self.scope)
-        self.add("assumption", self.distinct)
 
     def add(self, kind, *args):
         if any(not x or any(c in x for c in "|;\n") for x in args):
@@ -98,6 +91,50 @@ class Paragraph:
         self.add("claim", other)
         self.add("oppose", "Dispute over " + text, text, other)
         return text, other
+
+    def invoke(self, without, *options):
+        with tempfile.TemporaryDirectory() as directory:
+            file = Path(directory) / "readings.graph"
+            file.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
+            flags = [s for key in without for s in ("--without", key)]
+            return subprocess.check_output([runner(), file, *flags, *options], text=True)
+
+    def missing(self, target, allowed, *, without=()):
+        allow = [s for key in allowed for s in ("--allow", key)]
+        out = self.invoke([*self.withdrawn, *without], "--missing", target, "--json", *allow)
+        return json.loads(out)
+
+    def run(self, without=(), *, evidence=False):
+        without = [*self.withdrawn, *without]
+        out = self.invoke(without)
+        if without:
+            out = out.split("\nWithout: ", 1)[1]
+        statuses, routes = {}, {}
+        for line in out.splitlines():
+            if match := re.fullmatch(r"  \[(\w+)\] (.+)", line):
+                status, name = match.groups()
+                statuses[name], routes[name] = status, []
+            elif line.startswith("      on: "):
+                routes[name].append(line[10:].split(" + "))
+        results = {text: statuses[text] for text in self.claims}
+        if evidence:
+            return {q: (s, routes[q], routes["Against " + q]) for q, s in results.items()}
+        return results
+
+
+class Paragraph(Packet):
+    """Emit the support rules for a single list. Rust evaluates every verdict."""
+
+    def __init__(self, books, lost, legible):
+        super().__init__()
+        self.books = books
+        self.withdrawn = [date(b) for b in books if b["volume"] == lost]
+        self.group = [b for b in books if not legible or b["volume"] != lost]
+        ids = ", ".join(b["volume"] for b in self.group)
+        self.scope = f"{READABLE if legible else ROSTER} ({ids})"
+        self.distinct = f"{DISTINCT} ({ids})"
+        self.add("assumption", self.scope)
+        self.add("assumption", self.distinct)
 
     def exactly(self, text, k, group):
         """Too many dated members or too many definite outsiders refute an exact count."""
@@ -138,35 +175,6 @@ class Paragraph:
                 self.rule(ok, outside)
         self.rule(yes, self.scope, *checks)
         return yes, no
-
-    def invoke(self, without, *options):
-        with tempfile.TemporaryDirectory() as directory:
-            file = Path(directory) / "readings.graph"
-            file.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
-            flags = [s for key in without for s in ("--without", key)]
-            return subprocess.check_output([runner(), file, *flags, *options], text=True)
-
-    def missing(self, target, allowed, *, without=()):
-        allow = [s for key in allowed for s in ("--allow", key)]
-        out = self.invoke([*self.withdrawn, *without], "--missing", target, "--json", *allow)
-        return json.loads(out)
-
-    def run(self, without=(), *, evidence=False):
-        without = [*self.withdrawn, *without]
-        out = self.invoke(without)
-        if without:
-            out = out.split("\nWithout: ", 1)[1]
-        statuses, routes = {}, {}
-        for line in out.splitlines():
-            if match := re.fullmatch(r"  \[(\w+)\] (.+)", line):
-                status, name = match.groups()
-                statuses[name], routes[name] = status, []
-            elif line.startswith("      on: "):
-                routes[name].append(line[10:].split(" + "))
-        results = {text: statuses[text] for text in self.claims}
-        if evidence:
-            return {q: (s, routes[q], routes["Against " + q]) for q, s in results.items()}
-        return results
 
 
 def date(b):

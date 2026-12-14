@@ -28,7 +28,7 @@ Only the second line tells us exactly which digit to put in. The magazine abbrev
 
 ## What the reader wrote
 
-A [letter to the editors on page 353](https://archive.org/download/philosophicalmag01lond/philosophicalmag01lond.pdf#page=369) refers explicitly to page 300. On [page 354](https://archive.org/download/philosophicalmag01lond/philosophicalmag01lond.pdf#page=370) the writer gives all six ten-place corrections and points out that 24626 should end in **939** at seven places. The writer credits Taylor's table with the correct ending. The letter is signed *N. R. D.* and dated 12 April. It appeared in the May issue. All six corrected values agree with our calculation.
+A [letter to the editors on page 353](https://archive.org/download/philosophicalmag01lond/philosophicalmag01lond.pdf#page=369) refers explicitly to page 300. On [page 354](https://archive.org/download/philosophicalmag01lond/philosophicalmag01lond.pdf#page=370) the writer gives all six ten-place corrections and points out that 24626 should end in **939** at seven places. The writer credits Taylor's table with the correct ending. We checked [the type and handwritten corrections in a copy of Taylor](../013-revisions/taylor.md). The letter is signed *N. R. D.* and dated 12 April. It appeared in the May issue. All six corrected values agree with our calculation.
 
 The writer took the wrong answer to be Charles Babbage's. [Babbage's own comparison](https://books.google.com/books?id=q9eOeHc5pc8C&pg=PA65) gives the right ending for his table. The [printed row](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PA35) has the wrong one. The [errata in that copy](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PP20) give the right one.
 
