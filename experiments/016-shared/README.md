@@ -96,6 +96,20 @@ The [Rust example](../../examples/shared.rs) builds a support graph for each lay
 
 The [tests](test_shared.py) try all 4,096 file subsets per layout and check the graph’s cuts against them. They also compare reconstruction against a separate enumeration of all 862 layouts for four checks with three files apiece, up to renaming the files.
 
+## Can the list itself be checked?
+
+Suppose a program lists 82 ways to stop every check in X. You could check all 82 by hand and still miss an 83rd. A [Lean proof](../../proof/Cuts.lean) lets us check the actual list against the file requirements without trusting how the program found it.
+
+Run `make proof-cuts` with the Lean toolchain pinned in [004-cyrus](../004-cyrus/lean-toolchain). The [bridge](prove.py) reads the paths from [layouts.json](layouts.json) and the proposed cuts from the compiled Rust example. Run `python3 -B experiments/016-shared/prove.py --emit` to inspect the exact statements and data.
+
+The checker splits on whether each file is available. For **every** set of missing files, losing all checks is equivalent to that set containing a listed cut. In each listed cut, restoring any one member saves a check. Together these establish that the list contains exactly the inclusion-minimal cuts. Lean also checks the smallest number of files needed in each layout. Only one of the 82 cuts for X is as small as four. In Y the smallest cuts have five files. There are twenty of those.
+
+Four damaged lists have to fail. The test removes a cut, shortens one, adds a redundant superset and substitutes Y’s answer for X’s. Reversing the order of the cuts still has to pass.
+
+The proof concerns loss of files. A check that runs and gives a wrong answer is outside its scope. We haven’t proved the probability calculations, the completeness of the layout list or the Rust implementation in Lean. If a thirteenth way of checking the calculation went unrecorded, the certificate for the twelve would say nothing about it.
+
+The mathematical convention in the proof counts an empty set of failures as the unique minimal cut when there were no checks to begin with. The graph reports no cuts for an unsupported claim. Every layout here has twelve checks, so this difference doesn’t affect the comparison.
+
 ## Related work
 
 Preserving pair counts while exchanging four triples is a [Pasch trade](https://oro.open.ac.uk/46953/1/46953.pdf#page=2). Read the first four files as groups of checks to see the trade. For the broader problem of recovering groups from pair counts, see [LaRock and Lambiotte on the non-uniqueness of co-occurrence matrices](https://arxiv.org/abs/2506.01479).

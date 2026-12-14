@@ -58,5 +58,6 @@ For just the research checks in 010 through 016, run `make research`. These chec
 | Forecasts | `make proof-judges` |
 | Logarithms | `make proof-tables` |
 | Two towns | `make proof-agreement` |
+| Minimal sets of missing files | `make proof-cuts` |
 
 The [website source](../docs/) is independent of the experiments.

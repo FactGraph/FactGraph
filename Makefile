@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement research
+.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts research
 
 serve:
 	cargo run --locked --release -- serve
@@ -45,6 +45,10 @@ proof-tables:
 proof-agreement:
 	cd experiments/004-cyrus && lean -DwarningAsError=true ../../proof/Agreement.lean
 
-verify: check proof proof-judges proof-tables proof-agreement
+proof-cuts:
+	cargo build --locked --release --example shared
+	FACTGRAPH_SHARED="$${CARGO_TARGET_DIR:-target}/release/examples/shared" python3 -B experiments/016-shared/prove.py
+
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
