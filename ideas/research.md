@@ -30,6 +30,12 @@ Start with two people who favour different uses for a grant. Swap their estimate
 
 One danger is that the exercise itself changes a person's mind. Keep the original answers so we can tell the difference between discovering a preference and forming a new one.
 
+## How much of a proposal could survive on its own?
+
+At COP31, two groups backed the idea of a separate ocean decision. [One proposed paragraph](../experiments/018-antalya/) combined action on the ocean with a carbon capture proposal that Fiji opposed.
+
+Ask the participants to mark the passages they could accept and which other passages they need in return. Let each side review the short text that remains. Would they agree that the shorter version preserves what they meant? Record where they needed to rewrite a sentence or restore something they had offered in exchange.
+
 ## Can a result tell us where it stops applying?
 
 Suppose somebody proves a property of a small piece of software. A hundred other proofs use it. Now the author changes the implementation but proves the same property again. Which of those hundred proofs can we keep?

@@ -1,0 +1,77 @@
+{
+  "earlier": {
+    "label": "16 Nov, 12:40",
+    "url": "https://unfccc.int/sites/default/files/resource/dt_cop31_cover_decision.pdf",
+    "sha256": "d09a11e0ae6f61c9e332d6c7d160f6f11c43a6f37fdabb6917f92c9593fe9b2f",
+    "last": 144,
+    "ocean": {"28": 1, "43": 1, "53": 3, "54": 3, "103": 1, "129": 1, "130": 3, "131": 4, "132": 2, "133": 2},
+    "paragraphs": {
+      "59": {"page": 8, "topic": "capture", "cue": "Carbon Capture"},
+      "60": {"page": 8, "topic": "capture", "cue": "500 MtCO2"},
+      "70": {"page": 9, "topic": "access", "cue": "barriers"},
+      "71": {"page": 9, "topic": "access", "cue": "barriers"},
+      "74": {"page": 9, "topic": "adaptation", "cue": "baseline"},
+      "75": {"page": 10, "topic": "adaptation", "cue": "methodologies"},
+      "129": {"page": 16, "topic": "plan", "cue": "multi-year plan"},
+      "130": {"page": 16, "topic": "report", "cue": "synthesis report"},
+      "132": {"page": 16, "topic": "road map", "cue": "road map"}
+    }
+  },
+  "mid": {
+    "label": "19 Nov, 14:10",
+    "url": "https://unfccc.int/sites/default/files/resource/Upload_dt_cop31_cover_decision.pdf",
+    "sha256": "3d1de9327bfde5d94e4c32a78f04c5690169343b6e0ea091af8e719a59ca6201",
+    "last": 80,
+    "ocean": {"20": 1, "25": 1, "30": 3, "31": 2, "36": 1, "57": 1, "59": 3, "60": 6},
+    "paragraphs": {
+      "59": {"page": 7, "topic": "plan", "cue": "Antalya Ocean Current"},
+      "60": {"page": 7, "topic": "report", "cue": "1 June 2028"},
+      "70": {"page": 8, "topic": "science", "cue": "IPCC"},
+      "71": {"page": 8, "topic": "stocktake", "cue": "global stocktake"},
+      "74": {"page": 8, "topic": "process", "cue": "consensus"},
+      "75": {"page": 9, "topic": "process", "cue": "Party-driven"}
+    }
+  },
+  "dawn": {
+    "label": "22 Nov, 2:00",
+    "url": "https://docs.unfccc.int/documents/10000406/files/en/dt_cma8_cover_decision.pdf",
+    "sha256": "f79118acfec33d13b820824584a9bd3fed6f0b15c91d21783c14c3a8c2955f5e",
+    "last": 94,
+    "ocean": {"21": 1, "26": 1, "32": 3, "33": 2, "35": 1, "40": 1, "69": 1, "70": 3, "71": 4, "72": 2},
+    "paragraphs": {
+      "59": {"page": 6, "topic": "access", "cue": "access"},
+      "60": {"page": 7, "topic": "access", "cue": "workshops"},
+      "70": {"page": 7, "topic": "plan", "cue": "Antalya Ocean Current"},
+      "71": {"page": 8, "topic": "report", "cue": "March 2028"},
+      "74": {"page": 8, "topic": "trade", "cue": "international trade"},
+      "75": {"page": 8, "topic": "trade", "cue": "value chains"}
+    }
+  },
+  "cma": {
+    "label": "22 Nov, L.25",
+    "url": "https://docs.unfccc.int/documents/10000420/files/en/cma2026_L25E.pdf",
+    "sha256": "cfc153a2772863c2a86a192b9a4c1ef8894609caa63b004880a6b90a46665d4f",
+    "last": 98,
+    "ocean": {"22": 1, "27": 1, "33": 3, "34": 2, "36": 1, "41": 1, "73": 1, "74": 3, "75": 4, "76": 2},
+    "paragraphs": {
+      "59": {"page": 8, "topic": "funds", "cue": "Fund"},
+      "60": {"page": 8, "topic": "funds", "cue": "boards"},
+      "70": {"page": 9, "topic": "finance", "cue": "capital"},
+      "71": {"page": 9, "topic": "finance", "cue": "finance flows"},
+      "74": {"page": 9, "topic": "plan", "cue": "Antalya Ocean Current"},
+      "75": {"page": 9, "topic": "report", "cue": "March 2028"},
+      "85": {"page": 10, "topic": "gender", "cue": "paragraph 11"}
+    }
+  },
+  "cop": {
+    "label": "22 Nov, L.14",
+    "url": "https://docs.unfccc.int/documents/10000419/files/en/cp2026_L14E.pdf",
+    "sha256": "bb1477bbe04a99143a34b764cbba6fa332f6e66e6adada64f04807dda03ffdd0",
+    "last": 15,
+    "ocean": {"9": 1, "10": 2},
+    "paragraphs": {
+      "9": {"page": 2, "topic": "reference", "cue": "paragraphs 74"},
+      "11": {"page": 2, "topic": "gender", "cue": "gender"}
+    }
+  }
+}

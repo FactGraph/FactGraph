@@ -18,7 +18,7 @@ check:
 
 # Build each example once before the independent Python checks.
 research:
-	cargo test --locked --release --example agreement --example clocks
+	cargo test --locked --release --example agreement --example clocks --example antalya
 	python3 -B experiments/010-judges/solve.py
 	python3 -B -m unittest discover -s experiments/010-judges
 	cargo build --locked --release --example rehearsal_graph --example clocks --example shared --example forecasts
@@ -29,6 +29,7 @@ research:
 	FACTGRAPH_CLOCKS="$${CARGO_TARGET_DIR:-target}/release/examples/clocks" python3 -B -m unittest discover -s experiments/015-clocks
 	FACTGRAPH_SHARED="$${CARGO_TARGET_DIR:-target}/release/examples/shared" python3 -B -m unittest discover -s experiments/016-shared
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" python3 -B -m unittest discover -s experiments/017-forecasts
+	python3 -B -m unittest discover -s experiments/018-antalya
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

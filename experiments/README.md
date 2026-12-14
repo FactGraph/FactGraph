@@ -44,6 +44,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [The hour that happened twice](015-clocks/) asks whether a van arrived before a bell. You can settle the order even when three reports contradict one another.
 - [Four missing files](016-shared/) asks what we can learn about an archive if we know how many files each pair of checks shares.
 - [Would the clock change your mind about the guard?](017-forecasts/) asks whether six confidence estimates can fit into one forecast.
+- [Which ten paragraphs?](018-antalya/) traces an ocean proposal through COP31. Two drafts from the same day have the same word counts. Can we tell which passages the negotiators wanted to save?
 
 ## Check the code
 
@@ -53,7 +54,7 @@ Run `make fetch` first if you haven’t downloaded the data. The checks use GNU 
 make check
 ```
 
-For just the research checks in 010 through 017, run `make research`. These checks skip the sky data. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
+For just the research checks in 010 through 018, run `make research`. These checks skip the sky data. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
 
 | Lean check | Command |
 | --- | --- |
