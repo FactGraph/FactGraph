@@ -459,6 +459,74 @@ fn read(kind: Kind, holds: bool, against: bool) -> Status {
     }
 }
 
+/// The answer to `Graph::missing`.
+///
+/// It reads the routes someone wrote into the graph. An empty list says that
+/// no declared route can be finished from the allowed leaves. It does not
+/// say the claim cannot be shown. An addition says what would give support
+/// if those leaves were in. It says nothing about what a reading that has
+/// not been taken will turn out to be, and it carries no probability.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Missing {
+    pub view: Vec<String>,
+    pub target: String,
+    /// The leaves the caller chose to consider, as given. This is a
+    /// selection for one query. It is not access control.
+    pub allowed: Vec<String>,
+    /// How the target reads now.
+    pub status: Status,
+    pub support: Side,
+    /// `None` when no opposite was declared. Refutation then cannot be
+    /// expressed for this claim, which differs from an opposite with no routes.
+    pub opposite: Option<Side>,
+}
+
+/// One claim and what would give it support.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Side {
+    pub name: String,
+    /// The claim already has support in this view. `additions` is then empty.
+    pub holds: bool,
+    /// Sets of leaves that reach the claim, whether or not they stand or
+    /// were allowed. Zero means no grounded set reaches it at all: a
+    /// definition or a warrant is missing, and no reading could help.
+    /// Rules that only cite each other count for nothing.
+    pub declared: usize,
+    /// Inclusion-minimal sets of allowed leaves, smallest first. This is
+    /// minimal support. It is not a search for a route free of dispute: a
+    /// larger addition that opens a clean route is not listed when a
+    /// smaller one already gives support.
+    pub additions: Vec<Addition>,
+    /// Additions left out because their assumptions, together with the
+    /// view, contradict each other. `compare` would refuse such a view.
+    pub contradictory: usize,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Addition {
+    /// Observations that are withdrawn or not yet made.
+    pub observations: Vec<String>,
+    /// Assumptions the view does not grant.
+    pub assumptions: Vec<String>,
+    /// Every full support that these leaves complete.
+    pub routes: Vec<Vec<String>>,
+    /// How the original target would read with these leaves in, on either side.
+    pub status: Status,
+    /// Conflicts that would be active and share a leaf with a route. Each
+    /// is kept as declared. A conflict elsewhere in the graph never stands
+    /// in for one that touches the route. This sees shared leaves only. A
+    /// step through a contested claim can have none, so read `disputed` too.
+    pub conflicts: Vec<Vec<String>>,
+    /// Claims that would read as contested and that some firing rule on
+    /// the way to this side's claim cites. A redundant rule counts, so a
+    /// name here does not mean every route needs it.
+    pub disputed: Vec<String>,
+    /// The claim would still follow with every other contested claim taken
+    /// out. False means each route to it passes through one of them. This
+    /// says nothing about the conflicts listed by leaf.
+    pub clean: bool,
+}
+
 /// The answer to `Graph::check`.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Check {
@@ -696,6 +764,27 @@ impl Graph {
             .collect()
     }
 
+    /// Forward chaining for `missing`, with some nodes held off. Kept apart
+    /// from `chain` so that `check` is not touched.
+    fn chain_without(&self, leaf_in: &dyn Fn(usize) -> bool, off: &[usize]) -> Vec<bool> {
+        let db = &self.db;
+        let mut on = (0..self.nodes.len())
+            .map(|i| self.nodes[i].leaf(db) && leaf_in(i))
+            .collect::<Vec<_>>();
+        let mut grew = true;
+        while grew {
+            grew = false;
+            for (i, node) in self.nodes.iter().enumerate() {
+                let fires = |why: &Vec<Node>| why.iter().all(|a| on[a.id(db)]);
+                if !on[i] && !off.contains(&i) && !node.leaf(db) && node.why(db).iter().any(fires) {
+                    on[i] = true;
+                    grew = true;
+                }
+            }
+        }
+        on
+    }
+
     /// Which nodes follow from the given leaves, by forward chaining over the
     /// justifications. Polynomial in the size of the graph.
     fn chain(&self, leaf_in: &dyn Fn(usize) -> bool) -> Vec<bool> {
@@ -817,6 +906,202 @@ impl Graph {
             views: snapshots.iter().map(|s| s.view.clone()).collect(),
             claims,
             snapshots,
+        })
+    }
+
+    /// Which allowed leaves, added to what stands in this view, would give
+    /// the claim support, and which would give its declared opposite support.
+    ///
+    /// Everything that stands and every granted assumption is kept. Only
+    /// the leaves in `allowed` are considered, so a missing leaf left off
+    /// the list is never named. Leaves that already stand do appear in routes. A retracted observation may have been withdrawn as
+    /// wrong or may not have been collected yet. The graph has one state
+    /// for both, and the caller's list is what tells them apart.
+    ///
+    /// Reads labels only. `check` and `snapshot` are untouched.
+    pub fn missing(
+        &self,
+        view: &[&str],
+        target: &str,
+        allowed: &[&str],
+    ) -> Result<Missing, String> {
+        let db = &self.db;
+        let this = self.find(target)?;
+        if self.meta[this].kind != Kind::Claim {
+            return Err(format!("only a claim can be asked about: {target}"));
+        }
+        let assumed = |i: usize| self.meta[i].kind == Kind::Assumption;
+        let mut granted = vec![];
+        for name in view {
+            let i = self.find(name)?;
+            if !assumed(i) {
+                return Err(format!("a view lists assumptions only: {name}"));
+            }
+            granted.push(i);
+        }
+        let mut extra = vec![];
+        for name in allowed {
+            let i = self.find(name)?;
+            if !self.nodes[i].leaf(db) {
+                return Err(format!("only a leaf can be added: {name}"));
+            }
+            extra.push(i);
+        }
+        let stands = |i: usize| {
+            if assumed(i) {
+                granted.contains(&i)
+            } else {
+                self.nodes[i].stands(db)
+            }
+        };
+        let ids = |set: &[Root]| set.iter().map(|leaf| leaf.0).collect::<Vec<_>>();
+        // Each conflict keeps its own sets. Nothing is reduced across conflicts.
+        let mut clashes: Vec<Vec<usize>> = vec![];
+        for (node, meta) in self.nodes.iter().zip(&self.meta) {
+            if meta.kind == Kind::Conflict {
+                clashes.extend(label(db, *node).iter().map(|set| ids(set)));
+            }
+        }
+        if let Some(clash) = clashes
+            .iter()
+            .find(|n| n.iter().all(|&i| granted.contains(&i)))
+        {
+            let clash = clash
+                .iter()
+                .map(|&i| &self.meta[i].name)
+                .collect::<Vec<_>>();
+            return Err(format!("view contradicts itself: {clash:?}"));
+        }
+        let name = |i: &usize| self.meta[*i].name.clone();
+        let other = self.meta[this].opposite;
+        let reaches = |node: usize, added: &[usize]| {
+            label(db, self.nodes[node]).iter().any(|set| {
+                set.iter()
+                    .all(|leaf| stands(leaf.0) || added.contains(&leaf.0))
+            })
+        };
+        let side = |node: usize| {
+            let routes = label(db, self.nodes[node])
+                .iter()
+                .map(|set| ids(set))
+                .collect::<Vec<_>>();
+            let need = |route: &Vec<usize>| {
+                route
+                    .iter()
+                    .copied()
+                    .filter(|&i| !stands(i))
+                    .collect::<Vec<_>>()
+            };
+            let holds = routes.iter().any(|route| need(route).is_empty());
+            let wanted = if holds {
+                vec![]
+            } else {
+                minimal(
+                    routes
+                        .iter()
+                        .map(need)
+                        .filter(|n| n.iter().all(|i| extra.contains(i)))
+                        .collect(),
+                )
+            };
+            let mut additions = vec![];
+            let mut contradictory = 0;
+            for added in wanted {
+                let within =
+                    |set: &&Vec<usize>| set.iter().all(|&i| stands(i) || added.contains(&i));
+                if clashes
+                    .iter()
+                    .filter(within)
+                    .any(|n| n.iter().all(|&i| assumed(i)))
+                {
+                    contradictory += 1;
+                    continue;
+                }
+                let completed = routes
+                    .iter()
+                    .filter(|r| need(r) == added)
+                    .collect::<Vec<_>>();
+                // Filter by overlap with a route first, and only then drop repeats.
+                let mut conflicts = clashes
+                    .iter()
+                    .filter(within)
+                    .filter(|n| completed.iter().any(|r| r.iter().any(|i| n.contains(i))))
+                    .cloned()
+                    .collect::<Vec<_>>();
+                conflicts.sort();
+                conflicts.dedup();
+                let (on, against) = if node == this {
+                    (true, other.is_some_and(|j| reaches(j, &added)))
+                } else {
+                    (reaches(this, &added), true)
+                };
+                // Claims that would be contested, other than the one asked about here.
+                let world = |i: usize| stands(i) || added.contains(&i);
+                let lit = self.chain_without(&world, &[]);
+                let torn = (0..self.nodes.len())
+                    .filter(|&i| i != node && self.meta[i].kind == Kind::Claim && lit[i])
+                    .filter(|&i| self.meta[i].opposite.is_some_and(|j| lit[j]))
+                    .collect::<Vec<_>>();
+                let mut seen = vec![node];
+                let mut k = 0;
+                while k < seen.len() {
+                    for why in self.nodes[seen[k]].why(db) {
+                        if why.iter().all(|a| lit[a.id(db)]) {
+                            for a in why {
+                                if !seen.contains(&a.id(db)) {
+                                    seen.push(a.id(db));
+                                }
+                            }
+                        }
+                    }
+                    k += 1;
+                }
+                let disputed = torn.iter().filter(|i| seen.contains(i)).map(name).collect();
+                let clean = self.chain_without(&world, &torn)[node];
+                let pick = |want: bool| {
+                    added
+                        .iter()
+                        .filter(|&&i| assumed(i) == want)
+                        .map(name)
+                        .collect::<Vec<_>>()
+                };
+                additions.push(Addition {
+                    observations: pick(false),
+                    assumptions: pick(true),
+                    routes: completed
+                        .iter()
+                        .map(|r| r.iter().map(name).collect())
+                        .collect(),
+                    status: read(Kind::Claim, on, against),
+                    conflicts: conflicts
+                        .iter()
+                        .map(|n| n.iter().map(name).collect())
+                        .collect(),
+                    disputed,
+                    clean,
+                });
+            }
+            Side {
+                name: self.meta[node].name.clone(),
+                holds,
+                declared: routes.len(),
+                additions,
+                contradictory,
+            }
+        };
+        let support = side(this);
+        let opposite = other.map(side);
+        Ok(Missing {
+            view: view.iter().map(|s| s.to_string()).collect(),
+            target: target.into(),
+            allowed: allowed.iter().map(|s| s.to_string()).collect(),
+            status: read(
+                Kind::Claim,
+                support.holds,
+                opposite.as_ref().is_some_and(|o| o.holds),
+            ),
+            support,
+            opposite,
         })
     }
 
