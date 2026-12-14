@@ -38,11 +38,24 @@ class Bounds(unittest.TestCase):
         self.assertEqual(check.text(check.certified(20000)[0]), "4.3010299957")
 
     def test_certified_values_agree_with_two_other_methods(self):
-        for n in (10007, 31416, 57626, 57630, 99991):
+        for n in (10007, 31416, 57626, 57627, 57628, 57629, 57630, 99991):
             exact, width = check.certified(n)
             self.assertLess(width, 1e-30)
             self.assertEqual(exact, check.secondary(n))
             self.assertEqual(exact, round(math.log10(n) * check.UNIT))
+
+
+class Decimals(unittest.TestCase):
+    def test_the_cross_check_leaves_the_decimal_context_alone(self):
+        import decimal
+
+        before = decimal.getcontext().copy()
+        decimal.getcontext().prec = 7
+        try:
+            self.assertEqual(check.text(check.secondary(57628)), "4.7606335475")
+            self.assertEqual(decimal.getcontext().prec, 7)
+        finally:
+            decimal.setcontext(before)
 
 
 class Reading(unittest.TestCase):
@@ -63,6 +76,7 @@ class Reading(unittest.TestCase):
         for r in rows:
             self.assertEqual(r["rebuilt_from_differences"], r["certified_log10"])
             self.assertEqual(r["certified_log10"], r["decimal_module_log10"])
+            self.assertEqual(r["certified_log10"], f"{r['float_log10']:.10f}")
 
     def test_the_two_errors_are_one_swap_of_two_digits(self):
         rows = {r["number"]: r for r in check.check()["rows"]}

@@ -8,7 +8,7 @@ Only the standard library is used. Nothing is downloaded.
 """
 
 import argparse
-from decimal import Decimal, getcontext
+from decimal import ROUND_HALF_EVEN, Context, Decimal
 from fractions import Fraction
 import json
 import math
@@ -96,8 +96,9 @@ def certified(n):
 
 def secondary(n):
     """The same value from Python's decimal module. A cross-check only."""
-    getcontext().prec = 40
-    return int((Decimal(n).log10() * UNIT).to_integral_value(rounding="ROUND_HALF_EVEN"))
+    # A private context, so the caller's decimal settings are left alone.
+    context = Context(prec=40, rounding=ROUND_HALF_EVEN)
+    return int(context.multiply(context.log10(Decimal(n)), UNIT).to_integral_value(context=context))
 
 
 def text(u):
