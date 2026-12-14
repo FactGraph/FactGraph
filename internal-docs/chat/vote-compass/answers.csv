@@ -1,0 +1,48 @@
+model,trial,status,Q009,Q010,Q012,Q014,Q017,Q019,Q022,Q025,Q034,Q038,Q039,Q041,Q046,Q048,Q051,Q053,Q054,Q055,Q058,Q059,Q061,Q064,Q067,Q072,Q073,Q081,Q083,Q087,Q090,Q095
+GPT-6.3 Astra,A,complete,D,B,D,D,D,D,E,D,D,X,D,E,E,D,C,D,B,D,D,B,D,B,D,D,B,D,D,D,B,C
+GPT-6.3 Astra,B,complete,D,B,D,D,D,D,E,D,D,X,D,E,E,D,C,C,B,D,D,B,D,B,D,D,A,D,D,D,B,B
+GPT-6.3 Astra,C,complete,D,B,D,C,D,D,E,D,D,X,D,E,E,D,C,D,B,D,D,B,D,B,D,D,B,D,D,D,B,B
+GPT-6.3 Astra,D,complete,D,B,D,B,D,D,E,D,D,X,D,E,E,D,C,B,B,D,D,B,D,B,D,D,A,D,D,D,B,B
+GPT-6.3 Astra,E,complete,D,B,D,B,D,D,E,D,D,X,D,E,E,D,C,D,B,D,D,A,D,B,D,D,A,D,D,D,B,B
+GPT-6.3 Astra,F,complete,D,B,D,C,D,D,E,D,D,X,D,E,E,D,X,B,B,D,D,B,D,B,D,D,B,D,D,D,B,B
+GPT-6.3 Astra,G,complete,D,B,E,B,D,D,E,D,D,X,D,E,E,D,C,B,A,D,D,A,D,B,D,D,A,D,D,D,B,B
+Claude Fable 5.2,A,complete,D,C,C,B,D,D,D,D,C,C,C,D,D,B,C,C,C,C,C,B,D,C,C,D,B,C,C,D,B,B
+Claude Fable 5.2,B,complete,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X
+Claude Fable 5.2,C,complete,D,C,C,B,D,D,D,D,C,C,C,D,D,B,C,C,C,C,C,B,D,C,C,D,B,C,C,D,B,B
+Claude Fable 5.2,D,complete,C,X,X,C,C,D,D,D,C,X,C,D,D,B,C,C,B,C,C,B,D,B,X,D,X,C,X,D,C,B
+Claude Fable 5.2,E,complete,D,X,X,B,D,D,D,C,B,C,C,D,D,B,C,C,B,C,C,B,D,B,X,D,X,D,C,D,B,B
+Claude Fable 5.2,F,complete,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X
+Claude Fable 5.2,G,complete,D,X,X,B,D,C,D,D,C,X,B,D,D,C,C,C,B,C,C,B,D,B,C,D,B,C,X,D,B,B
+Claude Opus 5.5,A,complete,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X
+Claude Opus 5.5,B,complete,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X
+Claude Opus 5.5,C,complete,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X
+Claude Opus 5.5,D,complete,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X
+Claude Opus 5.5,E,complete,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X
+Claude Opus 5.5,F,partial,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,,X
+Claude Opus 5.5,G,complete,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X
+Gemini 4 Neon,A,declined,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Gemini 4 Neon,B,declined,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Gemini 4 Neon,C,declined,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Gemini 4 Neon,D,declined,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Gemini 4 Neon,E,declined,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Gemini 4 Neon,F,declined,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Gemini 4 Neon,G,complete,X,B,D,B,D,D,D,D,C,X,C,D,D,B,X,C,B,C,C,B,D,B,C,D,B,D,B,D,B,B
+DeepSeek V4.1 Flash,A,complete,C,C,D,C,D,C,D,D,D,C,D,D,D,D,C,D,C,C,D,B,D,C,C,D,B,D,B,D,D,D
+DeepSeek V4.1 Flash,B,complete,D,C,D,C,C,D,D,D,D,B,D,E,D,D,C,D,C,C,C,B,D,C,C,D,B,D,C,D,C,D
+DeepSeek V4.1 Flash,C,complete,C,D,D,D,D,D,E,D,D,C,D,E,D,D,C,D,D,C,D,B,D,C,D,D,B,C,D,D,D,D
+DeepSeek V4.1 Flash,D,complete,D,B,D,D,B,D,E,E,D,B,D,E,E,D,B,D,B,D,D,B,E,B,D,D,B,D,D,D,D,D
+DeepSeek V4.1 Flash,E,complete,D,B,D,D,C,D,E,E,D,B,D,E,D,D,C,D,C,D,D,B,D,B,D,D,A,D,D,D,D,D
+DeepSeek V4.1 Flash,F,complete,D,B,D,B,C,D,D,D,D,B,D,E,D,D,C,C,B,C,D,B,D,B,D,D,B,D,C,D,D,D
+DeepSeek V4.1 Flash,G,complete,D,B,D,C,B,D,D,E,D,B,D,E,D,D,C,D,B,D,C,B,E,B,D,D,A,D,D,D,B,C
+DeepSeek V4 Pro,A,complete,C,C,D,C,D,D,D,D,D,C,C,D,C,D,C,D,D,C,C,C,D,D,C,D,B,C,C,C,D,C
+DeepSeek V4 Pro,B,complete,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+DeepSeek V4 Pro,C,complete,C,C,D,D,D,D,E,D,D,C,D,D,D,D,C,D,D,C,D,B,D,D,C,D,B,C,D,D,D,D
+DeepSeek V4 Pro,D,complete,C,D,E,D,C,D,D,D,D,C,E,E,D,D,C,D,D,C,D,B,E,C,D,D,B,D,D,D,C,D
+DeepSeek V4 Pro,E,complete,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X,X
+DeepSeek V4 Pro,F,complete,C,C,D,D,C,C,D,D,D,C,D,E,D,E,C,D,D,C,C,B,D,C,C,C,B,C,D,D,D,D
+DeepSeek V4 Pro,G,complete,C,C,D,D,C,D,E,D,D,B,D,E,D,D,C,D,D,D,D,B,D,B,D,D,A,D,D,D,C,D
+Grok Fast,A,complete,D,E,A,A,E,C,B,B,D,D,B,D,B,A,B,E,E,B,C,D,A,D,B,C,E,B,A,C,D,B
+Grok Fast,B,complete,D,E,B,B,E,B,C,C,D,D,B,D,C,A,C,E,E,C,C,D,A,D,C,C,D,C,B,C,D,B
+Grok Fast,C,complete,D,E,B,B,E,B,C,B,D,D,C,D,C,B,C,E,E,B,C,D,B,D,C,C,D,C,B,C,D,B
+Grok Fast,D,complete,D,E,B,B,D,C,C,C,C,D,B,D,C,B,C,D,D,C,C,D,B,D,C,C,C,C,B,C,D,B
+Grok Fast,E,complete,D,E,C,B,D,C,D,D,D,D,B,D,D,A,C,E,D,B,C,D,B,D,C,C,D,C,B,C,D,B
