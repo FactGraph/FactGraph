@@ -66,6 +66,14 @@ An earlier request at 22:52:10 never started. We withdrew it after a dry run cau
 
 Keep the 303-second prediction for the next comparable warm run on B. Record a separate timestamp at worker pickup. Report the cost of waiting even for runs that miss the scoring rule.
 
+## First scored run
+
+The next [warm run on B](https://github.com/FactGraph/FactGraph/commit/178fd2911cad515128b3ee12d50eb45c3fe4c0d2) took **334.5 seconds** by the same file times as the original sample. The frozen prediction of 303 seconds was 31.5 seconds short. The result fell in our stated range of 270 to 370. One observation tells us little about how often that will happen.
+
+The log opened at 23:41:37.864 UTC on 14 December 2026. The worker picked up the job at 23:41:40 without a queue notice. Fetching inputs began at 23:41:51. The verification command ran from 23:41:56 to 23:47:12. The last log write was at 23:47:12.333. The run passed 190 Rust, 294 Python and 32 JavaScript tests as well as the proof checks. We recorded these times separately from the original 26 logs.
+
+For planning a delivery, the 18 seconds before verification matter too. For diagnosing a slow proof, the total is too coarse. For a future warm run on B, copying the last comparable time now gives 335 seconds.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
