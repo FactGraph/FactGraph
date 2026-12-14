@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 import check as c
 import drafts
+import replay
 
 
 class TextTests(unittest.TestCase):
@@ -92,6 +93,42 @@ class GraphTests(unittest.TestCase):
         result = json.loads(subprocess.check_output(cmd))
         routes = {frozenset(x["observations"]) for x in result["support"]["additions"]}
         self.assertEqual(routes, {frozenset({c.CALL, c.JULY})})
+
+    def test_replay_of_the_shortcut_covers_only_one_of_eight_cases(self):
+        result = replay.compare(self.runner)
+        self.assertIn("Replay", result["replay"])
+        report = result["comparison"]
+        self.assertEqual(report["target"], c.GENERAL)
+        self.assertEqual((report["before"], report["after"]), ("supported", "supported"))
+        self.assertEqual(report["differences"], [dict(
+            without=[c.JULY], keep=sorted([c.DECISION, c.CALL]), fixed_witness=[],
+            before="supported", after="open", side=c.GENERAL, survives="before",
+        )])
+        with tempfile.TemporaryDirectory() as tmp:
+            shortcut = Path(tmp) / "shortcut.graph"
+            shortcut.write_text(c.GRAPH.read_text() + "\n" + replay.RULE + "\n")
+            for basis in c.subsets(replay.SOURCES):
+                statuses = []
+                for file in (shortcut, c.GRAPH):
+                    cmd = [self.runner, file, "--missing", c.GENERAL, "--json"]
+                    for source in set(replay.SOURCES) - basis:
+                        cmd.extend(["--without", source])
+                    statuses.append(json.loads(subprocess.check_output(cmd))["status"])
+                self.assertEqual(statuses[0] != statuses[1], basis == {c.DECISION, c.CALL})
+
+    def test_compare_grants_only_explicit_assumptions(self):
+        cmd = [self.runner, c.GRAPH, "--compare", c.GRAPH, c.ADOPTED]
+        ungranted = json.loads(subprocess.check_output(cmd + ["--json"]))
+        self.assertEqual(ungranted["before"], "open")
+        self.assertEqual(ungranted["differences"], [])
+        grant = ["--grant", c.RELY, "--vary", c.RELY]
+        granted = json.loads(subprocess.check_output(cmd + grant + ["--json"]))
+        self.assertEqual(granted["before"], "refuted")
+        text = subprocess.check_output(cmd + grant, text=True)
+        self.assertIn("Initially Refuted / Refuted", text)
+        for extra in (["--missing", c.ADOPTED], ["--without", c.RELY], ["--grant", c.DECISION],
+                      ["--vary", c.RELY], ["--vary", c.ADOPTED], ["--vary"], ["--grant"]):
+            self.assertNotEqual(subprocess.run(cmd + extra, capture_output=True).returncode, 0)
 
     def test_all_2048_views(self):
         self.assertEqual(c.verify(self.runner), 2048)

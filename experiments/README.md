@@ -42,7 +42,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [Which sentence needs changing?](013-revisions/) follows a claim about five books as the list grows to ten.
 - [Can the towns agree?](014-agreement/) asks whether a meter can settle how to pay for a project when it can’t tell us which town benefits more.
 - [The hour that happened twice](015-clocks/) asks whether a van arrived before a bell. You can settle the order even when three reports contradict one another.
-- [Four missing files](016-shared/) asks what we can learn about an archive if we know how many files each pair of checks shares.
+- [Four missing files](016-shared/) asks what we can learn about an archive if we know how many files each pair of checks shares. [Which outages changed?](016-shared/changes.md) compares two versions when even the failure totals match.
 - [Would the clock change your mind about the guard?](017-forecasts/) asks whether six confidence estimates can fit into one forecast.
 - [Which ten paragraphs?](018-antalya/) traces an ocean proposal through COP31. Two drafts from the same day have the same word counts. Can we tell which passages the negotiators wanted to save?
 

@@ -82,6 +82,10 @@ The choice of F matters. Files E through L serve the same checks in both archive
 
 These numbers describe the invented failures. No independence assumption is needed to count the files that can stop all checks.
 
+## Do the same totals mean we can run the same checks?
+
+The two extra layouts U and V stop working equally often for each number of missing files. Yet in [228 particular outages](changes.md), one version still has a way to check the calculation and the other has none.
+
 ## How to check the result
 
 From the repository root, using the default Cargo target directory, run

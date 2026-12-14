@@ -2,7 +2,9 @@
 
 Suppose a government has measured how a climate policy affected jobs and household income. At COP31 the Parties couldn't agree on a proposal that invited information of this kind. Did the government miss its chance to contribute to the next global stocktake, the review of progress under the Paris Agreement?
 
-**The general call already covers the subject.** [Question 26, page 4](https://unfccc.int/sites/default/files/resource/GST2_ICP%20guiding%20questions_SB%20Chairs.pdf#page=4) asks for evidence on the effects of climate policies and how it has informed policy design. The chairs [published the questions on 17 July 2026](https://unfccc.int/documents/659830). They [issued a call for submissions on 20 July](https://unfccc.int/topics/global-stocktake). The [notice](https://unfccc.int/topics/global-stocktake/about-the-global-stocktake/the-second-global-stocktake) invites contributions through its portal by **28 February 2027** for consideration at the June dialogue. That date also appears in the proposal that failed.
+**The general call already covers the subject.** [Question 26, page 4](https://unfccc.int/sites/default/files/resource/GST2_ICP%20guiding%20questions_SB%20Chairs.pdf#page=4) asks for evidence on the effects of climate policies and how it has informed policy design. The chairs [published the questions on 17 July 2026](https://unfccc.int/documents/659830). They [issued a call for submissions on 20 July](https://unfccc.int/topics/global-stocktake). The [notice](https://unfccc.int/topics/global-stocktake/about-the-global-stocktake/the-second-global-stocktake) invites contributions through its portal by **28 February 2027** for consideration at the June dialogue. The failed proposal gives the same date.
+
+The [portal entry](https://submissions.unfccc.int/?cfsid=1543) points back to the general call. On 15 December 2026 we found `2027-02-27T23:00:00Z` in the `Deadline` field of [record 1543](https://submissions.unfccc.int/api/CallForSubmissions). That's midnight at the start of 28 February in Bonn. The field doesn't tell us when the portal would stop accepting files.
 
 Answering question 26 gives a country a way to offer evidence. We can't infer that the secretariat will forward a particular paper under the failed proposal or that the dialogue will use it.
 
@@ -12,7 +14,7 @@ In [decision 19/CMA.1, paragraph 6(b)(i)](https://documents.un.org/api/symbol/ac
 
 [Paragraph 19](https://documents.un.org/api/symbol/access?l=en&s=FCCC%2FPA%2FCMA%2F2018%2F3%2FAdd.2&t=pdf#page=55) asks the chairs to call for inputs. [Paragraph 37(d) and (g)](https://documents.un.org/api/symbol/access?l=en&s=FCCC%2FPA%2FCMA%2F2018%2F3%2FAdd.2&t=pdf#page=58) list reports from relevant bodies and voluntary submissions from Parties. The topic list in [paragraph 36](https://documents.un.org/api/symbol/access?l=en&s=FCCC%2FPA%2FCMA%2F2018%2F3%2FAdd.2&t=pdf#page=57) doesn't give response measures their own entry. Paragraph 38 leaves room for other topics and sources. The 2018 decision alone doesn't tell us whether the chairs asked for evidence on this subject in 2026. For that we use question 26.
 
-[Paragraph 24 and footnote 2](https://documents.un.org/api/symbol/access?l=en&s=FCCC%2FPA%2FCMA%2F2018%2F3%2FAdd.2&t=pdf#page=55) already invite relevant bodies to prepare synthesis reports. The footnote names the forum on response measures. Look for who would write each report and by when.
+[Paragraph 24 and footnote 2](https://documents.un.org/api/symbol/access?l=en&s=FCCC%2FPA%2FCMA%2F2018%2F3%2FAdd.2&t=pdf#page=55) already invite relevant bodies to prepare synthesis reports. The footnote names the forum on response measures. The [2024 workplan, activity 2](https://documents.un.org/api/symbol/access?s=FCCC/PA/CMA/2024/17/Add.3&l=en&t=pdf#page=22) assigns the forum and its committee the job of preparing information for the assessment. [Decision 14/CMA.7, paragraph 10(b)](https://documents.un.org/api/symbol/access?s=FCCC/PA/CMA/2025/19/Add.2&l=en&t=pdf#page=16) asks the forum to decide in June 2026 what to provide.
 
 ## What the drafts proposed
 
@@ -26,7 +28,9 @@ The [19 November draft, pages 3 and 4](https://docs.unfccc.int/documents/1000037
 | Option 4 | No text | No request here | No request here |
 | 21 November, 15 and 16 | By 28 February | Forward the views to the stocktake | Prepare by 28 February. Cover relevant work. |
 
-Did work on a report depend on this proposal? [The committee’s report of 9 November, paragraph 22](https://documents.un.org/api/symbol/access?s=FCCC/SB/2026/10&l=en&t=pdf#page=6), says it had already begun preparing a synthesis for this stocktake. It gives no 28 February deadline for that work. We don’t know whether the report would have matched the scope of paragraph 16 in the later proposal.
+Did work on a report depend on this proposal? The committee [reported on 9 November](https://documents.un.org/api/symbol/access?s=FCCC/SB/2026/10&l=en&t=pdf#page=6) that it had already begun a synthesis for this stocktake (paragraph 22). Its [timetable](https://documents.un.org/api/symbol/access?s=FCCC/SB/2025/9&l=en&t=pdf#page=10) puts work on inputs in 2027. Neither passage gives the 28 February deadline. We don't know whether the report would have matched the scope of paragraph 16.
+
+There was also a precedent for paragraph 14. In [decision 3/CMA.7, paragraph 20](https://documents.un.org/api/symbol/access?s=FCCC/PA/CMA/2025/19/Add.1&l=en&t=pdf#page=16), the Parties encouraged the people leading the dialogue to give these effects more attention where appropriate. The proposal adds a specific suggestion about identifying and assessing potential impacts.
 
 No request in a passage leaves open what another decision permits. Both texts make the secretariat’s work conditional on funding (paragraphs 18 and 20 respectively).
 
@@ -61,4 +65,14 @@ The [graph](options.graph) starts with all four alternatives under consideration
 
 Withhold the general call. The topic still fits, but the graph loses the date for the June dialogue. Withhold the July questions instead. We can still show that the stocktake may consider these effects. We lose the evidence that the chairs asked about them. Withhold the closing report instead. The general call stands and adoption goes back to Open. The [tests](test_response.py) compare all 24 claims across 16 option sets and 128 combinations of six sources and one assumption. The graph starts from our readings. Withdrawing a reading leaves the underlying decision in place. The chairs wrote the questions under [paragraph 7 of that decision](https://documents.un.org/api/symbol/access?l=en&s=FCCC%2FPA%2FCMA%2F2018%2F3%2FAdd.2&t=pdf#page=54). These documents have a shared history. The graph can't tell whether the portal accepted a file.
 
-To check the two linked draft PDFs, save them as `rm19.pdf` and `rm21.pdf`. With Poppler's `pdftotext` installed, run `python3 -B "$dir/drafts.py" /path/to/pdfs`. [The script](drafts.py) checks the file hashes, references, shared subject and proposed dates. It doesn't check the other sources. The committee’s progress report gives background and is outside the graph. We read the questions and the call on 15 December 2026 in New Zealand.
+To check the two linked draft PDFs, save them as `rm19.pdf` and `rm21.pdf`. With Poppler's `pdftotext` installed, run `python3 -B "$dir/drafts.py" /path/to/pdfs`. [The script](drafts.py) checks the file hashes, references, shared subject and proposed dates. It doesn't check the other sources. The earlier workplan, the committee's reports and the portal timestamp provide background outside the graph. We read the questions and the call on 15 December 2026 in New Zealand.
+
+## Did the correction change the answer?
+
+The [first version](https://github.com/FactGraph/FactGraph/blob/15156967f684aab6f3bb713b110f8606749e4edd/experiments/018-antalya/response/options.graph) asked whether the call *covers* an answer. The [revision](https://github.com/FactGraph/FactGraph/blob/b1c59c7fa3dfb9ce80b3024824522f6cf93873bb/experiments/018-antalya/response/options.graph) asked whether the chairs *invited* it. Comparing the two verdicts would take for granted that the words mean the same thing.
+
+For a controlled comparison we [replay one shortcut](replay.py) on the revised wording. In one copy of the graph we let the 2018 permission and the general call establish that the chairs specifically asked about these effects. In the other we require the July questions. Run `python3 -B "$dir/replay.py"` after building the example above.
+
+With all three documents both graphs say yes. In only **one of the eight combinations** do the answers differ. Keep the decision and the call, but withhold the July questions. Only the shortcut still gives an answer.
+
+The shortcut gave us two reasons. Both depended on the same call. Before and after the edit, removing that one source cost us the date. [The comparison](../../016-shared/changes.md) finds where the rule matters. Reading the documents is how we decided to remove it.

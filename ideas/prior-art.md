@@ -20,6 +20,12 @@ If several things contradict one another, which premises would you have to recon
 
 [LaRock and Lambiotte](https://arxiv.org/abs/2506.01479) study why knowing how often each pair occurs together can leave more than one way to reconstruct the original groups. In [Four missing files](../experiments/016-shared/) that ambiguity changes how many losses an archive can survive.
 
+## What changed between versions?
+
+[Boris Konev and colleagues](https://arxiv.org/abs/1401.5850) compare versions of an ontology by asking which queries get different answers. [Zhengjie Miao and colleagues](https://pubmed.ncbi.nlm.nih.gov/31439982/) start with a database where two queries disagree. How small a part of the database would still show the difference?
+
+In [our archive example](../experiments/016-shared/changes.md) the answers agree at the start. We ask which evidence to remove and which to keep to make the difference appear.
+
 ## Who produced this evidence?
 
 - [Wikidata statements](https://www.wikidata.org/wiki/Help:Statements) show how a shared database can carry qualifiers, references and competing values.
