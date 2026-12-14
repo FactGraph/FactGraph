@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Two towns want to share a flood barrier. Try changing the terms of their deal.">
+  <title>One river, two towns · FactGraph</title>
+  <link rel="icon" href="../../docs/favicon.svg">
+  <link rel="stylesheet" href="river.css">
+</head>
+<body>
+<nav aria-label="FactGraph">
+  <a class="brand" href="https://factgraph.org/" target="_blank" rel="noopener"><img src="../../docs/mark.svg" width="30" height="30" alt="">FactGraph</a>
+  <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/014-agreement" target="_blank" rel="noopener">Research notes ↗</a>
+</nav>
+<main>
+<header>
+  <div>
+    <h1>One river, two towns</h1>
+    <p>A flood barrier costs 12 credits. North and South disagree about who will benefit more. A meter points to the town that stands to gain most. In a tie it can point either way.</p>
+  </div>
+  <img src="river.svg" alt="" width="546" height="207">
+</header>
+<form autocomplete="off" aria-label="Can the towns agree in advance on how to split the bill?">
+  <div class="controls">
+    <fieldset class="terms"><legend>Each town must</legend>
+      <div>
+        <label><input type="radio" id="strict" name="terms" value="strict" checked><span>Gain</span></label>
+        <label><input type="radio" id="weak" name="terms" value="weak"><span>At least break even</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="payments"><legend>Payments in</legend>
+      <div>
+        <label><input type="radio" id="half" name="payments" value="half" checked><span>Half credits</span></label>
+        <label><input type="radio" id="whole" name="payments" value="whole"><span>Whole credits</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="fee"><legend>Extra meter fee</legend>
+      <div>
+        <label><input type="radio" id="free" name="fee" value="free" checked><span>0</span></label>
+        <label><input type="radio" id="mid" name="fee" value="mid"><span>0.5</span></label>
+        <label><input type="radio" id="one" name="fee" value="one"><span>1</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="reading"><legend>Meter reads</legend>
+      <div>
+        <label><input type="radio" id="s" name="reading" value="s" checked><span>S</span></label>
+        <label><input type="radio" id="n" name="reading" value="n"><span>N</span></label>
+        <label><input type="radio" id="blank" name="reading" value="blank"><span>Blank</span></label>
+      </div>
+    </fieldset>
+  </div>
+  <div class="simulation">
+    <div class="forecasts">
+      <h2>Can they split the bill?</h2>
+      <p>Each row shows the benefits before either town pays.</p>
+      <table>
+        <thead><tr><th scope="col">Possible reading</th><th scope="col">North</th><th scope="col">South</th></tr></thead>
+        <tbody>
+          <tr class="south"><th scope="row">S</th><td>5</td><td>11</td></tr>
+          <tr><th scope="row">S or N</th><td>8</td><td>8</td></tr>
+          <tr class="north"><th scope="row">N</th><td>11</td><td>5</td></tr>
+        </tbody>
+        <tfoot aria-live="polite"><tr><th scope="row">Minimum</th><td><span class="ifn">8</span><span class="unlessn">5</span></td><td><span class="ifs">8</span><span class="unlesss">5</span></td></tr></tfoot>
+      </table>
+      <div class="exclusion" aria-live="polite">
+        <p class="ifs">S rules out the last row. Either of the first two could still be right.</p>
+        <p class="ifn">N rules out the first row. Either of the last two could still be right.</p>
+        <p class="ifblank">A blank could occur in any row. Both towns have to allow for the worst.</p>
+      </div>
+    </div>
+    <div class="answer" aria-live="polite" aria-atomic="true">
+      <section class="case strict half free s" data-rules="1" data-total="24" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>1 rule works</span><span>Bill of 12</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="9" data-y="15" data-floor="1"><span class="x">4.5</span><span class="track"><b style="width:37.50000%"></b></span><span class="y">7.5</span></li>
+        </ul>
+        <p class="lower">Each town gains at least half a credit.</p>
+      </section>
+      <section class="case strict half free n" data-rules="1" data-total="24" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>1 rule works</span><span>Bill of 12</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="15" data-y="9" data-floor="1"><span class="x">7.5</span><span class="track"><b style="width:62.50000%"></b></span><span class="y">4.5</span></li>
+        </ul>
+        <p class="lower">Each town gains at least half a credit.</p>
+      </section>
+      <section class="case free blank" data-rules="0" data-total="24" aria-label="Payment options">
+        <div class="resulthead"><span>On a blank</span><span>No complete rule</span><span>Bill of 12</span></div>
+        <h2>No split works</h2>
+        <p>All three forecasts fit. Each town might get only 5. Together they could promise at most 10.</p>
+        <p class="lower">With no fee, they can cancel and break even. The project stays unbuilt.</p>
+      </section>
+      <section class="case strict half mid s" data-rules="0" data-total="25" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>No complete rule</span><span>Bill of 12.5</span></div>
+        <h2>No split works</h2>
+        <p>The towns can count on 13 between them. A bill of 12.5 leaves only half a credit to share.</p>
+        <p class="lower">To guarantee a gain, each town needs at least half a credit.</p>
+      </section>
+      <section class="case strict half mid n" data-rules="0" data-total="25" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>No complete rule</span><span>Bill of 12.5</span></div>
+        <h2>No split works</h2>
+        <p>The towns can count on 13 between them. A bill of 12.5 leaves only half a credit to share.</p>
+        <p class="lower">To guarantee a gain, each town needs at least half a credit.</p>
+      </section>
+      <section class="case mid blank" data-rules="0" data-total="25" aria-label="Payment options">
+        <div class="resulthead"><span>On a blank</span><span>No complete rule</span><span>Bill of 12.5</span></div>
+        <h2>No split works</h2>
+        <p>All three forecasts fit. Each town might get only 5. Together they could promise at most 10.</p>
+        <p class="lower">If they cancel now, they still lose the 0.5-credit fee.</p>
+      </section>
+      <section class="case strict half one s" data-rules="0" data-total="26" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>No complete rule</span><span>Bill of 13</span></div>
+        <h2>No split works</h2>
+        <p>The towns can count on 13 between them. A bill of 13 leaves nothing to share.</p>
+        <p class="lower">To guarantee a gain, each town needs at least half a credit.</p>
+      </section>
+      <section class="case strict half one n" data-rules="0" data-total="26" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>No complete rule</span><span>Bill of 13</span></div>
+        <h2>No split works</h2>
+        <p>The towns can count on 13 between them. A bill of 13 leaves nothing to share.</p>
+        <p class="lower">To guarantee a gain, each town needs at least half a credit.</p>
+      </section>
+      <section class="case one blank" data-rules="0" data-total="26" aria-label="Payment options">
+        <div class="resulthead"><span>On a blank</span><span>No complete rule</span><span>Bill of 13</span></div>
+        <h2>No split works</h2>
+        <p>All three forecasts fit. Each town might get only 5. Together they could promise at most 10.</p>
+        <p class="lower">If they cancel now, they still lose the 1-credit fee.</p>
+      </section>
+      <section class="case strict whole free s" data-rules="0" data-total="24" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>No complete rule</span><span>Bill of 12</span></div>
+        <h2>No split works</h2>
+        <p>North must pay more than 4 for South to gain, and less than 5 to come out ahead. There’s no whole number in between.</p>
+        <p class="lower">Allow half credits and North can pay 4.5.</p>
+      </section>
+      <section class="case strict whole free n" data-rules="0" data-total="24" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>No complete rule</span><span>Bill of 12</span></div>
+        <h2>No split works</h2>
+        <p>North must pay more than 7 for South to gain, and less than 8 to come out ahead. There’s no whole number in between.</p>
+        <p class="lower">Allow half credits and North can pay 7.5.</p>
+      </section>
+      <section class="case whole mid s" data-rules="0" data-total="25" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>No complete rule</span><span>Bill of 12.5</span></div>
+        <h2>No split works</h2>
+        <p>The bill is 12.5. Two whole numbers can’t add up to 12.5, even if both towns know the forecast.</p>
+        <p class="lower">Allow half credits to make the bill payable.</p>
+      </section>
+      <section class="case whole mid n" data-rules="0" data-total="25" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>No complete rule</span><span>Bill of 12.5</span></div>
+        <h2>No split works</h2>
+        <p>The bill is 12.5. Two whole numbers can’t add up to 12.5, even if both towns know the forecast.</p>
+        <p class="lower">Allow half credits to make the bill payable.</p>
+      </section>
+      <section class="case strict whole one s" data-rules="0" data-total="26" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>No complete rule</span><span>Bill of 13</span></div>
+        <h2>No split works</h2>
+        <p>The towns can count on 13 between them. A bill of 13 leaves nothing to share.</p>
+        <p class="lower">To guarantee a gain, each town needs at least one whole credit.</p>
+      </section>
+      <section class="case strict whole one n" data-rules="0" data-total="26" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>No complete rule</span><span>Bill of 13</span></div>
+        <h2>No split works</h2>
+        <p>The towns can count on 13 between them. A bill of 13 leaves nothing to share.</p>
+        <p class="lower">To guarantee a gain, each town needs at least one whole credit.</p>
+      </section>
+      <section class="case weak half free s" data-rules="9" data-total="24" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>9 rules work</span><span>Bill of 12</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="8" data-y="16" data-floor="0"><span class="x">4</span><span class="track"><b style="width:33.33333%"></b></span><span class="y">8</span></li>
+          <li data-x="9" data-y="15" data-floor="1"><span class="x">4.5</span><span class="track"><b style="width:37.50000%"></b></span><span class="y">7.5</span></li>
+          <li data-x="10" data-y="14" data-floor="0"><span class="x">5</span><span class="track"><b style="width:41.66667%"></b></span><span class="y">7</span></li>
+        </ul>
+        <p class="lower">3 splits on S and 3 on N give 9 ways to write the deal.</p>
+      </section>
+      <section class="case weak half free n" data-rules="9" data-total="24" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>9 rules work</span><span>Bill of 12</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="14" data-y="10" data-floor="0"><span class="x">7</span><span class="track"><b style="width:58.33333%"></b></span><span class="y">5</span></li>
+          <li data-x="15" data-y="9" data-floor="1"><span class="x">7.5</span><span class="track"><b style="width:62.50000%"></b></span><span class="y">4.5</span></li>
+          <li data-x="16" data-y="8" data-floor="0"><span class="x">8</span><span class="track"><b style="width:66.66667%"></b></span><span class="y">4</span></li>
+        </ul>
+        <p class="lower">3 splits on S and 3 on N give 9 ways to write the deal.</p>
+      </section>
+      <section class="case weak half mid s" data-rules="4" data-total="25" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>4 rules work</span><span>Bill of 12.5</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="9" data-y="16" data-floor="0"><span class="x">4.5</span><span class="track"><b style="width:36.00000%"></b></span><span class="y">8</span></li>
+          <li data-x="10" data-y="15" data-floor="0"><span class="x">5</span><span class="track"><b style="width:40.00000%"></b></span><span class="y">7.5</span></li>
+        </ul>
+        <p class="lower">2 splits on S and 2 on N give 4 ways to write the deal.</p>
+      </section>
+      <section class="case weak half mid n" data-rules="4" data-total="25" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>4 rules work</span><span>Bill of 12.5</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="15" data-y="10" data-floor="0"><span class="x">7.5</span><span class="track"><b style="width:60.00000%"></b></span><span class="y">5</span></li>
+          <li data-x="16" data-y="9" data-floor="0"><span class="x">8</span><span class="track"><b style="width:64.00000%"></b></span><span class="y">4.5</span></li>
+        </ul>
+        <p class="lower">2 splits on S and 2 on N give 4 ways to write the deal.</p>
+      </section>
+      <section class="case weak one s" data-rules="1" data-total="26" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>1 rule works</span><span>Bill of 13</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="10" data-y="16" data-floor="0"><span class="x">5</span><span class="track"><b style="width:38.46154%"></b></span><span class="y">8</span></li>
+        </ul>
+        <p class="lower">One town could break even. Neither risks a loss.</p>
+      </section>
+      <section class="case weak one n" data-rules="1" data-total="26" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>1 rule works</span><span>Bill of 13</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="16" data-y="10" data-floor="0"><span class="x">8</span><span class="track"><b style="width:61.53846%"></b></span><span class="y">5</span></li>
+        </ul>
+        <p class="lower">One town could break even. Neither risks a loss.</p>
+      </section>
+      <section class="case weak whole free s" data-rules="4" data-total="24" aria-label="Payment options">
+        <div class="resulthead"><span>On S</span><span>4 rules work</span><span>Bill of 12</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="8" data-y="16" data-floor="0"><span class="x">4</span><span class="track"><b style="width:33.33333%"></b></span><span class="y">8</span></li>
+          <li data-x="10" data-y="14" data-floor="0"><span class="x">5</span><span class="track"><b style="width:41.66667%"></b></span><span class="y">7</span></li>
+        </ul>
+        <p class="lower">2 splits on S and 2 on N give 4 ways to write the deal.</p>
+      </section>
+      <section class="case weak whole free n" data-rules="4" data-total="24" aria-label="Payment options">
+        <div class="resulthead"><span>On N</span><span>4 rules work</span><span>Bill of 12</span></div>
+        <div class="barlabels"><span>North pays</span><span>South pays</span></div>
+        <ul aria-label="Permitted splits">
+          <li data-x="14" data-y="10" data-floor="0"><span class="x">7</span><span class="track"><b style="width:58.33333%"></b></span><span class="y">5</span></li>
+          <li data-x="16" data-y="8" data-floor="0"><span class="x">8</span><span class="track"><b style="width:66.66667%"></b></span><span class="y">4</span></li>
+        </ul>
+        <p class="lower">2 splits on S and 2 on N give 4 ways to write the deal.</p>
+      </section>
+    </div>
+  </div>
+  <div class="hint"><p>A complete rule sets a price for each reading in advance. <span class="tip">Try switching to whole credits.</span></p><button type="reset">Reset</button></div>
+</form>
+<article>
+  <h2>What did the meter settle?</h2>
+  <div>
+    <p>Suppose the meter is free. Would both councils accept paying 6 credits each? Only the middle forecast says yes. Both S and N leave that row in play alongside a row that says no.</p>
+    <p>Pick any question about the forecast. Write an answer beside each row. If the meter can always tell you the answer, the first two answers must agree because both rows allow S. The last two must agree because both allow N. <strong>You wrote the same answer three times.</strong></p>
+    <p>Yet the towns can sign a contract. With no fee, North pays 4.5 on S and 7.5 on N. South pays the rest. The middle forecast allows either split. That freedom is what makes the deal possible.</p>
+    <details>
+      <summary>Why does a small fee spoil the deal?</summary>
+      <p>Every forecast gives the towns 16 credits between them. On S, North can count on 5 and South can count on 8. Those minimums come from different rows. They add up to 13.</p>
+      <p>After the 12-credit bill there’s one credit left for fees and guaranteed gains. To guarantee both towns half a credit, the meter has to be free. If they accept breaking even, the fee can be as high as one credit.</p>
+    </details>
+    <details>
+      <summary>What have we assumed?</summary>
+      <p>The towns and credits are fictional. Both councils accept the same three forecasts and the same public meter. Neither can change its reading. The meter normally says S or N. We list every way to split the total bill for the selected reading. Select Blank to allow a third reply in every row. A fee is paid even if the project falls through.</p>
+      <p>We counted all payment rules on each grid. The meter takes one staff hour. An ideal four-hour assessment would tell the towns which row applies. Staff time comes from a separate budget. We don’t know how often either reading occurs. We haven’t measured how fast people negotiate.</p>
+      <p><a href="https://github.com/FactGraph/FactGraph/blob/main/examples/agreement.rs" target="_blank" rel="noopener">Rust model</a> · <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/014-agreement/checks.rs" target="_blank" rel="noopener">Independent count</a> · <a href="https://github.com/FactGraph/FactGraph/blob/main/proof/Agreement.lean" target="_blank" rel="noopener">Lean proof</a></p>
+    </details>
+  </div>
+</article>
+</main>
+<footer><span>FactGraph &nbsp; / &nbsp; Experiment 014</span><a href="https://github.com/FactGraph/FactGraph/tree/main/ideas" target="_blank" rel="noopener">Other questions ↗</a></footer>
+</body>
+</html>

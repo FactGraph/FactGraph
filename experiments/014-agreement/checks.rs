@@ -3,6 +3,11 @@ use super::*;
 // Enumerate complete policies from net payoffs, without the graph or any
 // products of per-reply counts. Units here are half credits.
 fn enumerate(minimum: i32, step: usize, fee: i32) -> [usize; 3] {
+    // Both payments must lie on the grid. Stepping just North's payment
+    // would let South pay a half credit on a whole-credit contract.
+    if !usize::try_from(24 + fee).unwrap().is_multiple_of(step) {
+        return [0; 3];
+    }
     let ok = |profile: usize, x: i32| {
         let north = [10, 16, 22][profile];
         let south = 32 - north;
@@ -142,6 +147,16 @@ fn two_replies_can_suffice_when_no_fixed_policy_answers_the_fact_question() {
         }
     }
     assert_eq!(count(&choices(&cmp, &q[1], false)), Some(4));
+}
+
+#[test]
+fn a_half_credit_fee_cannot_be_split_between_two_whole_payments() {
+    for minimum in [0, 1] {
+        assert_eq!(enumerate(minimum, 2, 1), [0; 3]);
+    }
+    assert_eq!(enumerate(0, 1, 1)[1], 4);
+    assert_eq!(enumerate(0, 2, 2)[1], 1);
+    assert_eq!(enumerate(1, 2, 2)[1], 0);
 }
 
 #[test]

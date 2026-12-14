@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 207" fill="none">
+<title>Two towns on opposite sides of a winding river</title>
+<defs>
+ <g id="house" stroke="#213c35" stroke-width="1.35" stroke-linejoin="round">
+  <path fill="#fff5dd" d="M0 14L12 3l12 11v13H0z"/>
+  <path fill="#d6c7a3" d="M24 27V14h13v13z"/>
+  <path fill="#aa593b" d="M12 3h15l12 11H24z"/>
+  <path d="M-2 15L12 2l13 13"/>
+  <path fill="#193d36" stroke="none" d="M5 18h4v5H5zm9 0h5v9h-5zm14 0h5v5h-5z"/>
+ </g>
+ <g id="tree">
+  <path stroke="#1a3c34" stroke-width="2" d="M0 32V7"/>
+  <path d="M0 -5L-6 9h3L-10 22H9L3 9h3Z" fill="#165b4c"/>
+  <path d="M0 -5V22H9L3 9h3Z" fill="#183e37"/>
+ </g>
+ <g id="town">
+  <use href="#tree" transform="translate(0 16) scale(.78)"/>
+  <use href="#house" transform="translate(8 16) scale(.9)"/>
+  <use href="#tree" transform="translate(81 3) scale(1.13)"/>
+  <use href="#tree" transform="translate(95 14) scale(.8)"/>
+  <use href="#house" transform="translate(39 10) scale(1.1)"/>
+  <use href="#tree" transform="translate(108 20) scale(.65)"/>
+  <path stroke="#193d36" stroke-linecap="round" stroke-width="1.2" d="M-7 41l123 -1m-90 5h49m5-1h5"/>
+ </g>
+ <clipPath id="frame"><path d="M1 0h544v207H1z"/></clipPath>
+ <path id="flow" d="M-9 123Q39 91 101 94C208 100 224 164 306 133S416 35 552 79"/>
+ <path id="rip" d="M-2 0Q6 -4 12 0t15 0m4-1q7 4 11 0"/>
+</defs>
+<g clip-path="url(#frame)">
+ <circle cx="420" cy="33" r="26" fill="#f2c270"/>
+ <path d="M1 97Q67 47 108 71Q172 74 237 40L264 23L289 44L304 32L326 43L344 35L369 50L391 34L454 64Q519 63 545 71V93L342 129 164 130 77 109Z" fill="#e4e4cd"/>
+ <path d="M1 102Q77 59 121 79Q167 93 207 78L235 66L263 55L290 65L335 49L371 56Q440 33 545 69V88L353 138 129 103Z" fill="#bfceaf"/>
+ <g stroke="#496a53" stroke-width="1" stroke-linecap="round" opacity=".65">
+  <path d="M190 100l86-31 40 9 61-17m-172 43 71-26 36 7 31-9m-119 34 43-16m-39 25 53-20m14-38 40-12 36 7m-5-1q55-26 127 6m-244-1 14-5 26 10"/>
+  <path d="M17 158q58-26 134 6t148 25m-196-18q50 0 94 26m-93-19q43 1 76 20m-51-10 32 10m176-21q44-31 76-34t122 12m-183 29q38-23 61-25t80 10m-123 21q29-26 81-16m-130-6q96-54 204-26"/>
+ </g>
+ <g fill="#dce3c4">
+  <path d="M28 140Q74 130 126 148L105 168Q72 155 28 159Z"/>
+  <path d="M331 176Q413 119 532 158L508 165Q412 139 331 176Z"/>
+ </g>
+ <use href="#flow" stroke="#1f5c51" stroke-width="47"/>
+ <use href="#flow" stroke="#fff5df" stroke-width="44"/>
+ <use href="#flow" stroke="#8bc6c0" stroke-width="37"/>
+ <use href="#flow" stroke="#539d9c" stroke-width="13" opacity=".38"/>
+ <use href="#flow" stroke="#235c62" stroke-width="1.4" stroke-dasharray="6 5 37 12 10 7 44 55"/>
+ <g stroke="#fff9e8" stroke-width="1.4" stroke-linecap="round">
+  <use href="#rip" transform="translate(31 94) rotate(-13)"/>
+  <use href="#rip" transform="translate(91 103) rotate(7)"/>
+  <use href="#rip" transform="translate(157 104) rotate(18)"/>
+  <use href="#rip" transform="translate(204 136) rotate(16)"/>
+  <use href="#rip" transform="translate(287 146) rotate(-19)"/>
+  <use href="#rip" transform="translate(373 83) rotate(-25)"/>
+  <use href="#rip" transform="translate(437 75) rotate(-8)"/>
+  <use href="#rip" transform="translate(498 59) rotate(16)"/>
+ </g>
+ <use href="#town" transform="translate(56 31) scale(.91)"/>
+ <use href="#town" transform="translate(381 96) scale(1.03)"/>
+ <use href="#tree" transform="translate(165 48) scale(.86)"/>
+ <use href="#tree" transform="translate(36 136) scale(.92)"/>
+ <use href="#tree" transform="translate(50 137) scale(.62)"/>
+ <use href="#tree" transform="translate(304 76) scale(.71)"/>
+ <use href="#tree" transform="translate(316 71) scale(.78)"/>
+ <path d="M212 18q8 0 11 6 3-6 12-6m-39 7q5 0 8 4 3-4 8-4m129-10q5 0 8 4 3-4 8-4" stroke="#21473f" stroke-width="1.6"/>
+ <g transform="translate(262 93) rotate(-5)" stroke="#163f3c" stroke-width="1.7">
+  <path d="M-4 51V0H5V51" fill="#fff7de"/>
+  <path d="M-4 5h7M-4 10h4M-4 15h7M-4 20h4M-4 25h7M-4 30h4M-4 35h7M-4 40h4M-4 45h7"/>
+  <path d="M-6 0h13v-5H-6z" fill="#e7874a"/>
+  <path d="M-13 51q14 3 26-1m-19 6h11" stroke="#fff9e8" stroke-width="1.4"/>
+ </g>
+</g>
+</svg>

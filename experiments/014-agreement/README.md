@@ -14,6 +14,8 @@ The benefits are in credits before either town pays. The numbers and the meter a
 
 No fixed split works. North needs to pay less than 5 in the first row. South needs to pay less than 5 in the last row. Together those contributions couldn't cover 12.
 
+Open [One river, two towns](index.html) from a local checkout in a modern browser. Switch the meter from S to N. Try the same deal with whole credits.
+
 ## What do they need to find out?
 
 Try asking whether both would accept paying 6 each. The middle row says yes. The other two say no. Either meter reading leaves both answers possible.
@@ -69,8 +71,11 @@ From the repository root, run
 ```sh
 cargo run --locked --release --example agreement
 cargo test --locked --release --example agreement
+python3 -B -m unittest discover -s experiments/014-agreement
 make proof-agreement
 ```
+
+[The page test](test_payments.py) reads the amounts in the HTML. For all 36 settings, it checks the displayed bill, the available splits and the count of complete rules. Each payment has to be on the selected grid. If the bill is 12.5 credits and the councils can only pay whole credits, even a perfect forecast cannot help.
 
 Pass `-- --json` after `--example agreement` on the first command to see every permitted share. That output uses half credits and a zero fee. The [Rust tests](checks.rs) also enumerate complete payment rules directly from net gains. They try fees from zero through three credits. [Lean](../../proof/Agreement.lean) checks the argument about fixed questions, the payment inequalities, the fee limit and the result for intervals. It uses the Lean version pinned in experiment 004. The proof and the Rust program are separate encodings. The proof doesn't check the program or the forecasts.
 
