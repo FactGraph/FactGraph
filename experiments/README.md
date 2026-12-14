@@ -48,6 +48,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [How did you vote on paragraph 8?](019-paragraph/) follows three UN votes and ten names that disappeared from a list, then came back.
 - [How many objections explain the deadlock?](020-packages/) The chair rules out a blank draft. Now three delegations can explain a deadlock that took four to explain before.
 - [Which draft should the chair ask about first?](021-counts/) Either question settles what the chair can offer. One risks exposing every draft a delegation would accept.
+- [What can a count give away?](022-disclosure/) Ask how many drafts a delegation accepts with peer review and eight lists are still possible. Ask about drafts without it and 179,640 remain.
 
 ## Check the code
 
@@ -57,7 +58,7 @@ Run `make fetch` first if you haven’t downloaded the data. The checks use GNU 
 make check
 ```
 
-For just the research checks in 010 through 021, run `make research`. These checks skip the sky data. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
+For just the research checks in 010 through 022, run `make research`. These checks skip the sky data. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
 
 | Lean check | Command |
 | --- | --- |
@@ -70,5 +71,6 @@ For just the research checks in 010 through 021, run `make research`. These chec
 | The clock and the guard | `make proof-forecasts` |
 | The river monitoring drafts | `make proof-packages` |
 | All eleven possible lists for the chair | `make proof-counts` |
+| How many decisions a count reveals | `make proof-disclosure` |
 
 The [website source](../docs/) is independent of the experiments.

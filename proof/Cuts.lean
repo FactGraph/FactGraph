@@ -135,7 +135,7 @@ theorem exact_cuts (vars : List Nat) (paths cuts : Family) (h : verify vars path
     · exact miss ho
     · exact hn ((same i).mp (sub i ho))
 
-private theorem size_le (xs ys : List Nat) (h : xs.Nodup)
+theorem size_le (xs ys : List Nat) (h : xs.Nodup)
     (sub : ∀ i ∈ xs, i ∈ ys) : xs.length ≤ ys.length := by
   induction xs generalizing ys with
   | nil => simp

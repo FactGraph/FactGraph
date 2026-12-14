@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts research
+.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure research
 
 serve:
 	cargo run --locked --release -- serve
@@ -34,6 +34,7 @@ research:
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/019-paragraph
 	FACTGRAPH_PACKAGES="$${CARGO_TARGET_DIR:-target}/release/examples/packages" python3 -B -m unittest discover -s experiments/020-packages
 	python3 -B -m unittest discover -s experiments/021-counts
+	python3 -B -m unittest discover -s experiments/022-disclosure
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -73,7 +74,10 @@ proof-counts:
 	cargo build --locked --release --example chair
 	python3 -B experiments/021-counts/prove.py
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts
+proof-disclosure:
+	python3 -B experiments/022-disclosure/prove.py
+
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py
