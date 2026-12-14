@@ -59,6 +59,10 @@ Both readings leave two questions open. Did any delegation object to Fiji’s se
 
 Imagine a complete record of responses with no objection. To infer willingness from silence, we would still have to establish that every delegation had an opportunity to object to that text. We’d have to assume that anyone prepared to block adoption would have spoken up. A single credible account from a delegation saying it would have blocked the text could defeat that inference.
 
+## Could a country still send evidence to the global stocktake?
+
+A [second case](response/README.md) follows four options for another text at COP31. A proposal to invite views about the effects of climate policies failed. A separate call covers the subject. The same date appears in both places, so where does the deadline come from?
+
 ## Try the two readings
 
 ```sh

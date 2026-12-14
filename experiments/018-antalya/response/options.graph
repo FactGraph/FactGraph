@@ -1,0 +1,91 @@
+# By default consider all four alternatives. To narrow the comparison use
+# --without "keep Option 1" and so on. Inclusion and omission can both hold
+# when different options are in play. Neither one tells us who consented.
+# Here "these effects" means social and economic effects of climate policies.
+
+observation | 19 Nov draft RM_DT_cop313
+observation | 21 Nov proposal L.12/L.5/L.21
+
+assumption | keep Option 1
+assumption | keep Option 2
+assumption | keep Option 3
+assumption | keep Option 4 (No text)
+
+claim | A retained option includes a request for Party views via the portal
+claim | A retained option omits a request for Party views via the portal
+claim | A retained option includes a 28 February deadline and a request that the secretariat submit the views
+claim | A retained option omits a 28 February deadline and a request that the secretariat submit the views
+claim | A retained option includes a KCI synthesis report by 28 February
+claim | A retained option omits a KCI synthesis report by 28 February
+claim | A retained option includes a role for all forum and KCI products as possible inputs
+claim | A retained option omits a role for all forum and KCI products as possible inputs
+claim | A retained option includes the verb “serve” without “may” for all forum and KCI products
+claim | A retained option omits the verb “serve” without “may” for all forum and KCI products
+claim | A retained option includes a 31 January deadline with a secretariat synthesis and cross-border analysis
+claim | A retained option omits a 31 January deadline with a secretariat synthesis and cross-border analysis
+
+# Option 1 (paras. 12-12novies, no 12septies)
+support | A retained option includes a request for Party views via the portal | 19 Nov draft RM_DT_cop313 ; keep Option 1
+support | A retained option omits a 28 February deadline and a request that the secretariat submit the views | 19 Nov draft RM_DT_cop313 ; keep Option 1
+support | A retained option includes a KCI synthesis report by 28 February | 19 Nov draft RM_DT_cop313 ; keep Option 1
+support | A retained option includes a role for all forum and KCI products as possible inputs | 19 Nov draft RM_DT_cop313 ; keep Option 1
+support | A retained option includes the verb “serve” without “may” for all forum and KCI products | 19 Nov draft RM_DT_cop313 ; keep Option 1
+support | A retained option includes a 31 January deadline with a secretariat synthesis and cross-border analysis | 19 Nov draft RM_DT_cop313 ; keep Option 1
+
+# Option 2 (paras. 12-15)
+support | A retained option includes a request for Party views via the portal | 19 Nov draft RM_DT_cop313 ; keep Option 2
+support | A retained option includes a 28 February deadline and a request that the secretariat submit the views | 19 Nov draft RM_DT_cop313 ; keep Option 2
+support | A retained option includes a KCI synthesis report by 28 February | 19 Nov draft RM_DT_cop313 ; keep Option 2
+support | A retained option includes a role for all forum and KCI products as possible inputs | 19 Nov draft RM_DT_cop313 ; keep Option 2
+support | A retained option omits the verb “serve” without “may” for all forum and KCI products | 19 Nov draft RM_DT_cop313 ; keep Option 2
+support | A retained option omits a 31 January deadline with a secretariat synthesis and cross-border analysis | 19 Nov draft RM_DT_cop313 ; keep Option 2
+
+# Option 3 (paras. 12-12bis)
+support | A retained option includes a request for Party views via the portal | 19 Nov draft RM_DT_cop313 ; keep Option 3
+support | A retained option includes a 28 February deadline and a request that the secretariat submit the views | 19 Nov draft RM_DT_cop313 ; keep Option 3
+support | A retained option omits a KCI synthesis report by 28 February | 19 Nov draft RM_DT_cop313 ; keep Option 3
+support | A retained option omits a role for all forum and KCI products as possible inputs | 19 Nov draft RM_DT_cop313 ; keep Option 3
+support | A retained option omits the verb “serve” without “may” for all forum and KCI products | 19 Nov draft RM_DT_cop313 ; keep Option 3
+support | A retained option omits a 31 January deadline with a secretariat synthesis and cross-border analysis | 19 Nov draft RM_DT_cop313 ; keep Option 3
+
+# Option 4 (No text)
+support | A retained option omits a request for Party views via the portal | 19 Nov draft RM_DT_cop313 ; keep Option 4 (No text)
+support | A retained option omits a 28 February deadline and a request that the secretariat submit the views | 19 Nov draft RM_DT_cop313 ; keep Option 4 (No text)
+support | A retained option omits a KCI synthesis report by 28 February | 19 Nov draft RM_DT_cop313 ; keep Option 4 (No text)
+support | A retained option omits a role for all forum and KCI products as possible inputs | 19 Nov draft RM_DT_cop313 ; keep Option 4 (No text)
+support | A retained option omits the verb “serve” without “may” for all forum and KCI products | 19 Nov draft RM_DT_cop313 ; keep Option 4 (No text)
+support | A retained option omits a 31 January deadline with a secretariat synthesis and cross-border analysis | 19 Nov draft RM_DT_cop313 ; keep Option 4 (No text)
+
+# Read these claims against both documents even when an option is set aside.
+claim | The proposal changes both the main verb and the modal in Option 2
+claim | The proposal drops the IPCC sentence in paragraph 5 of the draft
+claim | A paper ready by 31 January 2027 meets the timing in all four proposed invitations for Party views
+support | The proposal changes both the main verb and the modal in Option 2 | 19 Nov draft RM_DT_cop313 ; 21 Nov proposal L.12/L.5/L.21
+support | The proposal drops the IPCC sentence in paragraph 5 of the draft | 19 Nov draft RM_DT_cop313 ; 21 Nov proposal L.12/L.5/L.21
+support | A paper ready by 31 January 2027 meets the timing in all four proposed invitations for Party views | 19 Nov draft RM_DT_cop313 ; 21 Nov proposal L.12/L.5/L.21
+
+# Two ways to show that the subject fits. Both use the same call for the date.
+observation | 2018 decision 19/CMA.1
+observation | July guiding questions
+observation | GST2 call
+claim | Voluntary Party submissions are among the sources for the stocktake
+claim | The stocktake may consider efforts to address these social and economic effects
+claim | Question 26 asks Parties for evidence about these effects
+claim | A voluntary Party answer about these effects is on topic
+claim | The general call covers that answer by 28 February 2027 for the June dialogue
+support | Voluntary Party submissions are among the sources for the stocktake | 2018 decision 19/CMA.1
+support | The stocktake may consider efforts to address these social and economic effects | 2018 decision 19/CMA.1
+support | Question 26 asks Parties for evidence about these effects | July guiding questions
+support | A voluntary Party answer about these effects is on topic | Voluntary Party submissions are among the sources for the stocktake ; The stocktake may consider efforts to address these social and economic effects
+support | A voluntary Party answer about these effects is on topic | Question 26 asks Parties for evidence about these effects
+support | The general call covers that answer by 28 February 2027 for the June dialogue | A voluntary Party answer about these effects is on topic ; GST2 call
+
+# The outcome comes from a separate report of the meeting.
+observation | Closing report on response measures
+assumption | Rely on the closing report for the outcome
+claim | The Parties adopted the 21 November response measures proposal at COP31
+claim | The 21 November response measures proposal failed at COP31
+oppose | Outcome | The Parties adopted the 21 November response measures proposal at COP31 | The 21 November response measures proposal failed at COP31
+support | The 21 November response measures proposal failed at COP31 | Closing report on response measures ; Rely on the closing report for the outcome
+claim | Every Party consented to the activities listed in both drafts
+claim | A particular submission will be used in June
