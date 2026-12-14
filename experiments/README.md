@@ -1,0 +1,42 @@
+# Working with the research code
+
+These experiments explore individual questions. The code and interfaces will change.
+
+## Run a first example
+
+From the repository root, run the [witness example](../examples/witness.rs) with Rust and Cargo. It needs no data download.
+
+```sh
+cargo run --example witness
+```
+
+Three reports repeat one guard’s statement. A gate log agrees or disagrees depending on how you read the clock. The [support engine](../src/support.rs) shows which claims survive when you set the guard’s account aside.
+
+The [question planner](../src/questions.rs) compares a list of views. Given possible answers and costs, it finds the cheapest set of questions that can distinguish views with different conclusions. It can also tell you when none of the questions will do.
+
+## Explore the sky
+
+The [sky explorer](../web/) compares two explanations for the same supernova observations. Both predict identical brightnesses by construction. Switch DESI distance measurements on and off to see which ones distinguish the models.
+
+```sh
+make fetch
+make serve
+```
+
+Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing rule](002-missing-rule/) and [orbits](003-orbits/) experiments each have an `index.html` you can open from the checkout. They share [inference code](core/).
+
+## Other experiments
+
+- [A fitting problem](004-cyrus/) uses Lean to rule out a target on a mathematical grid.
+- [Nine handoffs](006-handoffs/rehearsal/RESULTS.md) compared plain notes with notes and a graph. Both led to the same decisions. Recipients saw both versions, so the trial tells us little about whether the graph helps a new reader.
+- [Three reports](007-reports/) asks how much matching accounts tell us when they trace back to one witness.
+
+## Check the code
+
+Run `make fetch` first if you haven’t downloaded the data. The checks use GNU Make, Rust with Clippy and rustfmt, Node.js and shasum. The download uses curl.
+
+```sh
+make check
+```
+
+The Lean proofs run separately with `make proof`. The [website source](../docs/) is independent of the experiments.
