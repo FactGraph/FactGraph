@@ -18,6 +18,8 @@ You give UTC an 80% chance. Treat the estimates as exact and assume that passing
 
 **Your forecast now puts the guard at 100%.** All three papers and the log reach 100% too. Are you happy with that? If it seems absurd, there’s a reason to revisit your numbers before anyone checks the clock.
 
+Open [the interactive version](index.html) from a local checkout. Try moving the clock estimate from 79% to 81%.
+
 ## Where the other 20% went
 
 Take one paper. It has a 10% chance of misquoting the guard. The guard might be unreliable (40%) or the log might fail (30%). Even if those failures never overlap, together they account for only 80%.
@@ -61,8 +63,8 @@ Suppose you’d revise each of the five estimates by at most ten percentage poin
 | 6 points | 0% |
 | 6⅔ points | 50% |
 | 10 points | 60% |
-| 20 points | 71.43% |
-| 30 points | 77.78% |
+| 20 points | 5/7 (about 71.43%) |
+| 30 points | 7/9 (about 77.78%) |
 | 40 points | 80% |
 
 Why the jump? Inside UTC, at most two of the paper, guard and log can pass. Their starting rates add up to 220%. They have to come down to 200% or less between them. Three changes of six points can’t get there. Three changes of 6⅔ can.

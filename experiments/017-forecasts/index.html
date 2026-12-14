@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A clock at the gate could change your confidence in a witness from 60% to 100%. Try the forecast.">
+  <title>The clock and the guard · FactGraph</title>
+  <link rel="icon" href="../../docs/favicon.svg">
+  <link rel="stylesheet" href="guard.css">
+</head>
+<body>
+<nav aria-label="FactGraph">
+  <a class="brand" href="https://factgraph.org/" target="_blank" rel="noopener"><img src="../../docs/mark.svg" width="30" height="30" alt="">FactGraph</a>
+  <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/017-forecasts" target="_blank" rel="noopener">Research notes ↗</a>
+</nav>
+<main>
+<header>
+  <div>
+    <h1>The clock and the guard</h1>
+    <p>Three papers quote a guard who says a van arrived before the alarm. The gate log reads 21:04. Was that local time or UTC?</p>
+  </div>
+  <figure>
+    <div class="line">
+      <div><b>21:04</b>Van if local</div>
+      <div><b>21:30</b>Alarm</div>
+      <div><b>22:04</b>Van if UTC</div>
+    </div>
+    <figcaption>All three times use local time (UTC + 1 hour).</figcaption>
+  </figure>
+</header>
+
+<section class="facts">
+  <h2>Your starting estimates</h2>
+  <div><b>90%</b>Each paper quotes faithfully</div>
+  <div><b>60%</b>The guard is reliable</div>
+  <div><b>70%</b>The log is accurate</div>
+</section>
+
+<section class="experiment">
+  <fieldset>
+    <legend>Chance the clock used UTC</legend>
+    <div class="choices">
+      <label><input type="radio" name="clock" id="t70" value="70"><span>70%</span></label>
+      <label><input type="radio" name="clock" id="t75" value="75"><span>75%</span></label>
+      <label><input type="radio" name="clock" id="t79" value="79" checked><span>79%</span></label>
+      <label><input type="radio" name="clock" id="t80" value="80"><span>80%</span></label>
+      <label><input type="radio" name="clock" id="t81" value="81"><span>81%</span></label>
+    </div>
+  </fieldset>
+  <div class="panel">
+    <figure class="tiles">
+      <div class="grid" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <figcaption>
+        <span class="needed">Required local</span>
+        <span class="extra">Room left</span>
+        <span class="utc">UTC</span>
+        <span class="clash">Overlap</span>
+      </figcaption>
+    </figure>
+    <div class="result" role="status" aria-atomic="true">
+      <p class="if-local">If you learn the clock kept local time</p>
+      <div class="t70"><strong>20 of 30</strong><h3>At least 66⅔% for the guard</h3><p>Local time gets 30 points. A reliable guard already accounts for at least 20 of them. You started at 60%.</p></div>
+      <div class="t75"><strong>20 of 25</strong><h3>At least 80% for the guard</h3><p>Local time has 25 points left. At least 20 need a reliable guard. That puts your estimate up by at least 20 points.</p></div>
+      <div class="t79"><strong>20 of 21</strong><h3>At least 95% for the guard</h3><p>Only 21 points remain for local time. At least 20 need a reliable guard. Your estimate has gone from 60% to at least 20/21.</p></div>
+      <div class="t80"><strong>20 of 20</strong><h3>Now you’re certain</h3><p>Local time needs all 20 points. The guard and log have to be right. Repeat the argument for each paper and every quote has to be faithful.</p></div>
+      <div class="t81"><strong>20 &gt; 19</strong><h3>There’s no way to fit them</h3><p>You’ve allowed 19 points for local time. Even one paper together with the guard and log needs at least 20. Which estimate would you revisit?</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <h2>Why 20 points?</h2>
+  <div>
+    <p>Each square represents one percentage point of your forecast. Pick one paper. If it quotes faithfully and the guard is reliable, the van came first. If the log is also right, the clock must have kept local time.</p>
+    <p>The paper could fail in 10 squares, the guard in 40 and the log in 30. Even if those failures never overlap, <b>at least 20 squares remain</b> where all three pass.</p>
+    <p>Now suppose someone checks the gate clock and confirms it kept local time. Look at just the local squares. What chance do you give the guard now? Try 80%, then 81% for UTC above.</p>
+  </div>
+</section>
+
+<section class="movement">
+  <h2>How much could your estimates change?</h2>
+  <p>Start again with the same estimates. This time, set a limit on how much you’d revise <em>any</em> one of them after learning the clock setting. The limit applies whichever answer you get.</p>
+  <fieldset>
+    <legend>Biggest change in percentage points</legend>
+    <div class="choices">
+      <label><input type="radio" name="move" id="e6" value="6" checked><span>6</span></label>
+      <label><input type="radio" name="move" id="ethird" value="third"><span>6⅔</span></label>
+      <label><input type="radio" name="move" id="e10" value="10"><span>10</span></label>
+      <label><input type="radio" name="move" id="e20" value="20"><span>20</span></label>
+      <label><input type="radio" name="move" id="e30" value="30"><span>30</span></label>
+      <label><input type="radio" name="move" id="e40" value="40"><span>40</span></label>
+    </div>
+  </fieldset>
+  <div class="ceiling" role="status" aria-atomic="true">
+    <div class="e6"><p>Most you can give UTC<strong>0%</strong></p><p>A paper, the guard and the log start at 220% between them. On UTC at most two can pass, so the sum must drop to 200% or less. Three changes of six points fall short.</p></div>
+    <div class="ethird"><p>Most you can give UTC<strong>50%</strong></p><p>Three drops of 6⅔ points get you to 200%. At a 50/50 split, each drop on UTC needs an equal rise on local time.</p></div>
+    <div class="e10"><p>Most you can give UTC<strong>60%</strong></p><p>At the limit, a local clock would raise each paper to 100%, the guard to 70% and the log to 80%. Every paper has to fail in the same cases.</p></div>
+    <div class="e20"><p>Most you can give UTC<strong>≈71.43%</strong></p><p>Each paper can only rise ten points before reaching 100%. The guard and log can each rise twenty. The exact limit is 5/7.</p></div>
+    <div class="e30"><p>Most you can give UTC<strong>≈77.78%</strong></p><p>The log can now reach 100%. The guard can reach 90%. That leaves room for UTC in at most 7/9 of the forecast.</p></div>
+    <div class="e40"><p>Most you can give UTC<strong>80%</strong></p><p>The guard can now reach 100% on local time. That allows the full 80% for UTC. More room to revise won’t increase that limit.</p></div>
+  </div>
+</section>
+
+<details>
+  <summary>What the example assumes</summary>
+  <p>This is an invented case. All five estimates concern the same incident. We treat them as exact. Lower the guard and log estimates by half a point each and 81% for UTC becomes possible.</p>
+  <p>A reliable guard and one faithful account put the van first. A good log gives the true order for the clock setting. We trust the alarm time. There’s no tie. A failed check on its own tells us nothing about the order.</p>
+  <p>The papers can report different remarks. At 80% for UTC, all three have to quote faithfully or fail together. That alone can’t tell us whether anyone copied the story.</p>
+</details>
+</main>
+<footer>
+  <span>FactGraph · Experiment 17</span>
+  <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/017-forecasts/derivation.md" target="_blank" rel="noopener">Check the arithmetic ↗</a>
+</footer>
+</body>
+</html>

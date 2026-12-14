@@ -4,6 +4,7 @@ from fractions import Fraction as F
 from itertools import product
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import unittest
@@ -173,6 +174,21 @@ class Conditional(unittest.TestCase):
         for x in (-1, True, 6.7, 101):
             with self.assertRaises(ValueError):
                 limit(x)
+
+    def test_displayed_limits(self):
+        html = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
+        times = re.findall(r'<div class="t(\d+)"><strong>([^<]+)', html)
+        self.assertEqual([int(t) for t, _ in times], [70, 75, 79, 80, 81])
+        self.assertEqual(html.count("<i></i>"), 100)
+        for time, caption in times:
+            total = 100 - int(time)
+            self.assertEqual(caption, f"20 of {total}" if total >= 20 else f"20 &gt; {total}")
+        caps = re.findall(r'<div class="e(\w+)"><p>[^<]+<strong>([^<]+)', html)
+        self.assertEqual([k for k, _ in caps], ["6", "third", "10", "20", "30", "40"])
+        for key, shown in caps:
+            cap = limit(F(20, 3) if key == "third" else int(key))
+            want = f"{cap}%" if cap.denominator == 1 else f"≈{float(cap):.2f}%"
+            self.assertEqual(shown, want)
 
     def test_all_shifts_from_the_joint_law(self):
         for steps in range(151):
