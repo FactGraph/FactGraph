@@ -128,6 +128,45 @@ class SharedChecks(unittest.TestCase):
         self.assertEqual(min(map(len, self.loss["Y"])), 5)
         self.assertIn("ABEFG", self.loss["Y"])
 
+    def test_renaming_is_different_from_rewiring_the_same_files(self):
+        paths = catalogue()
+        swap = str.maketrans("CDEF", "DCFE")
+        renamed = ["".join(sorted(p.translate(swap))) for p in paths["U"]]
+        self.assertCountEqual(renamed, paths["V"])
+        self.assertEqual(Counter(map(len, self.loss["U"])), Counter(map(len, self.loss["V"])))
+        self.assertEqual(len(self.loss["U"]), 1333)
+        self.assertEqual(set(i for i, (u, v) in enumerate(zip(paths["U"], paths["V"]), 1)
+                             if u != v), {9, 11})
+        self.assertIn("BDEK", self.loss["U"])
+        self.assertNotIn("BDEK", self.loss["V"])
+        for layout in "UV":
+            self.assertIn("BCDEK", self.loss[layout])
+
+    def test_cases_cover_exactly_the_disagreements_in_all_4096_outages(self):
+        reports = json.loads(subprocess.check_output([EXAMPLE.resolve(), "--withdrawals"]))
+        self.assertEqual(set(reports), {"XY", "UV"})
+        for pair, report in reports.items():
+            left, right = (set(self.loss[k]) for k in pair)
+            self.assertIsNone(report["opposite"])
+            self.assertEqual(report["view"], [])
+            self.assertEqual(report["withdrawable"], list("ABCDEFGHIJKL"))
+            self.assertEqual((report["before"], report["after"]), ("supported", "supported"))
+            cells = {"before": set(), "after": set()}
+            for case in report["differences"]:
+                self.assertEqual(case["side"], report["target"])
+                out, keep = set(case["without"]), set(case["keep"])
+                self.assertTrue(out.isdisjoint(keep))
+                optional = set(report["withdrawable"]) - out - keep
+                for size in range(len(optional) + 1):
+                    for extra in combinations(optional, size):
+                        cells[case["survives"]].add("".join(sorted(out.union(extra))))
+                for label, losses in (("before", left), ("after", right)):
+                    self.assertEqual(case[label], "open" if "".join(sorted(out)) in losses
+                                     else "supported")
+            self.assertEqual(cells, {"before": right - left, "after": left - right})
+            totals = (len(left - right), len(right - left), len(report["differences"]))
+            self.assertEqual(totals, {"XY": (111, 107, 38), "UV": (114, 114, 34)}[pair])
+
     def test_every_pair_has_the_same_joint_distribution_even_when_f_changes(self):
         # Exponents in P(all these checks survive) = (1-p)^a (1-q)^b.
         # The two marginals and joint survival fix the whole two-by-two table.

@@ -1,4 +1,4 @@
-"""Check the compiled Rust example's cut lists against layouts.json in Lean.
+"""Check the compiled Rust example's cuts and withdrawal cases against layouts.json in Lean.
 
 Run from the root after 'cargo build --locked --release --example shared'.
 Pass --emit to see the whole proof instead of running Lean.
@@ -49,7 +49,7 @@ def obligations(layouts, output):
     yield "set_option maxRecDepth 4000\nset_option maxHeartbeats 2000000"
     for key in NAMES:
         n, count, total = EXPECTED[key]
-        paths = numbers(layouts[key], paths=True)
+        paths = sorted(numbers(layouts[key], paths=True))
         cuts = numbers(output["layouts"][key]["minimal_cuts"])
         yield f"""def paths{key} : Cuts.Family := {paths}
 def cuts{key} : Cuts.Family := {cuts}
@@ -77,6 +77,69 @@ example : cuts{key}.length = {total} ∧
 #print axioms minimum{key}"""
 
 
+FIXED_CLAIM = "At least one of the twelve checks retains all its inputs"
+DIRECTIONS = ("XY", "YX", "UV", "VU")
+
+
+def instructions(reports):
+    """Read a pair of instructions for a fixed direction and reject any extra scope."""
+    if set(reports) != {"XY", "UV"}:
+        raise ValueError("expected both version comparisons")
+
+    def file_set(names):
+        if not isinstance(names, list) or not all(type(x) is str and len(x) == 1 for x in names):
+            raise ValueError("each file needs one name")
+        return numbers(["".join(names)])[0]
+
+    cases = {key: [] for key in DIRECTIONS}
+    for pair, report in reports.items():
+        if (report["target"] != FIXED_CLAIM or report["opposite"] is not None
+                or report["view"] != [] or report["withdrawable"] != list("ABCDEFGHIJKL")
+                or report["fixed_before"] != [] or report["fixed_after"] != []
+                or (report["before"], report["after"]) != ("supported", "supported")):
+            raise ValueError("unexpected claim or scope")
+        for case in report["differences"]:
+            if case["side"] != FIXED_CLAIM or case["fixed_witness"] != []:
+                raise ValueError("unexpected premise or side")
+            if case["survives"] not in ("before", "after"):
+                raise ValueError("unknown surviving version")
+            later = case["survives"] == "after"
+            expected = ("open", "supported") if later else ("supported", "open")
+            if (case["before"], case["after"]) != expected:
+                raise ValueError("status contradicts direction")
+            cases[pair if later else pair[::-1]].append((
+                file_set(case["without"]), file_set(case["keep"])
+            ))
+    return cases
+
+
+def comparisons(reports):
+    """Lean computes pairs from the certified cuts and the other version's checks."""
+    for key, cases in instructions(reports).items():
+        a, b = key
+        yield f"""def rows{key} : List Withdrawals.Case := {cases}
+
+theorem listed{key} : rows{key} = Withdrawals.pairs cuts{a} paths{b} :=
+  by decide +kernel
+
+theorem covers{key} (out : Nat → Prop) :
+    (∃ p ∈ rows{key}, Withdrawals.Fits p out) ↔
+    Withdrawals.Different paths{a} paths{b} out :=
+  Withdrawals.coverage _ _ _ _ certified{a} _ listed{key} out
+
+theorem necessary{key} : ∀ p ∈ rows{key}, Withdrawals.Prime paths{a} paths{b} p :=
+  Withdrawals.minimal _ _ _ _ certified{a} (by unfold Withdrawals.Short; decide +kernel) _ listed{key}
+
+theorem complete{key} (p : Withdrawals.Case) (hp : Withdrawals.Prime paths{a} paths{b} p) :
+    ∃ q ∈ rows{key}, (∀ i, i ∈ p.1 ↔ i ∈ q.1) ∧ (∀ i, i ∈ p.2 ↔ i ∈ q.2) :=
+  Withdrawals.all_minimal _ _ _ _ certified{a} _ listed{key} p hp
+
+#print axioms listed{key}
+#print axioms covers{key}
+#print axioms necessary{key}
+#print axioms complete{key}"""
+
+
 def controls():
     """Keep the complete data for X, then change the proposed answers."""
     return """
@@ -99,9 +162,22 @@ def check_lean(source):
     proc.check_returncode()
     expected = {"Cuts.dual_sound", "Cuts.exact_cuts", "Cuts.minimum_sound"}
     expected.update(prefix + key for key in NAMES for prefix in ("losses", "minimal", "minimum"))
+    expected.update("Withdrawals." + t for t in ("extremes", "coverage", "minimal", "all_minimal"))
+    expected.update(prefix + key for key in DIRECTIONS
+                    for prefix in ("listed", "covers", "necessary", "complete"))
+    check_axioms(expected, proc.stdout)
+
+
+def check_axioms(expected, output):
     seen = set()
-    for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", proc.stdout):
-        if not set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
+    entries = re.findall(
+        r"^'([^'\n]+)' (?:does not depend on any axioms|depends on axioms: \[([^\]\n]+)\])$",
+        output, re.MULTILINE,
+    )
+    for name, axioms in entries:
+        if name in seen:
+            raise ValueError(f"repeated axiom report for {name}")
+        if axioms and not set(axioms.split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
             raise ValueError(f"unexpected axiom in {name}")
         seen.add(name)
     if expected != seen:
@@ -115,14 +191,18 @@ def main():
     layouts = json.loads((HERE / "layouts.json").read_bytes(), object_pairs_hook=distinct)
     raw = subprocess.check_output([EXAMPLE.resolve(), "--json"])
     report = json.loads(raw, object_pairs_hook=distinct)
+    diff = subprocess.check_output([EXAMPLE.resolve(), "--withdrawals"])
+    reports = json.loads(diff, object_pairs_hook=distinct)
     source = (ROOT / "proof/Cuts.lean").read_text(encoding="utf-8")
     source += "\n\n" + "\n\n".join(obligations(layouts, report)) + "\n"
     source += controls()
+    source += "\n" + (ROOT / "proof/Withdrawals.lean").read_text(encoding="utf-8")
+    source += "\n\n" + "\n\n".join(comparisons(reports)) + "\n"
     if args.emit:
         print(source, end="")
     else:
         check_lean(source)
-        print("Checked four Rust cut lists, four damaged lists and one reordered list.")
+        print("Checked four cut lists, five controls and both directions of two version comparisons.")
 
 
 if __name__ == "__main__":

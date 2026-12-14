@@ -152,13 +152,25 @@ fn decisive(
 
 fn main() -> Result<(), String> {
     let data = layouts()?;
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["--withdrawals"] {
+        // Here a letter identifies the same physical file across versions.
+        // No probabilities or assumption of independence enter this test.
+        let files: Vec<_> = INPUTS.chars().map(|c| c.to_string()).collect();
+        let leaves: Vec<_> = files.iter().map(String::as_str).collect();
+        let diff = |old: &str, new: &str| {
+            build(&data[old], 0.5)?.withdrawal_diff(&build(&data[new], 0.5)?, &[], STANDS, &leaves)
+        };
+        let report = serde_json::json!({"XY": diff("X", "Y")?, "UV": diff("U", "V")?});
+        println!("{report}");
+        return Ok(());
+    }
     let mut results = BTreeMap::new();
     for (name, paths) in &data {
         results.insert(name.clone(), analyse(paths)?);
     }
     let counted = decisive(&data, &results, true)?;
     let yes_no = decisive(&data, &results, false)?;
-    let args: Vec<_> = std::env::args().skip(1).collect();
     if args == ["--json"] {
         println!(
             "{}",
@@ -191,7 +203,7 @@ fn main() -> Result<(), String> {
             );
         }
     } else {
-        return Err("usage: shared [--json]".into());
+        return Err("usage: shared [--json | --withdrawals]".into());
     }
     Ok(())
 }

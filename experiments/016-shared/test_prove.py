@@ -24,3 +24,30 @@ class ProofInputs(unittest.TestCase):
         with self.assertRaises(ValueError):
             json.loads('{"X": {"minimal_cuts": [], "minimal_cuts": ["A"]}}',
                        object_pairs_hook=prove.distinct)
+
+    def test_axiom_audit_handles_an_empty_list_and_fails_closed(self):
+        a = "'a' does not depend on any axioms"
+        b = "'b' depends on axioms: [propext, Quot.sound]"
+        prove.check_axioms({"a", "b"}, a + "\n" + b)
+        for report in [a, b, a + "\n" + a + "\n" + b, a + "\n" + b[:-1],
+                       a + "\n" + b.replace("Quot.sound", "sorryAx"),
+                       a + "\n" + b.replace("Quot.sound", "native_decide")]:
+            with self.assertRaises(ValueError):
+                prove.check_axioms({"a", "b"}, report)
+
+    def test_no_extra_premise_or_unrecognized_direction_enters_a_case(self):
+        item = dict(target=prove.FIXED_CLAIM, opposite=None, view=[],
+                    withdrawable=list("ABCDEFGHIJKL"), fixed_before=[], fixed_after=[],
+                    before="supported", after="supported", differences=[])
+        case = dict(without=list("AEFG"), keep=list("BCJ"), fixed_witness=[],
+                    side=prove.FIXED_CLAIM, before="open", after="supported", survives="after")
+        def read(**fields):
+            return prove.instructions({"XY": dict(item, differences=[dict(case, **fields)]),
+                                       "UV": item})
+
+        self.assertEqual(read()["XY"], [([0, 4, 5, 6], [1, 2, 9])])
+        for fields in [dict(keep=["BC", "J"]), dict(without=["A", True]),
+                       dict(fixed_witness=["D"]), dict(side="other"), dict(after="open"),
+                       dict(survives="unknown"), dict(survives="before")]:
+            with self.assertRaises(ValueError):
+                read(**fields)
