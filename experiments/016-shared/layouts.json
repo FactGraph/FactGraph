@@ -1,0 +1,6 @@
+{
+  "X": ["ABH", "ACI", "ADJ", "BCE", "BDF", "CDG", "EHI", "EKL", "FHK", "FJL", "GIL", "GJK"],
+  "Y": ["ABH", "ACI", "BCJ", "ADE", "BDF", "CDG", "EHI", "EKL", "FHK", "FJL", "GIL", "GJK"],
+  "U": ["ABC", "ABD", "AEF", "BGH", "CEG", "DFG", "BIJ", "HIK", "CJK", "EKL", "DIL", "FKL"],
+  "V": ["ABC", "ABD", "AEF", "BGH", "CEG", "DFG", "BIJ", "HIK", "CIL", "EKL", "DJK", "FKL"]
+}

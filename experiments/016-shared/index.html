@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Both archives have twelve checks. Every pair shares the same number of files in both. Can losing four files stop every check?">
+  <title>Four missing files · FactGraph</title>
+  <link rel="icon" href="../../docs/favicon.svg">
+  <link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<nav aria-label="FactGraph">
+  <a class="brand" href="https://factgraph.org/" target="_blank" rel="noopener"><img src="../../docs/mark.svg" width="30" height="30" alt="">FactGraph</a>
+  <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/016-shared" target="_blank" rel="noopener">Research notes ↗</a>
+</nav>
+<main>
+<header>
+  <h1>Four missing files</h1>
+  <p>Two archives offer twelve ways to check a calculation. Each check needs three files. Losing one of the three stops that check. Could losing four files stop all twelve?</p>
+</header>
+<form autocomplete="off" aria-label="Remove or restore files in both archives">
+  <fieldset>
+    <legend>Missing files</legend>
+    <div class="switches">
+      <label><input id="A" type="checkbox" name="missing" value="A" checked><span>A</span></label>
+      <label><input id="B" type="checkbox" name="missing" value="B"><span>B</span></label>
+      <label><input id="C" type="checkbox" name="missing" value="C"><span>C</span></label>
+      <label><input id="D" type="checkbox" name="missing" value="D"><span>D</span></label>
+      <label><input id="E" type="checkbox" name="missing" value="E" checked><span>E</span></label>
+      <label><input id="F" type="checkbox" name="missing" value="F" checked><span>F</span></label>
+      <label><input id="G" type="checkbox" name="missing" value="G" checked><span>G</span></label>
+      <label><input id="H" type="checkbox" name="missing" value="H"><span>H</span></label>
+      <label><input id="I" type="checkbox" name="missing" value="I"><span>I</span></label>
+      <label><input id="J" type="checkbox" name="missing" value="J"><span>J</span></label>
+      <label><input id="K" type="checkbox" name="missing" value="K"><span>K</span></label>
+      <label><input id="L" type="checkbox" name="missing" value="L"><span>L</span></label>
+    </div>
+    <p><button type="reset">Reset</button><span class="removed" role="status"> missing</span></p>
+  </fieldset>
+  <div class="copies">
+    <section class="archive" aria-labelledby="title-X" id="X">
+      <h2 id="title-X">Archive X</h2>
+      <ol>
+        <li class="check uses-A uses-B uses-H"><span class="n">1</span><span class="f-A">A</span><span class="f-B">B</span><span class="f-H">H</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-A uses-C uses-I"><span class="n">2</span><span class="f-A">A</span><span class="f-C">C</span><span class="f-I">I</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-A uses-D uses-J"><span class="n">3</span><span class="f-A">A</span><span class="f-D">D</span><span class="f-J">J</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-B uses-C uses-E"><span class="n">4</span><span class="f-B">B</span><span class="f-C">C</span><span class="f-E">E</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-B uses-D uses-F"><span class="n">5</span><span class="f-B">B</span><span class="f-D">D</span><span class="f-F">F</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-C uses-D uses-G"><span class="n">6</span><span class="f-C">C</span><span class="f-D">D</span><span class="f-G">G</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-E uses-H uses-I"><span class="n">7</span><span class="f-E">E</span><span class="f-H">H</span><span class="f-I">I</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-E uses-K uses-L"><span class="n">8</span><span class="f-E">E</span><span class="f-K">K</span><span class="f-L">L</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-F uses-H uses-K"><span class="n">9</span><span class="f-F">F</span><span class="f-H">H</span><span class="f-K">K</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-F uses-J uses-L"><span class="n">10</span><span class="f-F">F</span><span class="f-J">J</span><span class="f-L">L</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-G uses-I uses-L"><span class="n">11</span><span class="f-G">G</span><span class="f-I">I</span><span class="f-L">L</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-G uses-J uses-K"><span class="n">12</span><span class="f-G">G</span><span class="f-J">J</span><span class="f-K">K</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+      </ol>
+      <div class="left" role="status" aria-atomic="true">Checks left <b class="count"></b></div>
+    </section>
+    <section class="archive" aria-labelledby="title-Y" id="Y">
+      <h2 id="title-Y">Archive Y</h2>
+      <ol>
+        <li class="check uses-A uses-B uses-H"><span class="n">1</span><span class="f-A">A</span><span class="f-B">B</span><span class="f-H">H</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-A uses-C uses-I"><span class="n">2</span><span class="f-A">A</span><span class="f-C">C</span><span class="f-I">I</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-B uses-C uses-J"><span class="n">3</span><span class="f-B">B</span><span class="f-C">C</span><span class="f-J">J</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-A uses-D uses-E"><span class="n">4</span><span class="f-A">A</span><span class="f-D">D</span><span class="f-E">E</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-B uses-D uses-F"><span class="n">5</span><span class="f-B">B</span><span class="f-D">D</span><span class="f-F">F</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-C uses-D uses-G"><span class="n">6</span><span class="f-C">C</span><span class="f-D">D</span><span class="f-G">G</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-E uses-H uses-I"><span class="n">7</span><span class="f-E">E</span><span class="f-H">H</span><span class="f-I">I</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-E uses-K uses-L"><span class="n">8</span><span class="f-E">E</span><span class="f-K">K</span><span class="f-L">L</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-F uses-H uses-K"><span class="n">9</span><span class="f-F">F</span><span class="f-H">H</span><span class="f-K">K</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-F uses-J uses-L"><span class="n">10</span><span class="f-F">F</span><span class="f-J">J</span><span class="f-L">L</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-G uses-I uses-L"><span class="n">11</span><span class="f-G">G</span><span class="f-I">I</span><span class="f-L">L</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+        <li class="check uses-G uses-J uses-K"><span class="n">12</span><span class="f-G">G</span><span class="f-J">J</span><span class="f-K">K</span><span class="ok" role="img" aria-label="Intact">✓</span><span class="lost" role="img" aria-label="Missing input">×</span></li>
+      </ol>
+      <div class="left" role="status" aria-atomic="true">Checks left <b class="count"></b></div>
+    </section>
+  </div>
+</form>
+<p class="fallback">To try removing files, open the page in a browser that supports CSS :has().</p>
+<article>
+  <h2>Try to stop every check in Y</h2>
+  <p>With A, E, F and G missing, archive X has lost every check. Archive Y still has check 3. Take away B as well and that one goes too.</p>
+  <p>Can you do it with just four? Switch files in and out above. Click Reset to go back to the starting four.</p>
+  <details>
+    <summary>What happens across all 495 sets of four?</summary>
+    <p>In archive X, exactly one set stops every check. You started with it. In Y, every set of four leaves at least one check intact.</p>
+    <p>To see why, each file serves three checks. Four files would have to reach twelve different checks. If two of the four hit even one check in common, you fall short.</p>
+    <p>In Y you need one of A, B, C or D. Otherwise you’d need six files just to stop the first six checks. Any two of A, B, C and D hit a check in common. Pick one and the remaining three files are forced.</p>
+    <table>
+      <thead><tr><th>Pick</th><th>Other files needed</th><th>Check hit twice</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>J, F, G</td><td>10</td></tr>
+        <tr><td>B</td><td>I, E, G</td><td>7</td></tr>
+        <tr><td>C</td><td>H, E, F</td><td>7</td></tr>
+        <tr><td>D</td><td>H, I, J</td><td>7</td></tr>
+      </tbody>
+    </table>
+    <p>In every case at least two files hit the same check. So you need a fifth.</p>
+  </details>
+  <h2>What a list of pairs leaves out</h2>
+  <p>Imagine an archivist tells you how many files each pair of checks shares. You can ask about all 66 pairs. <strong>The answers are identical in X and Y.</strong></p>
+  <p>Now look at checks 1, 2 and 3. In X, all three use A. In Y, each pair still shares a file. The shared files are A, B and C. No file connects all three.</p>
+  <p>The <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/016-shared" target="_blank" rel="noopener">worked example</a> shows why that single question is enough here. It also shows how improving the reliability of file F can change which archive you’d bet on.</p>
+</article>
+</main>
+<footer><a href="https://factgraph.org/" target="_blank" rel="noopener">FactGraph</a><a href="https://github.com/FactGraph/FactGraph/blob/main/examples/shared.rs" target="_blank" rel="noopener">See the calculation ↗</a></footer>
+</body>
+</html>

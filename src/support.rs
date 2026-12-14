@@ -11,10 +11,11 @@
 //! Assumptions are never toggled. A view names the assumptions it grants and
 //! reads the same labels, so rival views share one graph.
 //!
-//! Credences are independent per observation. Dependence between two reports
-//! has to be modelled as a shared leaf. `chance` is the probability that at
-//! least one line of support stands. It is not the probability that the claim
-//! is true: a claim can be true with no support, and supported yet false.
+//! A view has to grant mutual independence of the observations before
+//! either probability is reported. Represent shared inputs as shared
+//! leaves. `some_support_stands` gives the chance that at least one support
+//! has all its observations right. A claim can be true with no support,
+//! and supported yet false. See [`MODEL`] for the assumptions.
 //!
 //! Labels can grow exponentially with the number of alternative derivations.
 use salsa::{Database, Setter};
@@ -256,10 +257,12 @@ pub struct Standing {
     pub support: Vec<Vec<String>>,
     /// The distinct observations behind the support. Each counts once.
     pub origins: Vec<String>,
-    /// Largest number of supports that share no recorded leaf. Disjoint is
-    /// not the same as statistically independent: two records can share a
-    /// cause that nobody put in the graph. It can be 1 while no single
-    /// retraction loses the claim (any two of three): read `cuts` for that.
+    /// Largest number of minimal supports sharing no observations after
+    /// fixing the view. Granted assumptions can occur in all of them.
+    /// Two records can still share an unrecorded cause. Disjointness
+    /// alone tells us neither their probabilities nor the fewest
+    /// retractions that would remove all support. For the latter see
+    /// [`Self::cuts`].
     pub disjoint_supports: usize,
     /// Inclusion-minimal sets of retractions that would leave no support.
     /// They can differ in size.

@@ -21,12 +21,13 @@ research:
 	cargo test --locked --release --example agreement --example clocks
 	python3 -B experiments/010-judges/solve.py
 	python3 -B -m unittest discover -s experiments/010-judges
-	cargo build --locked --release --example rehearsal_graph --example clocks
+	cargo build --locked --release --example rehearsal_graph --example clocks --example shared
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/011-readings
 	python3 -B -m unittest discover -s experiments/012-logarithms
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/013-revisions
 	python3 -B -m unittest discover -s experiments/014-agreement
 	FACTGRAPH_CLOCKS="$${CARGO_TARGET_DIR:-target}/release/examples/clocks" python3 -B -m unittest discover -s experiments/015-clocks
+	FACTGRAPH_SHARED="$${CARGO_TARGET_DIR:-target}/release/examples/shared" python3 -B -m unittest discover -s experiments/016-shared
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

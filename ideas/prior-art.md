@@ -18,6 +18,8 @@ If several things contradict one another, which premises would you have to recon
 
 [Provenance semirings](https://www.cs.ucdavis.edu/~green/papers/pods07.pdf) give a way to track how database rows contribute to a query. [Salsa](https://github.com/salsa-rs/salsa) lets a program reuse computations after an input changes. We use Salsa in [the Rust prototype](../src/support.rs). Knowing which code to rerun is only part of knowing which conclusions to revisit.
 
+[LaRock and Lambiotte](https://arxiv.org/abs/2506.01479) study why knowing how often each pair occurs together can leave more than one way to reconstruct the original groups. In [Four missing files](../experiments/016-shared/) that ambiguity changes how many losses an archive can survive.
+
 ## Who produced this evidence?
 
 - [Wikidata statements](https://www.wikidata.org/wiki/Help:Statements) show how a shared database can carry qualifiers, references and competing values.
