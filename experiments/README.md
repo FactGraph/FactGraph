@@ -20,6 +20,8 @@ A door opens if exactly one of two switches is on. We once sorted the four setti
 
 What if we only need to agree on what to do? The [decision checker](014-agreement/decisions.md) asks whether we can choose an action after hearing the replies. In one example we can always agree on a deal even though the instrument can't reliably tell any two forecasts apart.
 
+[Which question should come first?](028-adaptive/) compares a form with a conversation. The only question that can settle the choice in one reply can also make the longest conversation longer.
+
 ## Explore the sky
 
 The [sky explorer](../web/) compares two explanations for the same supernova observations. Both predict identical brightnesses by construction. Switch DESI distance measurements on and off to see which ones distinguish the models. Open **Audit** to compare the same fit before and after a [calibration update](025-calibration/).

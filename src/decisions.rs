@@ -10,10 +10,12 @@
 //! offer, we cannot safely choose it. An offer without a declared
 //! opposite can never receive a veto. It can still lack support.
 //!
-//! This checks a fixed bundle of questions. It ignores costs. Use
-//! [`crate::questions::plan`] to price learning a fixed claim's status.
-//! Three states might allow {A, B}, {B, C} and {A, C}.
-//! Every pair shares an offer. The three together share none.
+//! [`check`] checks a fixed bundle regardless of price. [`Decisions::strategy`]
+//! prices a fixed form and a conversation where the next question depends
+//! on earlier replies. Neither requires an exact diagnosis. Three states
+//! might allow {A, B}, {B, C} and {A, C}. Every pair shares an offer.
+//! The three together share none.
+//! To learn one particular claim's status, see [`crate::questions::plan`].
 //!
 //! The answer assumes that the real state is listed, all possible replies
 //! were included and each state's replies can occur in any combination.
@@ -23,8 +25,10 @@
 //! reply is listed for another state.
 mod announcement;
 mod odds;
+mod strategy;
 pub use announcement::{Announcement, Likelihood, Lottery, announce};
 pub use odds::{Band, Policy, announce_for_all_priors};
+pub use strategy::{Form, Shortfall, Step, Strategy};
 
 use crate::questions::{Question, aligned, validate};
 use crate::support::{Comparison, Kind, Status};
@@ -61,7 +65,7 @@ impl Group {
     }
 }
 
-/// The choices for one listed tuple. Each offer occurs on exactly one list.
+/// The choices after a possible set of replies. Each offer occurs on exactly one list.
 #[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Choices {
     pub states: Vec<usize>,
@@ -137,19 +141,43 @@ impl Decisions {
         if replies.len() != self.questions.len() {
             return Err("expected one reply per question".into());
         }
-        let states: Vec<_> = (0..self.views.len())
-            .filter(|&i| {
-                self.questions
-                    .iter()
-                    .zip(replies)
-                    .all(|(q, &label)| q.replies()[i].iter().any(|r| r == label))
-            })
-            .collect();
-        if states.is_empty() {
-            return Ok(None);
+        let mut states = self.all_states();
+        for (q, &label) in self.questions.iter().zip(replies) {
+            states = narrow(states, q, label);
+        }
+        Ok(self.choices(states))
+    }
+
+    /// Read any subset of questions by name, for example a completed
+    /// [`Form`]. Empty or incomplete forms are allowed. Unknown or repeated
+    /// questions are errors. An impossible reply gives `Ok(None)`.
+    /// For a planned sequence use [`Strategy::next`] to check the order too.
+    pub fn given(&self, answers: &[(&str, &str)]) -> Result<Option<Choices>, String> {
+        let mut states = self.all_states();
+        let mut asked = 0u32;
+        for &(name, label) in answers {
+            let Some(i) = self.questions.iter().position(|q| q.name() == name) else {
+                return Err(format!("unknown question: {name}"));
+            };
+            if asked & (1 << i) != 0 {
+                return Err(format!("repeated question: {name}"));
+            }
+            asked |= 1 << i;
+            states = narrow(states, &self.questions[i], label);
+        }
+        Ok(self.choices(states))
+    }
+
+    fn all_states(&self) -> usize {
+        (1 << self.views.len()) - 1
+    }
+
+    fn choices(&self, mask: usize) -> Option<Choices> {
+        if mask == 0 {
+            return None;
         }
         let mut choices = Choices {
-            states,
+            states: positions(mask).collect(),
             supported: vec![],
             unresolved: vec![],
             vetoed: vec![],
@@ -163,8 +191,14 @@ impl Decisions {
                 choices.unresolved.push(name.clone());
             }
         }
-        Ok(Some(choices))
+        Some(choices)
     }
+}
+
+fn narrow(states: usize, question: &Question, label: &str) -> usize {
+    positions(states)
+        .filter(|&i| question.replies()[i].iter().any(|r| r == label))
+        .fold(0, |mask, i| mask | 1 << i)
 }
 
 // For each set of states keep one bit per question with a common reply,
@@ -242,25 +276,12 @@ fn offer_table(
     Ok(menu)
 }
 
-/// Check the listed offers after asking all the questions, possibly none.
-/// Pass the unedited result of [`crate::support::Graph::compare`]. Rebuild
-/// after changing the evidence or assumptions. To see what all the
-/// states have in common, use no questions and call `after(&[])`.
-///
-/// Every state must be free of active conflicts, even unrelated ones.
-/// Support in this engine can pass through a contested step. We neither
-/// drop such a state nor choose which of its premises to withdraw.
-///
-/// At most 16 views and 20 questions. The check visits subsets of states
-/// (at most 65,536), without enumerating the product of reply lists.
-pub fn check(
-    comparison: &Comparison,
-    offers: &[&str],
+fn subset_table(
+    views: usize,
+    menu: &BTreeMap<String, Vec<Status>>,
     questions: &[Question],
-) -> Result<Decisions, String> {
-    let comparison_sha256 = validate(comparison, questions)?;
-    let menu = offer_table(comparison, offers)?;
-    let mut table = vec![0u32; 1 << comparison.views.len()];
+) -> Vec<u32> {
+    let mut table = vec![0u32; 1 << views];
     for statuses in menu.values() {
         let (mut supported, mut open) = (0usize, 0usize);
         for (i, &status) in statuses.iter().enumerate() {
@@ -290,11 +311,18 @@ pub fn check(
             table[mask ^ (1 << i)] |= table[mask];
         }
     }
-    let gaps = minimal(&table, SUPPORTED, questions.len());
-    let vetoes = minimal(&table, UNVETOED, questions.len());
+    table
+}
+
+fn assess(
+    questions: &[Question],
+    gaps: &[Group],
+    vetoes: &[Group],
+    include: impl Fn(&Question) -> bool,
+) -> (Coverage, Option<Vec<String>>) {
     // Every bad reply leaves a minimal bad group. Conversely a tuple
     // shared by such a group can only leave that group or a larger one.
-    let shared = |g: &&Group| g.can_share_replies();
+    let shared = |g: &&Group| g.separated_by.iter().all(|&i| !include(&questions[i]));
     let (coverage, witness) = if let Some(group) = vetoes.iter().find(shared) {
         (Coverage::Blocked, Some(group))
     } else if let Some(group) = gaps.iter().find(shared) {
@@ -305,6 +333,7 @@ pub fn check(
     let counterexample = witness.map(|g| {
         questions
             .iter()
+            .filter(|q| include(q))
             .map(|q| {
                 q.replies()[g.states[0]]
                     .iter()
@@ -314,6 +343,31 @@ pub fn check(
             })
             .collect()
     });
+    (coverage, counterexample)
+}
+
+/// Check the listed offers after asking all the questions, possibly none.
+/// Pass the unedited result of [`crate::support::Graph::compare`]. Rebuild
+/// after changing the evidence or assumptions. To see what all the
+/// states have in common, use no questions and call `after(&[])`.
+///
+/// Every state must be free of active conflicts, even unrelated ones.
+/// Support in this engine can pass through a contested step. We neither
+/// drop such a state nor choose which of its premises to withdraw.
+///
+/// At most 16 views and 20 questions. The check visits subsets of states
+/// (at most 65,536), without enumerating the product of reply lists.
+pub fn check(
+    comparison: &Comparison,
+    offers: &[&str],
+    questions: &[Question],
+) -> Result<Decisions, String> {
+    let comparison_sha256 = validate(comparison, questions)?;
+    let menu = offer_table(comparison, offers)?;
+    let table = subset_table(comparison.views.len(), &menu, questions);
+    let gaps = minimal(&table, SUPPORTED, questions.len());
+    let vetoes = minimal(&table, UNVETOED, questions.len());
+    let (coverage, counterexample) = assess(questions, &gaps, &vetoes, |_| true);
     Ok(Decisions {
         comparison_sha256,
         views: comparison.views.clone(),
