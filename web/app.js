@@ -2,6 +2,7 @@ import { graph } from './map.js'
 const $ = (id) => document.getElementById(id)
 const fix = (v, n = 2) => Number(v).toFixed(n)
 const signed = (v, n = 2) => (v > 0 ? '+' : '') + fix(v, n)
+const nameSN = (cid) => 'SN ' + cid.replace(/^SN(?=\d{4})/, '')
 const count = (n) => n.toLocaleString('en-US')
 const esc = (s) =>
   String(s)
@@ -26,6 +27,7 @@ const pair = (a, b) =>
   `<div class="row values"><span>${a}</span><span class="num">${b}</span></div>`
 const back = '<button class="back" data-act="home">← Model comparison</button>'
 const defaultState = () => ({
+  edition: 'original',
   fraction: 100,
   width: 0,
   mask: 0,
@@ -126,6 +128,7 @@ function experiment() {
  <hr><div class="row"><h3>Inferred matter fraction</h3><span class="num blue">${fix(D.out.joint.mean, 3)} ± ${fix(D.out.joint.sd, 3)}</span></div>
  <div class="small">Within flat ΛCDM · mean ± one standard deviation</div>
  ${density()}
+ ${C.hoyt ? '<div class="row"><h3>Pantheon+</h3>' + link('audit', 'Compare releases ↗') + '</div>' + editionPicker() : ''}
  <details id="assumptions"><summary>Priors and shared errors</summary>
  ${field('width', 'Extra drift uncertainty', S.width, 0, 100, 1, ' × 0.01 mag')}
  <p class="small">Both models get one additional random shift β z/(1+z). This slider sets the prior standard deviation of β in hundredths of a magnitude. At zero the extra shift vanishes.</p>
@@ -196,13 +199,14 @@ function rowItem(i) {
   return item(
     'row',
     i,
-    'SN ' + esc(r.cid),
+    esc(nameSN(r.cid)),
     r.survey + ' · z ' + r.z,
     v === null ? 'off' : signed(v) + 'σ',
   )
 }
 function observation(i) {
   const r = C.rows[i],
+    magnitude = D.edition === 'hoyt' ? C.hoyt.mag[i] : r.mag,
     same = C.rows
       .map((s, j) => (s.cid === r.cid && j !== i ? j : -1))
       .filter((j) => j >= 0)
@@ -210,17 +214,19 @@ function observation(i) {
   return (
     back +
     `<div class="row"><span class="eyebrow">Light curve · row ${r.line - 1}</span>${nav('survey', r.survey, r.survey + ' ›')}</div>
- <h1>SN ${esc(r.cid)}</h1>
- ${pair('Redshift zHD', r.z)}${pair('Heliocentric z', r.hel)}${pair('Apparent magnitude', r.mag + ' mag')}${pair('Reported σ from covariance', fix(r.sigma, 4) + ' mag')}
- ${pair('Conditional residual', on ? signed(D.out.residual[i]) + 'σ' : 'excluded')}
+ <h1>${esc(nameSN(r.cid))}</h1>
+ ${pair('Redshift zHD', r.z)}${pair('Heliocentric z', r.hel)}${pair('Apparent magnitude', fix(magnitude, 5) + ' mag')}${pair('Reported σ from covariance', fix(r.sigma, 4) + ' mag')}
+ ${pair('Conditional residual', on ? signed(D.out.residual[i], 4) + 'σ' : 'excluded')}
  <p class="small">This residual compares the measurement with what the other rows predict at the best grid point in ΛCDM. It includes shared errors.</p>
  ${button('toggle:' + i, on ? 'Exclude this light curve' : 'Restore this light curve', true)}
  ${same.length ? button('object:' + i, 'Toggle all ' + (same.length + 1) + ' rows for this explosion') : ''}
- <div class="row">${link('locate', 'Locate on graph')}${ext(snRoot + 'Pantheon%2BSH0ES.dat#L' + r.line, 'Source line ' + r.line)}</div>
+ ${editionPicker()}
+ <div class="row">${link('locate', 'Locate on graph')}${ext((D.edition === 'hoyt' ? hoytURL : snRoot + 'Pantheon%2BSH0ES.dat') + '#L' + r.line, 'Source line ' + r.line)}</div>
+ ${C.hoyt ? '<p class="small">' + (C.hoyt.mag[i] === r.mag ? 'Same magnitude in both files.' : 'Hoyt update minus original ' + signed(C.hoyt.mag[i] - r.mag, 5) + ' mag.') + (r.line === 125 ? ' The update calls this object 2008fv.' : '') + '</p>' : ''}
  <hr>${shift()}${bars()}
  ${same.length ? '<h2>Same explosion</h2>' + same.map(rowItem).join('') : ''}
  <h2>Strongest correlations</h2><p class="small">Lines on the graph show these five links from the full release. The likelihood uses the whole covariance matrix.</p>
- ${r.links.map(([j, c]) => item('row', j, 'SN ' + esc(C.rows[j].cid), C.rows[j].survey, 'ρ ' + signed(c, 3))).join('')}`
+ ${r.links.map(([j, c]) => item('row', j, esc(nameSN(C.rows[j].cid)), C.rows[j].survey, 'ρ ' + signed(c, 3))).join('')}`
   )
 }
 function oneBand(i) {
@@ -351,9 +357,70 @@ function curvesView() {
  <h2>How the trick works</h2><p>For a given matter fraction, subtract the brightness predicted by coasting from the brightness predicted by ΛCDM. Give the coasting universe that exact difference as a redshift-dependent correction. The second model uses its own parameter to choose the shape of the correction. It has no physical explanation for the change.</p>
  <p>A million more supernovae measured the same way still couldn’t distinguish this pair at 100% drift. A different type of observation can.</p>`
 }
+const editionName = (id) => (id === 'hoyt' ? 'Hoyt update' : 'Original')
+const editionPicker = () =>
+  C.hoyt
+    ? radio('edition', [
+        ['original', 'Original'],
+        ['hoyt', 'Hoyt update'],
+      ])
+    : ''
+const hoytRoot =
+  'https://github.com/tjhoyt/panplus_CorrectedLowZ/blob/59ccc4bbee7764094840477f5fee7b00d44ed645/'
+const hoytURL = hoytRoot + 'Pantheon%2BSH0ES_HoytFixLowZbiasCorr.dat'
+const sources = () =>
+  C.hashes.trimEnd() + (D.edition === 'hoyt' ? '\n' + D.revision : '') + '\n'
+function calibration() {
+  const instructions =
+    'Run <code>make fetch-hoyt</code> and restart the explorer to compare the two catalogues.'
+  if (!C.hoyt)
+    return '<h2>Original Pantheon+ magnitudes</h2><p>' + instructions + '</p>'
+  const now = history[0]
+  const other = history.find((h) => {
+    const { edition, ...settings } = h.scenario
+    return (
+      edition !== D.edition &&
+      JSON.stringify(settings) === JSON.stringify(D.scenario)
+    )
+  })
+  const changed = C.hoyt.changed.filter((i) => !D.scenario.omit.includes(i))
+  const label = D.edition === 'hoyt' ? 'Original' : 'Hoyt update'
+  const next = D.edition === 'hoyt' ? 'original' : 'hoyt'
+  let result = pair('Rows beyond 3σ', now.flags.length)
+  if (other) {
+    const [base, update] = D.edition === 'hoyt' ? [other, now] : [now, other]
+    const changes = (from, to, title) => {
+      const rows = to.flags.filter((i) => !from.flags.includes(i))
+      return rows.length
+        ? pair(
+            title,
+            rows
+              .map((i) =>
+                nav('row', i, esc(C.rows[i].cid) + ' · ' + C.rows[i].survey),
+              )
+              .join(' / '),
+          )
+        : ''
+    }
+    result =
+      '<p class="small">Original → Hoyt update at the same settings</p>' +
+      pair('Matter fraction', fix(base.mean, 5) + ' → ' + fix(update.mean, 5)) +
+      pair('Rows beyond 3σ', base.flags.length + ' → ' + update.flags.length) +
+      changes(base, update, 'Entered the list') +
+      changes(update, base, 'Left the list')
+  }
+  return `<h2>Which rows need a second look?</h2>
+ <p>Among the included light curves, ${changed.length} differ in magnitude between the original file and the ${ext(hoytURL, 'Hoyt catalogue')}. Both fits use the original names, row order and covariance.</p>
+ ${result}
+ <p class="small">We flag conditional residuals above 3σ in either direction. A flagged row can have a correct measurement. Changing other rows can move it across the line.</p>
+ <div class="buttons"><button class="secondary" data-act="edition:${next}">Switch to ${label}</button><button class="secondary" data-act="compare-all">Compare default fits with all DESI bins</button></div>
+ <p class="small">${ext('https://arxiv.org/abs/2601.19424', 'Hoyt et al.')} · ${ext('https://github.com/FactGraph/FactGraph/tree/main/experiments/025-calibration', 'How we checked the correction')}</p>`
+}
+
 function auditView() {
   return `<span class="eyebrow">Audit trail</span><h1>Trace the calculation</h1>
  <p>This local analysis starts at the published survey tables. Flat ΛCDM assumes matter and a cosmological constant. Coasting holds the expansion rate of the scale factor constant. A Bayes factor compares how well each model predicted the data after averaging over its parameters. The large odds describe their relative fit under the assumptions below.</p>
+ ${calibration()}
  <h2>Last run</h2>
  ${pair('Rust inference', fix(D.ms, 3) + ' ms')}${pair(
    'Salsa query bodies executed',
@@ -371,6 +438,8 @@ function auditView() {
      (v, i) =>
        '<div class="row"><span>' +
        esc(v.title) +
+       ' · ' +
+       editionName(v.scenario.edition) +
        '</span><span class="num">' +
        fix(v.score, 3) +
        ' log₁₀ BF</span>' +
@@ -381,7 +450,7 @@ function auditView() {
  <h2>Inputs</h2>
  <p>${ext(snRoot + 'README', 'Pantheon+')} · ${ext('https://arxiv.org/abs/2202.04077', 'Brout et al.')}<br>Use zHD &gt; 0.01 and m_b_corr. Keep 1,590 of 1,701 light curves. Select the same rows and columns in STAT+SYS. Average its two triangles to remove rounding differences of at most 3.1 × 10⁻⁸ mag². No Cepheid distances enter the fit.</p>
  <p>${ext(desiRoot + 'mean.txt', 'DESI DR2 measurements')} · ${ext(desiRoot + 'cov.txt', 'Covariance')} · ${ext('https://arxiv.org/abs/2503.14738', 'DESI Collaboration')}<br>Use 13 Gaussian distance measurements in seven redshift blocks. The two directions within each pair have correlated errors. We assume independent errors between the two releases.</p>
- <details><summary>Source file hashes · SHA-256</summary>${C.hashes
+ <details><summary>Source file hashes · SHA-256</summary>${sources()}
    .trim()
    .split('\n')
    .map(
@@ -496,7 +565,8 @@ function display(reset = false) {
   for (const b of document.querySelectorAll('[data-view]'))
     b.setAttribute('aria-pressed', b.dataset.view === view)
   map.update(D, pick)
-  $('nodeCount').textContent = count(C.nodes) + ' nodes'
+  $('nodeCount').textContent =
+    count(C.nodes) + ' nodes' + (D.edition === 'hoyt' ? ' · Hoyt' : '')
   const n = Object.values(D.calls).reduce((a, b) => a + b, 0)
   $('stat').textContent =
     'Rust + Salsa · ' + count(n) + ' queries ran · ' + fix(D.ms) + ' ms'
@@ -523,20 +593,24 @@ async function run(title, reset = false) {
   const req = ++serial
   try {
     $('error').hidden = true
+    const { edition, ...scenario } = S
     const r = await fetch('/api/run', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(S),
+      body: JSON.stringify({ edition, scenario }),
     })
     if (!r.ok) throw Error(await r.text())
     const d = await r.json()
     if (req !== serial) return
     D = d
-    S = d.scenario
+    S = { ...d.scenario, edition: d.edition }
     history = [
       {
         title,
         prior,
+        flags: D.out.residual.flatMap((r, i) =>
+          r !== null && Math.abs(r) > 3 ? [i] : [],
+        ),
         score: D.out.log_bf,
         mean: D.out.joint.mean,
         scenario: S,
@@ -544,21 +618,35 @@ async function run(title, reset = false) {
       ...history.slice(0, 49),
     ]
     display(reset)
+    return req
   } catch (e) {
     if (req === serial) {
-      if (D) S = D.scenario
+      if (D) S = { ...D.scenario, edition: D.edition }
       error(e)
     }
   }
 }
 function save() {
   const json = {
-    experiment: 'coasting-drift-v1',
+    experiment: 'coasting-drift-v2',
+    request: { edition: D.edition, scenario: D.scenario },
     priorLog10: prior,
     run: D,
-    history,
-    sources: C.hashes,
-    omitted: D.scenario.omit.map((i) => C.rows[i]),
+    history: history.map(
+      ({ scenario: { edition, ...scenario }, ...entry }) => ({
+        ...entry,
+        edition,
+        scenario,
+      }),
+    ),
+    sources: sources(),
+    historyRevision: history.some((h) => h.scenario.edition === 'hoyt')
+      ? C.hoyt.source
+      : undefined,
+    omitted: D.scenario.omit.map((i) => ({
+      ...C.rows[i],
+      mag: D.edition === 'hoyt' ? C.hoyt.mag[i] : C.rows[i].mag,
+    })),
     bands: C.bands,
   }
   const a = document.createElement('a')
@@ -568,6 +656,15 @@ function save() {
   a.download = 'factgraph-sky.json'
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+async function compareAll() {
+  clearTimeout(timer)
+  dragging = false
+  prior = 0
+  pick = { kind: 'home' }
+  S = { ...defaultState(), mask: 127 }
+  const id = await run('Seven bins')
+  if (id === serial) await change({ edition: 'hoyt' }, 'Seven bins')
 }
 function change(set, title, reset = false) {
   S = { ...S, ...set }
@@ -600,6 +697,10 @@ function act(a) {
       return select('sn')
     case 'save':
       return save()
+    case 'edition':
+      return change({ edition: k }, 'Changed catalogue')
+    case 'compare-all':
+      return compareAll()
     case 'repeat':
       return run('Unchanged')
     case 'replay':

@@ -1,10 +1,29 @@
-use factgraph::graph::{Engine, Scenario};
+use factgraph::graph::{Edition, Engine, Scenario};
 use std::{
     env, fs,
     io::{self, Read},
     time::Instant,
 };
 use tiny_http::{Header, Request, Response, Server};
+
+/// Existing scenario lines always mean the original Pantheon+ release.
+/// A replay must specify both its edition and its scenario.
+#[derive(serde::Deserialize)]
+#[serde(untagged, deny_unknown_fields)]
+enum Input {
+    Replay {
+        edition: Edition,
+        scenario: Scenario,
+    },
+    Original(Scenario),
+}
+
+fn run(engine: &mut Engine, bytes: &[u8]) -> Result<serde_json::Value, &'static str> {
+    match serde_json::from_slice::<Input>(bytes).map_err(|_| "invalid scenario")? {
+        Input::Original(s) => engine.evaluate(s),
+        Input::Replay { edition, scenario } => engine.replay(edition, scenario),
+    }
+}
 
 fn reply(req: Request, status: u16, kind: &str, body: Vec<u8>) {
     let mut res = Response::from_data(body).with_status_code(status);
@@ -50,10 +69,9 @@ fn serve(mut engine: Engine) {
                     if body.len() > 65536 {
                         Err("too large")
                     } else {
-                        serde_json::from_slice(&body).map_err(|_| "invalid scenario")
+                        run(&mut engine, &body)
                     }
-                })
-                .and_then(|s| engine.evaluate(s));
+                });
             match result {
                 Ok(v) => reply(req, 200, JSON, serde_json::to_vec(&v).unwrap()),
                 Err(e) => reply(req, 400, TEXT, e.as_bytes().to_vec()),
@@ -96,9 +114,17 @@ fn main() {
     match env::args().nth(1).as_deref() {
         Some("serve") => serve(engine),
         Some("batch") => {
-            for line in io::stdin().lines() {
-                let s: Scenario = serde_json::from_str(&line.unwrap()).expect("scenario JSON");
-                println!("{}", engine.evaluate(s).expect("valid scenario"))
+            for (index, line) in io::stdin().lines().enumerate() {
+                let response = line
+                    .map_err(|e| e.to_string())
+                    .and_then(|s| run(&mut engine, s.as_bytes()).map_err(String::from));
+                match response {
+                    Ok(value) => println!("{value}"),
+                    Err(error) => {
+                        eprintln!("Line {} failed. {error}", index + 1);
+                        std::process::exit(1);
+                    }
+                }
             }
         }
         _ => {
@@ -137,5 +163,28 @@ fn main() {
                 }
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn edition_requests_are_explicit() {
+        let original = r#"{"fraction":100,"width":0,"mask":0,"omit":[]}"#;
+        let parse = |s: &str| serde_json::from_str::<Input>(s);
+        assert!(matches!(parse(original), Ok(Input::Original(_))));
+        for edition in ["original", "hoyt"] {
+            let line = format!(r#"{{"edition":"{edition}","scenario":{original}}}"#);
+            assert!(matches!(parse(&line), Ok(Input::Replay { .. })));
+            assert!(parse(&line.replace(edition, "unknown")).is_err());
+            assert!(parse(&line.replace("scenario", "old")).is_err());
+            assert!(parse(&line.replace("scenario\":", "scenario\":0,\"unexpected\":")).is_err());
+            assert!(
+                parse(&line.replace("edition\":", "edition\":\"original\",\"extra\":")).is_err()
+            );
+        }
+        assert!(parse(&original.replace("omit\":", "edition\":\"hoyt\",\"omit\":")).is_err());
     }
 }

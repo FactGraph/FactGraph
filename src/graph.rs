@@ -52,6 +52,7 @@ fn selected(db: &dyn Database, node: Node) -> Vec<usize> {
 
 struct Fixed {
     sn: Family,
+    offsets: Option<Vec<f64>>,
     bands: Vec<Band>,
     table: [Vec<Vec<f64>>; 2],
     n: usize,
@@ -69,6 +70,8 @@ struct Run {
     width: u16,
     #[returns(copy)]
     split: bool,
+    #[returns(copy)]
+    revised: bool,
 }
 
 #[salsa::tracked(returns(ref), no_eq)]
@@ -82,10 +85,29 @@ fn projected(db: &dyn Database, run: Run) -> Projection {
     f.sn.omit(&drops)
 }
 #[salsa::tracked(returns(ref), no_eq)]
+fn translated(db: &dyn Database, run: Run) -> Projection {
+    record("magnitudes");
+    let delta = run
+        .fixed(db)
+        .offsets
+        .as_deref()
+        .expect("missing correction");
+    projected(db, run).shifted(delta)
+}
+
+fn current(db: &dyn Database, run: Run) -> &Projection {
+    if run.revised(db) {
+        translated(db, run)
+    } else {
+        projected(db, run)
+    }
+}
+
+#[salsa::tracked(returns(ref), no_eq)]
 fn fitted(db: &dyn Database, run: Run) -> Fits {
     record("curves");
     infer::fit(
-        projected(db, run),
+        current(db, run),
         f64::from(run.fraction(db)) / 100.,
         f64::from(run.width(db)) / 100.,
     )
@@ -101,7 +123,7 @@ fn scored(db: &dyn Database, run: Run) -> Comparison {
 #[salsa::tracked(returns(ref), no_eq)]
 fn plan(db: &dyn Database, run: Run) -> Vec<Option<f64>> {
     record("forecast");
-    let p = projected(db, run);
+    let p = current(db, run);
     let w = f64::from(run.width(db)) / 100.;
     let masses = infer::normalize(
         &(0..sky::N)
@@ -123,7 +145,7 @@ fn conclusion(db: &dyn Database, run: Run) -> Outcome {
         .fold(0, |m, j| m | (1 << j));
     infer::result(
         scored(db, run),
-        projected(db, run),
+        current(db, run),
         mask,
         f64::from(run.width(db)) / 100.,
     )
@@ -150,7 +172,18 @@ impl Default for Scenario {
         }
     }
 }
+/// Select a pinned set of supernova magnitudes. The row numbers, omissions
+/// and covariance always refer to the original Pantheon+ release.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Edition {
+    #[default]
+    Original,
+    Hoyt,
+}
+
 pub struct Engine {
+    changed: Option<Vec<usize>>,
     db: salsa::DatabaseImpl,
     run: Run,
     leaves: Vec<Node>,
@@ -166,7 +199,20 @@ impl Engine {
     pub fn new() -> Self {
         let db = salsa::DatabaseImpl::new();
         let data = data::load();
-        let sn = sky::candles(&data);
+        let magnitudes = data::hoyt(&data.rows);
+        let offsets = magnitudes.as_ref().map(|new| {
+            new.iter()
+                .zip(&data.rows)
+                .map(|(m, row)| m - row.mag)
+                .collect::<Vec<_>>()
+        });
+        let changed = offsets.as_ref().map(|d| {
+            d.iter()
+                .enumerate()
+                .filter_map(|(i, &x)| (x != 0.).then_some(i))
+                .collect::<Vec<_>>()
+        });
+        let sn = sky::with_offsets(&data, offsets.as_deref());
         let bands = sky::bands(&data);
         assert_eq!(bands.len(), 7);
         let n = data.rows.len();
@@ -191,19 +237,31 @@ impl Engine {
         let switches = (0..bands.len())
             .map(|i| Node::new(&db, Op::Observation(i), false))
             .collect::<Vec<_>>();
-        let catalog = json!({"rows":data.rows,"rulers":data.rulers,"bands":bands,
-            "hashes":data::HASHES,"grid":sky::N,"nodes":n+groups.len()+switches.len()+2,
-            "intercept":sky::ZERO});
+        let revision = magnitudes
+            .as_ref()
+            .map(|m| json!({"source": data::hoyt_digest(), "mag": m, "changed": changed}));
+        let catalog = json!({
+            "rows": data.rows,
+            "rulers": data.rulers,
+            "bands": bands,
+            "hashes": data::HASHES,
+            "hoyt": revision,
+            "grid": sky::N,
+            "nodes": n + groups.len() + switches.len() + 2,
+            "intercept": sky::ZERO,
+        });
         let sn_root = Node::new(&db, Op::Union(surveys), true);
         let bao = Node::new(&db, Op::Union(switches.clone()), true);
         let fixed = Arc::new(Fixed {
             sn,
+            offsets,
             bands,
             table,
             n,
         });
-        let run = Run::new(&db, fixed, sn_root, bao, 100, 0, false);
+        let run = Run::new(&db, fixed, sn_root, bao, 100, 0, false, false);
         Self {
+            changed,
             db,
             run,
             leaves,
@@ -211,7 +269,16 @@ impl Engine {
             catalog,
         }
     }
-    pub fn evaluate(&mut self, mut scenario: Scenario) -> Result<Value, &'static str> {
+    pub fn evaluate(&mut self, scenario: Scenario) -> Result<Value, &'static str> {
+        self.replay(Edition::Original, scenario)
+    }
+    /// Evaluate the same scenario against one edition. The engine never
+    /// substitutes the original catalogue for an unavailable revision.
+    pub fn replay(
+        &mut self,
+        edition: Edition,
+        mut scenario: Scenario,
+    ) -> Result<Value, &'static str> {
         let start = Instant::now();
         scenario.omit.sort_unstable();
         scenario.omit.dedup();
@@ -223,7 +290,19 @@ impl Engine {
         {
             return Err("need at least one valid supernova row");
         }
+        let revised = match edition {
+            Edition::Original => false,
+            Edition::Hoyt => self
+                .changed
+                .as_ref()
+                .ok_or("Run make fetch-hoyt and restart to use the Hoyt catalogue")?
+                .iter()
+                .any(|i| scenario.omit.binary_search(i).is_err()),
+        };
         let db = &mut self.db;
+        if self.run.revised(db) != revised {
+            self.run.set_revised(db).to(revised);
+        }
         for (j, &row) in self.leaves.iter().enumerate() {
             let on = scenario.omit.binary_search(&j).is_err();
             if row.enabled(db) != on {
@@ -251,10 +330,19 @@ impl Engine {
         let out = conclusion(db, self.run);
         let scales = infer::scales(fit, &self.run.fixed(db).bands);
         let elapsed = start.elapsed().as_secs_f64() * 1000.;
-        Ok(
-            json!({"scenario":scenario, "candle":fit.candle,"mimic":fit.mimic,
-            "gain":info,"scales":scales,"coalitions":fit.odds,"out":out,"ms":elapsed,"calls":COUNTS.take()}),
-        )
+        Ok(json!({
+            "scenario": scenario,
+            "edition": edition,
+            "revision": (edition == Edition::Hoyt).then(data::hoyt_digest),
+            "candle": fit.candle,
+            "mimic": fit.mimic,
+            "gain": info,
+            "scales": scales,
+            "coalitions": fit.odds,
+            "out": out,
+            "ms": elapsed,
+            "calls": COUNTS.take(),
+        }))
     }
 }
 

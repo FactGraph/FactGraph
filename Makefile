@@ -1,10 +1,18 @@
-.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds prepare-announcements research
+.PHONY: serve fetch fetch-hoyt check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds prepare-announcements research
 
 serve:
 	cargo run --locked --release -- serve
 
-fetch:
+fetch: fetch-hoyt
 	./data/fetch.sh
+
+fetch-hoyt:
+	./data/fetch.sh --hoyt
+
+check-calibration:
+	cd data && shasum -a 256 -c Hoyt.sha256
+	cargo build --locked --release --bin factgraph
+	FACTGRAPH_SKY="$${CARGO_TARGET_DIR:-target}/release/factgraph" python3 -B -m unittest discover -s experiments/025-calibration
 
 check:
 	cd data && shasum -a 256 -c SHA256SUMS
@@ -15,6 +23,7 @@ check:
 	node --check web/map.js
 	node --test experiments/*/*.test.js
 	$(MAKE) research
+	$(MAKE) check-calibration
 
 # Build each example once before the independent Python checks.
 research:

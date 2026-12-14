@@ -34,11 +34,14 @@ pub struct Data {
 }
 pub const HASHES: &str = include_str!("../data/SHA256SUMS");
 fn read(path: &str) -> String {
+    read_locked(path, HASHES)
+}
+fn read_locked(path: &str, pins: &str) -> String {
     let bytes = fs::read(Path::new("data").join(path))
         .expect("Run ./data/fetch.sh from the project directory");
     let sha = format!("{:x}  {path}", Sha256::digest(&bytes));
     assert!(
-        HASHES.lines().any(|l| l == sha),
+        pins.lines().any(|l| l == sha),
         "File differs from the locked release: {path}"
     );
     String::from_utf8(bytes).unwrap()
@@ -73,6 +76,46 @@ fn number(s: &str) -> f64 {
     assert!(x.is_finite());
     x
 }
+
+/// The two catalogue files have the same row order. Keep the IDs, covariance
+/// indices and omission keys from the original. Only take replacement m_b_corr
+/// values from the second file. See experiments/025-calibration for the field audit.
+pub(crate) const HOYT_FILE: &str = "pantheon/Pantheon+SH0ES_HoytFixLowZbiasCorr.dat";
+const HOYT_HASHES: &str = include_str!("../data/Hoyt.sha256");
+
+pub(crate) fn hoyt(rows: &[Candle]) -> Option<Vec<f64>> {
+    let path = Path::new("data").join(HOYT_FILE);
+    if !path.try_exists().expect("cannot check Hoyt catalogue") {
+        return None;
+    }
+    let raw = read_locked(HOYT_FILE, HOYT_HASHES);
+    let lines: Vec<_> = raw.lines().collect();
+    assert_eq!(lines.len(), 1702);
+    assert_eq!(lines[0].split_whitespace().nth(8), Some("m_b_corr"));
+    let magnitudes: Vec<_> = rows
+        .iter()
+        .map(|row| {
+            let fields = lines[row.line - 1].split_whitespace().collect::<Vec<_>>();
+            assert!(
+                fields[0] == row.cid
+                    || (row.line == 125 && fields[0] == "2008fv" && row.cid == "2008fv_comb")
+            );
+            assert_eq!(survey(fields[1]), row.survey);
+            assert_eq!(number(fields[2]), row.z);
+            assert_eq!(number(fields[6]), row.hel);
+            number(fields[8])
+        })
+        .collect();
+    Some(magnitudes)
+}
+
+pub(crate) fn hoyt_digest() -> &'static str {
+    HOYT_HASHES
+        .lines()
+        .find(|s| s.ends_with(HOYT_FILE))
+        .unwrap()
+}
+
 pub fn load() -> Data {
     let raw = read("pantheon/Pantheon+SH0ES.dat");
     let mut lines = raw.lines();

@@ -65,3 +65,67 @@ fn real_data_edits_and_dependencies() {
     assert_eq!(tied["out"]["log_bf"], 0.);
     assert_eq!(tied["candle"], tied["mimic"]);
 }
+
+#[test]
+fn compare_releases_and_restore_the_original() {
+    use factgraph::graph::Edition;
+    let mut engine = Engine::new();
+    let mut s = Scenario::default();
+    let first = engine.evaluate(s.clone()).unwrap();
+    assert_eq!(first["edition"], "original");
+    assert!(first["revision"].is_null());
+    if engine.catalog["hoyt"].is_null() {
+        assert!(engine.replay(Edition::Hoyt, s).is_err());
+        return;
+    }
+    let changed: Vec<usize> =
+        serde_json::from_value(engine.catalog["hoyt"]["changed"].clone()).unwrap();
+    assert_eq!(changed.len(), 113);
+    let other = engine.replay(Edition::Hoyt, s.clone()).unwrap();
+    assert_eq!(other["edition"], "hoyt");
+    assert_eq!(other["revision"], engine.catalog["hoyt"]["source"]);
+    assert_eq!(other["calls"]["magnitudes"], 1);
+    assert!(other["calls"]["covariance"].is_null());
+    assert!(other["calls"]["membership"].is_null());
+    assert_eq!(other["candle"], other["mimic"]);
+    assert_eq!(other["out"]["log_bf"], 0.);
+    assert!((other["candle"]["mean"].as_f64().unwrap() - 0.341359).abs() < 1e-6);
+    let back = engine.evaluate(s.clone()).unwrap();
+    assert_eq!(first["out"], back["out"]);
+    assert_eq!(first["gain"], back["gain"]);
+    s.mask = 127;
+    let original = engine.evaluate(s.clone()).unwrap();
+    let revised = engine.replay(Edition::Hoyt, s.clone()).unwrap();
+    assert!((revised["out"]["log_bf"].as_f64().unwrap() - 37.031803).abs() < 1e-5);
+    let flagged = |report: &serde_json::Value| {
+        report["out"]["residual"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .enumerate()
+            .filter(|(_, x)| x.as_f64().unwrap().abs() > 3.)
+            .map(|(i, _)| engine.catalog["rows"][i]["line"].as_u64().unwrap())
+            .collect::<std::collections::BTreeSet<_>>()
+    };
+    let (old, new) = (flagged(&original), flagged(&revised));
+    assert_eq!(old.len(), 11);
+    assert_eq!(&old - &new, [124].into());
+    assert_eq!(&new - &old, [584].into());
+    s.omit = changed;
+    let filtered = engine.evaluate(s.clone()).unwrap();
+    let same = engine.replay(Edition::Hoyt, s.clone()).unwrap();
+    assert_eq!(same["out"], filtered["out"]);
+    assert!(same["calls"].as_object().unwrap().is_empty());
+    assert_eq!(same["edition"], "hoyt");
+    s.omit.pop();
+    let different = engine.replay(Edition::Hoyt, s.clone()).unwrap();
+    let one = engine.evaluate(s).unwrap();
+    assert_ne!(
+        different["out"]["joint"]["mean"],
+        one["out"]["joint"]["mean"]
+    );
+    assert_eq!(
+        engine.evaluate(Scenario::default()).unwrap()["out"],
+        first["out"]
+    );
+}

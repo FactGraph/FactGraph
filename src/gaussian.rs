@@ -16,6 +16,7 @@ pub struct Family {
     feature: Vec<f64>,
 }
 
+#[derive(Clone)]
 pub struct Projection {
     pub diag: Vec<f64>,
     pub scores: Mat<f64>,
@@ -93,6 +94,39 @@ impl Family {
 }
 
 impl Projection {
+    /// Translate all model residuals, including the coasting reference, by d.
+    /// The extra column just before the nuisance and reference columns holds
+    /// Qd. Q already marginalizes omitted rows, so their shifts have no effect.
+    /// For any two residuals r, s the increment to rᵀQs is dᵀQr + dᵀQs + dᵀQd.
+    pub(crate) fn shifted(&self, d: &[f64]) -> Self {
+        let last = self.scores.ncols() - 1;
+        let offset = last - 2;
+        assert_eq!(d.len(), self.diag.len());
+        let dot = |j| {
+            d.iter()
+                .enumerate()
+                .filter(|(i, x)| **x != 0. && self.diag[*i] > 0.)
+                .map(|(i, x)| x * self.scores[(i, j)])
+                .sum::<f64>()
+        };
+        let norm = dot(offset);
+        let reference = dot(last);
+        let template = dot(last - 1);
+        let mut result = self.clone();
+        for j in (0..offset).chain([last]) {
+            let linear = dot(j);
+            result.square[j] += 2. * linear + norm;
+            result.cross[j] += linear + reference + norm;
+            result.loading[j] += template;
+            for i in 0..d.len() {
+                result.scores[(i, j)] += self.scores[(i, offset)];
+            }
+        }
+        result.cross[offset] += norm;
+        result.cross[last - 1] += template;
+        result
+    }
+
     /// Integrated Gaussian prior for the additional template. Its log determinant
     /// cancels from ratios on a common set of rows at a fixed width.
     fn update(&self, width: f64) -> f64 {
@@ -121,6 +155,38 @@ impl Projection {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn translation_matches_a_new_solve_after_marginalization() {
+        // Two prediction columns, d, nuisance template, coasting reference.
+        let c = Mat::from_fn(8, 8, |i, j| if i == j { 1. + i as f64 } else { 0.2 });
+        let r = Mat::from_fn(8, 5, |i, j| ((3 * i + 7 * j + 2) as f64).cos());
+        let column = |j| (0..8).map(|i| r[(i, j)]).collect::<Vec<_>>();
+        let changed = Mat::from_fn(8, 5, |i, j| match j {
+            0 | 1 | 4 => r[(i, j)] + r[(i, 2)],
+            _ => r[(i, j)],
+        });
+        let before = Family::new(&c, &r, column(3));
+        let after = Family::new(&c, &changed, column(3));
+        for drop in [vec![], vec![0, 2, 4], vec![1, 2, 3, 4, 5, 6, 7]] {
+            let p = before.omit(&drop).shifted(&column(2));
+            let q = after.omit(&drop);
+            for j in [0, 1] {
+                for width in [0., 0.3, 1.] {
+                    for f in [0., 0.57, 1., 1.5] {
+                        assert!((p.cost(j, f, width) - q.cost(j, f, width)).abs() < 1e-10);
+                    }
+                    for (lhs, rhs) in p.residuals(j, width).into_iter().zip(q.residuals(j, width)) {
+                        match (lhs, rhs) {
+                            (Some(x), Some(y)) => assert!((x - y).abs() < 1e-10),
+                            (None, None) => (),
+                            _ => panic!("omissions changed"),
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     #[test]
     fn schur_and_template_match_refactor() {
         let c = Mat::from_fn(8, 8, |i, j| {

@@ -8,6 +8,14 @@ fetch() {
   curl -fsSL --retry 3 -o "$2.part" "$1"
   mv "$2.part" "$2"
 }
+if [ "${1:-}" = "--hoyt" ]; then
+  release='https://raw.githubusercontent.com/tjhoyt/panplus_CorrectedLowZ/59ccc4bbee7764094840477f5fee7b00d44ed645'
+  while read -r hash path; do
+    fetch "$release/${path#pantheon/}" "$path"
+  done < Hoyt.sha256
+  shasum -a 256 -c Hoyt.sha256
+  exit
+fi
 for path in README Pantheon+SH0ES.dat Pantheon+SH0ES_STAT+SYS.cov; do
   fetch "$sn/$path" "pantheon/$path"
 done

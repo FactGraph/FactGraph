@@ -22,7 +22,7 @@ What if we only need to agree on what to do? The [decision checker](014-agreemen
 
 ## Explore the sky
 
-The [sky explorer](../web/) compares two explanations for the same supernova observations. Both predict identical brightnesses by construction. Switch DESI distance measurements on and off to see which ones distinguish the models.
+The [sky explorer](../web/) compares two explanations for the same supernova observations. Both predict identical brightnesses by construction. Switch DESI distance measurements on and off to see which ones distinguish the models. Open **Audit** to compare the same fit before and after a [calibration update](025-calibration/).
 
 ```sh
 make fetch
@@ -51,10 +51,11 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [What can a count give away?](022-disclosure/) Ask how many drafts a delegation accepts with peer review and eight lists are still possible. Ask about drafts without it and 179,640 remain.
 - [Two bookings give away the whole calendar](023-calendar/) Neither answer alone changes the odds that Thursday is free. Together they reveal both free days.
 - [Who can guess whether Thursday is free?](024-odds/) Two rules tie at even odds. One gives a better clue to somebody who starts at one chance in five.
+- [Eleven rows before, eleven after](025-calibration/) follows a published correction into the sky explorer. A supernova whose brightness stayed the same comes off a list of observations to recheck.
 
 ## Check the code
 
-Run `make fetch` first if you haven’t downloaded the data. The checks use GNU Make, Rust with Clippy and rustfmt, Node.js, Python 3.10 or later and shasum. The download uses curl.
+Run `make fetch` first if you haven’t downloaded the data. If you have the original files already, run `make fetch-hoyt` for the three new ones. The checks use GNU Make, Rust with Clippy and rustfmt, Node.js, Python 3.10 or later and shasum. The download uses curl.
 
 ```sh
 make check

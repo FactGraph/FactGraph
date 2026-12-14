@@ -2,7 +2,9 @@
 Run after cargo build --release. No web server required.
 """
 
+import os
 import json
+from pathlib import Path
 import subprocess
 import numpy as np
 from scipy.linalg import cholesky, solve_triangular
@@ -40,14 +42,16 @@ model = np.where(
 )
 
 
-def ref(s):
+def ref(s, shift=0):
     keep = np.delete(np.arange(len(z)), s["omit"])
     v = z / (1 + z) * s["width"] / 100
     c = (cov + 25 + np.outer(v, v))[np.ix_(keep, keep)]
     lower = cholesky(c, lower=True)
 
     def chi(f):
-        u = solve_triangular(lower, (raw[:, None] - diff * f)[keep], lower=True)
+        u = solve_triangular(
+            lower, ((raw + shift)[:, None] - diff * f)[keep], lower=True
+        )
         return -np.sum(u**2, axis=0) / 2
 
     l1, l2 = chi(1), chi(s["fraction"] / 100)
@@ -85,15 +89,48 @@ cases = [
         (68, 23, 91, [0, 11, 12, 423, 887, 1567], False),
     ]
 ]
-rows = subprocess.check_output(
-    ["target/release/factgraph", "batch"],
-    input="".join(json.dumps(x) + "\n" for x in cases),
-    text=True,
-).splitlines()
-assert len(rows) == len(cases)
-for case, line in zip(cases, rows):
-    out = json.loads(line)["out"]
-    bf, mean = ref(case)
-    errors = np.abs([bf - out["log_bf"], mean - out["joint"]["mean"]])
-    print(f"log10 BF {bf:10.5f}  matter {mean:.6f}  absolute errors {errors}")
-    assert errors[0] < 1e-5 and errors[1] < 1e-7
+
+
+def check():
+    update = np.loadtxt(
+        "data/pantheon/Pantheon+SH0ES_HoytFixLowZbiasCorr.dat", skiprows=1, usecols=8
+    )[ids]
+    changes = update - mag
+    inputs = [
+        dict(edition=edition, scenario=case)
+        for case in cases
+        for edition in ("original", "hoyt")
+    ]
+    inputs.append(
+        dict(
+            edition="hoyt",
+            scenario=dict(
+                fraction=125,
+                width=64,
+                mask=127,
+                split=False,
+                omit=np.flatnonzero(changes).tolist(),
+            ),
+        )
+    )
+    binary = Path(os.environ.get("CARGO_TARGET_DIR", "target")) / "release/factgraph"
+    rows = subprocess.check_output(
+        [binary, "batch"],
+        input="".join(json.dumps(x) + "\n" for x in inputs),
+        text=True,
+    ).splitlines()
+    for item, line in zip(inputs, rows, strict=True):
+        result = json.loads(line)
+        out, edition = result["out"], item["edition"]
+        assert result["edition"] == edition
+        assert result["scenario"] == item["scenario"]
+        bf, mean = ref(item["scenario"], changes if edition == "hoyt" else 0)
+        errors = np.abs([bf - out["log_bf"], mean - out["joint"]["mean"]])
+        print(
+            f"{edition:>8s} log10 BF {bf:10.5f}  matter {mean:.6f}  absolute errors {errors}"
+        )
+        assert errors[0] < 1e-5 and errors[1] < 1e-7
+
+
+if __name__ == "__main__":
+    check()

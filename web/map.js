@@ -318,8 +318,15 @@ export function graph(catalog, groups, choose) {
     if (p.kind === 'row') {
       const r = catalog.rows[p.id]
       return [
-        'SN ' + r.cid,
-        r.survey + ' · z ' + r.z + ' · ' + r.mag.toFixed(3) + ' mag',
+        'SN ' + r.cid.replace(/^SN(?=\d{4})/, ''),
+        r.survey +
+          ' · z ' +
+          r.z +
+          ' · ' +
+          (data.edition === 'hoyt' ? catalog.hoyt.mag[p.id] : r.mag).toFixed(
+            3,
+          ) +
+          ' mag',
       ]
     }
     if (p.kind === 'conflicts')

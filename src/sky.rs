@@ -37,6 +37,11 @@ pub fn delta(z: f64, m: f64) -> f64 {
     }
 }
 pub fn candles(d: &Data) -> Family {
+    with_offsets(d, None)
+}
+
+/// The optional column is a change to the observations shared by every model.
+pub(crate) fn with_offsets(d: &Data, offsets: Option<&[f64]>) -> Family {
     let n = d.rows.len();
     let template: Vec<_> = d.rows.iter().map(|s| s.z / (1. + s.z)).collect();
     let base: Vec<_> = d
@@ -44,10 +49,12 @@ pub fn candles(d: &Data) -> Family {
         .iter()
         .map(|s| s.mag - ZERO - 5. * ((1. + s.hel) * s.z.ln_1p()).log10())
         .collect();
-    let r = Mat::from_fn(n, N + 2, |i, j| match j {
-        N => template[i],
-        j if j == N + 1 => base[i],
-        _ => base[i] - delta(d.rows[i].z, matter(j)),
+    let template_index = N + usize::from(offsets.is_some());
+    let r = Mat::from_fn(n, template_index + 2, |i, j| match j {
+        j if j < N => base[i] - delta(d.rows[i].z, matter(j)),
+        j if j == template_index => template[i],
+        j if j == template_index + 1 => base[i],
+        _ => offsets.unwrap()[i],
     });
     // One common intercept, N(23.8,5²) in dimensionless distance units.
     let c = Mat::from_fn(n, n, |i, j| d.cov[(i, j)] + 25.);
