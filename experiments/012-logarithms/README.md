@@ -1,5 +1,7 @@
 # Two digits in Vlacq's 1628 table
 
+This misprint is not our discovery: Dionysius Lardner described these two numbers in 1834 in ["Babbage's calculating engine"](https://www.gutenberg.org/files/71292/71292-h/71292-h.htm#:~:text=35875), and what follows reproduces his observation from a scan with a check anyone can run.
+
 Adriaan Vlacq's *Arithmetica logarithmica* (Gouda, 1628) prints logarithms to ten decimals. Beside each pair of rows the table also prints the difference between them. That second column lets a reader check the first with addition alone.
 
 Five rows from one scanned copy are typed into `check.py`. The scan is at [e-rara](https://www.e-rara.ch/i3f/v20/2808630/220,1915,675,380/full/0/default.jpg). No image is kept here.
@@ -31,7 +33,9 @@ python3 -m unittest test_check.py
 
 ## What this cannot tell us
 
-The arithmetic shows that these two digits are exchanged in the page this scan shows, given our reading of the scan. It shows nothing about how that came to be.
+Lardner gave a cause. He wrote that the type was first set correctly, that the 4 and the 8 came loose and stuck to the inking balls, and that the pressmen put them back in each other's places. He also wrote that later tables copied the error, and he wished someone could compare every copy of the 1628 edition. He cites no copy that shows the digits in the right order.
+
+Our arithmetic shows that the two digits are exchanged in the page this scan shows, given our reading of the scan. It supports none of Lardner's account of how that happened.
 
 - It cannot say when the digits changed places. The exchange could have been set that way from the start, or two sorts could have been pulled and put back wrong during the print run. One copy cannot separate those.
 - It cannot say whether other copies of the 1628 edition have the same error, or whether later editions and reprints do.
