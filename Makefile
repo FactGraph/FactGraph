@@ -53,7 +53,7 @@ research:
 	python3 -B -m unittest discover -s experiments/024-odds
 	python3 -B -m unittest discover -s experiments/026-recheck
 	python3 -B -m unittest discover -s experiments/027-ash
-	FACTGRAPH_ADAPTIVE="${CARGO_TARGET_DIR:-target}/release/examples/adaptive" python3 -B -m unittest discover -s experiments/028-adaptive
+	FACTGRAPH_ADAPTIVE="$${CARGO_TARGET_DIR:-target}/release/examples/adaptive" python3 -B -m unittest discover -s experiments/028-adaptive
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
