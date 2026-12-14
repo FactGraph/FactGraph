@@ -202,6 +202,7 @@ class Sender(unittest.TestCase):
                 (proof["sample"][:-1], proof["sample"], NEAR_FLAG, NEAR_TIE),
             )
         )
+        trials.append([n for n, cid, *_ in self.card["changes"] if cid != "2007ca"])
         for t in ("0.2934", "0.55549"):
             pos = Fraction(t)
             for offset in (pos, pos + Fraction(1, 10**7)):

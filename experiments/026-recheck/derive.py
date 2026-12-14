@@ -7,7 +7,7 @@ import sys
 
 import numpy as np
 
-from checklist import SCALE
+from checklist import PAD, SCALE
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "025-calibration"))
 from influence import DATA, Replay, checked_files, require, table  # noqa: E402
@@ -38,6 +38,22 @@ def description(fit):
     flags = fit.flags([])["lines"]
     return dict(
         manifests=sources(),
+        rules=dict(
+            lines="Count the header as line 1. Skip excluded lines. All other lines through 1702 outside always and targets are clear.",
+            selection="Take each selected change once. For the offset sweep start at zero and select iff cross above < offset <= last_offset.",
+            ticks_per_unit=SCALE,
+            error_ticks=PAD,
+            start_order=[
+                "score 153 minus 152",
+                "1997bq 152",
+                "1997bq 153",
+                "2009dc 152",
+                "2009dc 153",
+            ],
+            sums="Add each score change to the score difference and each residual change to both starts for that target. Allow error_ticks either way on each final sum.",
+            winner="Higher score wins. Positive difference selects 153, negative selects 152. Check both if the interval contains zero.",
+            flag="Flag if every possible absolute residual exceeds 3 units. Clear if none do. Otherwise leave open. Flag SN2017ciy iff line 584 is selected.",
+        ),
         last_offset=str(mass["delta_mass"]),
         excluded=sorted(set(old) - set(name)),
         always=[[n, name[n]] for n in flags if n not in TARGETS],

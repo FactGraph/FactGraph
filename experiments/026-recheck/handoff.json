@@ -3,6 +3,22 @@
     "SHA256SUMS": "801f701f38f7dfed072edc61d762f3cf65c46ec3547a5184989c4d66170ca37a",
     "Hoyt.sha256": "83d4f109bdbad9d49fc9e7b052a693058754eddd8665df9efb13c594e3ae534d"
   },
+  "rules": {
+    "lines": "Count the header as line 1. Skip excluded lines. All other lines through 1702 outside always and targets are clear.",
+    "selection": "Take each selected change once. For the offset sweep start at zero and select iff cross above < offset <= last_offset.",
+    "ticks_per_unit": 1073741824,
+    "error_ticks": 4096,
+    "start_order": [
+      "score 153 minus 152",
+      "1997bq 152",
+      "1997bq 153",
+      "2009dc 152",
+      "2009dc 153"
+    ],
+    "sums": "Add each score change to the score difference and each residual change to both starts for that target. Allow error_ticks either way on each final sum.",
+    "winner": "Higher score wins. Positive difference selects 153, negative selects 152. Check both if the interval contains zero.",
+    "flag": "Flag if every possible absolute residual exceeds 3 units. Clear if none do. Otherwise leave open. Flag SN2017ciy iff line 584 is selected."
+  },
   "last_offset": "1497313882520317/2500000000000000",
   "excluded": [
     2,

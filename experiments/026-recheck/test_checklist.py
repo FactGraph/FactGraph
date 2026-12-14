@@ -48,6 +48,18 @@ class Handoff(TestCase):
             review(self.card, cids=["2007ca"]), review(self.card, use=[166, 167, 168])
         )
 
+    def test_higher_score_wins(self):
+        # Reversing the score convention changes a flag even with whole CIDs.
+        self.assertEqual(self.card["rules"]["ticks_per_unit"], SCALE)
+        self.assertEqual(self.card["rules"]["error_ticks"], PAD)
+        cases = review(self.card, undo=[166, 167, 168])
+        self.assertEqual(cases["points"], [153])
+        self.assertIn(124, cases["flagged"])
+        _, a0, a1, *_ = self.card["start"]
+        shift = sum(a for _, cid, _, _, a, _ in self.card["changes"] if cid != "2007ca")
+        self.assertEqual(verdict([a0, a1], shift, [0]), "clear")
+        self.assertEqual(verdict([a0, a1], shift, [0, 1]), "open")
+
     def test_wrong_question(self):
         with self.assertRaises(ValueError):
             read(FILE.read_bytes().replace(b"1997bq", b"1997bp"))

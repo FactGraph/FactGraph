@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 FILE = Path(__file__).with_name("handoff.json")
-DIGEST = "8434409c8e08153fddcac9abd2de3121aa058244612960beb62cb8e7505d90a1"
+DIGEST = "8c7939b5ec68e5351ee978796c11a0f6af799c25301f0be9d965e32a6ebced7f"
 SCALE = 1 << 30
 PAD = 4096  # allowance on each final sum. See verify.py.
 

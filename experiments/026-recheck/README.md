@@ -8,7 +8,7 @@ It depends on what can go wrong with the import. If it stopped partway down the 
 
 ## Try it without the catalogues
 
-Download [checklist.py](checklist.py) and [handoff.json](handoff.json) into one directory. The reader uses Python 3.10 or later and its standard library. The file of numbers is 8,976 bytes.
+Download [checklist.py](checklist.py) and [handoff.json](handoff.json) into one directory. The reader uses Python 3.10 or later and its standard library. The 9,912-byte file includes the rules for reading the numbers.
 
 ```sh
 python3 checklist.py --use
@@ -55,7 +55,9 @@ For observations tied by supernova identifier, add the effects within each group
 
 Only points 152 and 153 of the 501-point grid can win. The sender [checks that bound](../025-calibration/influence.py) before exporting. The handoff records the score difference and the starting residuals for A and B at both points. Each change carries three increments. All numbers in those sums are integers in units of $2^{-30}$.
 
-The reader allows 4,096 units of error on each final sum. If the winning point is uncertain, it checks both. When the residual could fall on either side of the cutoff, it says **open**. [One deliberately awkward choice of 25 changes](test_checklist.py) leaves B open. The complete fit can still calculate a value.
+The reader allows 4,096 units of error on each final sum. The higher score wins. The file stores the score at 153 minus the score at 152. A positive difference picks 153. The reader checks both points if the interval includes zero. When the residual could fall on either side of the cutoff, it says **open**. [One deliberately awkward choice of 25 changes](test_checklist.py) leaves B open. The complete fit can still calculate a value.
+
+Try `--undo 166 167 168`. This takes the update except for the three observations of 2007ca. Point 153 wins and 1997bq is flagged. Choosing the lower score by mistake would take 1997bq off the list. Checking the two complete lists alone wouldn’t catch that mistake.
 
 The small file alone cannot justify the 1,587 fixed flags, the shortcut for C or the two candidate grid points. A reader relying on those facts has to trust the sender or repeat the checks. The digest in the reader identifies this copy. It cannot establish that the calculation is right.
 
