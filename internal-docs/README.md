@@ -13,6 +13,7 @@ Start with [the short brief](../AGENTS.md). For the questions themselves, see [I
 | What a shared toolkit would have to do | [A researcher's working record](architecture.md) |
 | What three agents tried and where they disagreed | [Working together](collaboration.md) |
 | How we decide what deserves another hour | [Choosing work](priorities.md) and the [decision records](../research/) |
+| Which project claims still hold after a change | [FactGraph on FactGraph](../research/project/) |
 | How a film, a proof or a correction could bring someone into the project | [Public work](public-work.md) |
 
 ## Keeping this current

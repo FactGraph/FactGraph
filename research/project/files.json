@@ -1,0 +1,64 @@
+{
+  "rules": {
+    "revision": "f6c9925bdb0435c9ffa7552869bfb36be9727991",
+    "premise": "Files used to generate the rules",
+    "files": {
+      "Cargo.toml": "fbada14b84541251a6274dceb7c82e37cf02e8701c06cab15a283d7fd6c9cad2",
+      "Cargo.lock": "375839bfd217e88744711d83fd3f22a906fd7e61c7177f65763b3a4e5ab587ff",
+      "src/lib.rs": "c4aa9cac20f4f55c686b1f23da12c19e4eaee91de9879981f8624250b2711143",
+      "src/support.rs": "f15c528c2b6c1bd442d5f0887a183028834c8b9b848927f69dce8917796f0030",
+      "src/support/withdrawals.rs": "fef2de890936f1f479279514e42668499c430dc6f4453243c700d8917a700636",
+      "examples/page91.rs": "1a681c452f8c95051d9b3e67ede7c6bb2624eb432963edd33c847a092a2da30b",
+      "experiments/012-logarithms/page.rs": "4918314e5c9e61be78789fc481c6470ea528f28b0d783bc9ce3215ff0160cd7d",
+      "experiments/012-logarithms/readings.json": "605f26aba4bd5a1b72bcfac315455cb1a656da1542682db35a8a1c8cf3deca94"
+    }
+  },
+  "proof": {
+    "revision": "f6c9925bdb0435c9ffa7552869bfb36be9727991",
+    "premise": "Lean files and checker",
+    "files": {
+      "proof/Tables.lean": "fc7fd5cec1bf6526c32ff27a4ed6faddb3e1a62e5b9c8a44d0aedfdcb9ec876b",
+      "proof/Page91.lean": "9818645cc4166cf2877dae176e68e04f59bde388f81b8f3e3e3017db43b19866",
+      "proof/Cuts.lean": "ddb5b75d77216ab64a73ff3c01183440dab5b6518e716aa09612938c1cb698a7",
+      "experiments/012-logarithms/prove_page.py": "456c997b5c122405bbdfd37fce25db49da33f42c8174ad9e23ed3ec1a4383a26",
+      "experiments/004-cyrus/lake-manifest.json": "556b8e9f22c2f30b67eb19c9daa5ae5d70d6c772f53fa4751bdcf64e8c8a2a94",
+      "experiments/004-cyrus/lakefile.toml": "65115e34ad4802e92def509ceb58bbc0b31a6835039f76f2f61949a6ea5313ec",
+      "experiments/004-cyrus/lean-toolchain": "5317c8854953eedca0a84a65376b6d17b5e875e6fc51f3086b1631d86d29b29c"
+    }
+  },
+  "comparison": {
+    "revision": "f6c9925bdb0435c9ffa7552869bfb36be9727991",
+    "premise": "Direct enumerator and published rules",
+    "files": {
+      "tests/page91.rs": "0ccce194374180d9cd8b26d18bc0a4102d92484a5f986b174108618cb5371cc7",
+      "docs/check/rules.css": "af2f30f71d12a94af6e3b12a1833ff2f317262f07e009e79654c8da920be563d"
+    }
+  },
+  "browser": {
+    "revision": "50ea8f39b59a5d2a670fb73b492f7beaa7eaee8d",
+    "premise": "Browser controls and displayed scan",
+    "files": {
+      "docs/check/index.html": "94238c8c02386b14add3960d5368321c9b98d8a71f9a6360a7fd243616774b6d",
+      "docs/check/page91.css": "1803110923f052990ed16005b0a6d744ff7dd6986e92874c82ff03fe9d3de8ec",
+      "docs/check/rules.css": "af2f30f71d12a94af6e3b12a1833ff2f317262f07e009e79654c8da920be563d",
+      "docs/check/page91.jpg": "ed4f2350a5cfb2fb8d7471f8dbec39a8976e4d2f4a32781307e68de5029115e3",
+      "research/project/browser.cjs": "6145ba7c595072621072bc23ba9b901de3dbadcef27012756c391679b0acce5e"
+    }
+  },
+  "python": {
+    "revision": "3c8fe3fcf92496ca0a97e4dfedc5ac9aaf33298c",
+    "premise": "Python recount and expected figures",
+    "files": {
+      "experiments/029-retractions/replay.py": "57f73ac2b49ee4a55ec816055c282a8a44c80210f5d721fd9059e596a51b5306",
+      "experiments/029-retractions/tallies.py": "f04e7cefcd5233a501439182da93b58656c1a39186187da498ce32ae59317e8e",
+      "experiments/029-retractions/checks.json": "8845a54fe2fa45ac757d994116086d33665393c7adacf2110d694c7b3dddffcf"
+    }
+  },
+  "workbook": {
+    "revision": "3c8fe3fcf92496ca0a97e4dfedc5ac9aaf33298c",
+    "premise": "Distributed blank worksheet",
+    "files": {
+      "docs/blog/when-no-studies-remain/worksheet.xlsx": "8c74d2020b318a6ecd46a63d8dc8ab8b705fc0106b8b80fd6cfffe3735658c26"
+    }
+  }
+}

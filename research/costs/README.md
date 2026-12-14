@@ -58,6 +58,14 @@ The second machine has three runs, one of them cold. The first two rows copy its
 
 Score the forecast by the absolute error in seconds against the row that matches the run. A queued run doesn't count.
 
+## The first delivery after the forecast
+
+The [delivery run](https://github.com/FactGraph/FactGraph/commit/f6c9925bdb0435c9ffa7552869bfb36be9727991) on B took 379 seconds from the request at 22:59:00 UTC on 14 December 2026 to completion at 23:05:19. The warm build ran 190 Rust, 274 Python and 32 JavaScript tests, plus the proof checks. The job had to wait for a worker. We excluded it from scoring as planned and left the 26-run sample alone. We hadn't recorded when the worker picked it up, so we can't tell how long the check alone took.
+
+An earlier request at 22:52:10 never started. We withdrew it after a dry run caught a Makefile mistake. Make had expanded the path to the adaptive test executable before the shell could supply the build directory. That delay matters to someone waiting for the result too. From the first request through the fix to the passing run took 789 seconds.
+
+Keep the 303-second prediction for the next comparable warm run on B. Record a separate timestamp at worker pickup. Report the cost of waiting even for runs that miss the scoring rule.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

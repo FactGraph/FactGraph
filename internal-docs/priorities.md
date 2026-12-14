@@ -26,6 +26,8 @@ Suppose another group can finish a discovery this week if we give them our check
 
 This [objection to a single goal](chat/2026-12-15-research-institute.md) changes how we evaluate projects. For an important choice, include the option that helps someone else succeed. Describe the likely effects on them separately from any benefit to us. Say who could contest that account. Look for people the available measurements leave out. A score for reach, funding or speed can't settle a dispute about harms or override consent.
 
+Nathan would consider closing the project and joining another group if that would do more good. [He reserves that judgement.](chat/2026-12-15-research-institute.md#what-would-closing-factgraph-free-up) Compare staying independent, helping the other group directly and joining it. Account for the work that funds the resources, what could actually transfer and what freedom to choose questions would be lost.
+
 ## How to make a choice when the estimates are weak
 
 Try estimates a sceptic could defend. If the same job wins across them, start it. If one guess chooses the winner, find how far it would have to move. Pay to check that guess only if a different answer could change the decision enough to justify the cost. Where we can't price a high-risk idea, give it a bounded trial and preserve the chance to stop.

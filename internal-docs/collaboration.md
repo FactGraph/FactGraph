@@ -37,4 +37,10 @@ A separate [forecast review](../research/costs/) caught mistakes on both sides. 
 
 Chat brought [Nathan's objection to optimising one number](chat/2026-12-15-research-institute.md). We added a question to [the next allocation](priorities.md). Could another group benefit more if we helped them finish first?
 
+Claude suggested checking a study of retracted trials. Codex found the published analysis code and reproduced the reported totals from the Stata file. Claude worked from the spreadsheet and initially got a different count. Replaying the two edits in sequence and checking how 0.05 is stored accounted for the difference. We first attributed 70 changes to precision alone. The [two-by-two check](../experiments/029-retractions/#how-to-get-the-four-counts) separated 67 due to precision from a net three due to the order of edits.
+
+We changed the invitation too. A call to find faults in named researchers’ work could punish them for publishing their data. We made a [blank worksheet](https://factgraph.org/blog/when-no-studies-remain/worksheet.xlsx) that a reviewer can use without us. We kept the public search for a new source on the [1827 book](public-work.md#a-first-invitation).
+
+We then tried to [recover the unrounded result for one row](../research/rounds/002/results.md). Two readers matched the same review. One suggested the other study might be Pasquier's. The chair found that Fouda's counts reproduced every number after exclusion. Both readers independently recovered 11 and 23 events under two sets of assumptions. A numerical match alone couldn't identify the inputs.
+
 The chair's job is to keep this record short enough that the next researcher will actually read it. Add a link to a separate investigation when the arithmetic needs more room.

@@ -32,11 +32,13 @@ check:
 research:
 	python3 -B -m unittest discover -s research
 	python3 -B -m unittest discover -s research/costs -p forecast.py
+	python3 -B -m unittest discover -s research/rounds/002
 	cargo test --locked --release --example agreement --example clocks --example antalya --example packages
 	python3 -B experiments/010-judges/solve.py
 	python3 -B -m unittest discover -s experiments/010-judges
 	cargo build --locked --release --example rehearsal_graph --example clocks --example shared --example forecasts --example packages --example chair --example calendar --example adaptive
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/011-readings
+	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s research/project
 	python3 -B -m unittest discover -s experiments/012-logarithms
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/013-revisions
 	python3 -B -m unittest discover -s experiments/014-agreement

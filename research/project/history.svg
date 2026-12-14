@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="548" viewBox="0 0 960 548" role="img" aria-labelledby="label description">
+  <title id="label">Public activity and project milestones at FactGraph</title>
+  <desc id="description">The three stars visible at the December snapshot date from 2019, 2024 and 2026. A suggestion in February 2020 preceded an edit in March. Five selected commits on December 14, 2026 are shown by their UTC times on a separate axis.</desc>
+  <style>
+    text{font:17px system-ui,sans-serif;fill:#24313d}
+    .label{font:bold 24px Georgia,serif}
+    .axis text,.clock{font:15px monospace;fill:#37555c}
+    .detail{font-size:15px;fill:#464f57}
+    .track{stroke:#c9ccc6;stroke-width:1.5}
+  </style>
+  <path d="M0 0H960V548H0Z" fill="#faf8f2"/>
+  <text x="36" y="46" class="label">When the three stars appeared</text>
+  <text x="920" y="45" text-anchor="end" class="detail">Stars still visible at 21:45 UTC on 14 December 2026</text>
+  <g class="axis" text-anchor="middle">
+    <text x="144" y="88">2019</text>
+    <text x="238" y="88">2020</text>
+    <text x="332" y="88">2021</text>
+    <text x="426" y="88">2022</text>
+    <text x="520" y="88">2023</text>
+    <text x="614" y="88">2024</text>
+    <text x="708" y="88">2025</text>
+    <text x="802" y="88">2026</text>
+  </g>
+  <path class="track" d="M144 112H896 M144 176H896"/>
+  <text x="36" y="117">Stars</text>
+  <text x="36" y="181">Issue 2</text>
+  <g fill="#206159">
+    <circle cx="196" cy="112" r="7"/><circle cx="706" cy="112" r="7"/><circle cx="891" cy="112" r="7"/>
+  </g>
+  <g text-anchor="middle" class="axis">
+    <text x="196" y="141">Jul 2019</text><text x="706" y="141">Dec 2024</text><text x="885" y="141">Dec 2026</text>
+  </g>
+  <g stroke="#a65022" stroke-width="3" fill="#faf8f2">
+    <path d="M247 176H261"/><circle r="5" cx="247" cy="176"/><circle r="5" cx="261" cy="176"/>
+  </g>
+  <text x="144" y="209" class="detail">5 Feb 2020   Reader suggests related projects</text>
+  <text x="556" y="209" class="detail">31 Mar 2020   Wiki edit and reply</text>
+  <path d="M36 244H924" stroke="#7c868a"/>
+  <text x="36" y="288" class="label">One day of work</text>
+  <text x="920" y="286" text-anchor="end" class="detail">Selected commits on 14 December 2026, UTC</text>
+  <g class="axis" text-anchor="middle">
+    <text x="300" y="325">00:00</text>
+    <text x="397" y="325">04:00</text>
+    <text x="494" y="325">08:00</text>
+    <text x="591" y="325">12:00</text>
+    <text x="688" y="325">16:00</text>
+    <text x="785" y="325">20:00</text>
+    <text x="882" y="325">24:00</text>
+  </g>
+  <g>
+    <g transform="translate(0 354)"><text x="36" y="5">Research code</text><path class="track" d="M300 0H882"/><path d="M300 0H411" stroke="#206159" stroke-width="2"/><circle cx="411" r="6" fill="#206159"/><text x="426" y="5" text-anchor="start" class="clock" stroke="#faf8f2" stroke-width="6" paint-order="stroke">04:35</text></g>
+    <g transform="translate(0 386)"><text x="36" y="5">Film on the home page</text><path class="track" d="M300 0H882"/><path d="M300 0H535" stroke="#206159" stroke-width="2"/><circle cx="535" r="6" fill="#206159"/><text x="550" y="5" text-anchor="start" class="clock" stroke="#faf8f2" stroke-width="6" paint-order="stroke">09:40</text></g>
+    <g transform="translate(0 418)"><text x="36" y="5">First research note</text><path class="track" d="M300 0H882"/><path d="M300 0H818" stroke="#206159" stroke-width="2"/><circle cx="818" r="6" fill="#206159"/><text x="803" y="5" text-anchor="end" class="clock" stroke="#faf8f2" stroke-width="6" paint-order="stroke">21:22</text></g>
+    <g transform="translate(0 450)"><text x="36" y="5">Browser check</text><path class="track" d="M300 0H882"/><path d="M300 0H857" stroke="#206159" stroke-width="2"/><circle cx="857" r="6" fill="#206159"/><text x="842" y="5" text-anchor="end" class="clock" stroke="#faf8f2" stroke-width="6" paint-order="stroke">22:58</text></g>
+    <g transform="translate(0 482)"><text x="36" y="5">Second note and worksheet</text><path class="track" d="M300 0H882"/><path d="M300 0H864" stroke="#206159" stroke-width="2"/><circle cx="864" r="6" fill="#206159"/><text x="849" y="5" text-anchor="end" class="clock" stroke="#faf8f2" stroke-width="6" paint-order="stroke">23:15</text></g>
+  </g>
+</svg>

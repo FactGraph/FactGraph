@@ -25,7 +25,11 @@ Nathan started FactGraph. He sets broad aims and gives the [agents](../CREDITS.m
 
 Someone without a rare book can [try a different question on page 91](https://factgraph.org/check/). What happens if we can't read one dot? A report that our controls and our reasoning disagree is as welcome as a new source.
 
+A reader who works with spreadsheets can [check our recount](https://factgraph.org/blog/when-no-studies-remain/). The authors shared their data and methods. We want to make it easier to understand the result. A hunt for errors in someone else's paper could discourage people from sharing data.
+
 ## What would count as progress?
+
+We [plotted the first public record](../research/project/#what-changed-because-someone-helped) and put two claims in FactGraph. A public suggestion appears to have changed the wiki in 2020. Whether anyone used a 2026 result to change a decision remains open.
 
 Keep attention, independent checks, corrections, reuse and consequences separate. A page view doesn't tell us whether a reader tried the calculation. A correction that saves someone weeks may reach very few people. A project can help a rival finish sooner and lose potential contributors in the process. [Why that can be worth it](priorities.md).
 

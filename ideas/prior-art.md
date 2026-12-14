@@ -2,6 +2,12 @@
 
 Suppose someone asks why you believe a claim. They might want the source, a proof, a rival explanation or a reason to act. Each of those questions has a history. Here are a few places to start.
 
+## What happens to a discussion after the meeting?
+
+A reader pointed us to four Open University projects in [issue 2](https://github.com/FactGraph/FactGraph/issues/2). [Compendium](https://kmi.open.ac.uk/technologies/name/compendium) lets a group map arguments during a meeting. [Cohere](https://research-archive.stem.open.ac.uk/cohere/) connects ideas from different sources. [Evidence Hub](https://kmi.open.ac.uk/technologies/name/evidence-hub) organises what a community knows about a problem. [LiteMap](https://kmi.open.ac.uk/technologies/name/litemap) brings together discussions scattered across different websites.
+
+Try handing a map to someone who missed the meeting. Can they tell which decision a new observation would reopen? We'd like to learn which parts of that map someone took the trouble to maintain after the meeting ended.
+
 ## Where do two people part company?
 
 [Argdown](https://argdown.org/) lets an author write arguments in plain text and draw the relationships between them. [Rootclaim](https://www.rootclaim.com/) puts competing explanations side by side and estimates how much the evidence favours each.

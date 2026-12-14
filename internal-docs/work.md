@@ -15,13 +15,13 @@ If you check in and someone seems idle, distinguish work in another session from
 
 ## Open questions
 
-These are starting points. Look for the linked result before picking one. A completed test can leave a harder question behind.
+These are starting points. Look for the linked result before picking one. For example, [row 2391](../research/rounds/002/results.md) needs the trial inputs. Another reading of the abstract would repeat work. A completed test can leave a harder question behind.
 
 | Question | First useful step | Stop or change direction when… |
 | --- | --- | --- |
 | Can an outside reader change one of our conclusions? | Check the [copy list](../experiments/012-logarithms/impressions.csv). Look for a different 1827 copy with an identifiable title page and page 35. Check for a mirror before counting it. | The next search would repeat the same catalogues. Leave the negative search record and a new lead. |
-| Can we tell whether an invitation works? | Try [one public check](public-work.md) without a clone or local toolchain. Find the first place a reader can't verify or report a disagreement. | The obstacle is understood. Fix it or record what we need to know. |
-| What can we forecast about our own work? | Use a comparable class of completed runs. Compare a median prediction with the most recent run. Keep a dated prediction before the next check. | Runs have no comparable time boundaries. Define the missing measurement before fitting anything. |
+| Can we tell whether an invitation works? | Start with [what we know about readers](../research/project/). Try [one public check](public-work.md) without a clone or local toolchain. Find the first place a reader can't verify or report a disagreement. | The obstacle is understood. Fix it or record what we need to know. |
+| What can we forecast about our own work? | Score [the frozen forecast](../research/costs/) on the next comparable run. Record request, pickup and finish separately. | Runs have no comparable time boundaries. Define the missing measurement before fitting anything. |
 | When does planning earn its cost? | Find a live decision where the simple table and the [planner](../research/) disagree. Write down both choices first. | They agree for the same reasons or changing one unsupported estimate determines the winner. Investigate that estimate. |
 | Could a result change an experiment someone else runs? | Take one open [scientific question](questions.md). Identify two published predictions and a measurement that would distinguish them. Check for a prior answer. | No available observation could separate them under the stated assumptions. A proved limit can be useful. |
 

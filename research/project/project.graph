@@ -1,0 +1,54 @@
+# Historical observations. The file names in files.json stand for byte
+# matches. Use check_project.py to withdraw each match that no longer holds.
+observation | Files used to generate the rules
+observation | Lean files and checker
+observation | Direct enumerator and published rules
+observation | Browser controls and displayed scan
+observation | Python recount and expected figures
+observation | Distributed blank worksheet
+
+observation | Lean accepted the page 91 output
+observation | Rust agreed with the direct count and checked the CSS
+observation | Two browsers matched the count for all 384 settings
+observation | Python matched the four published totals
+observation | Calc matched the per-row flags
+assumption | We accept the transcription of the VITALITY rule and the released inputs
+
+claim | Lean checked the answers produced by this code
+support | Lean checked the answers produced by this code | Lean accepted the page 91 output ; Files used to generate the rules ; Lean files and checker
+claim | These CSS rules match the Rust answers
+support | These CSS rules match the Rust answers | Rust agreed with the direct count and checked the CSS ; Files used to generate the rules ; Direct enumerator and published rules
+claim | This page passed the browser comparison
+support | This page passed the browser comparison | Two browsers matched the count for all 384 settings ; Browser controls and displayed scan
+claim | The page has a checked path from Lean to the browser
+support | The page has a checked path from Lean to the browser | Lean checked the answers produced by this code ; These CSS rules match the Rust answers ; This page passed the browser comparison
+
+claim | The current Python recount has a matching run
+support | The current Python recount has a matching run | Python recount and expected figures ; Python matched the four published totals
+claim | The current worksheet has a matching run
+support | The current worksheet has a matching run | Distributed blank worksheet ; Calc matched the per-row flags
+claim | A checked route to the split of 218 remains
+support | A checked route to the split of 218 remains | The current Python recount has a matching run ; We accept the transcription of the VITALITY rule and the released inputs
+support | A checked route to the split of 218 remains | The current worksheet has a matching run ; We accept the transcription of the VITALITY rule and the released inputs
+
+# Distinguish recorded activity from its interpretation.
+observation | Three retained stars at the December snapshot
+observation | Issue 2 mentioned four projects
+observation | The March edit added three and expanded the fourth
+observation | The reply to issue 2 credits the list update
+assumption | The reply credits this suggestion for the wiki edit
+
+claim | A public suggestion influenced the reading list
+support | A public suggestion influenced the reading list | Issue 2 mentioned four projects ; The March edit added three and expanded the fourth ; The reply to issue 2 credits the list update ; The reply credits this suggestion for the wiki edit
+claim | We recorded public interest before the invitation
+support | We recorded public interest before the invitation | Three retained stars at the December snapshot
+support | We recorded public interest before the invitation | Issue 2 mentioned four projects
+
+# No such account is in this record yet. Add reports and their warrants
+# separately. A check can fail or succeed without affecting a decision.
+claim | An outside reader reported trying a 2026 result
+claim | A report identifies a decision changed by the result
+claim | We accept the account of that decision
+claim | An outside reader used a 2026 result to change a decision
+support | An outside reader used a 2026 result to change a decision | An outside reader reported trying a 2026 result ; A report identifies a decision changed by the result ; We accept the account of that decision
+claim | The change helped the people affected
