@@ -76,13 +76,22 @@ class GraphTests(unittest.TestCase):
         self.assertEqual(result[c.TOPIC], "Supported")
         self.assertEqual(c.ready_by({2, 3}), c.FEB)
 
-    def test_same_call_required_for_both_routes(self):
+    def test_permitted_is_different_from_requested(self):
+        past = c.read(self.runner, {4}, set(c.BASIS) - {c.JULY})
+        self.assertEqual(past[c.PERMITTED], "Supported")
+        self.assertEqual(past[c.TOPIC], "Open")
+        self.assertEqual(past[c.GENERAL], "Open")
+        reports = c.read(self.runner, {4}, {c.JULY, c.CALL})
+        self.assertEqual(reports[c.PERMITTED], "Open")
+        self.assertEqual(reports[c.GENERAL], "Supported")
+
+    def test_the_call_and_question_are_both_needed(self):
         cmd = [self.runner, c.GRAPH, "--missing", c.GENERAL, "--json"]
         for source in (c.CALL, c.DECISION, c.JULY):
             cmd += ["--without", source, "--allow", source]
         result = json.loads(subprocess.check_output(cmd))
         routes = {frozenset(x["observations"]) for x in result["support"]["additions"]}
-        self.assertEqual(routes, {frozenset({c.CALL, c.DECISION}), frozenset({c.CALL, c.JULY})})
+        self.assertEqual(routes, {frozenset({c.CALL, c.JULY})})
 
     def test_all_2048_views(self):
         self.assertEqual(c.verify(self.runner), 2048)

@@ -59,26 +59,27 @@ support | A retained option omits a 31 January deadline with a secretariat synth
 # Read these claims against both documents even when an option is set aside.
 claim | The proposal changes both the main verb and the modal in Option 2
 claim | The proposal drops the IPCC sentence in paragraph 5 of the draft
-claim | A paper ready by 31 January 2027 meets the timing in all four proposed invitations for Party views
+claim | 31 January 2027 is no later than any of the four proposed deadlines for Party views
 support | The proposal changes both the main verb and the modal in Option 2 | 19 Nov draft RM_DT_cop313 ; 21 Nov proposal L.12/L.5/L.21
 support | The proposal drops the IPCC sentence in paragraph 5 of the draft | 19 Nov draft RM_DT_cop313 ; 21 Nov proposal L.12/L.5/L.21
-support | A paper ready by 31 January 2027 meets the timing in all four proposed invitations for Party views | 19 Nov draft RM_DT_cop313 ; 21 Nov proposal L.12/L.5/L.21
+support | 31 January 2027 is no later than any of the four proposed deadlines for Party views | 19 Nov draft RM_DT_cop313 ; 21 Nov proposal L.12/L.5/L.21
 
-# Two ways to show that the subject fits. Both use the same call for the date.
+# The 2018 decision describes a permissible subject and a class of sources.
+# The chairs' question shows a direct request. Withdrawing a reading here
+# leaves the history intact. It does not repeal the decision.
 observation | 2018 decision 19/CMA.1
 observation | July guiding questions
 observation | GST2 call
 claim | Voluntary Party submissions are among the sources for the stocktake
 claim | The stocktake may consider efforts to address these social and economic effects
-claim | Question 26 asks Parties for evidence about these effects
-claim | A voluntary Party answer about these effects is on topic
-claim | The general call covers that answer by 28 February 2027 for the June dialogue
+claim | The 2018 decision allows the subject and lists voluntary Party inputs
+claim | Question 26 asks for evidence about these effects
+claim | The general call invites that evidence by 28 February 2027 for the June dialogue
 support | Voluntary Party submissions are among the sources for the stocktake | 2018 decision 19/CMA.1
 support | The stocktake may consider efforts to address these social and economic effects | 2018 decision 19/CMA.1
-support | Question 26 asks Parties for evidence about these effects | July guiding questions
-support | A voluntary Party answer about these effects is on topic | Voluntary Party submissions are among the sources for the stocktake ; The stocktake may consider efforts to address these social and economic effects
-support | A voluntary Party answer about these effects is on topic | Question 26 asks Parties for evidence about these effects
-support | The general call covers that answer by 28 February 2027 for the June dialogue | A voluntary Party answer about these effects is on topic ; GST2 call
+support | The 2018 decision allows the subject and lists voluntary Party inputs | Voluntary Party submissions are among the sources for the stocktake ; The stocktake may consider efforts to address these social and economic effects
+support | Question 26 asks for evidence about these effects | July guiding questions
+support | The general call invites that evidence by 28 February 2027 for the June dialogue | Question 26 asks for evidence about these effects ; GST2 call
 
 # The outcome comes from a separate report of the meeting.
 observation | Closing report on response measures

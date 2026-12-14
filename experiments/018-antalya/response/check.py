@@ -36,10 +36,11 @@ CALL = "GST2 call"
 BULLETIN = "Closing report on response measures"
 RELY = "Rely on the closing report for the outcome"
 BASIS = (DRAFT, PROPOSAL, DECISION, JULY, CALL, BULLETIN, RELY)
-TOPIC = "A voluntary Party answer about these effects is on topic"
-GENERAL = "The general call covers that answer by 28 February 2027 for the June dialogue"
+PERMITTED = "The 2018 decision allows the subject and lists voluntary Party inputs"
+TOPIC = "Question 26 asks for evidence about these effects"
+GENERAL = "The general call invites that evidence by 28 February 2027 for the June dialogue"
 ADOPTED = "The Parties adopted the 21 November response measures proposal at COP31"
-TIMING = "A paper ready by 31 January 2027 meets the timing in all four proposed invitations for Party views"
+TIMING = "31 January 2027 is no later than any of the four proposed deadlines for Party views"
 
 
 def common(kept):
@@ -59,16 +60,15 @@ def expected(kept, basis):
 
     both = DRAFT in basis and PROPOSAL in basis
     outcome = BULLETIN in basis and RELY in basis
-    relevant = DECISION in basis or JULY in basis
     result = {
         "The proposal changes both the main verb and the modal in Option 2": support(both),
         "The proposal drops the IPCC sentence in paragraph 5 of the draft": support(both),
         TIMING: support(both and JAN <= min(ready_by({1, 2, 3}), PROPOSAL_DATE)),
         "Voluntary Party submissions are among the sources for the stocktake": support(DECISION in basis),
         "The stocktake may consider efforts to address these social and economic effects": support(DECISION in basis),
-        "Question 26 asks Parties for evidence about these effects": support(JULY in basis),
-        TOPIC: support(relevant),
-        GENERAL: support(relevant and CALL in basis),
+        PERMITTED: support(DECISION in basis),
+        TOPIC: support(JULY in basis),
+        GENERAL: support(JULY in basis and CALL in basis),
         ADOPTED: "Refuted" if outcome else "Open",
         "The 21 November response measures proposal failed at COP31": support(outcome),
         "Every Party consented to the activities listed in both drafts": "Open",
