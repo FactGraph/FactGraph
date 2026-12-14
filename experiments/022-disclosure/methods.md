@@ -12,7 +12,7 @@ Write C(n,k) for the number of ways to choose k from n. The number of possible l
 
 Each group of twelve splits evenly on peer review. So do the six at Day 60. Consider asking for the count **without** peer review. Arden says 18. Six of those are already certain, leaving twelve to find.
 
-Suppose Arden takes x drafts **with** peer review from the first group and y from the second. That leaves 6 − x and 6 − y **without** it. To make up the twelve, Arden needs x + y of the three Day 60 drafts without peer review. The three Day 60 drafts with peer review remain completely free.
+Suppose Arden takes x drafts **with** peer review from the first group and y from the second. That leaves 6 − x and 6 − y **without** it. To make up the twelve, Arden needs x + y of the three Day 60 drafts without peer review. So x + y can range from zero to three. The three Day 60 drafts with peer review remain completely free.
 
 | x + y | Ways to fill the first two groups | Ways to choose from the three | Product |
 | ---: | ---: | ---: | ---: |
@@ -74,7 +74,7 @@ Add the columns. Nine replies force at least 132 decisions. At ten replies the b
 
 Once we fix every nonzero score, put the other drafts into groups. Two drafts go together if they enter exactly the same counts. For each group of n, try taking k from zero to n. Subtract k from each relevant count and multiply the number of ways to fill the remaining groups by C(n,k). At the end all counts must reach zero.
 
-Every sufficient selection contains a row of weights for each delegation. Further replies can only narrow the possibilities. We can therefore bound the number of possible lists by taking the largest count over those rows. The lists vary independently, so we multiply the four counts.
+Every sufficient selection contains a row of weights for each delegation. Further replies can only narrow the possibilities. We can therefore bound the number of possible lists by taking the largest count over those rows. If the chair has only k replies, the four rows together can have at most k questions. At nine replies that leaves only the shortest rows for each delegation. We multiply the four counts because the lists vary independently.
 
 | Delegation | Most lists with the fewest replies | Most lists at any cost |
 | --- | ---: | ---: |
@@ -87,7 +87,7 @@ Our nine and eleven reply selections attain both columns. The ratio of the produ
 
 ### Why fifteen can give everything away
 
-The weights in `FIFTEEN` give every draft a strict sign for each delegation. To check that fewer won’t do, the program tries one fewer question for each delegation in turn. In every such subset we can either reverse an answer that nobody counted or exchange a yes and a no that enter exactly the same counts. Those changes work for any smaller subset too.
+The weights in `FIFTEEN` give every draft a strict sign for each delegation. To check that fewer won’t do, the program tries one fewer question for each delegation in turn. In every such subset we can either reverse an answer that nobody counted or exchange a yes and a no that enter exactly the same counts. Those changes work for any smaller subset too. A simple swap proves that an answer can change. Failing to find one proves nothing. The example with 179,640 lists needs changes in more than one group.
 
 ## What Lean checks
 

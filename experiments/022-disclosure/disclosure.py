@@ -74,10 +74,11 @@ def exposed(party, weights):
     """Any list matching the counts earns the same sum. If it attains the
     maximum, every positive draft is in and every negative draft is out."""
     require(weights and weights.keys() <= COLUMNS.keys(), "bad question")
-    require(all(type(v) is int for v in weights.values()) and any(weights.values()), "bad coefficient")
+    require(all(type(v) is int for v in weights.values()), "bad coefficient")
     replies = counts(ACCEPT[party], weights)
     total = sum(weights[q] * n for q, n in replies.items())
     score = {i: sum(w for q, w in weights.items() if i in COLUMNS[q]) for i in ALL}
+    require(any(score.values()), "all scores are zero")
     require(total == sum(max(0, v) for v in score.values()), "maximum not attained")
     return {i for i in ALL if score[i]}
 

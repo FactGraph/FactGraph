@@ -60,14 +60,24 @@ class TestDisclosure(unittest.TestCase):
         self.assertEqual(pairs[0][0], 1)
 
     def test_profile_count_against_individual_drafts(self):
-        # Enumerate uncertain drafts directly, without grouping or scoring.
+        # Saturate the two early groups directly, without using Arden's
+        # list to decide which of the drafts without joint review pass.
         p = "Arden"
         weights = {**d.ELEVEN[p], "peer": 0}
         answers = d.counts(d.ACCEPT[p], weights)
+        joint = d.COLUMNS["joint"] - d.COLUMNS["day60"]
+        self.assertEqual(len(joint), answers["day30"] + answers["undated"] - answers["no_joint"])
+        self.assertEqual(len(joint & d.COLUMNS["peer"]), answers["peer"])
+        forced = joint.copy()
+        for q in ("day30", "undated"):
+            possible = (d.COLUMNS[q] & d.COLUMNS["no_joint"]) - d.COLUMNS["peer"]
+            self.assertEqual(len(possible), answers[q] - len(joint & d.COLUMNS[q]))
+            forced.update(possible)
+        self.assertEqual(len(forced & d.COLUMNS["no_joint"]), answers["no_joint"])
         candidates = d.COLUMNS["day60"] & d.COLUMNS["joint"]
         alternatives = []
         for mask in product((False, True), repeat=len(candidates)):
-            alt = d.ACCEPT[p] | {i for keep, i in zip(mask, candidates) if keep}
+            alt = forced | {i for keep, i in zip(mask, candidates) if keep}
             if d.counts(alt, weights) == answers:
                 alternatives.append(alt)
         possible = set.union(*alternatives) - set.intersection(*alternatives)
@@ -91,7 +101,8 @@ class TestDisclosure(unittest.TestCase):
         for row in ([1], [0], [True], [55], [d.DEAL, d.DEAL]):
             with self.subTest(row=row), self.assertRaises(ValueError):
                 d.counterexample("Corva", row)
-        for w in ({"joint": -1}, {"joint": True}, {"bad": 1}, {"peer": 0}):
+        for w in ({"joint": -1}, {"joint": True}, {"bad": 1}, {"peer": 0},
+                  {"total": 1, "joint": -1, "no_joint": -1}):
             with self.subTest(w=w), self.assertRaises(ValueError):
                 d.exposed("Arden", w)
         with self.assertRaisesRegex(ValueError, "duplicate"):
