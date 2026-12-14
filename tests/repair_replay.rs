@@ -1,5 +1,5 @@
 //! Replay each proposed change against the support graph.
-use factgraph::support::Graph;
+use factgraph::support::{Graph, Status};
 
 #[test]
 fn dropping_a_warrant_can_uncover_a_second_justification() {
@@ -64,13 +64,20 @@ fn network(rules: usize) -> Graph {
 }
 
 /// Evaluate the rules directly. A citation cycle needs a source outside the loop.
-fn conflict(rules: usize, world: usize) -> bool {
-    let [x, y, z, w, a, b] = std::array::from_fn(|i| present(world, i));
+fn sources(rules: usize, world: usize) -> [bool; 2] {
+    let [x, y, _, w, a, b] = std::array::from_fn(|i| present(world, i));
     let on = |i| present(rules, i);
     let report_seed = x && (a || y);
     let copy_seed = (on(2) && b) || (on(3) && y && w);
     let report = report_seed || (on(0) && copy_seed);
     let copy = copy_seed || (on(1) && report_seed);
+    [report, copy]
+}
+
+fn conflict(rules: usize, world: usize) -> bool {
+    let [report, copy] = sources(rules, world);
+    let [_, _, z, w, a, b] = std::array::from_fn(|i| present(world, i));
+    let on = |i| present(rules, i);
     (report && z) || (on(4) && copy && w) || (on(5) && a && b)
 }
 
@@ -136,4 +143,124 @@ fn the_probability_assumption_cannot_leave_a_dangling_conflict() {
     let before = g.catalogue().len();
     assert!(g.conflict("test", &["x", "premise"]).is_err());
     assert_eq!(g.catalogue().len(), before);
+}
+
+// Try each partition of the six leaves into standing, offered and withheld.
+// Work from complete truth tables so the reference side never reads a label.
+const OBS: usize = 0b001111;
+
+fn names(bits: usize) -> Vec<&'static str> {
+    LEAVES
+        .iter()
+        .enumerate()
+        .filter_map(|(i, &n)| present(bits, i).then_some(n))
+        .collect()
+}
+
+fn minimal_worlds(available: usize, holds: impl Fn(usize) -> bool) -> Vec<usize> {
+    (0..WORLDS)
+        .filter(|&d| d & available == d && holds(d) && !(0..d).any(|s| s & d == s && holds(s)))
+        .collect()
+}
+
+fn verdict([yes, no]: [bool; 2]) -> Status {
+    match (yes, no) {
+        (false, false) => Status::Open,
+        (true, false) => Status::Supported,
+        (false, true) => Status::Refuted,
+        (true, true) => Status::Contested,
+    }
+}
+
+#[test]
+fn replay_offers_for_both_sides_of_a_disputed_claim() {
+    let mut partitions = 0;
+    for rules in 0..64 {
+        let mut g = network(rules);
+        g.oppose("source conflict", "report", "copy").unwrap();
+        g.claim("yes").unwrap();
+        g.claim("no").unwrap();
+        g.oppose("verdict", "yes", "no").unwrap();
+        g.support("yes", &["report", "z"]).unwrap();
+        g.support("no", &["copy", "w"]).unwrap();
+        if present(rules, 4) {
+            g.support("yes", &["x", "w"]).unwrap();
+        }
+        if present(rules, 2) {
+            g.support("no", &["x", "B"]).unwrap();
+        }
+        let clashes = |world: usize| {
+            let grants = world & !OBS;
+            conflict(rules, grants) || sources(rules, grants) == [true, true]
+        };
+        let direct = |s| {
+            [
+                present(rules, 4) && present(s, 0) && present(s, 3),
+                present(rules, 2) && present(s, 0) && present(s, 5),
+            ]
+        };
+        let answer = |s| {
+            let [report, copy] = sources(rules, s);
+            let [yes, no] = direct(s);
+            [yes || report && present(s, 2), no || copy && present(s, 3)]
+        };
+        let routes = [0, 1].map(|i| minimal_worlds(WORLDS - 1, |s| answer(s)[i]));
+
+        for world in 0..WORLDS {
+            for (i, name) in LEAVES[..4].iter().enumerate() {
+                if present(world, i) {
+                    g.restore(name).unwrap();
+                } else {
+                    g.retract(name).unwrap();
+                }
+            }
+            for offer in (0..WORLDS).filter(|o| o & world == 0) {
+                partitions += 1;
+                let query = g.missing(&names(world & !OBS), "yes", &names(offer));
+                if clashes(world) {
+                    assert!(query.is_err());
+                    continue;
+                }
+                let q = query.unwrap();
+                assert_eq!(q.status, verdict(answer(world)));
+                for (i, side) in [q.support, q.opposite.unwrap()].into_iter().enumerate() {
+                    assert_eq!(side.holds, answer(world)[i]);
+                    assert_eq!(side.declared, routes[i].len());
+                    let mut want = minimal_worlds(offer, |d| answer(world | d)[i]);
+                    want.retain(|&d| d != 0);
+                    let n = want.len();
+                    want.retain(|&d| !clashes(world | d));
+                    assert_eq!(side.contradictory, n - want.len());
+                    let mut got = Vec::new();
+                    for a in side.additions {
+                        let obs = mask(&a.observations);
+                        let assumptions = mask(&a.assumptions);
+                        assert_eq!(obs & !OBS | assumptions & OBS, 0);
+                        let d = obs | assumptions;
+                        got.push(d);
+                        let next = world | d;
+                        assert_eq!(a.status, verdict(answer(next)));
+                        let mut actual: Vec<_> = a.routes.iter().map(|r| mask(r)).collect();
+                        actual.sort_unstable();
+                        let expected: Vec<_> = routes[i]
+                            .iter()
+                            .copied()
+                            .filter(|r| r & next == *r)
+                            .collect();
+                        assert_eq!(actual, expected);
+                        // When the two sources disagree, only a direct rule bypasses them.
+                        let contested = sources(rules, next) == [true, true];
+                        assert_eq!(a.avoids_contested_steps, !contested || direct(next)[i]);
+                        assert_eq!(!a.disputed.is_empty(), contested && present(next, i + 2));
+                    }
+                    got.sort_unstable();
+                    assert_eq!(
+                        got, want,
+                        "rules {rules}, world {world}, offer {offer}, side {i}"
+                    );
+                }
+            }
+        }
+    }
+    assert_eq!(partitions, 64 * 3usize.pow(6));
 }
