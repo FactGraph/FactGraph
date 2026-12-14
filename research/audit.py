@@ -19,6 +19,11 @@ def replay(spec_bytes, journal):
     spec = json.loads(spec_bytes)
     model = Round(spec, journal["values"], journal["belief"])
     require(model.limits.keys() == {"minutes", "output_k", "builds"}, "unknown meter")
+    disposition = journal.get("disposition", "active")
+    require(disposition in ("active", "suspended", "closed"), "unknown disposition")
+    reason = journal.get("reason", "")
+    if disposition != "active":
+        require(isinstance(reason, str) and reason.strip(), "record why the round stopped")
     alternatives = {b: Round(spec, journal["values"], b) for b in model.beliefs}
     state = frozenset()
     previous = None
@@ -69,6 +74,8 @@ def replay(spec_bytes, journal):
                 "outcome": answered,
                 "over_cap": over,
                 "seconds": elapsed,
+                "output_tokens": tokens,
+                "builds": builds,
                 "median_error_seconds": abs(elapsed - 60 * data["median_minutes"]),
                 "forecasts": forecasts,
                 "brier": scores,
@@ -79,10 +86,25 @@ def replay(spec_bytes, journal):
         )
         state = child
     over = any(line["over_cap"] for line in lines)
+    # Replay the frozen bids even if a change of objective stopped the round.
+    # Keep measured use in the original units. Refunding slack is a separate choice.
+    policy_next = model.best(state).job
+    unused = {
+        "seconds": 60 * model.limits["minutes"],
+        "output_tokens": 1000 * model.limits["output_k"],
+        "builds": model.limits["builds"],
+    }
+    for attempt in lines:
+        for key in unused:
+            unused[key] -= attempt[key]
     return {
         "attempts": lines,
-        "review": over,
-        "next": None if over else model.best(state).job,
+        "disposition": disposition,
+        "reason": reason,
+        "review": over or disposition == "suspended",
+        "policy_next": policy_next,
+        "next": policy_next if disposition == "active" and not over else None,
+        "unused_actual": unused,
         "remaining": model.remaining(dict(state)),
         "total_net_bid": sum(r["net_bid"] for r in lines),
     }

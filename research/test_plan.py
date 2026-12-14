@@ -176,6 +176,24 @@ class Planning(unittest.TestCase):
             value = F(total([], rows, cap), sum(r["weight"]["base"] for r in rows))
             self.assertEqual(Round(spec).report()["expected_net"], value)
 
+    def test_stopped_decision_stays_stopped(self):
+        journal = json.loads((Path(__file__).parent / "rounds/001/journal.json").read_text())
+        data = replay(FIRST, journal)
+        self.assertTrue(data["review"])
+        self.assertIsNone(data["next"])
+        self.assertEqual(data["policy_next"], "contrast")
+        self.assertEqual(data["remaining"], dict(minutes=16, output_k=22, builds=0))
+        self.assertEqual(data["unused_actual"], dict(
+            seconds=F(1687607, 1000), output_tokens=37775, builds=0,
+        ))
+        self.assertEqual(len(data["attempts"]), 1)
+        for invalid in ({"disposition": "hold"}, {"reason": "   "}):
+            with self.assertRaises(ValueError):
+                replay(FIRST, journal | invalid)
+        closed = replay(FIRST, journal | {"disposition": "closed"})
+        self.assertFalse(closed["review"])
+        self.assertIsNone(closed["next"])
+
     def test_audit_from_past_only(self):
         spec = json.dumps(simple()).encode()
         journal = {

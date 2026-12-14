@@ -1,0 +1,18 @@
+{
+  "forecast_sha256": "5436ef34f19b0091e97b12259c5257d54cca56af93f3ea3b3d33675e091bb3c4",
+  "values": "working",
+  "belief": "base",
+  "attempts": [
+    {
+      "job": "handoff",
+      "started": "2026-12-14T21:43:29.417Z",
+      "finished": "2026-12-14T21:45:21.810Z",
+      "output_tokens": 4225,
+      "builds": 1,
+      "outcome": "both",
+      "evidence": "The Rust decision suite and all 13 checks in experiments/028-adaptive passed, including the oracle, all 128 signatures and the five-question lower bound with line 167 left original."
+    }
+  ],
+  "disposition": "suspended",
+  "reason": "The objective changed during the first attempt. Finish that check. Preserve the unused reservation. Study participation and the future resources it could make available before starting the theory comparison."
+}
