@@ -1,4 +1,6 @@
+from fractions import Fraction
 import unittest
+from unittest.mock import patch
 
 import check
 import copies
@@ -46,26 +48,62 @@ class Pages(unittest.TestCase):
         self.assertEqual(self.rows[24626]["errata"], "3939")
         self.assertIsNone(self.rows[52943]["notice_matches"])
 
-    def test_two_rows_in_five_copies(self):
+    def test_two_rows_in_dated_copies(self):
         books = copies.read("impressions.csv")
-        self.assertEqual(len(books), 5)
-        self.assertEqual(len({r["volume"] for r in books}), 5)
-        self.assertEqual(sorted(int(r["year"]) for r in books), [1827, 1827, 1831, 1834, 1841])
+        matches = {
+            "sTPQsLhmQ5sC": (1827, [24626, 52943]),
+            "piNNAAAAMAAJ": (1827, [24626, 52943]),
+            "india.history.resource.37569": (1827, [24626, 52943]),
+            "P11HAAAAYAAJ": (1831, [52943]),
+            "nzUAAAAAQAAJ": (1834, [52943]),
+            "6yXOAAAAMAAJ": (1841, [52943]),
+            "BabbagesLogarithmTables": (1915, []),
+        }
+        self.assertCountEqual([book["volume"] for book in books], matches.keys())
         self.assertEqual(self.rows[52943]["rounded_true"], 47238085)
         self.assertEqual(self.rows[52943]["rounded_print"], 47238086)
         for book in books:
-            with self.subTest(volume=book["volume"]):
+            volume = book["volume"]
+            year, expected = matches[volume]
+            with self.subTest(volume=volume):
+                self.assertNotIn(None, book)
+                self.assertNotIn(None, book.values())
                 self.assertTrue(book["p35"] and book["p91"] and book["title_page"])
-                self.assertEqual(book["tail_52943"], self.rows[52943]["babbage_tail"])
-                if book["year"] == "1827":
-                    self.assertEqual(copies.two_rows(book, self.rows), [24626, 52943])
-                    self.assertEqual(book["tail_24626"], self.rows[24626]["babbage_tail"])
+                self.assertEqual(int(book["year"]), year)
+                self.assertEqual(copies.two_rows(book, self.rows), expected)
+                if year == 1827:
                     self.assertTrue(book["errata_page"])
                     self.assertEqual(book["errata_24626"], self.rows[24626]["errata"])
                 else:
-                    self.assertEqual(copies.two_rows(book, self.rows), [52943])
-                    self.assertEqual(book["tail_24626"], "3939")
                     self.assertFalse(book["errata_page"] or book["errata_24626"])
+                # A third wrong value need not match either of our predictions.
+                for n in (24626, 52943):
+                    source = "rounded_print" if n in expected else "rounded_true"
+                    self.assertEqual(book[f"tail_{n}"], str(self.rows[n][source])[-4:])
+                self.assertEqual(book["dot_24626"], "" if volume == "piNNAAAAMAAJ" else "1")
+                self.assertEqual(book["dot_52943"], "1" if 52943 in expected else "0")
+
+    def test_dot_carries_information_at_only_one_of_the_two_rows(self):
+        pair = lambda n: (self.rows[n]["dot_from_print"], self.rows[n]["dot_from_truth"])
+        self.assertEqual(pair(24626), (True, True))
+        self.assertEqual(pair(52943), (True, False))
+
+    def test_same_integer_can_have_an_unsettled_mark(self):
+        scale = 10**7
+        below, above = Fraction(99, 10 * scale), Fraction(101, 10 * scale)
+        self.assertEqual(copies.round_and_mark(below), (10, True))
+        self.assertEqual(copies.round_and_mark(above), (10, False))
+        self.assertEqual(copies.round_and_mark(Fraction(10, scale)), (10, False))
+        with patch.object(check, "log10_bounds", return_value=(below, above)):
+            with self.assertRaises(ArithmeticError):
+                copies.seven_and_mark(24626)
+
+    def test_zurich_differences_independently_give_the_same_digits(self):
+        with patch.object(check, "log10_bounds", side_effect=AssertionError):
+            value = copies.adjacent()
+        self.assertEqual(value, "4.7238085468")
+        self.assertEqual(value, self.rows[52943]["correct"])
+        self.assertEqual(check.units(self.rows[52943]["printed"]) - check.units(value), 400)
 
     def test_missing_digits_and_a_third_reading(self):
         book = copies.read("impressions.csv")[0]

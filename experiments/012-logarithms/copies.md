@@ -21,7 +21,7 @@ The seven digits follow the decimal point. The whole part is 4 throughout. The 1
 
 Following the errata gets all six endings right. Using the meeting report to check that corrected book would put the first mistake back. We have no evidence that a reader did this.
 
-The report and Babbage’s paper are separate texts. In the [last row of the comparison](https://books.google.com/books?id=q9eOeHc5pc8C&pg=PA65), Babbage gives 39 for the sixth and seventh digits under his own name. He dates that row 1826. The two title pages we checked for the first edition say 1827. We do not know how 40 entered the report.
+The report and Babbage’s paper are separate texts. In the [last row of the comparison](https://books.google.com/books?id=q9eOeHc5pc8C&pg=PA65), Babbage gives 39 for the sixth and seventh digits under his own name. He dates that row 1826. The three title pages we checked for the first edition say 1827. We do not know how 40 entered the report.
 
 The date on the report identifies a meeting. It does not settle when this copy was printed. In February 1832 the Society [announced a reprint of the first fourteen issues](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1832-02-10_2_10/monthly-notices-of-the-royal-astronomical-society_1832-02-10_2_10.pdf#page=9). This one is number 2.
 
@@ -79,19 +79,40 @@ In 1873 J. W. L. Glaisher compared dozens of tables. His [list of errors, page 3
 
 Glaisher [counts one match in Babbage's 1827 table](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=69). He [says he ignored errata lists](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=70) and [names the surviving error](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=71). The error occurs at **52943**. The [1628 entry](https://www.e-rara.ch/i3f/v20/2808598/1490,2830,850,670/full/0/default.jpg) gives 4.7238085868. Round that to seven decimal places and it ends in 8086. Calculating the logarithm directly gives 4.7238085.
 
+Vlacq's other column gives us a check on 52943. Start with the preceding row on the [same page](https://www.e-rara.ch/i3f/v20/2808598/1490,2830,850,670/full/0/default.jpg) and add the printed difference. Or start one row below and subtract. Both routes give the same answer.
+
+```text
+4.7238003437 + 0.0000082031 = 4.7238085468
+4.7238167498 − 0.0000082030 = 4.7238085468
+```
+
+The eighth digit is a 4. The printer set an 8. Those four units in the eighth place change how a seven-place book should round the number.
+
 We checked the two entries side by side. Each year links to the title page. For 52943, go to page 91 and find row 5294, column 3.
 
 | Year and holding | 24626 in type | 24626 in errata | 52943 in type |
 | --- | --- | --- | --- |
 | [1827](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PP9), Florence | [3940](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PA35) | [3939](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PP20) | [8086](https://books.google.com/books?id=sTPQsLhmQ5sC&pg=PA91) |
 | [1827](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP9), Michigan | [3940](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP59) | [3939](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP16) | [8086](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP113) |
+| [1827](https://archive.org/details/india.history.resource.37569/page/n2/mode/1up), [Bombay](https://archive.org/details/india.history.resource.37569/page/n1/mode/1up) | [3940](https://archive.org/details/india.history.resource.37569/page/n56/mode/1up) | [3939](https://archive.org/details/india.history.resource.37569/page/n13/mode/1up) | [8086](https://archive.org/details/india.history.resource.37569/page/n112/mode/1up) |
 | [1831](https://books.google.com/books?id=P11HAAAAYAAJ&pg=PP7), Columbia | [3939](https://books.google.com/books?id=P11HAAAAYAAJ&pg=RA1-PA22) | Unchecked | [8086](https://books.google.com/books?id=P11HAAAAYAAJ&pg=RA2-PA30) |
 | [1834](https://books.google.com/books?id=nzUAAAAAQAAJ&pg=PP5), Oxford | [3939](https://books.google.com/books?id=nzUAAAAAQAAJ&pg=RA2-PA35) | Unchecked | [8086](https://books.google.com/books?id=nzUAAAAAQAAJ&pg=RA2-PA91) |
 | [1841](https://books.google.com/books?id=6yXOAAAAMAAJ&pg=PP5), Michigan | [3939](https://books.google.com/books?id=6yXOAAAAMAAJ&pg=PA35) | Unchecked | [8086](https://books.google.com/books?id=6yXOAAAAMAAJ&pg=PA91) |
+| [1915](https://archive.org/details/BabbagesLogarithmTables/page/n3/mode/1up), Spon | [3939](https://archive.org/details/BabbagesLogarithmTables/page/n55/mode/1up) | Unchecked | [8085](https://archive.org/details/BabbagesLogarithmTables/page/n109/mode/1up) |
 
-Both copies dated 1827 reproduce **at least two** of the rounded errors on Glaisher's list in print. The three later copies show just one of these two. We have not counted the rest.
+All three copies dated 1827 match **at least two** of the rounded errors on Glaisher's list. The 1831, 1834 and 1841 copies match one of these two. The 1915 printing matches neither. We have not counted the rest.
 
-Which copy did Glaisher's team examine? Babbage's [preface](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP16) says he intended to correct the printing plates. An impression dated 1827 with 3939 already in type would show how the counts could differ. A missed comparison would also account for it. The five scans leave this question open.
+A numerical match leaves a historical question open. Glaisher [distinguished inherited errors from fresh misprints](https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=72) when the digits differed from Vlacq's. We do not know how he classified the proofreaders' change at 24626, or which copy his team used. Babbage's [preface](https://books.google.com/books?id=piNNAAAAMAAJ&pg=PP16) says he intended to correct the plates. A copy dated 1827 with 3939 in type would help explain the count. A missed comparison is also possible.
+
+The years identify title pages. They do not date the first correction to a plate. [Denis Roegel, page 3](https://locomat.loria.fr/babbage1827/babbage1827doc.pdf#page=3) doubts the 1915 printers had the original plates.
+
+## A dot below the last digit
+
+Babbage used a dot to show he had rounded up. See [rule 8 in the preface](https://archive.org/details/india.history.resource.37569/page/n11/mode/1up). That tells the reader which side of the printed number the unrounded value should lie on.
+
+At 24626 both 3940 and 3939 have a dot where we can see the mark. Both the wrong value from 1628 and the calculated one round up. We left the 1827 Michigan mark unrecorded because a line runs under the number.
+
+At 52943, Vlacq's printed **85868** rounds up to the last two digits **86**, with a dot. The calculated **85468** rounds down to **85**, without one. Compare [page 91 in Bombay](https://archive.org/details/india.history.resource.37569/page/n112/mode/1up) and [the 1915 printing](https://archive.org/details/BabbagesLogarithmTables/page/n109/mode/1up). Both the last digit and the mark change. R. Tucker [remarked on Babbage's mark in 1872](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/ADFB0A4C4DAA3970A9A0E01452C2B668/S2046167400044219a.pdf/div-class-title-mr-sang-s-seven-figure-logarithms-div.pdf#page=3). The mark fits the earlier mistake. It cannot identify the source the proofreaders used.
 
 ## Repeat the arithmetic
 
@@ -100,6 +121,6 @@ python3 -B copies.py
 python3 -B -m unittest
 ```
 
-[entries.csv](entries.csv) records the manual transcriptions. The image numbers identify the Zürich pages at e-rara. The two page columns give the Google Books identifiers for Lausanne and Michigan. The notice column records all seven figures in the March report. [impressions.csv](impressions.csv) locates the two rows in each of the five books. Blank cells mean we make no reading.
+[entries.csv](entries.csv) records the manual transcriptions. The image numbers identify the Zürich pages at e-rara. The two page columns give the Google Books identifiers for Lausanne and Michigan. The notice column records all seven figures in the March report. [impressions.csv](impressions.csv) locates the two rows by Google Books page ID or Internet Archive leaf number. In the last two columns, 1 means we see a dot and 0 means we see none. A blank cell means we make no reading.
 
 [copies.py](copies.py) checks each change against rational bounds on the logarithm. It rounds the bounds directly to seven places to avoid double rounding. It also rounds the ten printed digits to seven to show which errors would carry through into a shorter table. For all six of Babbage's entries they do. The tests check the transcription's consequences. Anyone can challenge a transcription by following the scan links.
