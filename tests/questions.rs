@@ -568,3 +568,37 @@ fn a_conflict_that_rests_on_a_record_rules_nothing_out() {
         ["yes", "no"]
     );
 }
+
+#[test]
+fn a_comparison_from_before_a_change_is_refused() {
+    let mut g = Graph::new();
+    g.assume("a").unwrap();
+    g.assume("b").unwrap();
+    g.observe("a record", 1.).unwrap();
+    g.claim("c").unwrap();
+    g.support("c", &["a", "a record"]).unwrap();
+    let views: [&[&str]; 2] = [&["a"], &["b"]];
+    let before = g.compare(&views).unwrap();
+    assert_eq!(
+        about_in(&g, &before, "b", None).unwrap().replies[0],
+        ["yes", "no"]
+    );
+
+    // A conflict added afterwards leaves these two views as they were, so
+    // the old comparison is still the one this graph gives. The exclusion
+    // is read from the graph as it now stands.
+    g.conflict("clash", &["a", "b"]).unwrap();
+    assert_eq!(about_in(&g, &before, "b", None).unwrap().replies[0], ["no"]);
+    let after = g.compare(&views).unwrap();
+    assert_eq!(about_in(&g, &after, "b", None).unwrap().replies[0], ["no"]);
+
+    // A retraction changes what the views support. The old comparison no
+    // longer describes this graph and is refused.
+    g.retract("a record").unwrap();
+    assert_eq!(
+        about_in(&g, &after, "b", None).unwrap_err(),
+        "the comparison does not match this graph"
+    );
+    g.restore("a record").unwrap();
+    assert!(about_in(&g, &after, "b", None).is_ok());
+}
