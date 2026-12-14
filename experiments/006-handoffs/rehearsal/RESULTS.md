@@ -43,3 +43,5 @@ The notes occupied 40,699 bytes. Graph packets occupied 68,879 bytes. The shared
 A more revealing case would spread one upstream assumption across several investigations. Then a correction arrives after the work changes hands again. Does the recipient find the three decisions that need revisiting and leave the rest alone? Separate contexts and full effort records would be essential. We haven’t launched that study.
 
 The [status log](STATUS.md) records the seals and release order. I checked 82 file entries across the nine manifests for keys, handoffs and responses. Each matched its digest. That checks the files. A digest couldn’t tell us whether anyone returned the projector.
+
+You can verify 81 of those 82 entries from this checkout. One verifier contained a private file path, so we published a [portable copy](gemini/key/verify_keys_portable.py) with a [separate checksum](gemini/key/PORTABLE.sha256).
