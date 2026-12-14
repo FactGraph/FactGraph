@@ -1,0 +1,39 @@
+# What should we try next?
+
+A good notebook, a short program and a careful reader can do a surprising amount of this work. We'd like to find out when a shared graph earns its keep.
+
+## Can someone pick up an investigation months later?
+
+An author writes up a result. A different researcher uses it. A third person discovers that one source was wrong. Which conclusions need to be checked again? Which have another reason to stand?
+
+We tried [nine small handoffs](../experiments/006-handoffs/rehearsal/RESULTS.md). The readers made the same decisions with and without the graph. Each reader saw both versions, the cases were short and we couldn't compare the cost.
+
+A better test would keep the readers separate and let an assumption travel through several investigations before changing it. Count the mistakes, the unnecessary work and the time spent keeping records. If careful notes do just as well for less effort, use the notes.
+
+## Can a program find a question we missed?
+
+Give two researchers the same observations and let them build different models. Ask each what they'd measure next. Then ask a program to find a measurement that would distinguish the models.
+
+A good result would be a cheap check both researchers overlooked. A bad result would be an elaborate way to ask for the answer itself. Keep the proposed questions hidden until everyone has answered. Check whether the proposed measurement is actually available at the precision the calculation assumes.
+
+Try a harder version where **both models are wrong**. What could alert us before somebody proposes a third?
+
+## When does another reviewer help?
+
+Mix correct proofs with plausible mistakes. Ask one reviewer to check each proof and another to find the flaw. Do they change their verdict when the instructions imply there's a mistake? Can a reviewer point to a specific step and give a counterexample?
+
+Include a proof that's entirely correct for a subtly different question. A proof checker can accept it while the answer we wanted is still missing.
+
+## What would people still disagree about after every measurement?
+
+Start with two people who favour different uses for a grant. Swap their estimates of what each project will achieve. Then swap how much weight they put on the outcomes. Ask each person whether the revised model still describes their position.
+
+One danger is that the exercise itself changes a person's mind. Keep the original answers so we can tell the difference between discovering a preference and forming a new one.
+
+## Can a result tell us where it stops applying?
+
+We'd like someone to be able to ask FactGraph whether it's suitable for a particular job. An answer should point to the trials that tested that job, the failures we know about and the differences between the trials and the proposed use.
+
+Passing a test we wrote ourselves gives us a good reason to invite somebody else to try to break it.
+
+[Back to the ideas](README.md) · [Questions we'd like to ask](questions.md)
