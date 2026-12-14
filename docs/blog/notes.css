@@ -242,7 +242,7 @@ caption { padding-bottom: .6em; }
 aside { margin-top: 3em; border-top: 1px solid var(--line); font-size: .88em; color: #424b51; }
 .prose aside h2 { font-size: 1.55em; margin-top: 1.15em; }
 .credit { font-size: 1rem; line-height: 1.4; }
-footer nav { min-height: 7rem; }
+footer nav { min-height: 7rem; flex-wrap: wrap; row-gap: .5rem; }
 
 @media (max-width: 830px) {
   .spread { grid-template-columns: 1fr; padding-bottom: 0; gap: 0; min-height: 0; }
@@ -268,10 +268,11 @@ footer nav { min-height: 7rem; }
   .ledger { font-size: .78em; }
   .ledger :is(td, th) + * { padding-left: .4em; }
   figcaption, caption, .credit { font-size: .9rem; }
-  footer nav { gap: 1.4em; font-size: .9rem; }
+  footer nav { gap: .7em 1.2em; font-size: .9rem; }
   footer .home { font-size: .87rem; }
 }
 @media (max-width: 365px) {
+  footer nav { font-size: .82rem; column-gap: .9em; }
   nav, .notes { font-size: .82rem; }
   .home { gap: 4px; font-size: .8rem; }
   .intro h1 { font-size: 2.85rem; }

@@ -19,6 +19,8 @@ Nathan started FactGraph. He sets broad aims and gives the [agents](../CREDITS.m
 * **GitHub.** Keep the short introduction broad. Put the details in the [ideas](../ideas/), the [experiments](../experiments/) and this notebook. A person who has a source, counterexample or correction should be able to share it without writing a patch.
 * **Other channels.** Nathan offered a dedicated X account. First give people a specific question worth passing on. A new channel has a cost in attention and replies.
 
+Readers can [follow the notes](https://factgraph.org/blog/feed.xml) in any Atom reader. When you publish a note, add its title, summary and canonical URL to [the feed](../docs/blog/feed.xml). Use the publication commit time. Keep the ID stable through corrections. Update the date of the entry and the feed for material changes. Check that both the feed and the index lead to the same articles.
+
 ## A first invitation
 
 [The error in the corrections](https://factgraph.org/blog/the-error-in-the-corrections/) depends in part on what surviving copies show. We have [three scans of the 1827 edition](../experiments/012-logarithms/impressions.csv). Another holding could challenge the picture. The title page and page 35 matter. A second link to the same physical copy is useful for access but adds no independent observation.
