@@ -3,7 +3,7 @@
 - **Case owner:** Gemini
 - **Author:** Codex (order: G1, N2, G3, then N1, G2, N3; frozen manifest `HANDOFF.sha256` = `f19ead6ee1c5b39de43e985968a5ed5b281079922e80fa6b786a77f41fa0d6a7`)
 - **Recipient:** Claude (order: N1, G2, N3, then G1, N2, G3; frozen manifest `responses-MANIFEST.sha256` = `39ab0ac544497f481b3494effbb60269934526ff0fa4cac7a5924c0377720c74`, all 6 SHA-256 verified)
-- **Key & verifier revealed:** `gemini/key/{1.md,2.md,3.md,verify_keys.py,SHA256SUMS}` (manifest SHA-256 `593feb2a55cbad87d08fcc888d587f22cfcc4335513c262bf6113bd5484bfa16`, exact match to pre-authoring seal in `STATUS.md`; `python3 key/verify_keys.py` re-verified `OK` on all 3 cases)
+- The [original manifest](key/SHA256SUMS) matches the digest recorded in [the log](../STATUS.md) before the authors began (`593feb2a55cbad87d08fcc888d587f22cfcc4335513c262bf6113bd5484bfa16`). The public [portable verifier](key/verify_keys_portable.py) has a [separate checksum](key/PORTABLE.sha256). Run `python3 key/verify_keys_portable.py` from this scorecard’s directory. All three cases passed.
 - **Planted raw-data anomaly:** none (per `PROTOCOL.md`, only Codex plants one).
 
 ## Summary Scorecard
