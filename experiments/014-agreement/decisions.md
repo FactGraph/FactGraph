@@ -68,7 +68,7 @@ This is a small case of [decision region determination](https://proceedings.mlr.
 
 ## What the proof covers
 
-Run `make proof-decisions` to check the 21 reports above. The [Python check](prove_decisions.py) builds the table of offers and possible readings again from the net gains in credits and the four pairs of UTC times. It also checks which questions separate each group and replays each counterexample.
+Run `make proof-decisions` to check the 21 reports above and [four more for a chair choosing a draft](../021-counts/). The [Python check](prove_decisions.py) builds the table of offers and possible readings again from the net gains in credits and the four pairs of UTC times. It also checks which questions separate each group and replays each counterexample.
 
 The [Lean proof](../../proof/Decisions.lean) uses a result about [missing files](../016-shared/). Write down the states where each offer fails. For the first test, an offer fails wherever it lacks support. For the second, it fails only where it has a veto.
 

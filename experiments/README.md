@@ -47,6 +47,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [Which ten paragraphs?](018-antalya/) traces an ocean proposal through COP31. Two drafts from the same day have the same word counts. Can we tell which passages the negotiators wanted to save?
 - [How did you vote on paragraph 8?](019-paragraph/) follows three UN votes and ten names that disappeared from a list, then came back.
 - [How many objections explain the deadlock?](020-packages/) The chair rules out a blank draft. Now three delegations can explain a deadlock that took four to explain before.
+- [Which draft should the chair ask about first?](021-counts/) Either question settles what the chair can offer. One risks exposing every draft a delegation would accept.
 
 ## Check the code
 
@@ -56,7 +57,7 @@ Run `make fetch` first if you haven’t downloaded the data. The checks use GNU 
 make check
 ```
 
-For just the research checks in 010 through 020, run `make research`. These checks skip the sky data. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
+For just the research checks in 010 through 021, run `make research`. These checks skip the sky data. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
 
 | Lean check | Command |
 | --- | --- |
@@ -64,9 +65,10 @@ For just the research checks in 010 through 020, run `make research`. These chec
 | Two judges | `make proof-judges` |
 | Logarithms | `make proof-tables` |
 | Two towns | `make proof-agreement` |
-| Choices in the towns and clocks examples | `make proof-decisions` |
+| Choices for the towns, the clocks and the chair | `make proof-decisions` |
 | Minimal sets of missing files | `make proof-cuts` |
 | The clock and the guard | `make proof-forecasts` |
 | The river monitoring drafts | `make proof-packages` |
+| All eleven possible lists for the chair | `make proof-counts` |
 
 The [website source](../docs/) is independent of the experiments.

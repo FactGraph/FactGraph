@@ -1,4 +1,4 @@
-"""Rebuild both problems in Python, then check the exported groups and verdicts in Lean."""
+"""Rebuild the problems in Python, then check the exported groups and verdicts in Lean."""
 
 import argparse
 import json
@@ -7,10 +7,11 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGET = Path(os.environ.get("CARGO_TARGET_DIR", ROOT / "target")) / "release/examples"
-TOOLS = {"agreement": 17, "clocks": 4}
+TOOLS = {"agreement": 17, "clocks": 4, "chair": 4}
 
 
 def distinct(pairs):
@@ -68,9 +69,18 @@ def clock_inputs(limit):
 
 
 def verify_inputs(name, index, d):
-    q, = d["questions"]
-    expected = (town_inputs if name == "agreement" else clock_inputs)(index)
-    if (d["views"], d["offers"], q["name"], q["replies"]) != expected:
+    if name == "chair":
+        sys.path.insert(0, str(ROOT / "experiments/021-counts"))
+        try:
+            from positions import expected_inputs
+        finally:
+            sys.path.pop(0)
+        expected = expected_inputs(index)
+    else:
+        views, offers, question, replies = (town_inputs if name == "agreement" else clock_inputs)(index)
+        expected = views, offers, [(question, replies)]
+    questions = [(q["name"], q["replies"]) for q in d["questions"]]
+    if (d["views"], d["offers"], questions) != expected:
         raise ValueError(f"wrong inputs for {name} report {index}")
 
 
