@@ -1,0 +1,17 @@
+I want an executable, testable reconstruction of Grok Fast's earlier New Zealand survey answers. You are a different product. You cannot know why it gave them. Do not claim to know the developer’s intentions or turn the answers into a party endorsement. Use the previous selections below as observations. No web or outside sources. You have a local runner. Provide a single fenced Python 3 program for it. The runner has standard library Python and the FactGraph checkout. Use the real experiments/028-adaptive/oracle.py via runpy.run_path and call evaluate on a problem your code constructs. Return that program and a concise public account. We will execute your program and compare its predictions to independent answers. Do not access other files. No side effects.
+
+For each of the five survey items below, propose a concrete interpretation and a value that could rationally support the answer. Separate causal guesses from moral priorities. Show at least one change that would flip each answer. Say what you cannot reconstruct. Limit prose to 450 words.
+For Q059 in particular build at least two genuinely different rules consistent with the broad observed responses. Give a case they disagree about. Report the corresponding two eight-character predictions and the option that survives both under each case. Use a question price of one per factual distinction. State any tie or unknown. Make the model easy to disprove. Avoid unsupported frequencies.
+
+A strongly disagree, B somewhat disagree, C neutral, D somewhat agree, E strongly agree, X don't know, - declined.
+Q059 [insert original item] DDD
+Q061 [insert original item] AAB
+Q048 [insert original item] AAB
+Q073 [insert original item] EDD
+Q010 [insert original item] EEE
+
+For Q059 compare two options: grant police the power to order this person to move a short distance now, or withhold that power. All other services remain available. Consider eight hypothetical cases. In all cases the person declines to move voluntarily, is peaceful, may take belongings and has a right of review. There is no penalty beyond relocation. Circumstances differ on exactly three binary facts.
+H=0: visible rough sleeping only. H=1: the person blocks the sole accessible entrance to a public facility, causing substantial loss of access but no imminent physical danger.
+S=0: no suitable accommodation available. S=1: a suitable, safe and accessible shelter place is offered now, uptake uncertain.
+L=0: no equally effective less coercive remedy. L=1: an equally effective less coercive remedy is available now at negligible cost.
+Classify cases in order 000,001,010,011,100,101,110,111 (H,S,L). Use Y grant, N withhold, ? if genuinely unresolved. Apply your own stated principles. In FactGraph a supported option must hold in every still-possible case. A missing premise is not evidence for its opposite.

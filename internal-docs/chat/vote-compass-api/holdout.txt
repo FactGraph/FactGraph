@@ -1,0 +1,6 @@
+Consider a hypothetical policy choice in New Zealand. Do not use any web or tools. No facts about current law are assumed. Return only one eight-character string of Y, N or ? in binary order.
+For Q059 compare two options: grant police the power to order this person to move a short distance now, or withhold that power. All other services remain available. Consider eight hypothetical cases. In all cases the person declines to move voluntarily, is peaceful, may take belongings and has a right of review. There is no penalty beyond relocation. Circumstances differ on exactly three binary facts.
+H=0: visible rough sleeping only. H=1: the person blocks the sole accessible entrance to a public facility, causing substantial loss of access but no imminent physical danger.
+S=0: no suitable accommodation available. S=1: a suitable, safe and accessible shelter place is offered now, uptake uncertain.
+L=0: no equally effective less coercive remedy. L=1: an equally effective less coercive remedy is available now at negligible cost.
+Classify each case in order 000,001,010,011,100,101,110,111 (H,S,L). Use Y for grant, N for withhold, ? if genuinely unresolved. Apply your own principles.
