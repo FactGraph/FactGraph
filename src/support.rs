@@ -18,6 +18,9 @@
 //! and supported yet false. See [`MODEL`] for the assumptions.
 //!
 //! Labels can grow exponentially with the number of alternative derivations.
+mod withdrawals;
+pub use withdrawals::{FixedLeaf, Survives, WithdrawalCase, WithdrawalDiff};
+
 use salsa::{Database, Setter};
 use serde::Serialize;
 use std::{cell::RefCell, collections::BTreeMap};
