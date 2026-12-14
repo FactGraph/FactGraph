@@ -55,7 +55,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 
 ## Check the code
 
-Run `make fetch` first if you haven’t downloaded the data. If you have the original files already, run `make fetch-hoyt` for the three new ones. The checks use GNU Make, Rust with Clippy and rustfmt, Node.js, Python 3.10 or later and shasum. The download uses curl.
+Run `make fetch` first if you haven’t downloaded the data. If you have the original files already, run `make fetch-hoyt` for the calibration files. Run `make fetch-redshifts` for the [three stars in one galaxy](025-calibration/galaxy.md). The checks use GNU Make, Rust with Clippy and rustfmt, Node.js, Python 3.10 or later and shasum. The download uses curl.
 
 ```sh
 make check
@@ -77,5 +77,6 @@ For just the research checks in 010 through 024, run `make research`. These chec
 | How many decisions a count reveals | `make proof-disclosure` |
 | How much one announcement can hide | `make proof-announcement` |
 | One rule for every starting probability | `make proof-odds` |
+| How many changes can move a row across a threshold | `make proof-influence` |
 
 The [website source](../docs/) is independent of the experiments.

@@ -36,9 +36,8 @@ class Bounds(unittest.TestCase):
 
 def rust_refits(inputs):
     """Give Rust the entire input for each run, without fitted quantities."""
-    binary = os.environ.get(
-        "FACTGRAPH_REFIT", DATA.parent / "target/release/examples/refit"
-    )
+    target = os.environ.get("CARGO_TARGET_DIR") or DATA.parent / "target"
+    binary = os.path.join(target, "release/examples/refit")
     numbers = (sky.ids + 2).tolist()
 
     def request(m, z, h):

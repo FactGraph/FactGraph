@@ -17,7 +17,7 @@ Two entries on the list of jobs for the next reader changed.
 
 We selected the best grid point using all the rows. At that point we predicted each reading from the others. As a check we also left out each reading in turn when selecting the grid point. All four lists stayed the same, with and without DESI in both catalogues.
 
-Some rows share a great deal of their uncertainty. In the published covariance matrix, 1997bq has a correlation of 0.93 with 2021hpr and 0.84 with 2008fv. None of those three magnitudes changed. The fit also estimates a common brightness scale. A change elsewhere can shift what the other rows predict for 1997bq.
+Some rows share a great deal of their uncertainty. In the published covariance matrix, 1997bq has a correlation of 0.93 with 2021hpr and 0.84 with 2008fv. None of those three magnitudes changed. [All three share a galaxy](galaxy.md), but the distance table uses two redshifts. The fit also estimates a common brightness scale. A change elsewhere can shift what the other rows predict for 1997bq.
 
 For that row the square root of the covariance diagonal is 0.234 mag. Once we condition on the other rows at the best grid point, the standard deviation is just 0.036 mag. Checking only the changed inputs would have put 2017ciy on the list and left 1997bq there.
 

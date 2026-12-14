@@ -42,7 +42,7 @@ The two complete lists stay exactly as they were. The minimum number of changes 
 
 The table shows rounded results. For these six examples we moved only the 1,477 rows whose magnitudes matched across the two files. A positive number in the table moves each reading in the direction that increases the 1997bq residual. A negative number moves it the other way. We used the sign of the corresponding weight in the formula below.
 
-This robustness result is specific to magnitudes. In the revised fit, change only the Hubble diagram redshift of 1997bq from 0.01079 to 0.010794. Both print as 0.01079 at five decimal places. The residual goes to −3.0057σ and the flag returns. This is a constructed input. We have no evidence that the extra digit was 4. We also haven't bounded the effects of rounding the covariance matrix.
+This robustness result is specific to magnitudes. In the revised fit, change only the Hubble diagram redshift of 1997bq from 0.01079 to 0.010794. Both print as 0.01079 at five decimal places. The residual goes to −3.0057σ and the flag returns. This is a constructed input. We have no evidence that the extra digit was 4. We also haven't bounded the effects of rounding the covariance matrix. [The three supernovae in NGC 3147](galaxy.md) give us a larger redshift sensitivity check.
 
 ## How we ruled out every smaller set
 
