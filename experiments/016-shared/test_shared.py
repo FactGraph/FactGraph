@@ -143,6 +143,17 @@ class SharedChecks(unittest.TestCase):
         self.assertEqual(exponents(data["X"], first_three), (7, 0))
         self.assertEqual(exponents(data["Y"], first_three), (6, 0))
 
+    def test_which_file_changes_matters_to_the_pair_tables(self):
+        data = catalogue()
+        differences = {}
+        for letter in "ABCDEFGHIJKL":
+            def pairs(name):
+                return {(i, j) for i, j in combinations(range(12), 2)
+                        if letter in (data[name][i] + data[name][j])}
+            differences[letter] = len(pairs("X") ^ pairs("Y"))
+        self.assertEqual([differences[c] for c in "ABCD"], [16] * 4)
+        self.assertTrue(all(differences[c] == 0 for c in "EFGHIJKL"))
+
     def test_the_ranking_switches_when_only_one_input_improves(self):
         diff = Counter(map(len, self.loss["X"]))
         diff.subtract(map(len, self.loss["Y"]))

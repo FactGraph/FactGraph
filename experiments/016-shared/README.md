@@ -52,7 +52,7 @@ Start with just the pair counts above and the fact that each check uses exactly 
 
 Any actual layout supplies one of those choices at every step. Conversely each completed assignment gives a layout with the requested overlaps.
 
-What if the archivist only said whether a pair shares *anything*? We can now have two files in common where we assumed one. Two [additional layouts](layouts.json) fit. The question about 1, 2 and 3 still works. Asking about 1, 2 and 4 no longer does. We tried all 220 triples. Eight settle the four-file question under exact counts. Only three work with yes or no answers about pairs.
+What if the archivist only said whether a pair shares *anything*? Each check still needs three distinct files. We can now have two files in common where we assumed one. Two [additional layouts](layouts.json) fit. The question about 1, 2 and 3 still works. Asking about 1, 2 and 4 no longer does. We tried all 220 triples. Eight settle the four-file question under exact counts. Only three work with yes or no answers about pairs.
 
 If the number of files per check is unknown, the answer changes again. Give checks 1, 2 and 3 a single shared file. For each of the other 33 overlapping pairs, supply a separate file used only by that pair. All 66 pair counts match X. The three checks still share a file. But the four busiest files together can reach at most nine checks.
 
@@ -77,6 +77,8 @@ X minus Y = ((459 - 460)(1 - q) + (815 - 810)q) / 2048
 At *q* = 1/8, **X is slightly safer** by this measure. The difference is only 1/8192. Y still survives any four failures. Both archives improved.
 
 Even the full joint distribution of success and failure for each pair of checks is identical across X and Y in both probability models. A pair survives together when every file in its union survives. Each pair needs the same number of files in either archive. Its union includes F in both or neither. That fixes the chance both survive. The individual survival probabilities fix the other three entries in the pair’s table.
+
+The choice of F matters. Files E through L serve the same checks in both archives. Improve A instead and 16 pair tables change between archives. Even when every pair matches, triples can tell the two apart. To run checks 1, 2 and 3 together you need seven files in X and six in Y.
 
 These numbers describe the invented failures. No independence assumption is needed to count the files that can stop all checks.
 

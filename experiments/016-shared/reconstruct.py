@@ -78,11 +78,18 @@ def catalogue():
 
 def census(exact):
     found = list(reconstruct(12, PAIRS, exact))
-    names = {groups(paths): name for name, paths in catalogue().items()}
+    names = {}
+    for name, paths in catalogue().items():
+        layout = groups(paths)
+        seen = counts(layout)
+        if set(seen) == PAIRS and (not exact or max(seen.values()) == 1):
+            if layout in names:
+                raise ValueError("the catalogue repeats a layout under a different name")
+            names[layout] = name
     if len(found) != len(set(found)):
         raise ValueError("a reconstruction was counted twice")
-    if set(found) - names.keys():
-        raise ValueError("a reconstruction is missing from layouts.json")
+    if set(found) != names.keys():
+        raise ValueError("reconstruction and the supplied layouts disagree")
     return {names[layout]: layout for layout in found}
 
 

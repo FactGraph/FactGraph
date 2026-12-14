@@ -76,7 +76,8 @@ fn overlaps(a: &str, b: &str) -> usize {
 }
 
 /// Try each triple as a single question about a common input. The two
-/// readings of the pair counts allow different lists of layouts.
+/// readings of the pair counts allow different lists of layouts. Only
+/// reconstruct.py checks whether the supplied lists are exhaustive.
 fn decisive(
     layouts: &BTreeMap<String, Layout>,
     analyses: &BTreeMap<String, Analysis>,
