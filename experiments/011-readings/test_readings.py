@@ -12,6 +12,7 @@ To point at a binary in a custom location, set `CARGO_TARGET_DIR` or
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import tempfile
 import unittest
@@ -26,11 +27,7 @@ class SourceAndScopeTests(unittest.TestCase):
         src = r.load_verified_source()
         primary = src["primary_passage"]
         self.assertEqual(primary["citation"], "Article 13(2)")
-        self.assertEqual(
-            primary["text"],
-            "Everyone has the right to leave any country, including his own, and to return to his country.",
-        )
-        self.assertLess(len(primary["text"].split()), 25)
+        self.assertIn(primary["text"], r.OBS_UDHR_13_2)
         self.assertEqual(
             hashlib.sha256(primary["text"].encode("utf-8")).hexdigest(),
             primary["sha256"],
@@ -39,6 +36,20 @@ class SourceAndScopeTests(unittest.TestCase):
         self.assertIn("not legal advice", src["scope_disclaimer"].lower())
         self.assertIn("context_references", src)
         self.assertNotIn("context_passages", src)
+
+    def test_a_valid_digest_of_a_different_sentence_cannot_reuse_the_rules(self) -> None:
+        source = r.load_verified_source()
+        text = "A replacement sentence."
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "source.json"
+            source["primary_passage"]["text"] = text
+            path.write_text(json.dumps(source), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "mismatch"):
+                r.load_verified_source(path)
+            source["primary_passage"]["sha256"] = hashlib.sha256(text.encode()).hexdigest()
+            path.write_text(json.dumps(source), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "original sentence"):
+                r.load_verified_source(path)
 
     def test_runner_resolution_respects_env_and_cargo_target_dir(self) -> None:
         with tempfile.TemporaryDirectory() as td:

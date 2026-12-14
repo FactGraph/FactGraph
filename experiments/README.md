@@ -30,13 +30,15 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [A fitting problem](004-cyrus/) uses Lean to rule out a target on a mathematical grid.
 - [Nine handoffs](006-handoffs/rehearsal/RESULTS.md) compared plain notes with notes and a graph. Both led to the same decisions. Recipients saw both versions, so the trial tells us little about whether the graph helps a new reader.
 - [Three reports](007-reports/) asks how much matching accounts tell us when they trace back to one witness.
+- [One sentence, nine cases](011-readings/) asks what changes when two readers agree on the facts and disagree about a word.
+- [A pair of digits](012-logarithms/) checks a seventeenth-century table by addition. Can the numbers tell us what happened at the printing press?
 
 ## Check the code
 
-Run `make fetch` first if you haven’t downloaded the data. The checks use GNU Make, Rust with Clippy and rustfmt, Node.js and shasum. The download uses curl.
+Run `make fetch` first if you haven’t downloaded the data. The checks use GNU Make, Rust with Clippy and rustfmt, Node.js, Python 3.10 or later and shasum. The download uses curl.
 
 ```sh
 make check
 ```
 
-The Lean proofs run separately with `make proof`. The [website source](../docs/) is independent of the experiments.
+To check just the reading and logarithm experiments, run `make research`. They need no external data. The Lean proofs run separately with `make proof`. The [website source](../docs/) is independent of the experiments.

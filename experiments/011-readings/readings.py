@@ -29,6 +29,7 @@ DIR = Path(__file__).resolve().parent
 REPO_ROOT = DIR.parents[1]
 SOURCE_PATH = DIR / "SOURCE.json"
 ENV_RUNNER = "FACTGRAPH_REHEARSAL_GRAPH"
+SENTENCE_SHA256 = "d76b90e1880e9fce1572f62c88a94ab49b904a28c13ec880c6e46816bd9e08e2"
 
 
 def resolve_rust_runner(explicit: Path | None = None) -> Path:
@@ -332,8 +333,8 @@ def load_verified_source(path: Path = SOURCE_PATH) -> dict[str, object]:
     primary = data["primary_passage"]
     if hashlib.sha256(primary["text"].encode("utf-8")).hexdigest() != primary["sha256"]:
         raise ValueError("primary passage local UTF-8 SHA-256 mismatch")
-    if len(primary["text"].split()) >= 25:
-        raise ValueError("primary passage must remain under 25 words")
+    if primary["sha256"] != SENTENCE_SHA256:
+        raise ValueError("this model is tied to the original sentence in Article 13(2)")
     return data
 
 
@@ -343,7 +344,7 @@ def load_verified_source(path: Path = SOURCE_PATH) -> dict[str, object]:
 
 OBS_UDHR_13_2 = (
     "[source text] UDHR Article 13(2): "
-    "'Everyone has the right to leave any country, including his own, and to return to his country.'"
+    f"'{load_verified_source()['primary_passage']['text']}'"
 )
 OBS_UDHR_15_REF = (
     "[source reference] UDHR Article 15 refers to 'nationality' rather than 'his country' "
@@ -381,7 +382,7 @@ OBS_NO_PRIOR_PRESENCE = (
 
 # Border-change scenario (facts completely known; no rule maps them to predicates)
 OBS_BORDER_CHANGE_HOME = (
-    "[invented case] residence record shows lifelong life in one town that was in State X "
+    "[invented case] residence record shows continuous residence since birth in one town that was in State X "
     "and is now in State Z after a border change"
 )
 OBS_BORDER_CHANGE_NO_PAPERS = (
@@ -690,8 +691,6 @@ SCENARIOS: dict[str, Scenario] = {
 
 
 def build_scenario(scenario_id: str) -> GraphSpec:
-    source = load_verified_source()
-    assert source["primary_passage"]["text"] in OBS_UDHR_13_2  # type: ignore[index]
     facts = set(SCENARIOS[scenario_id].facts)
 
     g = GraphSpec()
@@ -832,63 +831,42 @@ def build_scenario(scenario_id: str) -> GraphSpec:
 
 
 def run_parity_check(runner: Path | None = None) -> dict[str, int]:
-    """Compare compiled Rust `rehearsal_graph` against pure-Python evaluator."""
+    """Check both statuses and minimal supports, including after withdrawals."""
     exe = resolve_rust_runner(runner)
-    pairs = 0
-    nodes = 0
+    withdrawals = {
+        "S1_amina": [
+            ("reading_n", [OBS_NAT_UNDISPUTED]),
+            ("reading_t", [OBS_NAT_UNDISPUTED]),
+            ("reading_n_physical_home", [OBS_PRIOR_PRESENCE]),
+            ("reading_n_admin_home", [OBS_PRIOR_PRESENCE]),
+        ],
+        "S7_elena": [
+            (view, omitted)
+            for view in ("reading_n_both_registries", "reading_t_both_registries")
+            for omitted in ([OBS_REG_A_NAT, OBS_REG_B_NO_NAT], [OBS_UDHR_13_2])
+        ],
+    }
+    pairs = nodes = 0
     with tempfile.TemporaryDirectory() as td:
         for sid in SCENARIOS:
             spec = build_scenario(sid)
             gf = Path(td) / f"{sid}.graph"
             gf.write_text(spec.to_graph_text(), encoding="utf-8")
-            for vname, view in VIEWS.items():
-                rust = eval_rust(spec, view, runner=exe, graph_file=gf)
-                py = eval_python(spec, view)
+            checks = [(view, []) for view in VIEWS] + withdrawals.get(sid, [])
+            for vname, retract in checks:
+                rust = eval_rust(spec, VIEWS[vname], retract, runner=exe, graph_file=gf)
+                py = eval_python(spec, VIEWS[vname], retract)
+                context = f"{sid}/{vname}, withdrawn={retract}"
                 if rust["statuses"] != py["statuses"]:
-                    raise AssertionError(
-                        f"status mismatch on {sid}/{vname}:\n  rust={rust['statuses']}\n  py={py['statuses']}"
-                    )
-                for node, r_sup in rust["supports"].items():  # type: ignore[union-attr]
-                    p_sup = py["supports"][node]  # type: ignore[index]
+                    raise AssertionError(f"status mismatch on {context}")
+                for node, r_sup in rust["supports"].items():
+                    p_sup = py["supports"][node]
                     if sorted(sorted(s) for s in r_sup) != sorted(p_sup):
                         raise AssertionError(
-                            f"support mismatch on {sid}/{vname}/{node}:\n  rust={r_sup}\n  py={p_sup}"
+                            f"support mismatch on {context}/{node}: {r_sup} vs {p_sup}"
                         )
                 pairs += 1
-                nodes += len(rust["statuses"])  # type: ignore[arg-type]
-
-        # Cross-check live retractions on S1 and S7
-        g1 = build_scenario("S1_amina")
-        gf1 = Path(td) / "S1_retract.graph"
-        gf1.write_text(g1.to_graph_text(), encoding="utf-8")
-        for vname, retract in [
-            ("reading_n", [OBS_NAT_UNDISPUTED]),
-            ("reading_t", [OBS_NAT_UNDISPUTED]),
-            ("reading_n_physical_home", [OBS_PRIOR_PRESENCE]),
-            ("reading_n_admin_home", [OBS_PRIOR_PRESENCE]),
-        ]:
-            rust = eval_rust(g1, VIEWS[vname], retract, runner=exe, graph_file=gf1)
-            py = eval_python(g1, VIEWS[vname], retract)
-            if rust["statuses"] != py["statuses"]:
-                raise AssertionError(f"S1 retraction mismatch on {vname}")
-            pairs += 1
-            nodes += len(rust["statuses"])  # type: ignore[arg-type]
-
-        g7 = build_scenario("S7_elena")
-        gf7 = Path(td) / "S7_retract.graph"
-        gf7.write_text(g7.to_graph_text(), encoding="utf-8")
-        for vname, retract in [
-            ("reading_n_both_registries", [OBS_REG_A_NAT, OBS_REG_B_NO_NAT]),
-            ("reading_t_both_registries", [OBS_REG_A_NAT, OBS_REG_B_NO_NAT]),
-            ("reading_n_both_registries", [OBS_UDHR_13_2]),
-            ("reading_t_both_registries", [OBS_UDHR_13_2]),
-        ]:
-            rust = eval_rust(g7, VIEWS[vname], retract, runner=exe, graph_file=gf7)
-            py = eval_python(g7, VIEWS[vname], retract)
-            if rust["statuses"] != py["statuses"]:
-                raise AssertionError(f"S7 retraction mismatch on {vname}")
-            pairs += 1
-            nodes += len(rust["statuses"])  # type: ignore[arg-type]
+                nodes += len(rust["statuses"])
 
     return {"pairs_checked": pairs, "node_statuses_checked": nodes}
 

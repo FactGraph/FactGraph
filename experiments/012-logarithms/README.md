@@ -1,10 +1,10 @@
 # Two digits in Vlacq's 1628 table
 
-This misprint is not our discovery: Dionysius Lardner described these two numbers in 1834 in ["Babbage's calculating engine"](https://www.gutenberg.org/files/71292/71292-h/71292-h.htm#:~:text=35875), and what follows reproduces his observation from a scan with a check anyone can run.
+[Charles Babbage reported the two wrong entries in 1827](https://locomat.loria.fr/babbage1827/babbage1827doc.pdf#page=12). He suggested that two pieces of type had fallen out during printing. In 1834 [Dionysius Lardner](https://www.gutenberg.org/files/71292/71292-h/71292-h.htm#:~:text=35875) described a way to test that idea. He expected some copies to have the right digits.
 
 Adriaan Vlacq's *Arithmetica logarithmica* (Gouda, 1628) prints logarithms to ten decimals. Beside each pair of rows the table also prints the difference between them. That second column lets a reader check the first with addition alone.
 
-Five rows from one scanned copy are typed into `check.py`. The scan is at [e-rara](https://www.e-rara.ch/i3f/v20/2808630/220,1915,675,380/full/0/default.jpg). No image is kept here.
+Five rows from one scanned copy are typed into `check.py`. The scan is at [e-rara](https://www.e-rara.ch/i3f/v20/2808630/220,1915,675,380/full/0/default.jpg). The copy is [ETH-Bibliothek Zürich, Rar 9662: 3](https://doi.org/10.3931/e-rara-9467).
 
 | Number | Printed logarithm | Difference of the printed logarithms | Printed difference |
 | --- | --- | ---: | ---: |
@@ -14,7 +14,7 @@ Five rows from one scanned copy are typed into `check.py`. The scan is at [e-rar
 | 57629 | 4.7606410436 | 75760 | 75360 |
 | 57630 | 4.7606486196 | | |
 
-The printed differences fall by one or two each row. The differences of the printed logarithms jump by 400, then 800 the other way, then 400. So the two columns of this copy disagree with each other.
+The printed differences fall by one or two each row. Subtract the printed difference from each gap between the printed logarithms. The remainders are 0, +400, −800 and +400. So the two columns of this copy disagree with each other.
 
 ## What the check does
 
@@ -31,16 +31,10 @@ python3 -m unittest test_check.py
 
 `results.json` holds every number above, including the `decimal` and floating-point values, for anyone who wants to compare against another source.
 
-## What this cannot tell us
+## What would settle the history?
 
-Lardner gave a cause. He wrote that the type was first set correctly, that the 4 and the 8 came loose and stuck to the inking balls, and that the pressmen put them back in each other's places. He also wrote that later tables copied the error, and he wished someone could compare every copy of the 1628 edition. He expected that some copies of the edition would show the digits in the right order, and he cites none.
+Lardner thought loose pieces of type had stuck to the balls used to ink the press. He suggested a pressman put them back in the wrong order. In that account, a sheet printed before the accident could have the digits in the right order. He cited no such sheet.
 
-Our arithmetic shows that the two digits are exchanged in the page this scan shows, given our reading of the scan. It supports none of Lardner's account of how that happened.
+The arithmetic is also consistent with a printer setting the digits in the wrong places from the outset. Even a correct printed pair in another copy would leave open which came first. We would need to distinguish the original impression from corrections in ink and find evidence about print order.
 
-- It cannot say when the digits changed places. The exchange could have been set that way from the start, or two sorts could have been pulled and put back wrong during the print run. One copy cannot separate those.
-- It cannot say whether other copies of the 1628 edition have the same error, or whether later editions and reprints do.
-- It cannot say who made the error or why.
-- It does not show that Vlacq's calculation was wrong. The printed differences and the rebuilt values are right to the last digit. Lardner took the error for a printing accident, and this is consistent with that reading without proving it.
-- The readings were typed by hand from an image. A misreading by us would look the same as a misprint. Two of us read the crop and agree on all five rows, and the rows that matter can be checked against the link above.
-
-In the scan the 8 in row 57628 sits slightly higher than its neighbours. We note it and draw nothing from it.
+The programs take the transcription as given. A reader can check it against the linked page.
