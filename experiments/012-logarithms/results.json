@@ -1,0 +1,71 @@
+{
+  "unit": "printed_minus_* and differences are in units of the tenth decimal",
+  "rows": [
+    {
+      "number": 57626,
+      "printed": "4.7606184749",
+      "printed_difference_to_next": 75364,
+      "raw_difference_to_next": 75364,
+      "rebuilt_from_differences": "4.7606184749",
+      "printed_minus_rebuilt": 0,
+      "certified_log10": "4.7606184749",
+      "bounds_width": 1.1649094748850132e-40,
+      "printed_minus_certified": 0,
+      "decimal_module_log10": "4.7606184749",
+      "float_log10": 4.7606184749
+    },
+    {
+      "number": 57627,
+      "printed": "4.7606260113",
+      "printed_difference_to_next": 75362,
+      "raw_difference_to_next": 75762,
+      "rebuilt_from_differences": "4.7606260113",
+      "printed_minus_rebuilt": 0,
+      "certified_log10": "4.7606260113",
+      "bounds_width": 1.1649156258534882e-40,
+      "printed_minus_certified": 0,
+      "decimal_module_log10": "4.7606260113",
+      "float_log10": 4.7606260113
+    },
+    {
+      "number": 57628,
+      "printed": "4.7606335875",
+      "printed_difference_to_next": 75361,
+      "raw_difference_to_next": 74561,
+      "rebuilt_from_differences": "4.7606335475",
+      "printed_minus_rebuilt": 400,
+      "certified_log10": "4.7606335475",
+      "bounds_width": 1.1649217767152264e-40,
+      "printed_minus_certified": 400,
+      "decimal_module_log10": "4.7606335475",
+      "float_log10": 4.7606335475
+    },
+    {
+      "number": 57629,
+      "printed": "4.7606410436",
+      "printed_difference_to_next": 75360,
+      "raw_difference_to_next": 75760,
+      "rebuilt_from_differences": "4.7606410836",
+      "printed_minus_rebuilt": -400,
+      "certified_log10": "4.7606410836",
+      "bounds_width": 1.1649279274702318e-40,
+      "printed_minus_certified": -400,
+      "decimal_module_log10": "4.7606410836",
+      "float_log10": 4.7606410836
+    },
+    {
+      "number": 57630,
+      "printed": "4.7606486196",
+      "printed_difference_to_next": null,
+      "raw_difference_to_next": null,
+      "rebuilt_from_differences": "4.7606486196",
+      "printed_minus_rebuilt": 0,
+      "certified_log10": "4.7606486196",
+      "bounds_width": 1.1649340781185077e-40,
+      "printed_minus_certified": 0,
+      "decimal_module_log10": "4.7606486196",
+      "float_log10": 4.7606486196
+    }
+  ],
+  "rebuild_ends_on_last_printed_value": true
+}
