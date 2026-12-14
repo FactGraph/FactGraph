@@ -1,0 +1,59 @@
+.spread::before { display: none; }
+.split { width: 100%; }
+.ledger td.blank { font: .96em var(--sans); }
+.try-row {
+  min-width: 0;
+  margin: 2em 0 1.6em;
+  padding: .55em 0 .95em;
+  border: 0;
+  border-block: 1px solid var(--line);
+}
+.try-row legend {
+  font: 500 1.14rem/1.2 var(--sans);
+  padding: 0 .8rem 0 0;
+}
+.helper { font: 400 1.04rem/1.44 var(--sans); color: #434a50; }
+.pick { display: flex; margin: 1em 0; gap: .42em; }
+.pick label {
+  flex: 1;
+  cursor: pointer;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  border: 1px solid #888a80;
+  font: 1.05rem var(--digits);
+}
+.pick input { margin: 0; width: 1rem; height: 1rem; accent-color: #175e4e; }
+.pick label:hover { background: #ebeae3; }
+.pick label:has(:checked) { color: #144937; background: #dbeee5; border-color: #1f685a; }
+.pick label:focus-within { outline: 3px solid #3875a4; outline-offset: 2px; }
+.totals {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+  margin: 1.25em 0;
+  font: 1rem/1.2 var(--sans);
+}
+.totals div + div { border-left: 1px solid var(--line); }
+.totals b { display: block; margin-top: .28em; font: 400 2.5rem/1 var(--text); }
+.totals b.low { display: none; }
+.try-row:has([value=low]:checked) .base { display: none; }
+.try-row:has([value=low]:checked) b.low { display: block; color: #105744; }
+@media (max-width: 830px) {
+  .split { width: 90%; max-width: 29rem; margin: 0 auto 2rem; }
+}
+@media (max-width: 520px) {
+  .pick { gap: .3em; }
+  .pick label { min-height: 2.9rem; font-size: clamp(.84rem,3.7vw,1rem); gap: .32em; }
+  .pick input { width: .9rem; height: .9rem; }
+  .totals { grid-template-columns: 1fr 1.25fr .76fr .8fr; font-size: clamp(.74rem,3.6vw,1rem); }
+  .totals b { font-size: 2rem; }
+  .split { width: 100%; margin-top: -.6rem; }
+}
+@supports not selector(:has(input)) { .try-row { display: none; } }
+@media print {
+  .split { display: none; }
+  .pick label:not(:has(input:checked)) { display: none; }
+}

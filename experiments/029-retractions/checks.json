@@ -1,0 +1,113 @@
+{
+  "rows": 3902,
+  "files": 807,
+  "binary32_sequential": {
+    "direction": 392,
+    "significance": 692,
+    "both": 218,
+    "either": 866
+  },
+  "binary32_saved": {
+    "direction": 392,
+    "significance": 689,
+    "both": 218,
+    "either": 863
+  },
+  "workbook_sequential": {
+    "direction": 392,
+    "significance": 625,
+    "both": 218,
+    "either": 799
+  },
+  "workbook_saved": {
+    "direction": 392,
+    "significance": 622,
+    "both": 218,
+    "either": 796
+  },
+  "edits_saved_to_sequential": {
+    "gained": 4,
+    "lost": 1
+  },
+  "storage_workbook_to_binary32": {
+    "gained": 67,
+    "lost": 0
+  },
+  "special": 203,
+  "special_one_study": 142,
+  "special_p_before": {
+    "below": 63,
+    "equal": 3,
+    "above": 137
+  },
+  "files_with_both": 69,
+  "files_with_numerical_both": 11,
+  "still_below_with_direction": [
+    ["1234_1", 6],
+    ["827_1", 5]
+  ],
+  "numerical_both": [
+    ["1106_3", 4],
+    ["1163_5", 10],
+    ["1207_3", 4],
+    ["1235_11", 4],
+    ["144_13", 4],
+    ["148_13", 2],
+    ["281_1", 2],
+    ["332_1", 3],
+    ["332_2", 1],
+    ["459_1", 12],
+    ["459_1", 64],
+    ["459_1", 127],
+    ["459_1", 139],
+    ["459_1", 140],
+    ["515_17", 2]
+  ],
+  "first_edit": [
+    ["1071_3", 10],
+    ["1226_7", 1],
+    ["1242_6", 8],
+    ["1242_6", 9],
+    ["1242_6", 12]
+  ],
+  "equal_counts_without_special": [
+    ["1222_3", 1],
+    ["217_1", 2]
+  ],
+  "outside_unit_interval": [
+    ["1200_10", 3],
+    ["1200_10", 5],
+    ["1242_9", 15],
+    ["17_8", 1],
+    ["26_3", 9],
+    ["557_5", 1],
+    ["557_5", 2],
+    ["912_5", 1]
+  ],
+  "unmatched_effect_labels": 16,
+  "p_ties": 134,
+  "variable_rows": 131,
+  "variable_fields": 135,
+  "joint_deciders": [
+    ["43_5", 5]
+  ],
+  "p_tie_bounds": {
+    "direction": [
+      392,
+      392
+    ],
+    "significance": [
+      625,
+      756
+    ],
+    "both": [
+      218,
+      219
+    ],
+    "either": [
+      799,
+      929
+    ]
+  },
+  "joint_count_vectors": 262
+}

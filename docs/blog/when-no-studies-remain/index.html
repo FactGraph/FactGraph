@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>When no studies remain · FactGraph</title>
+  <meta name="description" content="We reproduced four counts from a study of trial retractions. Two rows of the spreadsheet show why a reviewer might treat cases in the same count differently.">
+  <meta name="theme-color" content="#0b1017">
+  <link rel="canonical" href="https://factgraph.org/blog/when-no-studies-remain/">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="./recount.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When no studies remain">
+  <meta property="og:url" content="https://factgraph.org/blog/when-no-studies-remain/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="We reproduced four counts from a study of trial retractions. Two rows of the spreadsheet show why a reviewer might treat cases in the same count differently.">
+  <meta property="og:image" content="https://factgraph.org/blog/when-no-studies-remain/counts.png">
+  <meta property="og:image:alt" content="Of 218 analyses counted as changing both ways, 203 had no studies left. In 15 the numbers crossed both thresholds.">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Research note <span>02</span></p>
+    <h1>When no <em>studies remain</em></h1>
+    <p class="deck">We reproduced four counts from a study of trial retractions. Two rows of the spreadsheet show why a reviewer might treat cases in the same count differently.</p>
+    <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
+  </div>
+  <img class="split" src="counts.png" width="1500" height="1072" fetchpriority="high" alt="Of 218 analyses counted as changing both ways, 203 had no studies left. In 15 the numbers crossed both thresholds.">
+</div>
+<div class="paper">
+<div class="prose">
+<p>Open <a href="https://osf.io/ukg3j/">the workbook</a> that Xu and colleagues published with their <a href="https://www.bmj.com/content/389/bmj-2024-082068.full">study in <i>The BMJ</i></a>. Choose the sheet called <i>Remove dup</i> and go to row 449.</p>
+
+<p>There were two trials. The researchers combined their results and got a mean difference of −3.96. One trial was retracted. When they took it out, the estimate moved to +0.40. The P value went from 0.04 to 0.94.</p>
+
+<p>Two things changed. The estimate went from negative to positive. The P value went from below 0.05 to above it, so the result lost statistical significance by the study’s rule.</p>
+
+<p>Now look at row 101.</p>
+
+<table class="ledger">
+  <caption>Two analyses in the workbook before and after excluding retracted trials</caption>
+  <thead><tr><th scope="col">Row</th><th scope="col">Trials left</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">449</th><td>1 of 2</td><td>−3.96</td><td>+0.40</td></tr>
+    <tr><th scope="row">101</th><td>0 of 1</td><td>0.81</td><td class="blank">No estimate</td></tr>
+  </tbody>
+</table>
+
+<p>Row 101 started with a single trial. Its odds ratio was 0.81 and its P value was 0.65. Take that trial out and there’s nothing to pool. The spreadsheet has four zeros where the new estimate, the two ends of its confidence interval and the P value would go.</p>
+
+<p>The authors <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12015725/#sec19">explain their choice</a> for this situation. Losing every study counts as a change in both direction and significance. Both rows go into the same total.</p>
+
+<h2>How often did that happen?</h2>
+
+<p>We translated the authors’ Stata code into Python and ran the count on their public files. Their four counts all came out exactly. Of 3,902 analyses, 392 changed direction, 692 changed significance and 866 changed in at least one way. The overlap was 218.</p>
+
+<p>We then split those 218 rows by how they qualified. <strong>203 had no studies left. In the other 15, the reported numbers crossed both thresholds.</strong> That breakdown is our calculation. Of the 203, 142 started with just one study.</p>
+
+<p>A reviewer working on row 449 can compare two estimates. A reviewer working on row 101 may have to look for another source of evidence. Losing the only study can matter even when the original result fell short of statistical significance.</p>
+
+<h2>One row where a digit matters</h2>
+
+<p>We wanted to know how much of the count depends on a P value that reads exactly 0.05. The workbook gives P values to two decimal places. A value of 0.049 or 0.051 could look the same.</p>
+
+<p>On 131 rows, knowing which side of 0.05 a value fell on could change the significance count. Only one of those rows also changes direction. Go to cell O2391. The risk ratio on that row crosses one, from 0.55 to 1.25. The P value starts at 0.05 in the sheet and ends at 0.80.</p>
+
+<fieldset class="try-row">
+  <legend>Try a value for O2391</legend>
+  <p class="helper">Change just this entry. Keep the authors’ comparisons on every other row.</p>
+  <div class="pick">
+    <label><input type="radio" name="before" value="low">0.049</label>
+    <label><input type="radio" name="before" value="printed" checked>0.05</label>
+    <label><input type="radio" name="before" value="high">0.051</label>
+  </div>
+  <div class="totals" aria-live="polite" aria-atomic="true">
+    <div><span>Direction</span><b>392</b></div>
+    <div><span>Significance</span><b class="base">692</b><b class="low">693</b></div>
+    <div><span>Both</span><b class="base">218</b><b class="low">219</b></div>
+    <div><span>Either</span><b>866</b></div>
+  </div>
+  <p class="helper">Below 0.05, the row joins the “both” count. It already counted under “either” because the risk ratio crossed one.</p>
+</fieldset>
+
+<p>With the published estimates and the other rules fixed, letting every P value of 0.05 fall on either side independently gives a range of 625 to 756 for significance. For both changes together the range is 218 to 219. These limits tell us what the rounded entries leave open. They give no odds for any particular count.</p>
+
+<h2>Making the counts agree</h2>
+
+<p>Working from the spreadsheet alone, we got different totals. Two details in the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12015725/#supplementary-material1">code on page 394 of the supplement</a> helped us reproduce them.</p>
+
+<p>The code tests whether a P value is strictly above or below 0.05. In the <a href="https://osf.io/rdf9m/">Stata file</a>, a stored 0.05 reads back as about <span class="num">0.050000000745</span>. That tiny difference puts it <a href="https://www.stata.com/support/faqs/data-management/float-data-type/">above the cutoff</a>. Comparing the workbook values directly gives 625 significance changes. Using the stored precision adds 67.</p>
+
+<p>The order of two edits matters too. Five rows have four zeros after exclusion even though some studies remain. The first edit replaces the estimate on each of those rows with one. The next edit checks for four zeros again. By then all five fail the test. Applying both edits to the original five rows would bring the count down by three, to 689.</p>
+
+<p>Across those variations the joint count stays at 218.</p>
+
+<aside>
+  <h2>Check the rows</h2>
+  <p>Download the <a href="https://osf.io/ukg3j/">authors’ workbook</a> and our <a href="worksheet.xlsx" download>blank worksheet (Excel, 910 kB)</a>. Copy <span class="num">A2:S3903</span> from <i>Remove dup</i>. In the blank workbook, paste values only at cell A2 on the <i>Entries</i> tab. The <i>Readout</i> tab shows the totals. To find the 15 numerical cases, filter column AF for 1.</p>
+  <p>Our <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/029-retractions">methods and Python checks</a> give the row identifiers, the formulas and the exceptions in the data. Eight rows contain a P field outside the range from zero to one. We kept the authors’ numerical comparisons.</p>
+  <p>The authors report 3.9% for both changes after accounting for clustering. The raw fraction is 218 out of 3,902, or 5.6%. We checked the raw counts. We did not refit their statistical model, reanalyse the trials or assess treatment decisions.</p>
+  <p class="credit">Source · Xu and colleagues, <a href="https://doi.org/10.1136/bmj-2024-082068">VITALITY Study I</a>, <i>The BMJ</i>, 2025. Their decision to share both data files and the analysis code made this check possible.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>
