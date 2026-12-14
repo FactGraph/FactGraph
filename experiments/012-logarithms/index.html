@@ -75,6 +75,23 @@
           </div>
         </fieldset>
         <div class="reset"><p>Open means these clues don’t settle it.</p><button type="reset">Start over</button></div>
+        <details class="need">
+          <summary>What would settle the digits and the dot?</summary>
+          <div class="one">
+            <p>With one mistake allowed, we need both of these readings.</p>
+            <ul>
+              <li class="use42">8003 without a dot</li>
+              <li class="use43">8086</li>
+            </ul>
+            <p>We also need any two of these three.</p>
+            <ul>
+              <li class="use22">6362</li>
+              <li class="use31">7101 with a dot</li>
+              <li class="use44">8167</li>
+            </ul>
+          </div>
+          <p class="more">Even all five entries together can’t settle the mark under this error limit. Try allowing just one mistake.</p>
+        </details>
       </div>
     </form>
     <section aria-labelledby="why">
@@ -83,12 +100,16 @@
       <p>Now look at 7101. The dot tells us that the true ending was below 7101. Add the distance to 52943, just under 984.49. That puts us below 8085.49. To round up to 8086 we’d have to reach 8085.5.</p>
       <p>If only one entry is wrong, it must be the one in both disagreements. That’s <strong>8086</strong>. The 3 in 8003 has no dot. That gives a lower bound of 8003 there. One step of just over 82 brings us above 8085. The last digit should be 5 with no dot.</p>
       <p>If we can’t make out the dot, <strong>6362</strong> gives us another check. With at most one mistake, all five sets of digits together pin down the replacement even if we ignore both marks.</p>
+      <h2>Why keep a wrong number?</h2>
+      <p>Switch on all five entries and both marks. Allow one mistake. Now hide <strong>8086</strong>. We can still work out the digits. We can no longer tell if the 5 needs a dot.</p>
+      <p>While 8086 is hidden, we might have missed a dot below 8003. Bring 8086 back and we know where the one mistake is. That gives us a reason to trust our reading of 8003 without a dot.</p>
+      <p><a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/page91.md#a-wrong-number-can-still-tell-us-something">See the two possible readings side by side ↗</a></p>
       <details>
         <summary>Where do the distances come from?</summary>
         <p>Dividing two arguments and taking the base-ten logarithm gives the gap between their logarithms. We multiply by ten million so that one unit means a step in the last printed place. This lets us bound four gaps without looking up the answer for 52943.</p>
         <p>We chose these five entries after checking the answer. Try allowing two mistakes or removing the limit altogether. The graph can still spot a disagreement without knowing which entry to change.</p>
         <p>The controls use rules that FactGraph generated from the readings. A mark only counts if you’ve selected its digits. A bad digit and a bad mark in the same entry count as one mistake. We keep an answer only if every allowed explanation gives that answer. “Open” means the clues leave room for doubt. Overlapping ranges alone can’t establish that two readings are right.</p>
-        <p>To separate what the book prints from what it should print, switch on all five entries and then hide <strong>8086</strong>. The other four still give 8085 if at most one is wrong and we trust the dot under 7101. If we can’t read that entry, we can’t compare it with the answer. Even a clear disagreement leaves us to check how much to trust our reading of the scan.</p>
+        <p>If we can’t read an entry, we can’t compare it with the answer. Even a clear disagreement leaves us to check how much to trust our reading of the scan.</p>
         <p><a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/page91.md">Follow the bounds and the evidence behind each answer ↗</a></p>
       </details>
     </section>

@@ -151,6 +151,37 @@ theorem repair
 theorem undotted (left : 47238003 ≤ units 52942) : 47238085 < units 52943 := by
   linarith [from42.1]
 
+/-- Keep the true logarithmic gaps, but forget the absolute height of
+the five entries. Here t is a possible height in this reduced problem.
+Only 52931 has a specified mark in this predicate. -/
+def fourReadings (t : ℝ) : Prop :=
+    Rounded (t - (units 52943 - units 52922)) 47236362 ∧
+    Rounded (t - (units 52943 - units 52931)) 47237101 ∧
+    t - (units 52943 - units 52931) < 47237101 ∧
+    Rounded (t - (units 52943 - units 52942)) 47238003 ∧
+    Rounded (t + (units 52944 - units 52943)) 47238167
+
+/-- Two shifts agree with the four observed endings, the dot at 52931,
+and the corrected digits at 52943. They disagree on both other marks.
+The first would use up one error on the missing dot at 52942. Reading
+8086 at 52943 would use a second. Neither shift claims to compute the
+actual logarithm. -/
+theorem hidden :
+    ∃ low high : ℝ,
+      fourReadings low ∧ fourReadings high ∧
+      Rounded low 47238085 ∧ Rounded high 47238085 ∧
+      low < 47238085 ∧ 47238085 < high ∧
+      low - (units 52943 - units 52942) < 47238003 ∧
+      47238003 < high - (units 52943 - units 52942) ∧
+      ¬ Rounded low 47238086 ∧ ¬ Rounded high 47238086 := by
+  refine ⟨47238084.99, 47238085.25, ?_⟩
+  unfold fourReadings Rounded
+  have a := from22
+  have b := from31
+  have c := from42
+  have d := to44
+  constructor <;> repeat' first | constructor | (intro h; linarith) | linarith
+
 #print axioms triple
 #print axioms from22
 #print axioms from31
@@ -160,5 +191,6 @@ theorem undotted (left : 47238003 ≤ units 52942) : 47238085 < units 52943 := b
 #print axioms dot_conflict
 #print axioms repair
 #print axioms undotted
+#print axioms hidden
 
 end Tables

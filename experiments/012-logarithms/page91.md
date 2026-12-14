@@ -42,6 +42,31 @@ The answer gives only what holds throughout the surviving ranges. If we lose the
 
 An open answer means that the selected bounds do not settle a question. It might still have a unique answer from a more precise calculation. The question of whether this mistake descends from [an older table](copies.md#a-dot-below-the-last-digit) stays open even with all the figures in hand.
 
+## A wrong number can still tell us something
+
+With one mistake allowed, hide just the entry at 52943. Both of the following examples respect the exact gaps between the five numbers. Imagine shifting the whole row of underlying values up or down together. This is a test of what we can infer from differences alone.
+
+| Possible ending before rounding at 52943 | What we would write there | What we would expect at 52942 | Visible mistakes |
+| ---: | --- | --- | --- |
+| 8084.99 | 8085 with a dot | 8003 with a dot | One. We read 8003 without a dot. |
+| 8085.25 | 8085 without a dot | 8003 without a dot | None |
+
+Both shifts give the same four visible endings and the dot under 7101. We can’t choose the mark at 52943. Bring back the reading **8086**. That’s a mistake under either shift. The first now needs two mistakes, so only the second of these two examples survives.
+
+The true logarithm is fixed. These shifts are two solutions to the problem we gave the graph, which omits the absolute value. The [hidden theorem](../../proof/Tables.lean) checks both examples even if the gaps are known exactly. The upper and lower bounds above show why **every** surviving solution has the same digits and mark.
+
+## Which missing readings would help?
+
+Under the one-error limit we need **8003 without a dot** and **8086**. Add any two of these three checks to establish the full correction.
+
+* 6362 at 52922
+* 7101 with a dot at 52931
+* 8167 at 52944
+
+The three pairs give all the minimal ways to get the full correction from this list. If one mark is illegible, the query can tell us which alternative would suffice. It can’t promise that another scan will show it.
+
+The [tests](../../tests/page91.rs) try three choices for each reading. We can use it now, consider restoring it, or leave it out entirely. Across three error policies that gives 6,561 cases. For each case we check all four claims against a separate search through every subset we’re willing to add. We also check that allowing two errors leaves the mark open even with every reading present.
+
 ## What the graph does
 
 We chose the five entries after checking the value. The one-error limit is an assumption to try. We don’t use the example to estimate error rates in the book.
@@ -52,6 +77,7 @@ The interval calculation supplies the reasons once. FactGraph tracks which ones 
 
 ```sh
 cargo run --locked --release --example page91
+cargo run --locked --release --example page91 -- --missing
 cargo run --locked --release --example page91 -- --reasons
 cargo run --locked --release --example page91 -- --json
 cargo test --locked --release --test page91

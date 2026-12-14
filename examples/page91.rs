@@ -29,8 +29,48 @@ fn output(payload: &str) -> Result<(), String> {
     }
 }
 
+/// Ask about reusing the actual readings in this copy, never a prediction
+/// that an unseen record will contain the value we would like to find.
+fn ask(g: &Graph, view: usize, goal: usize) -> Result<(), String> {
+    let result = g.missing(VIEWS[view], CLAIMS[goal], &EVIDENCE)?;
+    output(&format!("\n{}\n", result.target))?;
+    if result.support.holds {
+        return output("Already supported.\n");
+    }
+    if result.support.additions.is_empty() {
+        return output("No combination of the listed readings suffices under this error limit.\n");
+    }
+    output("Each line would restore support if the readings were confirmed.\n")?;
+    for alternative in result.support.additions {
+        output(&format!("  {}\n", alternative.observations.join(" and ")))?;
+    }
+    Ok(())
+}
+
+fn recovery() -> Result<(), String> {
+    let mut g = page::graph(&page::read())?;
+    output("At most one bad entry in five. Set aside 6362 and the dot under 7101.\n")?;
+    g.retract(EVIDENCE[0])?;
+    g.retract(EVIDENCE[5])?;
+    ask(&g, 1, 3)?;
+    output("\nNow the mark under 8003 is unreadable too.\n")?;
+    g.retract(EVIDENCE[6])?;
+    ask(&g, 1, 2)?;
+    ask(&g, 1, 3)?;
+    output("\nStart over and hide just the suspect entry, 8086.\n")?;
+    for name in EVIDENCE {
+        g.restore(name)?;
+    }
+    g.retract(EVIDENCE[3])?;
+    ask(&g, 1, 2)?;
+    ask(&g, 1, 3)?;
+    output("\nAllow two bad entries instead.\n")?;
+    ask(&g, 2, 3)
+}
+
 fn main() -> Result<(), String> {
     match std::env::args().nth(1).as_deref() {
+        Some("--missing") => return recovery(),
         Some("--css") => {
             return output(&page::stylesheet()?);
         }

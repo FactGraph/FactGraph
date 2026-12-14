@@ -151,10 +151,23 @@ button { font: inherit; border: none; background: none; cursor: pointer; color: 
 section { margin: 54px auto 0; padding: 48px 0 0; border-top: 1px solid var(--line); }
 section > *, details { max-width: 680px; margin-inline: auto; }
 h2 { font-size: clamp(34px, 4.3vw, 50px); letter-spacing: -.036em; text-wrap: balance; }
+section > p + h2 { margin-top: 42px; }
 section p { font: 20px/1.65 var(--serif); margin-top: 21px; text-wrap: pretty; }
 details { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); }
 summary { cursor: pointer; color: var(--green); font-size: 20px; font-weight: 500; }
 details p { font: 18px/1.55 Jost, sans-serif; }
+.need { margin-top: 6px; padding-top: 14px; }
+.need summary { font-size: 17px; }
+.need p { font: 16px/1.4 Jost, sans-serif; margin: 12px 0 6px; }
+.need ul { display: flex; gap: 5px 18px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.need li { color: var(--muted); font-size: 16px; }
+.need li::before { display: inline-block; width: 1.25em; content: "○"; }
+form:has(#one:checked) .more, form:has(#one:not(:checked)) .one { display: none; }
+form:has(#n42:checked):has(#dot42:checked) .use42::before,
+form:has(#n43:checked) .use43::before,
+form:has(#n22:checked) .use22::before,
+form:has(#n31:checked):has(#dot31:checked) .use31::before,
+form:has(#n44:checked) .use44::before { content: "✓"; color: var(--green); font-weight: 650; }
 @media (max-width: 1120px) {
   form,header { gap: 3.5%; grid-template-columns: 1fr 1fr; }
   .answer { padding: 15px; }

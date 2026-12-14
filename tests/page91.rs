@@ -193,3 +193,98 @@ fn the_strict_gap_excludes_8086_even_if_the_intervals_touch() {
     g.retract(EVIDENCE[4]).unwrap();
     assert_eq!(g.check(VIEWS[1], CLAIMS[0]).unwrap().status, Open);
 }
+
+fn names(mask: u8) -> Vec<&'static str> {
+    EVIDENCE
+        .iter()
+        .enumerate()
+        .filter_map(|(i, name)| (mask & (1 << i) != 0).then_some(*name))
+        .collect()
+}
+
+fn set_readings(g: &mut factgraph::support::Graph, mask: u8) {
+    for name in names(mask) {
+        g.restore(name).unwrap();
+    }
+    for name in names(ALL ^ mask) {
+        g.retract(name).unwrap();
+    }
+}
+
+/// Each reading can stand, be available to recover, or be withheld.
+/// Try every subset of what is available against the number line.
+/// This tests the suggestions without consulting the graph's supports.
+#[test]
+fn missing_matches_all_6561_policies_and_selections() {
+    let mut g = graph(&read()).unwrap();
+    let mut cases = 0;
+    for (cap, view) in VIEWS.iter().enumerate() {
+        let answer = (0..=ALL).map(|s| reference(s, cap)).collect::<Vec<_>>();
+        for seen in 0..=ALL {
+            set_readings(&mut g, seen);
+            for offer in (0..=ALL).filter(|m| m & seen == 0) {
+                cases += 1;
+                let allowed = names(offer);
+                for (j, claim) in CLAIMS.iter().enumerate() {
+                    let r = g.missing(view, claim, &allowed).unwrap();
+                    let yes = |add: u8| answer[usize::from(seen | add)][j];
+                    assert_eq!(r.support.holds, yes(0));
+                    assert!(r.opposite.is_none());
+                    assert_eq!(r.support.contradictory, 0);
+                    let mut expected = (1..=offer)
+                        .filter(|m| m & !offer == 0 && yes(*m))
+                        .filter(|m| (0..7).all(|bit| m & (1 << bit) == 0 || !yes(m ^ (1 << bit))))
+                        .map(names)
+                        .collect::<Vec<_>>();
+                    let mut got = r
+                        .support
+                        .additions
+                        .iter()
+                        .map(|a| {
+                            assert!(a.assumptions.is_empty() && a.conflicts.is_empty());
+                            assert_eq!(a.status, Supported);
+                            let mut n = a
+                                .observations
+                                .iter()
+                                .map(String::as_str)
+                                .collect::<Vec<_>>();
+                            n.sort_unstable();
+                            n
+                        })
+                        .collect::<Vec<_>>();
+                    for n in &mut expected {
+                        n.sort_unstable();
+                    }
+                    expected.sort();
+                    got.sort();
+                    assert_eq!(
+                        got, expected,
+                        "view {cap}, seen {seen}, offer {offer}, claim {j}"
+                    );
+                }
+            }
+        }
+    }
+    assert_eq!(cases, 6561);
+}
+
+#[test]
+fn missing_an_error_limit_differs_from_missing_a_reading() {
+    let g = graph(&read()).unwrap();
+    let extra = |j: usize| {
+        let r = g.missing(VIEWS[0], CLAIMS[j], &[ONE, TWO]).unwrap();
+        r.support
+            .additions
+            .into_iter()
+            .map(|a| {
+                assert!(a.observations.is_empty());
+                a.assumptions
+            })
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(extra(2), [vec![ONE], vec![TWO]]);
+    assert_eq!(extra(3), [vec![ONE]]);
+    let none = g.missing(VIEWS[0], SOURCE, &[ONE, TWO]).unwrap();
+    assert_eq!(none.support.declared, 0);
+    assert!(none.support.additions.is_empty());
+}
