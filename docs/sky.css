@@ -9,8 +9,8 @@
   color-scheme: dark;
   background: #05070a;
   color: #fffdf7;
-  --radius: min(27.4vh, 39.5vw);
-  --radius: min(27.4dvh, 39.5vw);
+  --radius: min(39.5vw, 40vh, max(144px, 27.4vh));
+  --radius: min(39.5vw, 40dvh, max(144px, 27.4dvh));
   --fade: linear-gradient(90deg, transparent, #000 15% 85%, transparent);
 }
 
@@ -22,13 +22,10 @@ main {
   place-items: center;
 }
 
-picture, h1 {
+picture {
   position: absolute;
   inset: 50% auto auto 50%;
   transform: translate(-50%, -50%);
-}
-
-picture {
   width: calc(6.35 * var(--radius));
   aspect-ratio: 8 / 5;
   mask-image: var(--fade), radial-gradient(ellipse closest-side, #000 79%, transparent 134%);
@@ -46,6 +43,12 @@ picture img { display: block; width: 100%; }
   picture { mask-image: radial-gradient(ellipse closest-side, #000 67%, transparent 100%); }
 }
 body { margin: 0; }
+.intro {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(4px, var(--radius) * .06, 24px);
+}
 h1 {
   margin: 0;
   padding-left: .21em;
@@ -57,6 +60,30 @@ h1 {
 }
 
 a {
+  color: inherit;
+  text-decoration: none;
+}
+.watch, .youtube {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font: 400 14px/1.3 Jost, sans-serif;
+  transition: color .25s;
+}
+.watch {
+  gap: .85em;
+  font-size: clamp(.75rem, var(--radius) * .058, 1.0625rem);
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #d8d8d9;
+}
+.watch svg {
+  width: 2.18em;
+  height: 2.18em;
+  color: #efcf9f;
+}
+.watch:hover, .youtube:hover, button:hover { color: #fffdf7; }
+.github {
   display: grid;
   place-items: center;
   width: 48px;
@@ -68,13 +95,86 @@ a {
   opacity: .72;
   transition: opacity .25s;
 }
-a img { filter: invert(1); }
-a:is(:focus-visible, :hover) { opacity: 1; }
-a:focus-visible { outline: 2px solid #f5c682; }
+.github img { filter: invert(1); }
+.github:is(:focus-visible, :hover) { opacity: 1; }
+:is(a, button):focus-visible { outline: 2px solid #f5c682; outline-offset: 3px; }
+
+/* The master is 1920 × 804. Reserve space above and below for the controls. */
+dialog:not([open]) { display: none; }
+dialog {
+  --available: 92vw;
+  width: min(var(--available), (100vh - 112px) * 160 / 67, 1920px);
+  width: min(var(--available), (100dvh - 112px) * 160 / 67, 1920px);
+  min-width: min(100vw, 480px);
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+dialog::backdrop {
+  background: rgb(2 4 7 / 94%);
+  backdrop-filter: blur(12px);
+}
+dialog button {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: #dadada;
+  cursor: pointer;
+}
+.screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 160 / 67;
+  min-height: 200px;
+  background: #030407;
+}
+iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+.youtube {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  gap: .45em;
+  letter-spacing: .04em;
+  color: #adadb2;
+}
+@media (max-width: 600px) {
+  dialog { --available: 100vw; }
+  .youtube { right: 16px; }
+  dialog button { right: 4px; }
+}
+@media (max-height: 300px) {
+  dialog { margin-top: 48px; }
+  .youtube { top: auto; bottom: 100%; left: 12px; right: auto; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   picture img { animation: exposure 4.7s cubic-bezier(.17,.61,.34,1) both; }
   h1 { animation: resolve 2.2s cubic-bezier(.17,.61,.34,1) both; }
+  .watch { animation: appear 1.2s .5s backwards; }
+  .watch:focus-visible { animation: none; }
+  .watch svg { transition: transform .25s; }
+  .watch:hover svg { transform: scale(1.1); }
+  .watch:active svg { transform: scale(.96); }
+  dialog[open], dialog::backdrop { animation: appear .28s; }
+}
+@keyframes appear {
+  from { opacity: 0; }
 }
 @keyframes resolve {
   from { opacity: 0; filter: blur(5px); }
@@ -85,6 +185,6 @@ a:focus-visible { outline: 2px solid #f5c682; }
   to { opacity: 1; }
 }
 @media (forced-colors: active) {
-  a { background: white; forced-color-adjust: none; }
-  a img { filter: none; }
+  .github { background: white; forced-color-adjust: none; }
+  .github img { filter: none; }
 }

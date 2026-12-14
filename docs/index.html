@@ -11,7 +11,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
   <link rel="preload" href="./fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./sky.css">
+  <link rel="stylesheet" href="./sky.css?v=2">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://factgraph.org/">
   <meta property="og:title" content="FactGraph">
@@ -30,12 +30,61 @@
               sizes="110vw">
       <img src="./lights-3200.webp"
            srcset="./lights-2048.webp 2048w, ./lights-3200.webp 3200w, ./lights-5120.webp 5120w"
-           sizes="min(174vh, 251vw)" alt="" fetchpriority="high">
+           sizes="min(251vw, 254vh, max(915px, 174vh))" alt="" fetchpriority="high">
     </picture>
-    <h1>FactGraph</h1>
-    <a href="https://github.com/FactGraph/FactGraph" aria-label="FactGraph on GitHub">
+    <div class="intro">
+      <h1>FactGraph</h1>
+      <a class="watch" href="https://youtu.be/Cd0NTyGRrSM">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor"/>
+          <path d="M13 10.5 22 16 13 21.5Z" fill="currentColor"/>
+        </svg>
+        Watch the film
+      </a>
+    </div>
+    <a class="github" href="https://github.com/FactGraph/FactGraph" aria-label="FactGraph on GitHub">
       <img src="./git-logo.svg" width="22" height="22" alt="">
     </a>
   </main>
+  <dialog aria-label="FactGraph film">
+    <form method="dialog">
+      <button type="submit" aria-label="Close film" autofocus>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M5 5 19 19M5 19 19 5" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+    </form>
+    <div class="screen"></div>
+    <a class="youtube" href="https://youtu.be/Cd0NTyGRrSM">
+      Watch on YouTube
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" fill="none" stroke-width="1.2"/>
+      </svg>
+    </a>
+  </dialog>
+  <template id="player">
+    <iframe title="FactGraph" allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen referrerpolicy="strict-origin-when-cross-origin"
+            src="https://www.youtube-nocookie.com/embed/Cd0NTyGRrSM?autoplay=1&amp;playsinline=1&amp;rel=0"></iframe>
+  </template>
+  <script>
+    const watch = document.querySelector('.watch');
+    const film = document.querySelector('dialog');
+    const stage = film.querySelector('.screen');
+    if (film.showModal) {
+      watch.setAttribute('aria-haspopup', 'dialog');
+      watch.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        film.showModal();
+        // Only contact YouTube after a viewer chooses to play the film.
+        stage.replaceChildren(document.querySelector('#player').content.cloneNode(true));
+      });
+      film.addEventListener('click', event => {
+        if (event.target === film) film.close();
+      });
+      film.addEventListener('close', () => stage.replaceChildren());
+    }
+  </script>
 </body>
 </html>
