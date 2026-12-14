@@ -17,3 +17,53 @@ Sang gives one exception centred at **12736** and says there is no further one t
 Use upper and lower bounds to settle the rounding at every number. If an interval is too wide, report it or refine it. An independent implementation should check the entire sequence of rounded values before comparing the list of hits.
 
 This tests Sang’s numerical observation. It cannot establish how the error came to anyone’s attention or whether they used this rule. A correct triple that triggers the rule is a false alarm. A changed digit can pass undetected.
+
+## Results
+
+We kept [the original prediction](https://github.com/FactGraph/FactGraph/blob/f8681fd/experiments/012-logarithms/sang.md). We got point 4 wrong. Our version of Sang's test flags **two** extra entries when only one has changed.
+
+| What we put in the table | Where the test raises an alarm |
+| --- | --- |
+| Correct rounding throughout | 12736 |
+| 8086 instead of 8085 at 52943 | 12736, **52943**, 52944 |
+| 3940 instead of 3939 at 24626 | 12736, 24625 |
+
+The test flags 52944 because the average of 8086 and 8250 is 8168. The correct entry there is 8167. It flags 24625 because the average of 3586 and 3940 is 3763. The correct entry there is 3762.
+
+An alarm tells a reader where to look. Changing each flagged entry to the average would introduce errors. At 24626 the reader would even leave the original mistake in place.
+
+We transcribed [three lines on each page](bombay.csv) from the Bombay copy. Check the digits on [page 35](https://archive.org/details/india.history.resource.37569/page/n56/mode/1up) and [page 91](https://archive.org/details/india.history.resource.37569/page/n112/mode/1up). Each line supplies ten entries. The prefix includes the whole part of the logarithm and the first three decimal places. Append the four digits in the chosen column to get the integer used by the programs.
+
+## How often would a slip escape?
+
+After the first sweep we tried adding one unit to each interior entry in turn. We then tried subtracting one. We restored the original value between trials. We counted only alarms absent before the change, so the pre-existing hit at 12736 never earns credit.
+
+| Outcome | Edits |
+| --- | ---: |
+| New alarm at the changed entry, possibly elsewhere too | 191,168 |
+| New alarm only on one or both neighbours | 94,404 |
+| No new alarm | 94,426 |
+| Total | 379,998 |
+
+About a quarter of these edits pass without a new alarm. This is a count of trials we chose. We have no estimate of how often printers made each kind of mistake.
+
+## Two ways to check all 190,001 values
+
+Run from the repository root. Neither program fetches data.
+
+```sh
+python3 -B experiments/012-logarithms/series.py
+cargo run --locked --release --example sang
+```
+
+[series.py](series.py) starts with the natural logarithm of 10000. It adds the logarithm of each successive ratio using a power series. Integer bounds keep track of the accumulated rounding error and include the tail of the series.
+
+[sweep.rs](sweep.rs) raises each input to the tenth power eight times. The decimal exponent of the result gives the first eight places of its common logarithm. The program keeps the exponent separate and rounds the two bounds outward after every multiplication. It refuses an entry if the two exponents disagree about the answer at seven places.
+
+Both runs gave the same SHA-256 digest. Each value is an integer in ten-millionths, written as ASCII digits followed by one line feed.
+
+```text
+85e718212c2a277665dbe696dc5f44296da89574fdff443253131e703718ebbd
+```
+
+[Python tests](test_series.py) and [Rust tests](../../tests/sang.rs) check the digest and the locations of the alarms. The two calculations start from the same definition of the table. Agreement cannot tell us what anyone printed. See [the scans and errata](copies.md) for that question.

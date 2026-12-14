@@ -48,6 +48,20 @@ class Pages(unittest.TestCase):
         self.assertEqual(self.rows[24626]["errata"], "3939")
         self.assertIsNone(self.rows[52943]["notice_matches"])
 
+    def test_three_printed_lines_on_each_page(self):
+        lines = copies.read("bombay.csv")
+        self.assertEqual([int(r["first"]) for r in lines], [24610, 24620, 24630, 52930, 52940, 52950])
+        off = {}
+        for row in lines:
+            first = int(row["first"])
+            self.assertEqual(row["page"], "35" if first < 50000 else "91")
+            for i in range(10):
+                value = row["prefix"] + row[str(i)]
+                self.assertRegex(value, r"^[0-9]{8}$")
+                if int(value) != copies.seven_places(first + i):
+                    off[first + i] = int(value)
+        self.assertEqual(off, {24626: 43913940, 52943: 47238086})
+
     def test_two_rows_in_dated_copies(self):
         books = copies.read("impressions.csv")
         matches = {
@@ -84,7 +98,9 @@ class Pages(unittest.TestCase):
                 self.assertEqual(book["dot_52943"], "1" if 52943 in expected else "0")
 
     def test_dot_carries_information_at_only_one_of_the_two_rows(self):
-        pair = lambda n: (self.rows[n]["dot_from_print"], self.rows[n]["dot_from_truth"])
+        def pair(n):
+            return self.rows[n]["dot_from_print"], self.rows[n]["dot_from_truth"]
+
         self.assertEqual(pair(24626), (True, True))
         self.assertEqual(pair(52943), (True, False))
 
