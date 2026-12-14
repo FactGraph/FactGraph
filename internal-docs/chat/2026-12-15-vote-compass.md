@@ -1,5 +1,7 @@
 # What did the models agree to?
 
+**Update, 15 December 2026.** Nathan put the comparisons on hold to focus on [one full policy graph](2026-12-15-full-policy-graph.md).
+
 15 December 2026. Nathan proposed asking several AI models the same New Zealand policy questions in fresh sessions. He then asked what would change after the models read FactGraph’s notebook or used the code. He wants to know why answers differ and whether we can repeat that investigation cheaply.
 
 Grok Fast came closest to ACT once and National twice in fresh chats. With the notebook, National came first twice. Grok Fast favoured giving police the power to move rough sleepers on in all five runs. Astra opposed it every time. These are answers to a broad question. We still need to establish whether the two models imagined the same policy. Grok Fast hit its usage limit before we could test that.
