@@ -1,0 +1,5 @@
+{
+  "outcomes": ["against", "draw", "for"],
+  "weights": [80, 40, 280],
+  "scores": [-1, 0, 1]
+}

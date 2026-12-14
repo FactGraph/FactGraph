@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof research
+.PHONY: serve fetch check verify proof proof-judges research
 
 serve:
 	cargo run --locked --release -- serve
@@ -18,6 +18,8 @@ check:
 
 # The reading trial calls the binary directly for each view. Build once.
 research:
+	python3 -B experiments/010-judges/solve.py
+	python3 -B -m unittest discover -s experiments/010-judges
 	cargo build --locked --release --example rehearsal_graph
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/011-readings
 	python3 -B -m unittest discover -s experiments/012-logarithms
@@ -26,6 +28,11 @@ proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 	cd experiments/004-cyrus && lake env lean ../../proof/Twin.lean
 
-verify: check proof
+proof-judges:
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
+	python3 -B experiments/010-judges/solve.py
+	python3 -B experiments/010-judges/prove.py
+
+verify: check proof proof-judges
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py

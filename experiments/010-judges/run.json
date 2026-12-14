@@ -1,0 +1,16 @@
+{
+  "format": "factgraph.run.v1",
+  "input": {
+    "name": "forecast.json",
+    "sha256": "8495918f919385357fc85afbb3dd0d7e509af6db924482c22c943ccf634f1553"
+  },
+  "output": {
+    "name": "bounds.json",
+    "sha256": "2a19afc08cfc67181f2058752910ebfdc8c51c5e555c5140e2dc0bf9154f1619"
+  },
+  "runtime": "CPython 3.14.7",
+  "source": {
+    "name": "solve.py",
+    "sha256": "8307113c6d88a96af162b03606565013f3b92a842f9ecf02265e5575963bf8fb"
+  }
+}
