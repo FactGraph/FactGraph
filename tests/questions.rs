@@ -602,3 +602,24 @@ fn a_comparison_from_before_a_change_is_refused() {
     g.restore("a record").unwrap();
     assert!(about_in(&g, &after, "b", None).is_ok());
 }
+
+#[test]
+fn exclusions_follow_the_whole_view_and_require_an_intact_comparison() {
+    let mut g = Graph::new();
+    for name in ["A", "B", "C"] {
+        g.assume(name).unwrap();
+    }
+    g.conflict("only all three clash", &["A", "B", "C"])
+        .unwrap();
+    let c = g.compare(&[&["A"], &["B", "A"], &["C"]]).unwrap();
+    let q = about_in(&g, &c, "C", None).unwrap();
+    assert_eq!(q.replies[0], ["yes", "no"]);
+    assert_eq!(q.replies[1], ["no"]);
+    assert_eq!(q.replies[2], ["yes"]);
+    let mut missing = c.clone();
+    missing.snapshots.pop();
+    assert!(about_in(&g, &missing, "C", None).is_err());
+    let mut mixed = c;
+    mixed.snapshots[0].view = vec!["C".into()];
+    assert!(about_in(&g, &mixed, "C", None).is_err());
+}
