@@ -29,6 +29,16 @@ Only one of the four possible clashes settles the order this way. Try **second, 
 
 The error limit is an assumption. Discovering a contradiction could give you a reason to change it. One damaged file could corrupt all three reports. If you calculate the third answer directly from the first two as you read them, a clash is impossible.
 
+## What can we say for sure?
+
+Say we want to publish just one accurate statement. It can say which hour the van arrived in, which hour the bell rang in, whether those hours match or which event came first. Each question has two possible answers, so there are eight statements to choose from.
+
+The [decision checker](../014-agreement/decisions.md) tests all eight. The first three columns of any two histories agree in exactly one place. That gives us something to say for any pair. Can we say anything for three?
+
+With at most two errors, **first, second, same** leaves rows 1, 2 and 4. The only statement that works in all three is “the van arrived first”. Change the reports to **second, first, same** and rows 1, 3 and 4 survive. Every one of the eight statements is wrong in at least one of those histories.
+
+We give the checker the three answers together. Treating each field as a separate question would allow three wrong replies when the limit was two.
+
 ## Which records should we ask for?
 
 For this question, assume every reply we obtain is accurate. Each request costs one unit. We choose the requests up front and want a guarantee across all four histories.

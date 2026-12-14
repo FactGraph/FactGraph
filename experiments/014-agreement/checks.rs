@@ -43,7 +43,8 @@ fn policies_and_the_price_of_answering_a_different_question() {
         (GAIN, true, [0, 1, 343]),
     ] {
         let cmp = forecasts(&g, term).unwrap();
-        let actual = questions(&cmp, false).map(|q| count(&choices(&cmp, &q, halves)).unwrap());
+        let actual =
+            questions(&cmp, false).map(|q| count(&choices(&cmp, &q, halves).unwrap()).unwrap());
         assert_eq!(actual, expected);
         assert_eq!(
             actual,
@@ -57,6 +58,19 @@ fn policies_and_the_price_of_answering_a_different_question() {
             equal.statuses,
             [Status::Refuted, Status::Supported, Status::Refuted]
         );
+        for (question, n) in q.iter().zip(expected) {
+            use factgraph::decisions::Coverage;
+            let d = building(&cmp, question, halves).unwrap();
+            assert_eq!(
+                d.coverage(),
+                if n == 0 {
+                    Coverage::Blocked
+                } else {
+                    Coverage::Covered
+                }
+            );
+            assert_eq!(d.gaps(), d.vetoes());
+        }
         let meter_only = plan(&cmp, &offer(12), &q[1..2]).unwrap();
         assert_eq!(meter_only.cost, None);
     }
@@ -66,7 +80,7 @@ fn policies_and_the_price_of_answering_a_different_question() {
 fn the_rule_is_unique_if_both_must_gain_on_a_half_credit_grid() {
     let g = model().unwrap();
     let cmp = forecasts(&g, GAIN).unwrap();
-    let meter = choices(&cmp, &questions(&cmp, false)[1], true);
+    let meter = choices(&cmp, &questions(&cmp, false)[1], true).unwrap();
     assert_eq!(meter["S"].accepted, [9]);
     assert_eq!(meter["N"].accepted, [15]);
     assert!(!meter.contains_key("unexpected"));
@@ -77,7 +91,7 @@ fn avoid_a_loss_and_complete_the_project_are_different_guarantees() {
     let g = model().unwrap();
     for term in [TIE, GAIN] {
         let cmp = forecasts(&g, term).unwrap();
-        let blank = choices(&cmp, &questions(&cmp, true)[1], true);
+        let blank = choices(&cmp, &questions(&cmp, true)[1], true).unwrap();
         assert_eq!(count(&blank), Some(0));
         assert_eq!(
             blank["blank"].cancellation,
@@ -91,7 +105,7 @@ fn avoid_a_loss_and_complete_the_project_are_different_guarantees() {
         assert!(blank["blank"].uncertain.is_empty());
         assert_eq!(
             blank["S"].accepted,
-            choices(&cmp, &questions(&cmp, false)[1], true)["S"].accepted
+            choices(&cmp, &questions(&cmp, false)[1], true).unwrap()["S"].accepted
         );
     }
 }
@@ -117,19 +131,14 @@ fn absent_terms_block_certification_without_proving_impossibility() {
     let g = model().unwrap();
     let views = PROFILES.map(|(n, s, _, _)| [COST, n, s]);
     let cmp = g.compare(&views.each_ref().map(|v| v.as_slice())).unwrap();
-    let cell = choices(&cmp, &questions(&cmp, false)[1], true);
+    let cell = choices(&cmp, &questions(&cmp, false)[1], true).unwrap();
     assert_eq!(count(&cell), None);
     assert_eq!(cell["S"].uncertain.len(), 25);
     assert!(cell["S"].accepted.is_empty());
     assert_eq!(cell["S"].cancellation, Status::Open);
-    assert_eq!(
-        status([Status::Supported, Status::Contested].into_iter()),
-        Status::Open
-    );
-    assert_eq!(
-        status([Status::Refuted, Status::Open].into_iter()),
-        Status::Refuted
-    );
+    let d = building(&cmp, &questions(&cmp, false)[1], true).unwrap();
+    assert_eq!(d.coverage(), factgraph::decisions::Coverage::Unresolved);
+    assert!(d.vetoes().is_empty());
 }
 
 #[test]
@@ -146,7 +155,7 @@ fn two_replies_can_suffice_when_no_fixed_policy_answers_the_fact_question() {
             assert_eq!(p.cost, None);
         }
     }
-    assert_eq!(count(&choices(&cmp, &q[1], false)), Some(4));
+    assert_eq!(count(&choices(&cmp, &q[1], false).unwrap()), Some(4));
 }
 
 #[test]

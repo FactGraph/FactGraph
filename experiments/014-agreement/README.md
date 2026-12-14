@@ -56,13 +56,25 @@ Change one assumption at a time.
 
 ## What the graph did
 
-We used the [question planner](../../src/questions.rs) to ask whether the two towns can each pay 6. It correctly picked the four-hour assessment. Then we tried a different question. For each reply, is there **some** split with support from both towns in every compatible row? The [example](../../examples/agreement.rs) checks that directly.
+We used the [question planner](../../src/questions.rs) to ask whether the two towns can each pay 6. It correctly picked the four-hour assessment. Then we tried a different question. For each reply, is there **some** split with support from both towns in every compatible row? The [example](../../examples/agreement.rs) gives the [decision checker](../../src/decisions.rs) a list of proposed splits. It checks them under the same forecasts.
 
 Each row is a view. One town's valuation can be enough to veto a split. Both valuations are needed to support it. If a valuation goes missing, an offer can lack support without anyone vetoing it. The tests check which extra assumption would settle that offer. They also check that a valuation from an incompatible row can't supply it.
 
 For one payment on a common grid, it suffices to compare the largest minimum with the smallest maximum. A different menu can defeat that shortcut. Suppose three rows permit {A, B}, {B, C} and {A, C}. Every pair has a deal in common, yet the three together have none.
 
-The tiny table is easy to solve by hand. The useful distinction for FactGraph was between learning the status of a given proposal and finding one that everyone could accept. We left the existing planner alone.
+Suppose a meter can show a letter. Try these two meters on the same set of offers.
+
+| Forecast | Both councils would accept | First meter | Second meter |
+| --- | --- | --- | --- |
+| 1 | A or B | x or y | x or blank |
+| 2 | B or C | y or z | y or blank |
+| 3 | A or C | x or z | z or blank |
+
+Both meters have two possible replies per row. Pick any two rows. Each meter has exactly one reply that could come from either row. **Neither meter can reliably distinguish even one pair of forecasts.**
+
+With the first meter the councils can still sign. On x, choose A. On y, choose B. On z, choose C. With the second, try writing a rule for a blank. All three rows are possible. No offer works.
+
+This is a different menu from the river project. The [tests](../../tests/decisions.rs) try both meters. [How the check works](decisions.md) explains what happens when a council hasn't said which offers it would accept.
 
 ## Check it
 

@@ -1,5 +1,6 @@
 //! Four possible histories of two local times in Auckland's repeated hour.
 //! The events are fictional. See experiments/015-clocks for the time rule.
+use factgraph::decisions::{Decisions, check};
 use factgraph::questions::{Plan, Question, plan};
 use factgraph::support::{Graph, Status};
 use serde::Serialize;
@@ -129,34 +130,104 @@ struct Case {
     order: Order,
 }
 
-/// Count disagreements with the reports, never votes for a conclusion.
-/// This is an extra model of reporting errors, outside Graph::repairs.
-fn assess(histories: &[History], reports: [Option<usize>; 3], max_errors: usize) -> Case {
-    let mut possible = vec![];
-    let (mut early, mut late) = (false, false);
-    for (i, h) in histories.iter().enumerate() {
-        let errors = reports
-            .iter()
-            .zip(h.answers)
-            .filter(|(r, answer)| r.is_some_and(|r| r != *answer))
-            .count();
-        if errors <= max_errors {
-            possible.push(i);
-            early |= h.order == Status::Supported;
-            late |= h.order == Status::Refuted;
+type Reports = [Option<usize>; 3];
+
+fn reports() -> impl Iterator<Item = Reports> {
+    let fields = [Some(0), Some(1), None];
+    fields.into_iter().flat_map(move |v| {
+        fields
+            .into_iter()
+            .flat_map(move |b| fields.into_iter().map(move |eq| [v, b, eq]))
+    })
+}
+
+fn label(reports: Reports) -> String {
+    reports
+        .map(|r| match r {
+            Some(0) => '0',
+            Some(1) => '1',
+            None => '?',
+            _ => unreachable!(),
+        })
+        .into_iter()
+        .collect()
+}
+
+// The error budget applies to all three reports together. A row therefore
+// lists complete strings like 010 or 1?0. Missing fields cost no errors.
+fn allowed(h: &History, max_errors: usize) -> Vec<String> {
+    reports()
+        .filter(|reports| {
+            reports
+                .iter()
+                .zip(h.answers)
+                .filter(|(r, answer)| r.is_some_and(|r| r != *answer))
+                .count()
+                <= max_errors
+        })
+        .map(label)
+        .collect()
+}
+
+struct Reading {
+    max_errors: usize,
+    decisions: Decisions,
+}
+
+impl Reading {
+    /// Which of the six field statements and two orders could we assert?
+    /// This is a model of reporting errors, separate from Graph::repairs.
+    fn new(h: &[History], max_errors: usize) -> Result<Self, String> {
+        let mut g = graph()?;
+        let mut offers = vec![FIRST.to_owned(), LAST.to_owned()];
+        for names in FIELDS {
+            let claims = names.map(|name| format!("Assert {name}"));
+            for (name, claim) in names.into_iter().zip(&claims) {
+                g.claim(claim)?;
+                g.support(claim, &[name])?;
+            }
+            g.oppose(
+                &format!("Conflicting claims about {}", names[0]),
+                &claims[0],
+                &claims[1],
+            )?;
+            offers.extend(claims);
         }
+        let views: Vec<_> = h.iter().map(|row| view(&row.answers.map(Some))).collect();
+        let c = g.compare(&views.iter().map(Vec::as_slice).collect::<Vec<_>>())?;
+        let q = Question::stated(
+            &c,
+            &format!("Up to {max_errors} wrong reports"),
+            None,
+            h.iter().map(|row| allowed(row, max_errors)).collect(),
+        );
+        let menu = offers.iter().map(String::as_str).collect::<Vec<_>>();
+        Ok(Self {
+            max_errors,
+            decisions: check(&c, &menu, &[q])?,
+        })
     }
-    let order = match (early, late) {
-        (false, false) => Order::NoFit,
-        (true, false) => Order::VanFirst,
-        (false, true) => Order::BellFirst,
-        (true, true) => Order::Unsettled,
-    };
-    Case {
-        reports,
-        max_errors,
-        possible,
-        order,
+
+    fn assess(&self, reports: Reports) -> Result<Case, String> {
+        let (possible, order) = match self.decisions.after(&[&label(reports)])? {
+            None => (vec![], Order::NoFit),
+            Some(choices) => {
+                let order = if choices.supported.iter().any(|s| s == FIRST) {
+                    Order::VanFirst
+                } else if choices.supported.iter().any(|s| s == LAST) {
+                    Order::BellFirst
+                } else {
+                    Order::Unsettled
+                };
+                (choices.states, order)
+            }
+        };
+        Ok(Case {
+            reports,
+            max_errors: self.max_errors,
+            possible,
+            order,
+        })
     }
 }
 
@@ -228,21 +299,28 @@ fn verdict(c: &Case, h: &[History]) -> String {
 
 fn main() -> Result<(), String> {
     let h = histories(&graph()?)?;
+    let readings = (0..=3)
+        .map(|e| Reading::new(&h, e))
+        .collect::<Result<Vec<_>, _>>()?;
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    if args == ["--decisions"] {
+        let reports: Vec<_> = readings.iter().map(|r| &r.decisions).collect();
+        println!(
+            "{}",
+            serde_json::to_string(&reports).map_err(|e| e.to_string())?
+        );
+        return Ok(());
+    }
     let available = price(&h, &[NONE])?;
     let one_missing = price(&h, &ONE)?;
     let shared_loss = price(&h, &[NONE, [true, false, true], [false, true, true]])?;
     let total_loss = price(&h, &[NONE, [true; 3]])?;
     let mut cases = vec![];
-    for v in [Some(0), Some(1), None] {
-        for b in [Some(0), Some(1), None] {
-            for eq in [Some(0), Some(1), None] {
-                for e in 0..=3 {
-                    cases.push(assess(&h, [v, b, eq], e));
-                }
-            }
+    for row in reports() {
+        for reading in &readings {
+            cases.push(reading.assess(row)?);
         }
     }
-    let args: Vec<_> = std::env::args().skip(1).collect();
     if args == ["--json"] {
         println!(
             "{}",
@@ -262,7 +340,7 @@ fn main() -> Result<(), String> {
         }
         println!("If at most one reported field is wrong:");
         for reports in [[0, 1, 0], [1, 0, 0]] {
-            let c = assess(&h, reports.map(Some), 1);
+            let c = readings[1].assess(reports.map(Some))?;
             let names = std::array::from_fn::<_, 3, _>(|i| FIELDS[i][reports[i]]);
             println!("  {}: {}", names.join(", "), verdict(&c, &h));
         }
@@ -282,7 +360,7 @@ fn main() -> Result<(), String> {
             );
         }
     } else {
-        return Err("usage: clocks [--json]".into());
+        return Err("usage: clocks [--json | --decisions]".into());
     }
     Ok(())
 }

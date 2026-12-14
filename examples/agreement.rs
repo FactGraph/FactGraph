@@ -1,8 +1,9 @@
 //! A reading can settle a choice without settling the forecast.
 //! All quantities and reply sets are invented. See experiments/014-agreement.
+use factgraph::decisions::{Decisions, check};
 use factgraph::questions::{Question, plan};
 use factgraph::support::{Comparison, Graph, Status};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 // Money is in half credits. The prices of measurements are in staff hours.
 const BILL: u8 = 24;
@@ -132,7 +133,7 @@ fn questions(cmp: &Comparison, blank: bool) -> [Question; 3] {
 struct Choices {
     /// Accepted in every listed profile that permits this reply.
     accepted: Vec<u8>,
-    /// No definite veto, but at least one open or disputed answer.
+    /// No definite veto, but at least one open answer.
     uncertain: Vec<u8>,
     /// Tracked separately. Cancellation never counts as building the project.
     cancellation: Status,
@@ -140,57 +141,50 @@ struct Choices {
 
 type Responses = BTreeMap<String, Choices>;
 
-fn status(answers: impl Iterator<Item = Status>) -> Status {
-    let mut all = true;
-    for a in answers {
-        match a {
-            Status::Refuted => return Status::Refuted,
-            Status::Supported => (),
-            _ => all = false,
-        }
-    }
-    if all { Status::Supported } else { Status::Open }
+/// Check the menu of building policies. A separate question about
+/// cancellation keeps a policy of always cancelling off this menu.
+fn building(comparison: &Comparison, q: &Question, halves: bool) -> Result<Decisions, String> {
+    let offers = (0..=BILL)
+        .step_by(if halves { 1 } else { 2 })
+        .map(offer)
+        .collect::<Vec<_>>();
+    check(
+        comparison,
+        &offers.iter().map(String::as_str).collect::<Vec<_>>(),
+        std::slice::from_ref(q),
+    )
 }
 
-/// For this example the three views and possible readings have the same
-/// fixed order. Replies the model did not predict have no prescribed split.
-fn choices(comparison: &Comparison, q: &Question, halves: bool) -> Responses {
-    assert_eq!(comparison.views.len(), PROFILES.len());
-    assert_eq!(comparison.views, q.views());
-    assert_eq!(comparison.snapshots.len(), q.replies().len());
-    for ((n, s, _, _), snap) in PROFILES.iter().zip(&comparison.snapshots) {
-        assert!(
-            snap.view.iter().any(|k| k == n || k == s),
-            "misaligned profiles"
+fn choices(comparison: &Comparison, q: &Question, halves: bool) -> Result<Responses, String> {
+    let build = building(comparison, q, halves)?;
+    let cancel = check(comparison, &[CANCEL], std::slice::from_ref(q))?;
+    let mut responses = Responses::new();
+    for reply in q.replies().iter().flatten().collect::<BTreeSet<_>>() {
+        let on = |report: &Decisions| {
+            report
+                .after(&[reply])?
+                .ok_or_else(|| format!("no profile allows {reply}"))
+        };
+        let deals = on(&build)?;
+        let costs = |names: &[String]| (0..=BILL).filter(|&x| names.contains(&offer(x))).collect();
+        let fallback = on(&cancel)?;
+        let cancellation = if !fallback.supported.is_empty() {
+            Status::Supported
+        } else if !fallback.vetoed.is_empty() {
+            Status::Refuted
+        } else {
+            Status::Open
+        };
+        responses.insert(
+            reply.clone(),
+            Choices {
+                accepted: costs(&deals.supported),
+                uncertain: costs(&deals.unresolved),
+                cancellation,
+            },
         );
     }
-    let mut replies = BTreeMap::<String, Vec<_>>::new();
-    for (s, labels) in comparison.snapshots.iter().zip(q.replies()) {
-        assert!(!labels.is_empty());
-        for label in labels {
-            replies.entry(label.clone()).or_default().push(s);
-        }
-    }
-    replies
-        .into_iter()
-        .map(|(reply, worlds)| {
-            let across = |name: &str| status(worlds.iter().map(|s| s.claim(name).status));
-            let mut out = Choices {
-                cancellation: across(CANCEL),
-                accepted: vec![],
-                uncertain: vec![],
-            };
-            for x in (0..=BILL).step_by(if halves { 1 } else { 2 }) {
-                match across(&offer(x)) {
-                    Status::Supported => out.accepted.push(x),
-                    Status::Refuted => (),
-                    Status::Open => out.uncertain.push(x),
-                    _ => unreachable!(),
-                }
-            }
-            (reply, out)
-        })
-        .collect()
+    Ok(responses)
 }
 
 /// Count complete building policies. Zero certified choices alone would
@@ -219,16 +213,18 @@ fn export(g: &Graph) -> Result<serde_json::Value, String> {
         let cmp = forecasts(g, rule)?;
         let menu = questions(&cmp, false);
         let equal = plan(&cmp, &offer(BILL / 2), &menu)?;
-        let cases = |q: &Question| {
-            let branches = choices(&cmp, q, halves);
-            json!({"hours":q.cost,"replies":q.replies(),"choices":branches,
-                "complete_rules": count(&branches)})
+        let cases = |q: &Question| -> Result<serde_json::Value, String> {
+            let branches = choices(&cmp, q, halves)?;
+            Ok(
+                json!({"hours":q.cost,"replies":q.replies(),"choices":branches,
+                "complete_rules": count(&branches)}),
+            )
         };
         rows.push(json!({
             "rule":rule,"step": if halves {1} else {2},
             "views":cmp.views, "equal_split":equal,
-            "unconditional":cases(&menu[0]),"meter":cases(&menu[1]),
-            "assessment":cases(&menu[2]),"meter_with_blank":cases(&questions(&cmp, true)[1]),
+            "unconditional":cases(&menu[0])?,"meter":cases(&menu[1])?,
+            "assessment":cases(&menu[2])?,"meter_with_blank":cases(&questions(&cmp, true)[1])?,
         }));
     }
     Ok(json!({
@@ -247,8 +243,27 @@ fn main() -> Result<(), String> {
         println!("{}", export(&g)?);
         return Ok(());
     }
+    if args == ["--decisions"] {
+        let mut reports = vec![];
+        for (term, halves) in TERMS {
+            let c = forecasts(&g, term)?;
+            for q in &questions(&c, false) {
+                reports.push(building(&c, q, halves)?);
+            }
+            reports.push(building(&c, &questions(&c, true)[1], halves)?);
+        }
+        // Leave the participation rule open. No acceptance or veto follows.
+        let views = PROFILES.map(|(n, s, _, _)| [COST, n, s]);
+        let c = g.compare(&views.each_ref().map(|v| v.as_slice()))?;
+        reports.push(building(&c, &questions(&c, false)[1], true)?);
+        println!(
+            "{}",
+            serde_json::to_string(&reports).map_err(|e| e.to_string())?
+        );
+        return Ok(());
+    }
     if !args.is_empty() {
-        return Err("usage: agreement [--json]".into());
+        return Err("usage: agreement [--json | --decisions]".into());
     }
     println!("Two fictional towns want to build under every listed forecast.");
     println!("North pays x credits. South pays 12 minus x. Staff hours are budgeted separately.");
@@ -273,7 +288,7 @@ fn main() -> Result<(), String> {
             equal.cost.unwrap()
         );
         for q in &menu {
-            let branches = choices(&cmp, q, halves);
+            let branches = choices(&cmp, q, halves)?;
             let policies = count(&branches).expect("complete fixture");
             println!(
                 "  {} ({} h) gives {policies} complete payment {}.",
@@ -292,7 +307,7 @@ fn main() -> Result<(), String> {
                 }
             }
         }
-        let failure = choices(&cmp, &questions(&cmp, true)[1], halves);
+        let failure = choices(&cmp, &questions(&cmp, true)[1], halves)?;
         let cancel = match failure["blank"].cancellation {
             Status::Supported => "Both would accept cancelling.",
             Status::Refuted => "Cancelling would give no gain.",

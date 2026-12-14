@@ -18,6 +18,8 @@ A door opens if exactly one of two switches is on. We once sorted the four setti
 
 [The regression test](../tests/questions.rs) tries all 24 orders. The planner now rejects old answers after a reorder. Rebuild questions derived from the graph after changing evidence or rules. To supply your own replies, use `Question::stated` in the comparison’s view order. You’re responsible for the initial match. You can inspect the rows with `views()` and `replies()`.
 
+What if we only need to agree on what to do? The [decision checker](014-agreement/decisions.md) asks whether we can choose an action after hearing the replies. In one example we can always agree on a deal even though the instrument can't reliably tell any two forecasts apart.
+
 ## Explore the sky
 
 The [sky explorer](../web/) compares two explanations for the same supernova observations. Both predict identical brightnesses by construction. Switch DESI distance measurements on and off to see which ones distinguish the models.

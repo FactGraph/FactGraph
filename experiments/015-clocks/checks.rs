@@ -1,5 +1,9 @@
 use super::*;
 
+fn assess(h: &[History], r: Reports, max_errors: usize) -> Case {
+    Reading::new(h, max_errors).unwrap().assess(r).unwrap()
+}
+
 #[test]
 fn all_partial_reports_agree_with_completions_or_expose_the_clash() {
     let g = graph().unwrap();
@@ -189,4 +193,45 @@ fn one_clash_settles_the_order_at_two_errors_but_no_consistent_triple_does() {
             }
         );
     }
+}
+
+#[test]
+fn a_clash_can_settle_the_order_without_settling_a_single_field() {
+    let h = histories(&graph().unwrap()).unwrap();
+    let d = Reading::new(&h, 2).unwrap().decisions;
+    let xyz = |label| d.after(&[label]).unwrap().unwrap();
+    let a = xyz("010");
+    assert_eq!(a.states, [0, 1, 3]);
+    assert_eq!(a.supported, [FIRST]);
+    let b = xyz("100");
+    assert_eq!(b.states, [0, 2, 3]);
+    assert!(b.supported.is_empty());
+    assert_eq!(b.vetoed.len(), 8);
+    // Every pair has a field in common. Only the triple without
+    // the bell-first history has any assertion common to all three.
+    let groups = d.vetoes().iter().map(|g| &g.states).collect::<Vec<_>>();
+    assert_eq!(groups, [&[0, 1, 2], &[0, 2, 3], &[1, 2, 3]]);
+    assert_eq!(d.vetoes(), d.gaps());
+    assert!(d.gaps().iter().all(|g| g.separated_by.is_empty()));
+    assert_eq!(d.coverage(), factgraph::decisions::Coverage::Blocked);
+
+    // If each report were free to be wrong independently, the 010
+    // combination would also be possible when the bell came first.
+    let g = graph().unwrap();
+    let views: Vec<_> = h.iter().map(|r| view(&r.answers.map(Some))).collect();
+    let c = g
+        .compare(&views.iter().map(Vec::as_slice).collect::<Vec<_>>())
+        .unwrap();
+    let separate = QUESTIONS.map(|name| {
+        Question::stated(
+            &c,
+            name,
+            None,
+            vec![vec!["0".into(), "1".into(), "?".into()]; 4],
+        )
+    });
+    let product = check(&c, &[FIRST, LAST], &separate).unwrap();
+    let either = product.after(&["0", "1", "0"]).unwrap().unwrap();
+    assert_eq!(either.states, [0, 1, 2, 3]);
+    assert!(either.supported.is_empty());
 }
