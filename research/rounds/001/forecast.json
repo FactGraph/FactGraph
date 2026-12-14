@@ -1,0 +1,170 @@
+{
+  "id": "001",
+  "question": "What can we learn or finish in the next half hour?",
+  "units": "One unit buys one minute of the next researcher's time. Values are bids for outcomes, not market prices.",
+  "limits": { "minutes": 30, "output_k": 42, "builds": 1 },
+  "prices": { "minutes": 1, "output_k": 0, "builds": 0 },
+  "values": {
+    "working": { "testable": 85, "boundary": 14, "working_code": 25, "checked_claim": 9, "timing": 14, "unusable": 4 },
+    "discovery": { "testable": 140, "boundary": 28, "working_code": 12, "checked_claim": 7, "timing": 8, "unusable": 4 },
+    "maintenance": { "testable": 36, "boundary": 8, "working_code": 32, "checked_claim": 12, "timing": 21, "unusable": 6 }
+  },
+  "missions": {
+    "testable": "A theory comparison with a source-backed contrast and a checkable test of sensitivity to the reporting rule.",
+    "boundary": "A concrete counterexample or existing theorem that closes this approach to the comparison.",
+    "working_code": "The decision engine returns a checked strategy, form or priced failure.",
+    "checked_claim": "The application to the import passes independent checks, including its lower bound.",
+    "timing": "A reference class with measurable errors for forecasting the next verification run.",
+    "unusable": "A documented obstacle to using the records, with a specific repair."
+  },
+  "jobs": [
+    {
+      "id": "screen",
+      "cap": { "minutes": 5, "output_k": 6, "builds": 0 },
+      "median_minutes": 4,
+      "after": [],
+      "test": "Check the two named sources for the exact ordinal criterion before committing to a new theory comparison.",
+      "outcomes": { "candidate": [], "covered": [], "unclear": [] }
+    },
+    {
+      "id": "contrast",
+      "cap": { "minutes": 16, "output_k": 22, "builds": 0 },
+      "median_minutes": 14,
+      "after": [],
+      "test": "Find a real contrast for which a change of reporting rule changes what we can infer. Supply a proof or a counterexample.",
+      "outcomes": { "test": [ "testable" ], "limit": [ "boundary" ], "miss": [] }
+    },
+    {
+      "id": "handoff",
+      "cap": { "minutes": 14, "output_k": 20, "builds": 1 },
+      "median_minutes": 11,
+      "after": [],
+      "test": "Finish the existing decision code and check the one-answer shortcut against all 113 questions.",
+      "outcomes": { "both": [ "working_code", "checked_claim" ], "engine": [ "working_code" ], "miss": [] }
+    },
+    {
+      "id": "timing",
+      "cap": { "minutes": 7, "output_k": 9, "builds": 0 },
+      "median_minutes": 5,
+      "after": [],
+      "test": "Recover actual elapsed times from comparable verification runs and backtest a forecast.",
+      "outcomes": { "forecast": [ "timing" ], "gap": [ "unusable" ], "miss": [] }
+    }
+  ],
+  "factors": [
+    {
+      "jobs": [
+        "screen",
+        "contrast"
+      ],
+      "rows": [
+        {
+          "answers": [
+            "candidate",
+            "test"
+          ],
+          "weight": { "base": 20, "cautious": 6 }
+        },
+        {
+          "answers": [
+            "candidate",
+            "limit"
+          ],
+          "weight": { "base": 13, "cautious": 12 }
+        },
+        {
+          "answers": [
+            "candidate",
+            "miss"
+          ],
+          "weight": { "base": 7, "cautious": 12 }
+        },
+        {
+          "answers": [
+            "covered",
+            "limit"
+          ],
+          "weight": { "base": 25, "cautious": 22 }
+        },
+        {
+          "answers": [
+            "covered",
+            "miss"
+          ],
+          "weight": { "base": 15, "cautious": 18 }
+        },
+        {
+          "answers": [
+            "unclear",
+            "test"
+          ],
+          "weight": { "base": 2, "cautious": 1 }
+        },
+        {
+          "answers": [
+            "unclear",
+            "limit"
+          ],
+          "weight": { "base": 8, "cautious": 9 }
+        },
+        {
+          "answers": [
+            "unclear",
+            "miss"
+          ],
+          "weight": { "base": 10, "cautious": 20 }
+        }
+      ]
+    },
+    {
+      "jobs": [
+        "handoff"
+      ],
+      "rows": [
+        {
+          "answers": [
+            "both"
+          ],
+          "weight": { "base": 67, "cautious": 52 }
+        },
+        {
+          "answers": [
+            "engine"
+          ],
+          "weight": { "base": 23, "cautious": 28 }
+        },
+        {
+          "answers": [
+            "miss"
+          ],
+          "weight": { "base": 10, "cautious": 20 }
+        }
+      ]
+    },
+    {
+      "jobs": [
+        "timing"
+      ],
+      "rows": [
+        {
+          "answers": [
+            "forecast"
+          ],
+          "weight": { "base": 58, "cautious": 35 }
+        },
+        {
+          "answers": [
+            "gap"
+          ],
+          "weight": { "base": 32, "cautious": 45 }
+        },
+        {
+          "answers": [
+            "miss"
+          ],
+          "weight": { "base": 10, "cautious": 20 }
+        }
+      ]
+    }
+  ]
+}

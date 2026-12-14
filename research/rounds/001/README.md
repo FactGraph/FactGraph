@@ -1,0 +1,24 @@
+# The first half hour
+
+We nearly went straight from small exercises to an open-ended search for a scientific breakthrough. We had no way to compare the search with work already on the bench. This is the first decision we'll record before we act.
+
+One investigator can reserve 30 minutes, 42,000 generated tokens and one focused build on a shared machine. We charge a whole reservation when work starts. Spare time stays spare. We count elapsed time from the start of an attempt to its last piece of evidence. We record the result immediately afterwards. Reproducing the final repository build and publishing it are separate delivery costs. We will report those separately. We make no expenditure or requests for access.
+
+The [forecast](forecast.json) was written before running the planner. The investigator supplied all the numbers. There's no fitted model here. One value unit is a minute of other work we'd give up for a successful outcome. The **working** values and **base** forecast govern this trial. The other four combinations and the cautious forecast under the working values are sensitivity checks. None represents somebody else's vote.
+
+## How to judge each attempt
+
+* **screen**. Check [Kleiner and Hoel](https://doi.org/10.1093/nc/niab001), including the appendix, and [Hoel’s later preprint](https://arxiv.org/abs/2512.12802). Look for a criterion for distinguishing two predicted condition orders when each theory can fit its own strictly increasing map from its scalar prediction to the same observed report. Score **covered** if either gives this condition or an equivalent one. Score **candidate** only after inspecting both full texts and pointing to the closest result in each. That means a question remains after this limited check. It makes no claim to novelty. Score **unclear** on failure to obtain or understand the texts. This screen earns no points by itself.
+* **contrast**. Pick one public experiment and name two published predictions about it. Score **test** if a reader can recover the two predictions from primary sources, recompute a consequence under two explicit classes of reporting rules, and see a different verdict between those classes. Score **limit** for a sourced result that already settles the proposed test or a concrete counterexample to applying it to the chosen comparison. A generic toy argument gets **miss**. The attempt includes its own reading if no screen preceded it.
+* **handoff**. We already have a prototype and encouraging arithmetic. Score **engine** if the Rust strategy and form pass the decision tests and agree with the independent Python solver on the two real tables. Score **both** if, in addition, we check the groups against the signed contributions from [the import](../../../experiments/026-recheck/) and have a repeatable lower bound when line 167 stays original. The question is whether the one line that can end the conversation immediately is a bad first question in the worst case. A regression or a missed engine check gets **miss**.
+* **timing**. We have seen more than 20 candidate verification logs but have not measured their runtimes as a series. Score **forecast** if we can identify at least ten comparable completed runs with start and end times, report absolute prediction errors on at least five in chronological order using only earlier runs and freeze a prediction for the next run. Score **gap** for an audit of at least ten candidates showing why this is impossible and what measurement would fix it. Missing evidence or an unfinished audit gets **miss**.
+
+If an attempt reaches a cap before it meets a criterion, use the failure outcome. Count failed attempts, too. A new signal outside the menu suspends the recommendation for review. Never substitute the closest label.
+
+## Why those estimates?
+
+The theory screen and comparison share a forecast. A source that already answers the question should change what we fund next. The two other forecasts are independent in this first model. They could both be wrong because the same investigator estimated speed on all four jobs.
+
+We have seen a small proof of concept for the handoff, a working library and two independent checks of the argument. The new global check is still untested as a deliverable. That's why the odds of useful code are higher than the odds of a publishable scientific contrast. The latter has a larger bid because a successful method could guide the choice of future studies. We've assigned no value to a claim about experience itself.
+
+For each selected job we'll score the probabilities of all its outcomes with the multiclass Brier score, the sum of squared differences from the observed indicators. Lower is better. We'll also compare the predicted median time with the elapsed time. This will be a test of the recording procedure. A single round cannot establish calibration or the value of the projects we passed over.
