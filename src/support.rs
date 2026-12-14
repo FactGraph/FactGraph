@@ -221,6 +221,10 @@ pub enum Status {
 
 struct Meta {
     opposite: Option<usize>,
+    /// A record of a computation. Only `result` may cite it.
+    record: bool,
+    /// Set on a result: the assumptions its record holds under.
+    conditions: Option<(usize, Vec<usize>)>,
     id: String,
     name: String,
     kind: Kind,
@@ -290,6 +294,19 @@ pub struct Entry {
     pub id: String,
     pub name: String,
     pub kind: Kind,
+    /// True for the record of a computation. Left out of JSON otherwise.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub record: bool,
+    /// For a result: its record, then the conditions it holds under.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scope: Option<Scope>,
+}
+
+/// What a result rests on.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Scope {
+    pub record: String,
+    pub conditions: Vec<String>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -488,6 +505,8 @@ impl Graph {
             .push(Node::new(&self.db, self.meta.len(), leaf, vec![], true));
         self.meta.push(Meta {
             opposite: None,
+            record: false,
+            conditions: None,
             id: format!("{prefix}{nth}"),
             name: name.into(),
             kind,
@@ -502,6 +521,57 @@ impl Graph {
             return Err(format!("credence outside [0, 1]: {name}"));
         }
         self.add(name, Kind::Observation, credence)
+    }
+    /// The record that a computation gave an output. It says nothing about
+    /// when the output applies, so no justification may cite it. Give each
+    /// use of it with `result`.
+    pub fn record(&mut self, name: &str, credence: f64) -> Done {
+        self.observe(name, credence)?;
+        self.meta.last_mut().expect("just added").record = true;
+        Ok(())
+    }
+    /// A result that holds when `record` stands and every condition is
+    /// granted. Each condition is an assumption. The conditions sit in the
+    /// result's only justification, so every claim that follows from the
+    /// result carries them, whatever path it takes. One record can back
+    /// several results with different conditions.
+    pub fn result(&mut self, name: &str, record: &str, conditions: &[&str]) -> Done {
+        let source = self.find(record)?;
+        if !self.meta[source].record {
+            return Err(format!("a result needs a record: {name}"));
+        }
+        if conditions.is_empty() {
+            return Err(format!("a result needs a condition: {name}"));
+        }
+        let mut under = vec![];
+        for condition in conditions {
+            let i = self.find(condition)?;
+            if self.meta[i].kind != Kind::Assumption || Some(i) == self.independence {
+                return Err(format!("a condition must be an assumption: {condition}"));
+            }
+            if under.contains(&i) {
+                return Err(format!("a condition is listed twice: {condition}"));
+            }
+            under.push(i);
+        }
+        self.add(name, Kind::Claim, 1.)?;
+        let reasons = std::iter::once(source)
+            .chain(under.iter().copied())
+            .map(|j| self.nodes[j])
+            .collect();
+        let node = *self.nodes.last().expect("just added");
+        node.set_why(&mut self.db).to(vec![reasons]);
+        self.meta.last_mut().expect("just added").conditions = Some((source, under));
+        Ok(())
+    }
+    /// The conditions of a result, in the order they were given.
+    pub fn conditions(&self, result: &str) -> Result<Vec<String>, String> {
+        let i = self.find(result)?;
+        let (_, under) = self.meta[i]
+            .conditions
+            .as_ref()
+            .ok_or_else(|| format!("not a result: {result}"))?;
+        Ok(under.iter().map(|&j| self.meta[j].name.clone()).collect())
     }
     /// A premise that a view may grant or withhold.
     pub fn assume(&mut self, name: &str) -> Done {
@@ -534,6 +604,14 @@ impl Graph {
         }
         if self.nodes[i].leaf(&self.db) {
             return Err(format!("a leaf takes no justification: {claim}"));
+        }
+        if self.meta[i].conditions.is_some() {
+            return Err(format!("a result takes no other justification: {claim}"));
+        }
+        for antecedent in antecedents {
+            if self.meta[self.find(antecedent)?].record {
+                return Err(format!("a record is cited through a result: {antecedent}"));
+            }
         }
         if antecedents.is_empty() {
             return Err(format!("a justification needs an antecedent: {claim}"));
@@ -573,8 +651,12 @@ impl Graph {
         }
         // Check everything `support` would refuse, before adding the node.
         for member in members {
-            if Some(self.find(member)?) == self.independence {
+            let i = self.find(member)?;
+            if Some(i) == self.independence {
                 return Err(format!("independence supports no claim: {name}"));
+            }
+            if self.meta[i].record {
+                return Err(format!("a record is cited through a result: {member}"));
             }
         }
         self.add(name, Kind::Conflict, 1.)?;
@@ -605,6 +687,11 @@ impl Graph {
                 id: m.id.clone(),
                 name: m.name.clone(),
                 kind: m.kind,
+                record: m.record,
+                scope: m.conditions.as_ref().map(|(record, under)| Scope {
+                    record: self.meta[*record].name.clone(),
+                    conditions: under.iter().map(|&j| self.meta[j].name.clone()).collect(),
+                }),
             })
             .collect()
     }
