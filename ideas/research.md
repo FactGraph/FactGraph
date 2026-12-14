@@ -10,6 +10,8 @@ We tried [nine small handoffs](../experiments/006-handoffs/rehearsal/RESULTS.md)
 
 A better test would keep the readers separate and let an assumption travel through several investigations before changing it. Count the mistakes, the unnecessary work and the time spent keeping records. If careful notes do just as well for less effort, use the notes.
 
+A [short record of a fit](../experiments/026-recheck/) lets someone check a decision after a partial import. It leaves out most of the calculation. What would convince a new reader that we kept the right parts? Can the record itself warn when the question has changed enough to require the original data?
+
 ## Can a program find a question we missed?
 
 Give two researchers the same observations and let them build different models. Ask each what they'd measure next. Then ask a program to find a measurement that would distinguish the models.

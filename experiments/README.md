@@ -52,6 +52,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [Two bookings give away the whole calendar](023-calendar/) Neither answer alone changes the odds that Thursday is free. Together they reveal both free days.
 - [Who can guess whether Thursday is free?](024-odds/) Two rules tie at even odds. One gives a better clue to somebody who starts at one chance in five.
 - [Eleven rows before, eleven after](025-calibration/) follows a published correction into the sky explorer. A supernova whose brightness stayed the same comes off a list of observations to recheck.
+- [One more row to check](026-recheck/) asks how much of a partial import someone needs to see. [Seven line numbers](026-recheck/questions.md) settle one choice. Asking one by one takes at most six answers.
 
 ## Check the code
 
@@ -61,7 +62,7 @@ Run `make fetch` first if you haven’t downloaded the data. If you have the ori
 make check
 ```
 
-For just the research checks in 010 through 024, run `make research`. These checks skip the sky data. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
+Run `make research` for the checks in 010 through 024 and the offline part of 026. These checks skip the sky data. Use `make check-recheck` to compare the short handoff in 026 with the full fit. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
 
 | Lean check | Command |
 | --- | --- |

@@ -58,3 +58,5 @@ The [engine](../../src/graph.rs) keeps the same row numbers in both releases. It
 The [tests](test_calibration.py) check both lists and all 128 subsets including the empty one. A [separate calculation](../../tests/independent.py) solves the covariance system afresh for 19 scenarios. These checks tell us which jobs change under the stated rules. We haven't measured whether a researcher with the graph finds them faster than a researcher with careful notes.
 
 Run `make check-calibration` for the file and list checks. To repeat the separate calculation, run `uv run --no-project --with numpy --with scipy python tests/independent.py`. The explorer's JSON export includes a `request` object. You can pass it on one line to `target/release/factgraph batch`. A plain scenario still selects the original release.
+
+[What if an import skipped some of the corrections?](../026-recheck/) Both files put 2009dc on the list. A partial import can take it off.

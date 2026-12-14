@@ -1,4 +1,4 @@
-.PHONY: serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence prepare-announcements research
+.PHONY: serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence prepare-announcements research
 
 serve:
 	cargo run --locked --release -- serve
@@ -49,6 +49,7 @@ research:
 	python3 -B -m unittest discover -s experiments/022-disclosure
 	python3 -B -m unittest discover -s experiments/023-calendar
 	python3 -B -m unittest discover -s experiments/024-odds
+	python3 -B -m unittest discover -s experiments/026-recheck
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -109,12 +110,15 @@ check-galaxy: prepare-refit
 	cd data && shasum -a 256 -c Redshifts.sha256
 	uv run --no-project --with numpy --with scipy python -B experiments/025-calibration/verify_galaxy.py
 
+check-recheck: prepare-refit
+	uv run --no-project --with numpy --with scipy python -B experiments/026-recheck/verify.py
+
 proof-influence: prepare-refit
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset
 	cd experiments/004-cyrus && lake env lean ../../proof/Influence.lean
 	uv run --no-project --with numpy --with scipy python -B experiments/025-calibration/verify_influence.py
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence check-galaxy
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence check-galaxy check-recheck
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py
