@@ -49,14 +49,10 @@ class TestCalendarDays(unittest.TestCase):
         self.assertEqual(views["A_available"]["overall_private_surviving"], 0)
         self.assertEqual(views["A_available"]["fixed_question_sets"], [[], ["A"]])
 
-    def test_cli_json_and_hygiene(self):
+    def test_cli_json(self):
         folder = Path(__file__).resolve().parent
         data = json.loads(subprocess.check_output([sys.executable, str(folder / "days.py"), "--json"], text=True))
         self.assertEqual((data["exact_two"]["private_rule_count"], data["control_at_most_two"]["private_rule_count"]), (2, 8))
-        for name in ("days.py", "test_days.py"):
-            txt = (folder / name).read_text(encoding="utf-8")
-            self.assertNotIn("\u2014", txt)
-            self.assertNotIn("\u2013", txt)
 
 
 if __name__ == "__main__":

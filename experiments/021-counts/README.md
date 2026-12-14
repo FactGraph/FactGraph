@@ -65,6 +65,8 @@ That count tells us exactly as much as the direct question. No single count spec
 
 In either form we asked about letting a **whole draft** pass. Dalen would still vote against the summary on its own.
 
+[What if Arden chooses the draft?](../023-calendar/methods.md#which-concession-matters) There we give the eleven lists equal weight and ask what the choice tells an observer about Arden’s other options.
+
 ## Check it
 
 Run these from the repository root.

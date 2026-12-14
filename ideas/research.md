@@ -38,6 +38,12 @@ At the UN General Assembly, [four delegations voted against paragraph 8](../expe
 
 Ask the participants to mark the passages they could accept and which other passages they need in return. Let each side review the short text that remains. Would they agree that the shorter version preserves what they meant? Record where they needed to rewrite a sentence or restore something they had offered in exchange.
 
+## What does each person in the room learn?
+
+A chair knows that at least one draft would pass. One delegation can live with only one of the drafts. Just hearing the chair’s conclusion tells that delegation which draft the others will accept. An outsider may have no idea.
+
+[Two booking rules](../experiments/023-calendar/) let us test this with six calendars. A colleague who knows which day is busy can learn less than one who knows which day is free. Can a chair ask for a draft in a way that protects a particular concession? What if the chair asks twice?
+
 ## Can a result tell us where it stops applying?
 
 Suppose somebody proves a property of a small piece of software. A hundred other proofs use it. Now the author changes the implementation but proves the same property again. Which of those hundred proofs can we keep?

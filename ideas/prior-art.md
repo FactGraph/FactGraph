@@ -47,6 +47,12 @@ In a [contingent agreement](https://www.pon.harvard.edu/daily/dealmaking-daily/c
 
 [Javdani and colleagues](https://proceedings.mlr.press/v33/javdani14.html) describe how a decision can work for several possible explanations at once. Their question is how to choose tests until one decision works across the remaining possibilities. In [our two towns example](../experiments/014-agreement/), the answer depends on whether a town can pay half a credit.
 
+## What can a useful reply keep private?
+
+[Rassouli and Gündüz](https://arxiv.org/abs/1712.08500) ask how much useful information someone can release while keeping the answer independent of a private fact. In [our calendar](../experiments/023-calendar/) the reply has to name a day the team can actually use.
+
+[Koperberg’s account of Strassen’s theorem](https://arxiv.org/pdf/2202.02092#page=8) gives a way to tell how much probability can be paired across two lists. Two calendars can pair if they share a day. When the pairing falls short, which announcement gives the private fact away?
+
 ## Where does the next hour go?
 
 [OpenCog's AtomSpace](https://github.com/opencog/atomspace) represents knowledge in a hypergraph. [Pei Wang's NARS](https://cis.temple.edu/~pwang/NARS-Intro.html) starts from a constraint no researcher escapes. Time and knowledge are both limited.

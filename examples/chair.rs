@@ -2,7 +2,7 @@
 //! Each view is a possible complete list for Arden. All four delegations
 //! remain at the table in every view. The other three accept both offers.
 
-use factgraph::decisions::{Decisions, check};
+use factgraph::decisions::{Decisions, announce, check};
 use factgraph::questions::{Question, about};
 use factgraph::support::{Comparison, Graph};
 use serde_json::json;
@@ -15,6 +15,9 @@ const LATE: &str = "Day 60";
 const WITH: Draft = [OUT, IN, IN, IN, OUT];
 const WITHOUT: Draft = [OUT, IN, OUT, IN, OUT];
 const OFFERS: [&str; 2] = ["With joint review", "Without joint review"];
+
+const FLEXIBLE: &str = "Arden would let both drafts pass";
+const FIRM: &str = "Arden would refuse at least one of the drafts";
 
 fn lists() -> Vec<Vec<Draft>> {
     let mut base = vec![];
@@ -66,16 +69,21 @@ fn comparison(lists: &[Vec<Draft>]) -> Result<Comparison, String> {
             g.conflict(&format!("{name} excludes {other}"), &[name, other])?;
         }
     }
+    g.claim(FLEXIBLE)?;
+    g.claim(FIRM)?;
+    g.oppose("Can the chair choose either draft?", FLEXIBLE, FIRM)?;
     for (offer, draft) in OFFERS.into_iter().zip([WITH, WITHOUT]) {
         let veto = format!("Arden refuses the draft {}", offer.to_lowercase());
         g.claim(offer)?;
         g.claim(&veto)?;
+        g.support(FIRM, &[&veto])?;
         g.oppose(&format!("Dispute over {offer}"), offer, &veto)?;
         for (name, list) in states.iter().zip(lists) {
             let claim = if list.contains(&draft) { offer } else { &veto };
             g.support(claim, &[name])?;
         }
     }
+    g.support(FLEXIBLE, &OFFERS)?;
     let views: Vec<_> = states.iter().map(|s| [s.as_str()]).collect();
     g.compare(&views.iter().map(|a| a.as_slice()).collect::<Vec<_>>())
 }
@@ -98,9 +106,28 @@ fn reports(c: &Comparison) -> Result<Vec<Decisions>, String> {
 
 fn main() -> Result<(), String> {
     let lists = lists();
-    let reports = reports(&comparison(&lists)?)?;
+    let c = comparison(&lists)?;
+    let reports = reports(&c)?;
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if args == ["--decisions"] {
+    if args == ["--announcements"] {
+        // A different question from the original exercise. Suppose Arden
+        // knows the list, sends one name, and the observer weights lists
+        // equally. Which fact does Arden want to keep to itself?
+        let mut rules = [OFFERS[0], OFFERS[1], FLEXIBLE]
+            .map(|fact| announce(&c, &OFFERS, fact, |_| 1))
+            .into_iter()
+            .collect::<Result<Vec<_>, _>>()?;
+        // Now count the lone list that rules out joint review twice.
+        let index = lists
+            .iter()
+            .position(|s| !s.contains(&WITH))
+            .ok_or("expected one refusal")?;
+        let twice = format!("Arden list {}", index + 1);
+        rules.push(announce(&c, &OFFERS, FLEXIBLE, |view| {
+            if view[0] == twice { 2 } else { 1 }
+        })?);
+        println!("{}", json!(rules));
+    } else if args == ["--decisions"] {
         println!("{}", json!(reports));
     } else if args == ["--json"] {
         let mut outcomes = vec![];
@@ -146,7 +173,7 @@ fn main() -> Result<(), String> {
             }
         }
     } else {
-        return Err("usage: chair [--json | --decisions]".into());
+        return Err("usage: chair [--json | --decisions | --announcements]".into());
     }
     Ok(())
 }

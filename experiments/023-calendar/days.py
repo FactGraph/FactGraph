@@ -1,4 +1,4 @@
-"""Independent stdlib baseline for booking a day while keeping D private."""
+"""Can the team book a day and leave both answers about D possible?"""
 
 import argparse
 from itertools import combinations, product
@@ -14,6 +14,7 @@ CONTROL = tuple(
 
 
 def hides_d(pool):
+    """Private here means neither availability nor unavailability on D follows."""
     return any("D" in s for s in pool) and any("D" not in s for s in pool)
 
 
@@ -116,6 +117,7 @@ def main():
     if args.json:
         print(json.dumps(data, indent=2))
         return
+    print("Private means D could still be free or busy.")
     ex, ct, cb = data["exact_two"], data["control_at_most_two"], data["two_private_rules_combined"]
     print(f"Exact two ({len(EXACT_TWO)}): {ex['private_rule_count']}/{len(ex['rules'])} private, "
           f"fixed={len(ex['fixed_question_sets'])}, adaptive={ex['adaptive_tree'] is not None}")

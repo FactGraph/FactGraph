@@ -1,4 +1,4 @@
-.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure research
+.PHONY: serve fetch check verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement research
 
 serve:
 	cargo run --locked --release -- serve
@@ -21,7 +21,7 @@ research:
 	cargo test --locked --release --example agreement --example clocks --example antalya --example packages
 	python3 -B experiments/010-judges/solve.py
 	python3 -B -m unittest discover -s experiments/010-judges
-	cargo build --locked --release --example rehearsal_graph --example clocks --example shared --example forecasts --example packages --example chair
+	cargo build --locked --release --example rehearsal_graph --example clocks --example shared --example forecasts --example packages --example chair --example calendar
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/011-readings
 	python3 -B -m unittest discover -s experiments/012-logarithms
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/013-revisions
@@ -35,6 +35,7 @@ research:
 	FACTGRAPH_PACKAGES="$${CARGO_TARGET_DIR:-target}/release/examples/packages" python3 -B -m unittest discover -s experiments/020-packages
 	python3 -B -m unittest discover -s experiments/021-counts
 	python3 -B -m unittest discover -s experiments/022-disclosure
+	python3 -B -m unittest discover -s experiments/023-calendar
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
@@ -77,7 +78,12 @@ proof-counts:
 proof-disclosure:
 	python3 -B experiments/022-disclosure/prove.py
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure
+proof-announcement:
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset
+	cargo build --locked --release --example calendar --example chair
+	python3 -B experiments/023-calendar/prove.py
+
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py

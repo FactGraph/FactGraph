@@ -21,6 +21,9 @@
 //! Expanding them to a product can introduce spurious counterexamples.
 //! Omitting a possible reply can create a false guarantee even if the
 //! reply is listed for another state.
+mod announcement;
+pub use announcement::{Announcement, Likelihood, Lottery, announce};
+
 use crate::questions::{Question, aligned, validate};
 use crate::support::{Comparison, Kind, Status};
 use serde::Serialize;
@@ -195,27 +198,13 @@ fn minimal(table: &[u32], flag: u32, questions: usize) -> Vec<Group> {
     groups
 }
 
-/// Check the listed offers after asking all the questions, possibly none.
-/// Pass the unedited result of [`crate::support::Graph::compare`]. Rebuild
-/// after changing the evidence or assumptions. To see what all the
-/// states have in common, use no questions and call `after(&[])`.
-///
-/// Every state must be free of active conflicts, even unrelated ones.
-/// Support in this engine can pass through a contested step. We neither
-/// drop such a state nor choose which of its premises to withdraw.
-///
-/// At most 16 views and 20 questions. The check visits subsets of states
-/// (at most 65,536), without enumerating the product of reply lists.
-pub fn check(
+fn offer_table(
     comparison: &Comparison,
     offers: &[&str],
-    questions: &[Question],
-) -> Result<Decisions, String> {
-    let comparison_sha256 = validate(comparison, questions)?;
+) -> Result<BTreeMap<String, Vec<Status>>, String> {
     if offers.is_empty() {
         return Err("no offers listed".into());
     }
-    let mut table = vec![0u32; 1 << comparison.views.len()];
     let mut menu = BTreeMap::new();
     let conflicts: Vec<_> = comparison
         .snapshots
@@ -241,18 +230,46 @@ pub fn check(
             .find(|r| r.name == offer && r.kind == Kind::Claim)
             .ok_or_else(|| format!("an offer must be a claim: {offer}"))?;
         let statuses: Vec<_> = row.verdicts.iter().map(|v| v.status).collect();
+        for (i, status) in statuses.iter().enumerate() {
+            if !matches!(status, Status::Supported | Status::Open | Status::Refuted) {
+                return Err(format!("invalid offer status in state {i}: {offer}"));
+            }
+        }
+        menu.insert(offer.to_owned(), statuses);
+    }
+    Ok(menu)
+}
+
+/// Check the listed offers after asking all the questions, possibly none.
+/// Pass the unedited result of [`crate::support::Graph::compare`]. Rebuild
+/// after changing the evidence or assumptions. To see what all the
+/// states have in common, use no questions and call `after(&[])`.
+///
+/// Every state must be free of active conflicts, even unrelated ones.
+/// Support in this engine can pass through a contested step. We neither
+/// drop such a state nor choose which of its premises to withdraw.
+///
+/// At most 16 views and 20 questions. The check visits subsets of states
+/// (at most 65,536), without enumerating the product of reply lists.
+pub fn check(
+    comparison: &Comparison,
+    offers: &[&str],
+    questions: &[Question],
+) -> Result<Decisions, String> {
+    let comparison_sha256 = validate(comparison, questions)?;
+    let menu = offer_table(comparison, offers)?;
+    let mut table = vec![0u32; 1 << comparison.views.len()];
+    for statuses in menu.values() {
         let (mut supported, mut open) = (0usize, 0usize);
         for (i, &status) in statuses.iter().enumerate() {
             match status {
                 Status::Supported => supported |= 1 << i,
                 Status::Open => open |= 1 << i,
-                Status::Refuted => (),
-                _ => return Err(format!("invalid offer status in state {i}: {offer}")),
+                _ => (),
             }
         }
         table[supported] |= SUPPORTED;
         table[supported | open] |= UNVETOED;
-        menu.insert(offer.to_owned(), statuses);
     }
     for (k, q) in questions.iter().enumerate() {
         let mut by_label = BTreeMap::new();
