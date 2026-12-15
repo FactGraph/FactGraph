@@ -12,7 +12,7 @@ $$
 n=2^L,\qquad m=(q+1)(n+2)+3
 $$
 
-vertices on a circle that admits $m-4$ whole markers. Yet any placement on any $q$ fans has mass at most $m-3-L/4$. For instance, on 71 vertices we can place 67 markers. Pick any one corner to start from and we can place at most $66\frac34$ units there. This rules out the proposed shortcut. The question about unrestricted placements on arbitrary polygons remains open.
+vertices on a circle that admits $m-4$ whole markers. Yet any placement on any $q$ fans has mass at most $m-3-L/4$. For instance, on 71 vertices we can place 67 markers. Pick any one corner to start from and we can place at most $66\frac34$ units there. This rules out the proposed shortcut. A [matching upper estimate](harmonic.md) shows that for any fixed number of fans the worst loss grows like the logarithm of the number of vertices. The question about unrestricted placements on arbitrary polygons remains open.
 
 ## Which tests count?
 
@@ -59,9 +59,9 @@ $$
 x(g-x)+(g-x)a+xb+ab.
 $$
 
-If just one larger gap occurs it is the nearest on that side. It contributes $T$ to the linear terms. If none occurs that contribution is zero. All smaller gaps have total length at most $\eta=g^3/100$. Their linear contribution is at most $\eta$, and $ab\le2\eta$ since at least one side uses only smaller gaps. The marker lies strictly above. With at least two larger gaps, the first supplies $T$ and the second supplies at least $g^3/2$. The marker lies strictly below.
+If just one larger gap occurs it is the nearest on that side. It contributes $T$ to the linear terms. If none occurs that contribution is zero. All smaller gaps have total length at most $\eta=g^3/100$. Their linear contribution is at most $\eta$, and $ab\le2\eta$ since at least one side uses only smaller gaps. The marker lies strictly above. With at least two larger gaps, the first supplies $T$ and the second supplies at least $g^3/2$ through its linear term, even on the same side. The marker lies strictly below.
 
-Any skipped gap present in a chord interval ranks in the top two. A marker horizontally outside the interval is strictly above the chord line. So a chord spanning $d\ge2$ gaps has exactly $d-2$ markers below and $m-d-2$ above. A chord to $V$ is vertical and gives the same counts by the two skipped gaps. Every diagonal passes.
+Any skipped gap present in a chord interval ranks in the top two. A marker horizontally outside the interval is strictly above the chord line. So a chord spanning $d\ge2$ gaps has exactly $d-2$ markers below and $m-d-2$ above. Number the finite vertices $P_0,\ldots,P_{m-2}$ in order. For $1\le j\le m-3$ the vertical diagonal $VP_j$ has $j$ gaps to its left and $m-2-j$ to its right. One skipped gap on each side leaves exactly $j-1$ and $m-3-j$ markers. Every diagonal passes.
 
 ## What every outside fan has to pay
 
@@ -94,3 +94,19 @@ Positive means below. Let $g$ be the smaller bordering gap of $I$. At $i$ the lo
 On the ray of combinations $P(t_i)+\lambda o$ a form starting nonnegative crosses zero at its initial value divided by the magnitude at $o$. The upper forms therefore cross strictly earlier. A form starting negative stays negative. This proves the step without any assumption that the mass avoids crossings.
 
 Take the largest missed interval containing $i$, of size $r$. Use $r=1$ if none is missed. The upper tests give at least $n+r$ hits. Every larger interval containing $i$ hits. Their copies contribute $r+2r+\cdots+n/2=n-r$, with zero when $r=n$. This proves the count. Integrating against any nonnegative mass proves the claim.
+
+## How much has to stay local?
+
+In a placement of mass $m-4$ at least $L-4$ units per block must sit inside the open lower side of $AB$ **off every segment from an outside vertex**. The open regions for different blocks are disjoint.
+
+Videos pointed out that for each $j$ any nonvertex point of the polygon gets at least one upper hit. To the left of $j$ use $jB$, to the right use $Aj$. Directly above $j$ use either. Inside the lower side of $AB$ the top interval adds $n/2$ hits. Thus even the points we couldn't check on the fans cost at least $3n/2$. They save at most $n/2$ each against the $2n$ count. The total allowance requires a saving of
+
+$$
+2n(m-4)-(2nm-6n-nL/2)=n(L-4)/2.
+$$
+
+This argument allows fractional placements. In the 71-vertex example each of the two blocks needs at least one unit beyond the reach of every outside fan.
+
+## What we checked
+
+Chat checked the placements at `dbe39e8` and suggested writing out the range for vertical diagonals. Videos checked the coverage proof there, including equality on each lower line, and supplied the local estimate. Both checks were on paper. The [harmonic estimate](harmonic.md) came afterwards.
