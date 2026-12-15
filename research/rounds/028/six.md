@@ -85,18 +85,36 @@ for every label in it. Again we have the full count. Reflection gives the $A$ in
 
 ## The shared payment
 
-For each gap $(p,q)$ on $AB$ take the indicated number of copies of the parallel cut $A>1-q+h(q)/2$. Reflect the parameter to obtain the cuts at $B$. Rotating gives one family of $bW$ cuts at each corner. There are only **three** families. Reflection preserves the weights, so the cuts at $A$ are also precisely the ones needed for $AC$. Add $W$ copies of each of $A>0,B>0,C>0$.
+For each gap $(p,q)$ on $AB$ take the indicated number of copies of the parallel cut $A>1-q+h(q)/2$. Reflect the parameter to obtain the cuts at $B$. Rotating gives one family of $bW$ cuts at each corner. There are only **three** families. Reflection takes gap $i$ in block $a$ to gap $n-i$ in block $b-1-a$. It preserves the weights, so the cuts at $A$ are also precisely the ones needed for $AC$. Add $W$ copies of each of $A>0,B>0,C>0$.
 
-When $C\le0$ the other two coordinates are positive. Pair the $A,B$ families once by gaps on $AB$. Each pair hits at least once since the thresholds sum to less than one. We have at least $bW+2W$ hits before counting second hits. Only $AB$ blocks can be short. Both members of every pair assigned to a shortfall hit by claim 2. Thus the second hits pay for the whole deficit. Rotate for the other two cases.
+Away from tests, when $C\le0$ the other two coordinates are positive. Pair the $A,B$ families once by gaps on $AB$. Each pair hits at least once since the thresholds sum to at most $1-\delta+\epsilon/4<1$. We have at least $bW+2W$ hits before counting second hits. Only $AB$ blocks can be short. Both members of every pair assigned to a shortfall hit by claim 2. Thus the second hits pay for the whole deficit. Rotate for the other two cases.
 
 When all coordinates are positive there is no local deficit. For a coordinate $v$ every threshold in group $j$ in increasing order is at most $(j+0.6)/b$, for $0\le j<b$, since $h/2\le\epsilon/8$. At least $bv-0.6$ whole groups hit. The total number of whole groups is an integer at least $b-1.8$, hence at least $b-1$. The three positive-coordinate families add $3W$ hits. This gives the promised depth $6bn+(b+2)W$ everywhere except possibly the vertices. Add $k$ isolating cuts at each vertex for free.
 
 ## Total price
 
-At a test on the $AB$ bow every parallel pair hits exactly once. No test lies strictly inside a gap and the two coordinate functions on the bow are strictly monotone in opposite directions. The $C$ family misses. The two positive coordinates give another $2W$ hits. At a corner only its own families hit, giving $(b+1)W$. Subtracting one per cut gives a total price for the shared cuts of
+At a noncorner test on the $AB$ bow every parallel pair hits exactly once. No test lies strictly inside a gap and the two coordinate functions on the bow are strictly monotone in opposite directions. The $C$ family misses. The two positive coordinates give another $2W$ hits. At a corner only its own families hit, giving $(b+1)W$. Subtracting one per cut gives a total price for the shared cuts of
 
 $$
 (m-3)(b+2)W+3(b+1)W-3(b+1)W=(m-3)(b+2)W.
 $$
 
 The local cuts cost $3b(2nm-6n-Q)$. Subtract both prices from $mk$. This gives $3k+3bQ$ as claimed.
+
+## A second way to count
+
+At a numbered test the upper cuts for its label both miss. Each other label contributes one. The lower cuts containing its label contribute $n-1$. Its block therefore gives $2n-2$. At either end test the block gives just $n$. Other blocks give the full $2n$. Add only the missing isolators, two for each numbered vertex, $n$ for each end and $W$ for each corner. This makes every vertex tight. Every cut has at least one hit there or at some other vertex. Count cuts now instead of prices,
+
+$$
+3b(2n+Q)+3(b+1)W+12bn+3W=3k+3bQ.
+$$
+
+For $b=L$ the ratio is $3+3L^2/(L^2+16L+4)$. For example at $L=12$ this exceeds $4.27$. For any one example of depth $k$ and any $K\ge k$, take $\lfloor K/k\rfloor$ copies of the whole cover. Add $K\bmod k$ full cuts. Each full cut adds one to the score. Let $K$ increase **before** increasing $L$.
+
+## Where one missing payment matters
+
+Take an internal gap of width $h_0$ and weight $r/2$. Try its midpoint at $y=h_0^2$. This point lies between the gap chord of height $h_0^2/4$ and the full block chord. All upper thresholds that can be positive are at least $h_0/2$ times an end gap. This exceeds $h_0^2$ by the choice of spacing. So just $n$ uppers hit.
+
+All lower intervals containing both gap endpoints hit. Any other lower interval spanning the midpoint ends against the gap or begins there. Its width is at most $h_0^2/100$, since one bordering gap is the chosen one. Its threshold is at most $(h_0/2)(h_0/2+h_0^2/100)<h_0^2$. Thus the deficit is exactly $r/2$. Only this gap pays extra. Wider gaps cannot pay on its behalf, since the coordinate on each side lies strictly between the corresponding endpoint values for a double hit. Choose isolators small enough to miss this point. Removing one copy of a paying cut now breaks coverage.
+
+Chat checked both endpoint cases in `de4af73`. Videos checked the shared cuts and suggested both this midpoint and the second count. These were paper checks. This is a lower bound. Simply replacing each transition by several smaller ones can leave uncovered points between the boundary and the centre. We have no argument that the ratio can be doubled again.

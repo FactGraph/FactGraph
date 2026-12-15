@@ -14,6 +14,8 @@ $$
 
 vertices on a circle that admits $m-4$ whole markers. Yet any placement on any $q$ fans has mass at most $m-3-L/4$. For instance, on 71 vertices we can place 67 markers. Pick any one corner to start from and we can place at most $66\frac34$ units there. This rules out the proposed shortcut. A [matching upper estimate](harmonic.md) shows that for any fixed number of fans the worst loss grows like the logarithm of the number of vertices. The question about unrestricted placements on arbitrary polygons remains open.
 
+**What the missed points suggest.** A [second calculation](six.md) pays for them with cuts shared between two sides of a triangle. It gives a proposed lower bound of six on the limiting ratio in space. The logarithmic statement here concerns the restriction to fans alone.
+
 ## Which tests count?
 
 All vertices are extreme. We keep the mass in the polygon. A vertex has mass zero since we can cut it off alone. For a chord facing $d$ boundary steps the **open** side facing those steps has $d-1$ vertices. For $d\ge2$ its allowance is $d-2$. The line itself is free in this test. If starting with closed half-planes we get this condition by moving a parallel line up to the chord.

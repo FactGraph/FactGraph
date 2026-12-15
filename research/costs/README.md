@@ -277,6 +277,12 @@ The [published fifth paper and both updated indexes](https://github.com/FactGrap
 
 The run took **1,019.137 seconds**. Copying the previous duration to the nearest second gave 1,194 seconds, high by 174.863. The Make trace took 997.564 seconds. The geometry step took 365.231 seconds, down 126.027 despite the extra proof. The worker changed. There were three Rust compilations and a fresh clone of Mathlib. A shorter proof check ran alongside part of the geometry step in another slot on the same worker. We cannot tell how much each change mattered. Copying the latest time gives **1,019 seconds** for the next comparable run.
 
+## Thirtieth run
+
+The [71-vertex example](https://github.com/FactGraph/FactGraph/commit/ee8089fb5ceb0d037e2269abeb713a46207d15e2) passed the full Linux check. The log ran from 22:17:14.495 to 22:36:55.074 UTC on 15 December. Fetching began at 22:17:27. Verification ran from 22:17:30 to 22:36:54. We counted 196 Rust, 453 Python and 74 JavaScript test invocations again. The diagonal check is a separate script.
+
+The run took **1,180.579 seconds**. The previous estimate of 1,019 was low by 161.579 seconds. The trace took 1,164.004 seconds. The geometry step alone took 514.323 seconds, up 149.092. That step checked the same proofs as before. A fresh clone of Mathlib appears in this log too. We don't have evidence that the extra check explains the change. Copying the latest time gives **1,181 seconds** for the next comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
