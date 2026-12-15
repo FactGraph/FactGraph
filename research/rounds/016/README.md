@@ -28,3 +28,5 @@ Try the false example on the original and on the third copy. I expect Lean to co
 If the shortcut misses a failure, keep the file check on the instructions. Separate it from the checks on the two proofs. Try to break the revised graph by losing just the recipe, just one proof or the shared toolchain. Compare with reading `git diff`. If we can already make the decision with a short list of files and two questions, stop there. A general build tool would need a stronger reason than these two runs.
 
 Spend at most 20 minutes on this test. The alternative is to check how easily someone outside our group can respond to our latest research.
+
+[What happened](results.md) · [Build the reader first](../../project/#try-a-change)

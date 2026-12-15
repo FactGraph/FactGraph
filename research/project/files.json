@@ -116,10 +116,9 @@
   },
   "gaps": {
     "revision": "27045ec9ea6c2ed2db88871c727ca831e2425887",
-    "premise": "Exchange proof and build instructions",
+    "premise": "Exchange proof",
     "files": {
-      "proof/Gaps.lean": "1aa80b078c29638c66f66e49e911686f348e1f2095cf9477dd9b6593053ffc42",
-      "Makefile": "73d378e0840f33b5cf213f2cfbdf9e29d3fea2b607159914a7690b766834d61a"
+      "proof/Gaps.lean": "1aa80b078c29638c66f66e49e911686f348e1f2095cf9477dd9b6593053ffc42"
     }
   },
   "transfer": {
@@ -131,10 +130,9 @@
   },
   "threshold": {
     "revision": "27045ec9ea6c2ed2db88871c727ca831e2425887",
-    "premise": "Nested threshold proof and checker",
+    "premise": "Threshold proof and Lean inputs",
     "files": {
       "proof/Headcounts.lean": "4b2fb585c770635d1469e61f4ae5eff6f7bb0713a2f10b0eed99f440abcc4ac6",
-      "Makefile": "73d378e0840f33b5cf213f2cfbdf9e29d3fea2b607159914a7690b766834d61a",
       "experiments/004-cyrus/lake-manifest.json": "556b8e9f22c2f30b67eb19c9daa5ae5d70d6c772f53fa4751bdcf64e8c8a2a94",
       "experiments/004-cyrus/lakefile.toml": "65115e34ad4802e92def509ceb58bbc0b31a6835039f76f2f61949a6ea5313ec",
       "experiments/004-cyrus/lean-toolchain": "5317c8854953eedca0a84a65376b6d17b5e875e6fc51f3086b1631d86d29b29c"
@@ -254,6 +252,26 @@
     "premise": "The three interview promises match the version we read",
     "files": {
       "research/rounds/011/common.md": "c05f144e4d913a2f2fa336c9698982195cdc4050c239dca31f3f29680115b7a5"
+    }
+  },
+  "instructions": {
+    "revision": "b3051f8bc0cbaafc6d610a87f097d271131af09d",
+    "premise": "Makefile from the study target test",
+    "files": {
+      "Makefile": "73d378e0840f33b5cf213f2cfbdf9e29d3fea2b607159914a7690b766834d61a"
+    }
+  },
+  "preamble": {
+    "revision": "b3051f8bc0cbaafc6d610a87f097d271131af09d",
+    "premise": "Python input checks and their data from the study target test",
+    "files": {
+      "experiments/030-overlap/test_study.py": "45e1e9852ad00190ab47d432f0cb6494fa076bb0053e5463c5ebdcf0ded430ef",
+      "experiments/030-overlap/test_repeat.py": "10bbb55328d047b55d7745277bd4965fd4357b4c234deed00dfe1a2eacd640b3",
+      "experiments/030-overlap/study.py": "c157b1ae34f04ddbf966d493e0b60fb97ab67f31f157a241b13b181adf978dfb",
+      "experiments/030-overlap/overlap.py": "67641006e40ddb8531847d0222dc80d4b5c04019c94026f25223c98f321d2582",
+      "experiments/030-overlap/gaps.py": "2313cc495a1785202f908a88498a5a1ff9f1f358bece9beded2cad0febdac732",
+      "experiments/030-overlap/repeat.py": "1ab58824f995a1b8426e5717fbf7c6b4361702b2e9c05fd4d8c199178aea7c44",
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb"
     }
   }
 }

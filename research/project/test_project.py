@@ -196,6 +196,34 @@ class History(unittest.TestCase):
                          {frozenset([groups, transfer, shuffles])})
         self.assertEqual(ways(p.check(interval, lost)), {frozenset([groups])})
 
+    def test_a_proof_match_is_separate_from_a_build_test(self):
+        preview = "The current Makefile has a verify preview that includes the study commands"
+        tested = "The study target passed on these files and rejected the false equality"
+        interval = "The formal headcount range for at least two categories is 6 through 53"
+        full = "The eight counts in Table 23 allow exactly 6 through 53 people to repeat"
+        failed = "Appending zero equals one to Gaps made Lean fail and Make return 2"
+        for path, reopened in [
+                ("Makefile", {preview, tested}),
+                ("proof/Gaps.lean", {tested, EXACT}),
+                ("proof/Overlap.lean", {tested, EXACT}),
+                ("proof/Headcounts.lean", {tested, interval, full}),
+                ("experiments/004-cyrus/lean-toolchain", {tested, EXACT, interval, full}),
+                ("experiments/030-overlap/test_repeat.py", {tested, full}),
+                ("experiments/030-overlap/gaps.py", {tested}),
+                (None, set())]:
+            absent = [v["premise"] for v in p.FILES.values() if path in v["files"]]
+            for target in (preview, tested, EXACT, interval, full):
+                with self.subTest(path=path, target=target):
+                    expected = "open" if target in reopened else "supported"
+                    self.assertEqual(p.check(target, absent)["status"], expected)
+
+        # Knowing what the preview printed doesn't tell us the exit code.
+        self.assertEqual(p.check(preview, [failed])["status"], "supported")
+        self.assertEqual(ways(p.check(tested, [failed])), {frozenset([failed])})
+        lost = [premise("gaps"), premise("instructions")]
+        self.assertEqual(ways(p.check(tested, lost)), {frozenset(lost)})
+        self.assertEqual(ways(p.check(EXACT, lost)), {frozenset([premise("gaps")])})
+
     def test_bound_and_display_have_different_dependencies(self):
         examples = "The linked examples passed the check for all 1241 settings in the CSV"
         display = "The linked controls passed the browser checks"

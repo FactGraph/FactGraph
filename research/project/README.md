@@ -62,6 +62,20 @@ The first command leaves the conclusion supported. The second leaves it open. We
 
 The file matches record the [run on Linux](../rounds/011/cost.md#what-we-paid). We checked the proofs directly in the pinned Lean environment as well as through Make. A change to the makefile alone leaves that direct check standing. Changing a shared proof marks both uses for review, even when a [fresh run](../rounds/011/results.md) recovers one. The deductions from the two theorems to the three promises are on paper. We record a match for the page and leave the reader free to reject either deduction.
 
+## Does the build still check the proof?
+
+In [round sixteen](../rounds/016/results.md) we added a false equality to a copy of `Gaps.lean`. Lean rejected it. One extra minus sign in a copy of the Makefile let the build succeed anyway. Both dry runs printed the same commands.
+
+```sh
+python3 -B research/project/check_project.py --edit Makefile
+python3 -B research/project/check_project.py --edit proof/Gaps.lean
+python3 -B research/project/check_project.py --edit Makefile --edit proof/Gaps.lean
+```
+
+The first edit keeps the proofs on the recorded inputs. It puts the preview and the test of the exit status in question. The second edit keeps the preview but loses the proof of every count through 65. The separate argument about six through 53 remains. Try `--edit experiments/004-cyrus/lean-toolchain` to see why we might need to repeat both.
+
+We checked the parent target `verify` by preview only at [`b3051f8`](https://github.com/FactGraph/FactGraph/commit/b3051f8). We ran `proof-overlap` on the good and bad files. The graph keeps those observations separate. Compare the files with `git diff` to judge a particular change. A comment can put the same evidence in doubt as a change in how Make handles a failure.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).

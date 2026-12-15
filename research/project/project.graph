@@ -46,7 +46,7 @@ observation | Check of the marked rows in Lean
 observation | Calculator page and browser check
 observation | Example generator and recount against the CSV
 observation | Recounted all 66 synthetic groups and their 68 cell totals
-observation | Exchange proof and build instructions
+observation | Exchange proof
 observation | Lean checked all counts up to 65 on the marked inputs
 observation | Lean accepted the theorem about 65
 observation | The PDF check matched 48 labels and 384 counts
@@ -66,7 +66,7 @@ claim | The displayed limit of 65 has a checked route to the study and proof
 support | The displayed limit of 65 has a checked route to the study and proof | The counts alone permit at most 65 people to need several marked regions ; The calculator passed the input and output comparison
 
 claim | Lean proves every extra count through 65 for the supplied numbers
-support | Lean proves every extra count through 65 for the supplied numbers | Overlap proof and Lean inputs ; Exchange proof and build instructions ; Lean checked all counts up to 65 on the marked inputs
+support | Lean proves every extra count through 65 for the supplied numbers | Overlap proof and Lean inputs ; Exchange proof ; Lean checked all counts up to 65 on the marked inputs
 claim | The generator passed the recount of all 66 examples
 support | The generator passed the recount of all 66 examples | Example generator and recount against the CSV ; Recounted all 66 synthetic groups and their 68 cell totals
 claim | The 17 marked rows in the CSV allow every extra count from 0 to 65
@@ -78,7 +78,7 @@ claim | Exactly 65 participants needed several marked regions
 
 # Table 23 with two signs. The bounds use both regions and all four
 # categories. The controls add assumptions about how memberships arise.
-observation | Nested threshold proof and checker
+observation | Threshold proof and Lean inputs
 observation | Code for the synthetic populations and the comparison with Lean
 observation | Code for the two controls and their comparison
 observation | Lean accepted the four intervals
@@ -93,7 +93,7 @@ assumption | The two orders are independent uniform permutations
 assumption | At most one hit moves within one column of an ordered assignment
 
 claim | The formal headcount range for at least two categories is 6 through 53
-support | The formal headcount range for at least two categories is 6 through 53 | Nested threshold proof and checker ; Lean accepted the four intervals
+support | The formal headcount range for at least two categories is 6 through 53 | Threshold proof and Lean inputs ; Lean accepted the four intervals
 claim | The eight counts in Table 23 allow exactly 6 through 53 people to repeat
 support | The eight counts in Table 23 allow exactly 6 through 53 people to repeat | The formal headcount range for at least two categories is 6 through 53 ; Code for the synthetic populations and the comparison with Lean ; The eight Lean inputs matched the CSV ; Table 23 extract and PDF reader ; The PDF check matched 48 labels and 384 counts ; The two signs refer to the same 73 people in all four categories
 claim | The generator exhibited every count from 6 through 53 in the CSV
@@ -104,6 +104,19 @@ claim | The exact match question can imitate the headcount for the two controls
 support | The exact match question can imitate the headcount for the two controls | The two groups of 27 must coincide under a strict order in their region ; Each column in the shuffle gets an independent uniform draw ; The two orders are independent uniform permutations ; Code for the two controls and their comparison ; The two lotteries reproduced the count probabilities exactly
 claim | The question about 26 works for a specified model with one transfer allowed
 support | The question about 26 works for a specified model with one transfer allowed | Table 23 extract and PDF reader ; The PDF check matched 48 labels and 384 counts ; The two signs refer to the same 73 people in all four categories ; Each column in the shuffle gets an independent uniform draw ; At most one hit moves within one column of an ordered assignment ; Code for the two controls and their comparison ; The check of 26 covered each possible count after one transfer
+
+# A preview of the parent target and two actual runs of the study
+# target. The preview alone can't tell us whether Make ignores errors.
+observation | Makefile from the study target test
+observation | Python input checks and their data from the study target test
+observation | The preview of verify printed the commands from proof-overlap
+observation | The unmodified study target passed on the original files
+observation | Appending zero equals one to Gaps made Lean fail and Make return 2
+
+claim | The current Makefile has a verify preview that includes the study commands
+support | The current Makefile has a verify preview that includes the study commands | Makefile from the study target test ; The preview of verify printed the commands from proof-overlap
+claim | The study target passed on these files and rejected the false equality
+support | The study target passed on these files and rejected the false equality | Makefile from the study target test ; Python input checks and their data from the study target test ; Overlap proof and Lean inputs ; Exchange proof ; Threshold proof and Lean inputs ; The unmodified study target passed on the original files ; Appending zero equals one to Gaps made Lean fail and Make return 2
 
 # The linked sliders have their own bounds. The browser check samples
 # settings. A separate test reads each CSV that the generator can produce.
