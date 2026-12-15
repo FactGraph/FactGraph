@@ -79,6 +79,8 @@ In either case the sum over both parities is at most $n+2(2-1/m)-1\le n+3-1/m$. 
 python3 -B experiments/035-rail/threshold.py 13
 ```
 
+Our first implementation asked an unnecessary question on some all-yes sheets. It passed the worst-cost check. A first fix then failed the detection test on three prices. We now check which boundary price was actually selected. [A separate test](../../../experiments/035-rail/test_lottery.py) compares the entire set of asked questions for every cutoff and every ticket through 23 prices.
+
 For a detection target $a$ between one half and one, mix this interview with asking everything. Use the interview with probability $2(1-a)$. Its price still matches the lower bound. We haven't settled lower targets in general.
 
 [Testing if an Array Is Sorted](https://cs-people.bu.edu/sofya/pubs/TestingSortednessEncyclopedia.pdf) surveys checks aimed at arrays far from sorted. Here the interviewer also has to identify the entire sorted sheet and detect a single reversal with a specified probability. This exercise uses fixed replies. Asking prices in this order could change how someone answers.

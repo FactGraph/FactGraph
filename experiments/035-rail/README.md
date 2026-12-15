@@ -8,6 +8,8 @@ We'd say yes if the passenger values time and money consistently and nothing els
 
 We tried this test on [Apollo's Swiss rail choices](https://raw.githubusercontent.com/cran/apollo/82ef716d8b0467efb2a87e24df119456ab8518a5/man/apollo_swissRouteChoiceData.Rd). We found **27 people** for whom a wrong prediction survived the loss of any one of the eight answers we used. The three prices above are invented.
 
+[What would it cost to check what we left out?](../../research/rounds/015/results.md) We tried a coin toss on all 388 menus. [Check two lotteries](lottery.md) with no survey download.
+
 ## What we let ourselves predict
 
 Each of 388 people considered nine pairs of hypothetical rail journeys. We hid one answer at a time. We assumed the person gives a fixed positive cost to each minute on the train, each franc, each minute between services and each change of train. Add those costs and pick the cheaper journey. Allow either answer in a tie.

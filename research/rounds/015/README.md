@@ -25,3 +25,5 @@ When $D=H$, these prices agree. This settles every detection probability by chan
 Count menus by $(D,H)$. For comparison, find the largest depth of the even split from the last replay. Keep every menu, including repeats. Give this first pass ten minutes. I expect equality on at least half the menus. If the average gap $(H-D)/2$ is under a quarter of a question, skip a full optimisation over 388 menus. If any menus remain open, try to settle one case. The alternative is to check how readily a published verdict on the site could outlive the evidence behind it.
 
 A failure in one place should matter to the calculation. Try two constant sheets and a menu where each reply is free. Check that changing which side of the train comparison we call yes leaves the prices alone.
+
+[What happened](results.md) · [Counting shared mistakes](boundary.md) · [Try six prices](prices.md)

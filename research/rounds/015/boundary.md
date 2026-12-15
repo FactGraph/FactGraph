@@ -48,3 +48,11 @@ On the incompatible all-no sheet, leaving **two** questions unanswered would lea
 ## Related arguments
 
 [Aaronson's Definition 3](https://www.scottaaronson.com/papers/certif.pdf#page=3) asks how to verify a claimed input with one-sided error. Here we have to learn which sheet to report as well. The [one-inclusion graph](https://mwarmuth.bitbucket.io/pubs/C10.pdf) connects two possible labellings that differ at one point. Here we count neighbours **outside** the proposed model. [Asilis and colleagues](https://proceedings.neurips.cc/paper_files/paper/2024/file/eb7295a8bc613b375726659c2ecd6f14-Paper-Conference.pdf) also use Hall's theorem in transductive learning. These arguments draw on the same combinatorics. We don't know whether this particular interview problem has an earlier solution.
+
+## What Lean checked
+
+[Audit.lean](../../../proof/Audit.lean) uses finite decision trees. A stop either reports a whole sheet or gives a flag. A query branches on the actual reply. `Audit.necessary` counts omissions across a finite set of equally likely tickets. `Audit.sufficient` builds the matching and a tree for each ticket. It reserves a position for last and can omit it only on the basis of the other replies.
+
+In `Audit.tickets_iff` the letter `b` denotes a **number of tickets**, unlike the probability above. With $q$ slots at each of $n$ positions, there are $nq$ tickets. At most $q$ may miss each incompatible sheet. Saving at least $p$ questions in total on each valid sheet is possible precisely when $p|S|\le q|N(S)|$ for every $S$. To read this in probabilities take $n,q>0$. The extension from miss probability $1/n$ to smaller probabilities by mixing with asking everything is on paper.
+
+We checked the axioms of all three theorems and `Audit.charge`. They use `propext`, `Classical.choice` and `Quot.sound`. Reversing the first questions in a scratch copy still passed. Our first attempt to break the final decision changed a function signature and failed to typecheck. We kept the signature on the second attempt. We returned the original sheet on both sides of an allocated pair, even when the original was the incompatible one. The proof then required changing one bit to leave the entire sheet unchanged. Lean rejected it.

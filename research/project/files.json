@@ -115,11 +115,11 @@
     }
   },
   "gaps": {
-    "revision": "e6ab9bab12c0c3cad56619a54f80903e9a6a312d",
+    "revision": "27045ec9ea6c2ed2db88871c727ca831e2425887",
     "premise": "Exchange proof and build instructions",
     "files": {
       "proof/Gaps.lean": "1aa80b078c29638c66f66e49e911686f348e1f2095cf9477dd9b6593053ffc42",
-      "Makefile": "39d5a986ab292af703d09bb154523deb75331a448a020928bb472d8952541923"
+      "Makefile": "73d378e0840f33b5cf213f2cfbdf9e29d3fea2b607159914a7690b766834d61a"
     }
   },
   "transfer": {
@@ -130,11 +130,11 @@
     }
   },
   "threshold": {
-    "revision": "e6ab9bab12c0c3cad56619a54f80903e9a6a312d",
+    "revision": "27045ec9ea6c2ed2db88871c727ca831e2425887",
     "premise": "Nested threshold proof and checker",
     "files": {
       "proof/Headcounts.lean": "4b2fb585c770635d1469e61f4ae5eff6f7bb0713a2f10b0eed99f440abcc4ac6",
-      "Makefile": "39d5a986ab292af703d09bb154523deb75331a448a020928bb472d8952541923",
+      "Makefile": "73d378e0840f33b5cf213f2cfbdf9e29d3fea2b607159914a7690b766834d61a",
       "experiments/004-cyrus/lake-manifest.json": "556b8e9f22c2f30b67eb19c9daa5ae5d70d6c772f53fa4751bdcf64e8c8a2a94",
       "experiments/004-cyrus/lakefile.toml": "65115e34ad4802e92def509ceb58bbc0b31a6835039f76f2f61949a6ea5313ec",
       "experiments/004-cyrus/lean-toolchain": "5317c8854953eedca0a84a65376b6d17b5e875e6fc51f3086b1631d86d29b29c"
