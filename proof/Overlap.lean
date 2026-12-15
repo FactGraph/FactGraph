@@ -501,6 +501,56 @@ theorem attainable_iff {n k : ℕ} (a : X → Y → ℕ) (fits : ∀ i j, a i j 
 
 end Assignment
 
+section Margins
+
+variable {X Y : Type} [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]
+
+/-- Only the row and column sums matter for the maximum. No assumption
+about the distribution of hits inside a row or a column is needed. -/
+theorem margins_iff {n k : ℕ} (a : X → Y → ℕ) (fits : ∀ i j, a i j ≤ n) :
+    Attain n a k ↔ k ≤ n ∧
+      (∀ i, k + ∑ j, a i j ≤ ∑ j, min n (∑ h, a h j)) ∧
+      (∀ j, k + ∑ i, ((∑ t, a i t) + n - Fintype.card Y * n) ≤ ∑ i, a i j) := by
+  rw [attainable_iff a fits]
+  apply and_congr_right
+  intro _
+  apply and_congr
+  · apply forall_congr'
+    intro i
+    suffices (∑ j, min (n - a i j) (∑ h ∈ univ.erase i, a h j)) + (∑ j, a i j) =
+        ∑ j, min n (∑ h, a h j) by rw [← this, Nat.add_le_add_iff_right]
+    rw [← sum_add_distrib]
+    apply sum_congr rfl
+    intro j _
+    have := fits i j
+    have e := sum_erase_add _ (fun h => a h j) (mem_univ i)
+    dsimp only at e
+    omega
+  · apply forall_congr'
+    intro j
+    suffices (∑ i, min (a i j) (∑ t ∈ univ.erase j, (n - a i t))) +
+        (∑ i, ((∑ t, a i t) + n - Fintype.card Y * n)) = ∑ i, a i j by
+      rw [← this, Nat.add_le_add_iff_right]
+    rw [← sum_add_distrib]
+    apply sum_congr rfl
+    intro i _
+    have h : (∑ t ∈ univ.erase j, (n - a i t)) + (n - a i j) +
+        (∑ t, a i t) = Fintype.card Y * n := by
+      rw [sum_erase_add _ (fun t => n - a i t) (mem_univ j), ← sum_add_distrib]
+      simp [Nat.sub_add_cancel (fits i _)]
+    have := fits i j
+    omega
+
+theorem same_margins {n k : ℕ} (a b : X → Y → ℕ)
+    (ha : ∀ i j, a i j ≤ n) (hb : ∀ i j, b i j ≤ n)
+    (rows : ∀ i, ∑ j, a i j = ∑ j, b i j)
+    (cols : ∀ j, ∑ i, a i j = ∑ i, b i j) :
+    Attain n a k ↔ Attain n b k := by
+  rw [margins_iff a ha, margins_iff b hb]
+  simp_rw [rows, cols]
+
+end Margins
+
 section Minimum
 
 /-- Assign a group of k people to mutually disjoint blocks of given capacities. -/
@@ -773,6 +823,8 @@ end Example
 end Overlap
 
 #print axioms Overlap.attainable_iff
+#print axioms Overlap.margins_iff
+#print axioms Overlap.same_margins
 #print axioms Overlap.outside_iff
 #print axioms Overlap.endpoints
 #print axioms Overlap.at_least_five

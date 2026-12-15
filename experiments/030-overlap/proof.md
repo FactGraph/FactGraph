@@ -34,6 +34,35 @@ $$
 
 Both endpoints are attainable. Gaps between them are possible. If two people have one hit between them in every cell of a two-by-two table, they have complementary patterns. A person qualifies as extra exactly when their two hits occupy opposite corners. Either both qualify or neither does.
 
+## A shortcut when a table loses its entries
+
+Suppose we have $N$, the row sums $s_i$ and the column sums $t_j$. We know they come from a valid table with $c$ columns. **Every table with those sums has the same maximum extra count.** So if this maximum is all we need, we can stop looking for the missing cells.
+
+Consider the row formula. Add $a_{ij}$ to the smaller of the two numbers in each term. We get $\min(N,t_j)$. This gives
+
+$
+R_i + s_i = \sum_j \min(N,t_j).
+$
+
+For the columns, row $i$ needs at least $f_i=\max(0,s_i-(c-1)N)$ people who hit every cell in that row. In any one column those people use up hits that can't count towards extra. The term in $C_j$ for row $i$ is exactly $a_{ij}-f_i$, since the other columns have $(c-1)N-s_i+a_{ij}$ misses in that row. Hence
+
+$
+C_j + \sum_i f_i = t_j.
+$
+
+It suffices to check the row with the largest sum and the column with the smallest sum. Taking the smaller of these two bounds and $N$ gives the maximum.
+
+The **minimum** can change. Take two people and these tables.
+
+| Table | Row 1 | Row 2 | Fewest extra | Most extra |
+| --- | --- | --- | ---: | ---: |
+| A | 1, 1 | 1, 1 | 0 | 2 |
+| B | 2, 0 | 0, 2 | 2 | 2 |
+
+Every row and column in either table adds up to two. In A we could give the first person all four hits. In B both people have exactly the two diagonal hits and both must count as extra.
+
+We found the shortcut while writing a calculator. [The Python code](overlap.py) uses the original cell formulas. The calculator uses only the sums for the maximum.
+
 ## Minimum
 
 Anyone outside the extra group has a full row or an empty column. The row minima bound how many people can have each full row. The column minima of the misses bound how many can have each empty column. Subtracting these allowances gives the lower bound.
@@ -97,6 +126,7 @@ The code in [overlap.py](overlap.py) uses all three constructions. The [checks](
 [Overlap.lean](../../proof/Overlap.lean) takes finite row and column types and integer counts. `Attain n a k` asks for a group of size $k$ inside the people who meet the extra rule. Other people may meet the rule too.
 
 * `attainable_iff` proves that such a group exists exactly when $k$ is at most the population size and passes every row and column bound.
+* `margins_iff` gives the test using the sums. `same_margins` proves that any two valid tables with the same row and column sums admit the same upper bounds on the extra count.
 * `outside_iff` gives the corresponding criterion for $k$ people outside that group. Use the complement to get the minimum.
 * `endpoints` checks the 17 marked rows. It proves that 65 can meet the extra rule, 66 cannot, and all 73 can be outside.
 * `at_least_five` and `five_attained` compare those regions with the occipital pole. At least five people who respond to all four categories in the pole have no one marked region covering them all. Exactly five is possible.
