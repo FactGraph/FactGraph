@@ -70,7 +70,7 @@ research:
 	python3 -B -m unittest discover -s experiments/031-pairing
 	python3 -B -m unittest discover -s experiments/033-entrances
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/034-priority
-	FACTGRAPH_REHEARSAL_GRAPH="${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/035-rail
+	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/035-rail
 	python3 -B research/rounds/006/replay.py
 	python3 -B -m unittest discover -s research/rounds/006
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" node experiments/032-reader/compare.cjs
