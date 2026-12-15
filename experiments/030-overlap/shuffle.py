@@ -79,6 +79,46 @@ def comparisons(n, data):
     return scores
 
 
+def imitate(p, q, chance):
+    """Make the headcount from a yes/no answer without knowing the model.
+
+    p and q count outcomes under separate shuffles and fixed orders.
+    Under separate shuffles, 'chance' is the probability of yes. Under
+    fixed orders yes is certain. Return lotteries for both answers.
+    """
+    if not isinstance(chance, (Fraction, int)):
+        raise TypeError("Use an exact fraction for the chance of yes")
+    if not 0 <= chance < 1:
+        raise ValueError("Need a possible no under separate shuffles")
+    total_p, total_q = sum(p.values()), sum(q.values())
+    if min(total_p, total_q) <= 0 or min(p.values()) < 0 or min(q.values()) < 0:
+        raise ValueError("Use nonnegative counts with positive totals")
+    yes, no = {}, {}
+    for k in p.keys() | q.keys():
+        yes[k] = Fraction(q.get(k, 0), total_q)
+        need = Fraction(p.get(k, 0), total_p) - chance * yes[k]
+        if need < 0:
+            raise ValueError(f"Too many yes answers to reproduce {k}")
+        no[k] = need / (1 - chance)
+    return yes, no
+
+
+def compare(p, q, chance):
+    """Return exact count separation and the largest possible chance of yes."""
+    total_p, total_q = sum(p.values()), sum(q.values())
+    yes, no = imitate(p, q, chance)
+    if sum(yes.values()) != 1 or sum(no.values()) != 1:
+        raise ArithmeticError("Invalid lottery")
+    distance = Fraction(0)
+    for k in p.keys() | q.keys():
+        a, b = Fraction(p.get(k, 0), total_p), Fraction(q.get(k, 0), total_q)
+        if yes[k] != b or yes[k] * chance + no[k] * (1 - chance) != a:
+            raise ArithmeticError("Failed to reproduce both headcount distributions")
+        distance += max(a - b, 0)
+    limit = min(Fraction(p.get(k, 0) * total_q, n * total_p) for k, n in q.items() if n)
+    return distance, limit
+
+
 def columns():
     groups = read_counts()
     return tuple(zip(groups[POLE][2][:4], groups[FRONT][2][4:], strict=True))
@@ -86,8 +126,8 @@ def columns():
 
 def main():
     data = columns()
-    for label, counts in [("Separate shuffles", shuffle(N, data)),
-                          ("One ranking per region", ranked(N, data))]:
+    p, q = shuffle(N, data), ranked(N, data)
+    for label, counts in [("Separate shuffles", p), ("One ranking per region", q)]:
         total = sum(counts.values())
         mean = Fraction(sum(k * w for k, w in counts.items()), total)
         print(label)
@@ -101,6 +141,9 @@ def main():
     best = min(scores, key=scores.get)
     print("Best separation by total variation (region, category), zero based:", best)
     print("Fraction of separate shuffles giving the required overlap:", scores[best])
+    distance, limit = compare(p, q, scores[best])
+    print(f"Count distance: {float(distance):.9f}")
+    print(f"Largest shuffle probability of yes permitting imitation: {float(limit):.9f}")
 
 
 if __name__ == "__main__":

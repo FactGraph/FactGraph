@@ -34,3 +34,78 @@ Two checks to run before interpreting repetition. Both preserve all eight totals
 2. Give everyone a rank in each region. The same ranking applies to all categories within the region. A count of 27 always takes the first 27 people in that order. The rankings in the two regions need have no connection. We expect between 23 and 27 people to repeat, regardless of how the regions line up. A count outside that interval would rule out the ranking explanation.
 
 Spend up to ten investigator minutes on this comparison. Stop if neither control changes what we can say or what to ask for. The observed number of people with repeated pairs is missing from these eight counts. Neither calculation can recover it.
+
+## What the controls changed
+
+We had been looking for a headcount across eight columns. Two of the columns alone give a sharper way to tell apart these two particular explanations. This observation came **after** we made [the predictions](https://github.com/FactGraph/FactGraph/blob/d04add5/research/rounds/003/repeat.md).
+
+The [threshold calculation](../../../experiments/030-overlap/repeat.md) says between 6 and 53 people had paired responses in at least two categories. That says nothing about how likely the different counts are. For that we have to make a choice about how the names got into the columns.
+
+| How to fill the columns | Possible headcount | Mean | Fraction with at least 28 |
+| --- | ---: | ---: | ---: |
+| Draw each column separately and uniformly | 6 to 53 | 31.16 | 93.94% |
+| Draw one order per region independently and uniformly | 23 to 27 | 25.52 | 0% |
+
+The first mean was close to our guess of thirty. Under those shuffles the chance of getting exactly six is about $4.75 \times 10^{-34}$. The chance of getting **at least** six is one. We have no observation of exactly six. A reader mistaking the bound for an observed count would think the shuffles had failed.
+
+### Check the two calculations
+
+For a person in the first model, the chance of the faces pair is $(69/73)(27/73)$. Get the other three chances the same way. Subtract the chances of no pairs and just one pair from one. Multiply by 73 to get the mean. People within a column are dependent since its total is fixed. The mean calculation works because we add probabilities one person at a time.
+
+To count the whole distribution, keep track of how many people have no pairs, how many have one and how many have more. Suppose a new category has counts $a,b$ and we choose exactly $t$ people from the three groups to receive both. Everyone else must get at most one of the two. For a given choice of the $t$ people, there are
+
+$$
+\binom{N-t}{a-t} \binom{N-a}{b-t}
+$$
+
+ways to fill those places. Multiply by the number of ways of choosing the $t$ people from the three groups. Move the people who just got a pair into the next group, keeping those with two or more in the last group. Add up the ways to arrive at the same three group sizes. The program checks after each category that the sum counts every assignment.
+
+In the second model a person needs a rank of 69 or better for activation and 27 or better for deactivation. Beyond either limit there is at most one category left. Meeting both limits suffices because faces and false fonts each use those exact cutoffs. So we are intersecting sets of 69 and 27 out of 73. That gives 23 to 27 **even if the two rankings are related**. To get the mean in the table, we did choose independent orders. That gives $69 \times 27 / 73$.
+
+### One question about two columns
+
+The superior frontal gyrus had 27 deactivations for faces and 27 for false fonts. **Were those the very same 27 people?**
+
+A fixed order within this region requires yes. Under separate shuffles, condition on the names in the first column. Just one of the $\binom{73}{27} = 74{,}604{,}711{,}829{,}408{,}425{,}056$ equally likely second groups matches. A single difference rules out the strict ordering. Equal groups would still allow many other explanations, including a method that copied the same group twice.
+
+We compared all 28 choices of two columns by total variation distance, the largest gap between the probabilities the two models give any event about the size of the intersection. For columns in the same region, the ordering rule puts all its probability on the smaller group lying inside the larger. For totals $a ≤ b$, a separate shuffle gives that event probability $\binom{b}{a}/\binom{73}{a}$. Subtract that from one to get the distance. The two groups of 27 give the largest distance. With separate, independent orders across regions, both models give exactly the same distribution for any cross-region pair.
+
+### Could the shorter answer do the whole job?
+
+For deciding *between the two models*, yes. The distance between the distributions of the eight-column headcount is 0.939538. The distance for the yes-or-no answer is one minus the tiny shuffle probability above. We can make a stronger comparison.
+
+Suppose a decision depends on which rule generated the data. Someone tells us only whether those two groups of 27 match. We can imitate the headcount for the decision maker **without learning which model was used**.
+
+Write $p_m$ for the probability of headcount $m$ under shuffling, $q_m$ for its probability under independent orders and $e=1/\binom{73}{27}$ for the shuffle probability of a match.
+
+* On yes, draw a count from $q$.
+* On no, use probabilities $(p_m-eq_m)/(1-e)$.
+
+Under fixed orders we always hear yes and reproduce $q$. Under a shuffle we hear yes with probability $e$. Adding the two contributions gives $p_m$ for every $m$. The second lottery sums to one. It has no negative entries because the smallest $p_m/q_m$ for a positive $q_m$ is about 0.01427 at 24 people. That is more than enough room for $e$.
+
+Any decision rule that saw only the count can now run on the imitation. It takes each action just as often under each model, whatever the prior and payoffs. The reverse imitation is impossible. To say yes with certainty under fixed orders one must say yes at every count from 23 through 27. Under a shuffle those counts occur about 6% of the time. That exceeds $e$.
+
+This is the simulation direction of [Blackwell's comparison of experiments](https://doi.org/10.1214/aoms/1177729032). Our [earlier experiment on announcements](../../../experiments/024-odds/) used likelihood ratios to make guesses harder. Here we want a question that helps a reader tell two rules apart. The simulation reproduces the **distribution** of the headcount. It cannot recover the actual headcount of this group.
+
+### One error changes the question
+
+Allow an exception to the ordering rule. In at most one column, move one hit from one person to another. For example, start with identical orders in both regions. Move one deactivation for faces from the first person to the 51st. The count of people with repeated pairs stays at 27. The two groups of 27 now differ.
+
+Suppose the rule can produce either answer with positive probability. The exact-match question can no longer imitate the count. Under the changed rule a single transfer can alter the count by at most one. A count of 29 is impossible. An imitator would have to avoid 29 after either answer, yet a shuffle can produce it.
+
+Change the question to **do at least 26 of the 27 people match?** Now the changed rule always says yes. The shuffle chance is $(1+27 \times 46)/\binom{73}{27}$. The extra term picks one person to leave and one to join. This chance is smaller than the individual shuffle probability of *each* count from 22 through 28. Thus the same simulation works for any specified distribution of exceptions of this kind. We need that distribution to set up the lottery. We have no estimate of it in the study.
+
+### What a yes would leave open
+
+A second reader pointed out that the columns we didn't ask about can still change the headcount. Even if the two groups of 27 are identical, **19 to 50** people can have repeated pairs under the original counts alone.
+
+* Inside the 27, at most four people can miss the activation for faces and four for false fonts. That leaves at least 19 with both pairs. Inside this group we can get any count from 19 to 27 by putting some or all of those eight misses on different people there and the remaining misses outside.
+* Outside the 27, a person needs pairs for both objects and letters. That adds at most 23. Among the 46 outsiders choose 26 object pairs and 17 letter pairs. Those can be disjoint or overlap by up to 17. For 18 through 23, increase the number of letter pairs to the desired count and place all of them among the 26. Assign any remaining deactivations to people missing the relevant activation.
+
+Our [test](../../../experiments/030-overlap/test_shuffle.py) builds all 32 examples. We chose two deliberately simple alternatives. A third could give the same answer for a different reason. Even a slight dependence between the two regional orders would require us to revisit the cross-region comparison.
+
+If we want to know how many people repeated, ask for that count directly. Nobody has supplied either answer here. We chose the columns after seeing the totals. We cannot infer a neural mechanism, the probability that a model is true or a verdict on a theory of consciousness.
+
+The first two controls and the comparison took about three minutes. We spent another five on the simulation and its limits. The paper review ran separately. It covered the two original models and the choice among 28 overlaps. The simulation and the change to 26 came later.
+
+[Run the calculations](../../../experiments/030-overlap/shuffle.py) with `python3 -B experiments/030-overlap/shuffle.py`.

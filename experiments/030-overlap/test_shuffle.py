@@ -6,7 +6,7 @@ from itertools import combinations, permutations, product
 from math import comb, prod
 import unittest
 
-from shuffle import columns, comparisons, ranked, shuffle
+from shuffle import columns, compare, comparisons, imitate, ranked, shuffle
 
 
 def repeats(n, groups):
@@ -59,10 +59,66 @@ class Controls(unittest.TestCase):
                 full = sum(len(set(range(a)).intersection(s)) == min(a, b) for s in subsets)
                 self.assertEqual(scores[(0, 0), (0, 1)], Fraction(full, len(subsets)))
 
+    def test_too_many_yes_answers(self):
+        yes, no = imitate({0: 3, 1: 1}, {1: 1}, Fraction(1, 4))
+        self.assertEqual(yes, {0: 0, 1: 1})
+        self.assertEqual(no, {0: 1, 1: 0})
+        with self.assertRaises(ValueError):
+            imitate({0: 3, 1: 1}, {1: 1}, Fraction(1, 3))
+        with self.assertRaises(ValueError):
+            imitate({0: 1}, {1: 1}, Fraction(1, 5))
+
     def test_rank_limit(self):
         self.assertEqual(ranked(2, ()), {0: 1})
         with self.assertRaises(ValueError):
             ranked(3, [(3, 1), (1, 3), (2, 2)])
+
+    def test_equal_deactivation_groups(self):
+        # The same 27 have deactivations for faces and false fonts.
+        # 19 through 27 can have both pairs. Outside this group we can add
+        # 0 through 23 repeating people using objects and letters alone.
+        people = set(range(73))
+        common = set(range(27))
+        for target in range(19, 51):
+            base = min(27, target)
+            extra = target - base
+            # Place 27 - base missed activations among the first 27.
+            face_miss = set(range(min(4, 27 - base)))
+            font_miss = set(range(len(face_miss), 27 - base))
+            face_miss |= set(range(27, 31 - len(face_miss)))
+            font_miss |= set(range(27, 31 - len(font_miss)))
+            # Choose 26 object pairs and 17 to 23 letter pairs outside.
+            objects = set(range(27, 53))
+            size = max(17, extra)
+            letters = set(range(27, 27 + extra)) | set(range(53, 53 + size - extra))
+            groups = [(people - face_miss, common),
+                      (people - set(range(4)), objects | set(range(4))),
+                      (people - set(range(6)), letters | set(range(23 - size))),
+                      (people - font_miss, common)]
+            self.assertEqual([(len(a), len(b)) for a, b in groups], list(columns()))
+            self.assertEqual(groups[0][1], groups[3][1])
+            self.assertEqual(repeats(73, groups), target)
+
+    def test_one_swap(self):
+        # Moving a membership in one column from one person to another
+        # changes the repeat count by at most one. At most one of the
+        # initially identical groups of 27 can lose one of its members.
+        chance = Fraction(1 + 27 * 46, comb(73, 27))
+        counts = shuffle(73, columns())
+        for k in range(22, 29):
+            # Check point masses. Any mixture of them also works.
+            compare(counts, {k: 1}, chance)
+
+        # Swap a deactivation for faces between a person meeting all
+        # four conditions and a person meeting none. Both still sit
+        # on their original sides of the two-category threshold.
+        groups = [(set(range(a)), set(range(b))) for a, b in columns()]
+        self.assertEqual(repeats(73, groups), 27)
+        groups[0][1].remove(0)
+        groups[0][1].add(50)
+        self.assertEqual(len(groups[0][1] & groups[3][1]), 26)
+        self.assertEqual(repeats(73, groups), 27)
+        self.assertGreater(counts[29], 0)
 
     def test_table(self):
         data = columns()
@@ -83,6 +139,14 @@ class Controls(unittest.TestCase):
         self.assertEqual(sum(order.values()), comb(73, 27))
         self.assertEqual(Fraction(sum(m * v for m, v in order.items()), sum(order.values())),
                          Fraction(69 * 27, 73))
+        chance = min(comparisons(73, data).values())
+        distance, limit = compare(counts, order, chance)
+        self.assertEqual(round(float(distance), 6), 0.939538)
+        self.assertLess(distance, 1 - chance)
+        self.assertEqual(limit, Fraction(counts[24] * order.total(), counts.total() * order[24]))
+        self.assertLess(chance, limit)
+        with self.assertRaises(ValueError):
+            imitate(counts, order, limit + Fraction(1, 10**30))
 
 
 if __name__ == "__main__":

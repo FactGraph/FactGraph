@@ -14,6 +14,10 @@ For objects, 69 people had an activation at the occipital pole. In the superior 
 
 The [study team looked for either an increase or a decrease](https://github.com/Cogitate-consortium/cogitate-msp1/blob/e60764df21ab63d39ffa726a0dd38c2b6f1e3e9a/coglib/fmri/putative_ncc/03_putative_ncc_analysis_on_FEAT_copes_subject_level.py#L271-L300) that held across two task conditions within a category. Decreases were especially common in prefrontal regions. The table reports the two signs separately. A person can have both in one region at different points in the scan.
 
+## Did anyone show the pair more than once?
+
+**At least six people** had both responses in two or more categories. Five people could supply at most 20 pairs. If everyone else supplied just one, that would make 88. The four categories together require at least 89. [Every count from 6 to 53 works](repeat.md). There could be nobody with the pair in three categories.
+
 ## A result that depends on the choice of regions
 
 For the next question we count **increases only** and ask about all four categories at once. These are our choices. The authors didn't require a response to all four.
@@ -121,7 +125,7 @@ The JSON witnesses use 73 characters per cell. Character zero refers to the same
 
 Run `node --test experiments/030-overlap/overlap.test.js` from the root for the [browser calculation](../../docs/overlap/limits.js). The tests compare its presets with the CSV and check the limits by enumeration on small tables. With Playwright, Chromium and WebKit installed, run `node experiments/030-overlap/browser.cjs` locally. Append `https://factgraph.org/overlap/` to check the live site. [One altered input left every displayed limit unchanged](../../research/project/#a-wrong-input-that-gave-the-right-answer).
 
-Run `make proof-overlap` from the repository root. It compares the two tables used in Lean with the CSV. It checks the [endpoints](proof.md#what-lean-checks) and [which counts in between are possible](gaps.md#checks-and-scope).
+Run `make proof-overlap` from the repository root. It compares the Lean inputs with the CSV and checks the [threshold argument](repeat.md#what-to-check). It checks the [endpoints](proof.md#what-lean-checks) and [which counts in between are possible](gaps.md#checks-and-scope).
 
 To check the extract, download the [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf) and pass the file to `python3 -B study.py --pdf path/to/supplement.pdf`. This optional check uses Poppler's `pdftotext`. It checks the SHA-256 digest before reading PDF pages 110 and 111. We matched the region names to the [authors' list](https://github.com/Cogitate-consortium/cogitate-msp1/blob/e60764df21ab63d39ffa726a0dd38c2b6f1e3e9a/coglib/fmri/putative_ncc_tables/02_putative_ncc_subject_level_tables.py#L40-L90) to separate footnote letters. Each printed percentage matches exactly one integer count out of 73 when rounded to two decimals.
 
