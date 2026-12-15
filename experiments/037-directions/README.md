@@ -1,0 +1,47 @@
+# How many directions can all be necessary?
+
+15 December 2026 • [Integer construction](vectors.md) · [Upper bound](upper.md) · [First construction and Lean proof](construction.md)
+
+Give me a finite set of vectors in $\mathbb R^n$. I can point in **any** nonzero direction. At least $k$ of your vectors must have a strictly positive dot product with it. A perpendicular vector contributes nothing.
+
+Now require that losing **any one** vector ruins your guarantee. How large can the set be?
+
+Write $M(n,k)$ for the maximum. This is the largest size of a positive $k$-basis. Minimality here means that every member is necessary. In nine dimensions with $k=3$, taking three lengths on each of the 18 signed coordinate axes gives 54. We can give **92** on distinct rays. We don't know the maximum in this example.
+
+## The main result
+
+For each fixed integer $k\ge 2$, as $n\to\infty$,
+
+$$
+M(n,k) = \frac{(1-1/k)^{k-1}}{k!}\,n^k + O_k(n^{k-1}).
+$$
+
+The same estimate holds for the largest size of a finite minimal $k$-fold cover of $\mathbb R^{n-1}$ by open half-spaces. Count by index, so repetitions are allowed. The construction itself needs no repetitions. Write $H(n,k)$ for that maximum. Here $n$ is one greater than the affine dimension. The subscript on $O_k$ allows the error constant to depend on $k$.
+
+Define
+
+$$
+P_k(N)=\max_{0\le s\le N} s\binom{N-s}{k-1}
+$$
+
+over integer $s$. Our finite bounds, for $k\ge2$ and $n\ge k^2$, are
+
+$$
+\begin{aligned}
+p+P_k(n+k-1) &\le H(n,k)\le P_k(n+2k-2),\\
+p+P_k(n+k-1) &\le M(n,k)\le H(n,k)+2kn,\\
+s&=\lceil n/k\rceil,\qquad p=n+k-1-s.
+\end{aligned}
+$$
+
+Both lower bounds come from the **same vectors**. The sufficient condition $n\ge k^2$ simply makes this choice of parameters valid. The construction also works in many smaller dimensions. Both upper bounds hold for all $n\ge2$.
+
+To check the asymptotic, the ratio of consecutive nonzero terms in $P_k(N)$ is $(s+1)(N-s-k+1)/(s(N-s))$. It is at least one just when $ks\le N-k+1$. Thus $s=\lfloor N/k\rfloor$ maximizes the expression. At $N=n+k-1$ this is $\lceil n/k\rceil$. In both bounds $s=n/k+O_k(1)$. Expand the $k-1$ factors of the binomial coefficient to get the displayed leading term. The additional $2kn$ fits in the error even for $k=2$.
+
+## What was known
+
+* Ronald Frank Wotzlaw's [2009 thesis](https://doi.org/10.14279/depositonce-2146) gives examples of order $n^2$ and the upper bound $kn(n+1)^{k-1}$. [The paragraph after Theorem 10.4.2](https://d-nb.info/994563116/34#page=194) describes the gap. We use $n$ for his $r$. Our [first construction](construction.md) already attains the exponent for every fixed $k$. The second construction gives a better finite lower bound in our main example.
+* For the affine problem with $k=2$, Nadler proved the exact answer $\lfloor(n+2)^2/4\rfloor$. Our finite bounds agree there. Kim and Lew discuss this result and the connection to Helly's theorem with tolerance on [p. 1004 of *Leray Numbers of Tolerance Complexes*](https://doi.org/10.1007/s00493-023-00044-5).
+* Our construction realizes the pattern of common and private elements in Construction 2 of [Iarovikova, Kupavskii, Liu, Lobatskii and Shubin](https://arxiv.org/abs/2611.36499). Their November 2026 preprint studies intersecting set pairs. Its Corollary 5 gives an alternate upper estimate with relative error $o(1)$. For fixed $k$ the [argument below](upper.md) uses just the classical set-pairs inequality and gives an explicit error.
+
+We're sharing a proof and checking prior work. We haven't established priority. A reference with a matching bound or an earlier realization of this family would help. So would a smaller upper bound on $M(9,3)$.
