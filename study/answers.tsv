@@ -1,0 +1,31 @@
+id	scale	answer	label	active_argument_ids
+072	amount	D	Somewhat more	0,1
+053	agree	B	Somewhat disagree	0,1,2
+073	agree	B	Somewhat disagree	0,1
+022	amount	D	Somewhat more	0,1,3
+083	agree	D	Somewhat agree	0,1,2,3
+019	amount	D	Somewhat more	0,1,2,3
+038	agree	X	Don't know	0,1,3
+010	agree	B	Somewhat disagree	1,2,3
+059	agree	A	Strongly disagree	0,1,2
+017	agree	D	Somewhat agree	0,1,2
+046	amount	D	Somewhat more	0,1,2
+012	agree	D	Somewhat agree	0,2
+009	amount	C	About the same as now	0,1
+034	agree	B	Somewhat disagree	0,1,2
+054	agree	A	Strongly disagree	0,1,2
+039	agree	B	Somewhat disagree	0,1,2
+025	agree	D	Somewhat agree	0,1,2
+041	agree	D	Somewhat agree	0,1,2
+087	amount	D	Somewhat more	0,1,2
+067	amount	D	Somewhat more	0,1,2
+081	amount	D	Somewhat more	0,1,2
+014	agree	B	Somewhat disagree	0,1,2
+051	number	X	Don't know	0,1,3
+064	agree	B	Somewhat disagree	0,1,2
+055	amount	D	Somewhat more	0,1,2,3
+090	agree	B	Somewhat disagree	0,1,2
+058	level	D	Somewhat higher	0,1,2
+061	agree	D	Somewhat agree	0,1,2
+048	agree	D	Somewhat agree	0,1,3
+095	agree	B	Somewhat disagree	0,1,2

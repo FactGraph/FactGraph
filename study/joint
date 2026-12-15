@@ -1,0 +1,20 @@
+:resources case20.annual case28.buffer +|Dollars per year in a continuing tenancy if the extra cash and rent protection both apply and interaction is zero.
+:jointGap case20.gap case20.cash - case28.buffer 52 / -|Weekly shortfall under the one-adult reference rent stress after both changes. A rent rise avoided is measured against the untreated trajectory.
+:work obs.wage0.floor 40 * 0.02 *|Weekly gross earnings increment for a worker still paid 40 hours.
+:withdrawal 1 case20.cash joint.work / - 100 *|Percent marginal deduction from that gross increment yielding the same net cash as the benefit example.
+:needs p.benef.1.cost p.benef.4.1.cost + p.benef.4.5.cost + p.benef.6.2.cost + p.benef.7.3.cost +|Annual beneficiary basket change in food, rent, household energy, outpatient services and passenger transport. Individual budgets can differ.
+:cashGap joint.needs case20.annual -|Residual annual basket change after the illustrative transfer alone.
+:bothGap joint.needs joint.resources -|Residual with rent protection too, only if a household actually faced that rent shock.
+:people case22.demand case10.net 3 * -|Growth after capacity for three persons per net dwelling. All sectors combined. No assumption of state eligibility.
+:fixed 10000 case10.net 3 * -|Same comparison if marginal entrants remain and no exits adjust.
+:dwellings case22.demand 3 / case10.net -|Additional dwellings needed to match the flow at assumed occupancy, before serving the existing queue.
+:annualCost obs.bene0.weekly 0.01 * 52 * 100000 * 1000000 /|Annual NZ$m to raise 100000 full-year payments by one percent of the illustrative adult rate.
+:equivalent case12.resource joint.annualCost / 100000 *|Full-year recipients of that rise at the scale of the operating increment in defence. No claim this money is free.
+:tuition case21.cost joint.annualCost / 100000 *|Equivalent recipient count at the illustrative thousand-dollar fee reduction cost.
+:housingBudget case12.resource 1000000 * obs.socialage0.queue /|Annual dollars per registered household at the same budget scale if spent instead on rent support.
+:earn obs.wage0.floor 10 *|Weekly gross earnings for a ten-hour worker.
+:before joint.earn obs.termcare0.exempt - 0 max obs.termcare0.taper * 100 / obs.bene0.weekly min|Main benefit reduction in weekly dollars before wage change.
+:after joint.earn 1.02 * obs.termcare0.exempt - 0 max obs.termcare0.taper * 100 / obs.bene0.weekly min|Reduction at unchanged hours after a two percent rise. Continuous approximation.
+:parttime joint.earn 0.02 * joint.after - joint.before +|Extra weekly earnings less change in the main payment. Gross of income tax and other interactions.
+:combined joint.parttime case20.cash +|Weekly part-time gain plus assumed net assistance under no other interaction.
+:topup case4.threshold obs.bene0.weekly - joint.earn - joint.before +|Illustrative weekly floor shortfall if gross earnings were disposable. Negative is headroom before tax. No other income or supplement.

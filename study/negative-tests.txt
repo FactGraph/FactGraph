@@ -1,0 +1,4 @@
+First decision changed rejected by verify.py
+Revised decision changed rejected by check.py
+Wrong consequence of zero historical grants rejected by check.py
+Legal source edge removed rejected by check_paths.py

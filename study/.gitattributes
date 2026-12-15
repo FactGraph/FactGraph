@@ -1,0 +1,2 @@
+# Empty TSV fields (including the final parent list on root nodes) are significant.
+*.tsv whitespace=-blank-at-eol

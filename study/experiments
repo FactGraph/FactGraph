@@ -1,0 +1,49 @@
+V grantOne obs.citz0.grants 1|Boundary. One grant in history. Future uptake remains unspecified.
+V grantTwo obs.citz0.grants 2|Boundary. Two historical grants.
+V grantMinusOne obs.citz0.grants 49119|Clerical stress. No evidence that a record is wrong.
+V grantPlusOne obs.citz0.grants 49121|Clerical stress.
+V noApplicants obs.cit0.scope 0 obs.citz0.grants 0|Empty future group and empty historical count.
+V rentLow obs.annual0.rent 497.3|Reported lower bound, HILS Table 9 M001 E003, 2025.
+V rentHigh obs.annual0.rent 513.6|Reported upper bound, same household statistic.
+V housingLow obs.rehouse1.effect 1.58|Lower endpoint of the pooled housing ratio interval.
+V housingHigh obs.rehouse1.effect 3.84|Upper endpoint of the pooled housing ratio interval.
+V visitHigh obs.dent0.visit 19.1|Upper endpoint for the visit effect. Single-endpoint sensitivity only.
+V decayLow obs.dent0.decay 8|Lower endpoint for the reduction in untreated decay.
+V decayHigh obs.dent0.decay 25.5|Upper endpoint for that reduction.
+V bullyingLow obs.primarysex14.odds 0.47|Lower endpoint for the broad package odds ratio.
+V bullyingHigh obs.primarysex14.odds 0.98|Upper endpoint for that odds ratio.
+V faresFirst obs.trip0.car 3 obs.trip0.attributed 7|Earlier NZTA survey wave, change both numerator and denominator.
+V feesRound obs.soda0.price 14.949 obs.soda0.wait 25.451|Adverse rounding within displayed tenths. Sampling error is separate.
+V wageRound obs.wind1.cpi 3.651 obs.earnings0.median 35.9551|Perturb within the displayed precision.
+V zeroNet obs.houses0.homes 0 obs.supplyr0.stock 0|Boundary. No new homes and no supply exit.
+V marginLow obs.cf0.risk 3.59|Stress just below the 3.6 Mt reserve.
+V marginHigh obs.cf0.risk 3.61|Stress just above the reserve.
+V growthFlat obs.reotal0.now 27125|No growth in Māori-medium places.
+V growthOne obs.reotal0.now 27126|One additional place. Stress for a sign gate.
+V wageTie obs.wind1.cpi 1.915|Within a hundredth of a point of the last nominal change.
+V waitTie obs.soda0.wait 14.9|Wait and price barriers equally frequent.
+V waitNarrow obs.soda0.wait 14.91|One hundredth of a point more waits than fees.
+V housingOne obs.houses0.homes 1|Boundary. One additional dwelling.
+V survival obs.tobac1.share 0.01|Tiny share of modelled health gains. Boundary, no empirical support.
+V fareNearZero obs.nzfare0.fare 0.01|Boundary. Nearly zero receipts.
+L noCapacity case10.argument0.bridge case10.argument1.bridge case22.argument0.bridge case28.argument0.bridge|Withhold favourable assumptions about construction and access for additional households.
+L noTime case0.argument0.bridge case5.argument0.bridge case9.argument0.bridge case9.argument1.bridge case11.argument1.bridge|Withhold gains that rely on staff time to adapt lessons, menus or follow-up.
+L staffShort case15.argument0.bridge case17.argument0.bridge case17.argument1.bridge|Withhold health access gains requiring adequate supply.
+L noCarry case1.argument2.bridge case4.argument0.bridge case8.argument2.bridge case10.argument1.bridge case17.argument0.bridge case23.argument1.bridge case26.argument0.bridge case28.argument0.bridge|Remove selected bridges that require international treatment effects to carry over.
+L noAgency case0.argument0.bridge case4.argument2.bridge case19.argument1.bridge case20.argument1.bridge case24.argument0.bridge case28.argument0.bridge|Withhold gains from household or collective control, including care and scheduling.
+L noSlack case4.argument0.bridge case5.argument0.bridge case10.argument0.bridge case17.argument0.bridge case20.argument0.bridge|No funded marginal public capacity. Withhold the corresponding protection claims together.
+V hilsFeb obs.empirical0.child 12.6 obs.empirical0.hardship 14.3 obs.empirical0.med 55257|February vintage in place of the pre-cutoff 29 September correction. Moves three policy estimates together.
+V hilsLow obs.empirical0.child 11.7 obs.empirical0.hardship 15.6|Opposite sampling endpoints using Table 1 errors. These endpoints have no assigned joint coverage.
+V hilsHigh obs.empirical0.child 14.3 obs.empirical0.hardship 13.2|Reversed endpoints, adverse for the minimum number in hardship outside the income screen.
+V broad prior.precision 0.04|Normal prior with standard deviation five times the reported standard error. Weak regularisation.
+V sceptical prior.precision 4|Normal prior with half the study standard error. Strong shrinkage, shared convention across comparisons.
+V nearFlat prior.precision 0.000001|Almost flat prior. Approximates the unregularised interval.
+V jobFlat obs.termcare0.taper 0|Structural alternative with no Jobseeker earnings deduction. Excludes income tax and other credits throughout.
+V jobHigher obs.termcare0.exempt 250|Policy alternative under which the ten-hour earner is below the threshold.
+V netLarger obs.inst0.new 10933.883|Tiny edit to check dependence on local revenue.
+V olderWork obs.stafftiming0.tasks 43183 obs.stafftiming0.timely 42230 obs.stafftiming0.newTime 13.1|Previous OIA completion window, compare matched denominators.
+V waitOne obs.soda0.wait 15.0|Exactly one display unit above 14.9. The two rounding ranges touch.
+V waitTwo obs.soda0.wait 15.1|Two display units above 14.9. A positive gap survives rounding, though sampling variation remains.
+V headroomTie obs.cf0.risk 3.7|Last displayed decimal just above the reserve. Opposite rounding may erase the difference.
+V shareOne obs.tobac1.share 1|First positive whole-point share stress. Rounding alone cannot test materiality.
+V fareOne obs.nzfare0.fare 1|One million in the stated interval. Compare with the near-zero test.

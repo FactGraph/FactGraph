@@ -1,0 +1,375 @@
+#072 amount 10.2|Te reo Māori|Increase practical support including paid time with fluent speakers and whānau-led preschool provision. Include public use and private effort.|More visibility alone absorbs the budget.|Cut expansion if lotteries for places show no extra sustained conversation at home after three years. Track displaced fluent teaching too.
+@lang0 2024|Stats NZ Census diversity release, speakers section. Conversation in te reo rose from 185955 people in 2018 to 213849 in 2023, still only 4.3%.
+@lang1 2024|Stats NZ wellbeing 2023, language proficiency. Only 2.3% reported speaking well or very well against 2.5% in 2021.
+@reo0 2025-04-15|The Maihi Karauna evaluation covers a Crown strategy alongside Maihi Māori. Support already has institutions.
+@rew0 2022|Realist review of Indigenous language and health includes qualitative and quantitative comparisons. I assign no direct health dividend.
+=a pct 213849 185955 > 0|Conversational headcount growth %|Absolute collapse fails. Broad fluency would also show in the stricter measure. Different instruments and population growth prevent attribution to spending.
+ab* 1 2 0|More opportunities to practise|Children become speakers who can teach|Event attendance supplants daily use
+c 2 2 -1|Whānau choose local content|Communities retain control of transmission|Officials standardise dialects
+b 1 1 -1|Learners outside fluent homes gain access|Reduce inherited access gap|Already connected families take places
+ad 0 1 0|Few immediate network gains|More partners make use outside school viable|Thin networks stay thin
+c -1 -1 -2|Pay tutors instead of expanding general literacy time|Maintain recurrent salaries|Premiums bid up every programme
+bc -1 0 -2|Fluent staff move between providers|Trainees eventually replenish staff|Persistent poaching
+
+#053 agree -|Citizenship test|A new pass condition for grants to migrants beyond existing language and civic understanding. Values include contested views as well as legal duties.|An accessible oral check only of democratic procedures with free coaching and repeat attempts.|Support if a staged rollout improves practical civic knowledge beyond an equally funded voluntary course and leaves low-literacy completion intact.
+@cit2 2026-06-06|Citizenship Act 1977 s8 already specifies grant requirements including responsibilities and privileges and sufficient English, with discretion on hardship.
+@cit0 2026-10-07|Govt.nz provider update. Test planned for most grants from late 2027. Published design requires 15 correct of 20 multiple choice items in English.
+@test5 2021|European Sociological Review 37 pp751-765 finds slower naturalisation especially with less education after bundled Dutch and Danish reforms.
+@swiss0 2015|Swiss close naturalisation votes study finds gains in later political integration. Local to marginal applicants and a different franchise.
+=b ratio 15 20 > 0.5|Proportion required|More than a token majority. A learning-only account struggles with the education gradient abroad, though simultaneous rules could explain that gradient.
+b* 1 0 1|Some applicants study the law|Recall fades without use|Coaching builds durable competence
+ab -2 -2 1|Officials can grade conformity|Viewpoint gate chills dissent|Neutral common rules protect equality
+c -1 -1 0|Testing burdens less schooled adults|Delays compound for carers|Unlimited oral retries close gaps
+d 0 -1 1|Residents retain other civic channels|Delayed membership may slow belonging|Shared preparation builds trust
+b -1 0 0|Provider and preparation time|Reuse materials|Existing interviews cost as much
+ac -1 -1 1|Language confounds knowledge|Test banks encourage rote learning|Objective marking cuts discretion
+
+#073 agree -|Māori roll|End the separate roll and ordinary route to Māori electorates. Keep MMP and one electorate vote per voter.|A consented replacement secures direct accountability inside common districts.|Reconsider after a Māori-led mandate for replacement and a demonstrably equivalent way to dismiss representatives.
+@roll2 2026-08|Electoral Commission option update at 6 August. Māori descent enrolments split 309601 Māori and 255491 general. Switches ran 9400 toward Māori and 7633 back.
+@rep1 2009|Parliament, Origins of the Māori seats. Since 1967 candidature need not be Māori. The Commission discussed indigenous status. MMP changes routes into Parliament.
+=a sub 9400 7633 > 0|Net switches toward Māori|The net contradicts flight from the roll. Two-way flows contradict uniform preference. Neither measures consent to abolition.
+ab -2 -2 1|Loss of a distinct constituency|List MPs answer to different selectors|District compacts preserve voice
+a* -2 -2 1|Remove an exercised choice|Future cohorts lose that option|Shared roll itself defines equal standing
+a -1 -1 0|Concentrate loss on Māori-roll voters|Dispersed communities have fewer pivotal votes|General-roll Māori gain local leverage
+b 0 1 2|Boundary disputes during transition|Common contests may widen contact|Cross-community organising flourishes
+a 0 1 1|Redraw maps|End option administration|Large recurring simplification
+b -1 0 1|Rework local electoral links|MMP lists adapt|One route reduces confusion
+
+#022 amount 4.5,7.2|Greenhouse gases|More domestic gross reduction beyond enacted measures. Treat durable removals separately. Include agriculture and avoid counting the same capped tonne twice.|NZ action mostly moves production abroad or releases allowances elsewhere.|Hold if verified additional tonnes are negligible after leakage and allowance banking. Escalate if cheap reductions survive both tests at scale.
+@gas0 2026-04-16|MfE inventory release 2024. Gross 75811.6 and net 54834.1 kt CO2e. Gross fell 0.1%, net 2%. Dry conditions mattered.
+@path0 2026-07|Climate Commission monitoring. Government projection clears budget two by 3.6 Mt. Inventory changes ease compliance. Commission says pace needs to more than double.
+@co20 2024|Nature Communications 15:4147. Review of 80 ex post studies finds reductions for at least 17 of 21 pricing schemes. Introduction differs from raising an existing price.
+=a sub 75811.6 54834.1 > 20000|Land sink kt CO2e|Net progress with almost flat gross fits changing sinks better than rapid source decarbonisation. Do not project one dry year.
+ac* 1 2 0|Tighter supply cuts some fuel use|Fewer cumulative emissions|Cap overlap cancels project gains
+b 1 2 0|Current polluters bear more costs|Future people inherit less risk|No global benefit after leakage
+a -1 0 -2|Exposed rural households pay first|Return proceeds to protect essentials|Rebates miss workers who relocate
+c 1 1 0|Cleaner urban transport reduces local pollution|Learning spreads|Production shifts to dirtier grids
+b -1 -1 -2|Retrofits compete with housing works|Grid upgrades still needed|Costs rise faster than avoided damages
+bc -1 0 -1|Measurement of farm changes is hard|Verified procurement improves|Credit integrity stays weak
+
+#083 agree 1,4.1|Guaranteed floor|Everyone here, including workers, has a minimum disposable income claim. Top up shortfalls, include children through carers, preserve additional disability costs. No job condition.|Equal unconditional gross payment with no targeted supplements.|Reverse if tax and benefit simulation shows the weakest households lose or transitions impose near-total withdrawal rates. Audit informal workers separately.
+@floor0 2026-02|Stats NZ year to June 2025 measure a. 12.6% of children below half median equivalised disposable income before housing.
+@bene0 2026-04-01|Childless single Jobseeker age 25 plus $372.55 weekly after M tax, ages 20 to 24 $324.50. Existing schedules differentiate need by category.
+@cash2 2024-07|NBER 32719 original abstract. US monthly $1000 versus $50 randomisation. Participation down 2 points and work down about 1.3 to 1.4 hours weekly. Use this vintage only.
+@fin0 2020-05-06|Finnish two-year basic income experiment reports small employment effects and better perceived security among respondents.
+=b sub 372.55 324.50 > 0|Weekly age step in dollars|Even identical job status does not imply equal rates. Neither experiment supports a mass exit story. Neither tests NZ financing or universal eligibility.
+ab* 2 2 -1|Fill categorical gaps in cash|Reduce spells below subsistence|Supplement losses dominate
+bd 2 1 1|No job test for survival|Easier to leave coercive work|Less paperwork still valuable
+a 1 2 -2|Reach poor working families|Children face fewer income shocks|Flat cash dilutes scarce support
+c -1 -1 -2|Some recipients cut paid hours|Partners may also adjust|High abatement magnifies exits
+b -2 -2 -2|Extend entitlement to uncovered people|Fund a permanent liability|Gross universal bill crowds out care
+bd -1 -1 1|Estimate fluctuating earnings|Reconciliation debts threaten security|Flat payment is easy to run
+
+#019 amount 1|School lunches|Raise real spending selectively where menu choice and reliable portions get food eaten in high-need schools.|Buy more identical trays at existing schools.|Stop if randomised menu budgets fail to cut afternoon hunger per dollar against direct family grants. Compare attendance registers separately.
+@lunch0 2026-05|Budget extension $212.4m for one year includes ECE food, so it cannot all be divided by school meal numbers.
+@food0 2026-T2|Ministry monitoring, external suppliers. Untouched returns 10.39% in 2025 and 14.95% in term two 2026. Partly eaten waste fell from 8.82 to 1.38 kg per hundred.
+@meal0 2024|US systematic review PMID 39120904. Three studies support higher lunch participation with moderate certainty. Attendance unchanged or better, food security poorly measured.
+=b sub 14.95 10.39 > 0|Change in untouched share, points|A story of uniform quality gains predicts both waste measures fall. Composition, season and shifting which meals get opened could split them.
+bc* 1 2 0|Hungry pupils get acceptable food|A dependable meal protects nutrition|New trays come back unopened
+b 1 1 0|Choice accommodates cultural diets|Avoid public poverty checks at lunch|Same supplier limits choice
+a 2 1 0|Parents in thin weeks save cash|Gaps persist outside eligible schools|Displaces food families already packed
+c 0 1 0|Attendance hardly moves|Concentration may improve|Any learning change reflects school selection
+a -1 -1 -2|Less room for cash transfers|Recurrent contracts|Universal expansion expensive
+b -1 0 -1|Menus complicate logistics|Feedback reduces returns|Small kitchens cannot scale
+
+#038 agree ?|Public service size|Core Public Service across departments, measured against the staff needed to meet mandates at reasonable cost. FTE is a proxy for people.|Limit the claim to unnecessary overlapping back offices rather than aggregate excess.|Payroll linked to waiting times, error rates and contract spend around phased vacancy freezes could identify net excess or shortage. Neither trend in totals identifies that margin.
+@staff0 2026-06|Commission Workforce size. June 63912 FTE vs 62654 a year earlier and 65699 in December 2023.
+@staff1 2025|Commission appendix on departmental trends identifies transfers. MBIE June FTE moved from 6282 in 2023 to 5806 in 2025.
+@bureau1 2023|Public Management Review, English local government. Austerity predicted for-profit outsourcing across 60000 contracts. Different institutions and nonrandom cuts.
+=a sub 63912 65699 < 0|Difference from 2023 peak|A steady expansion account fails despite the annual rebound. Reclassification is plausible. Only constant-task labour including contractors tests bloat.
+ab* -1 -1 1|Cuts risk case backlogs|Lose institutional memory|Removing duplicate approvals speeds service
+b 0 -1 0|Few immediate procedural changes|Fewer reviewers for contested decisions|Lean process preserves appeal
+a -1 -1 0|Complex clients struggle first|Digital exclusion endures|Savings buy face-to-face help
+c 0 -1 1|Contractors fill holes|Supplier dependence grows|Specialists transfer know-how
+a 1 1 2|Pay bill shrinks|Some savings survive|Entire redundant layers disappear
+bc -1 0 1|Transition work absorbs staff|Teams relearn roles|Consolidation eases coordination
+
+#010 agree -|Eligibility in women's sport|Birth assignment as a necessary condition across competition including low-contact community leagues. Does not automatically qualify every woman assigned female.|Restrict the domain to elite events where puberty-linked performance determines selection and no finer rule works.|For a blanket rule I would need durable unfairness across even low-stakes mixed-ability contests and no workable narrower standard. For particular events a much smaller body of evidence could suffice.
+@sport0 2025-07-24|Sport NZ removed community guidance. That does not establish uniform eligibility across codes.
+@league0 2020-online|Roberts et al, service fitness records. At two years push-up and sit-up gaps disappeared but trans women still ran 12% faster.
+@phys2 2026-07|BJSM 60 p198 corrected text. Upper strength SMD 0.92, 95% interval from -0.52 to 2.35. Very low certainty. Restrict inference to imprecision.
+@safety0 1993-s49|Human Rights Act sporting exception concerns strength, stamina or physique and excludes under-12 activity. This does not resolve transgender eligibility.
+=c sub 2.35 -0.52 > 1|Width in standard deviations|Interval spans large effects. Event differences challenge both complete equalisation and a fixed universal advantage. Service selection and laboratory endpoints limit transfer.
+bc* 1 1 2|Protect some speed-dependent placings|Sustain a credible elite pathway|Residual edge dominates podiums
+ad -2 -2 1|Exclude some women even without relevant advantage|Birth records become a permanent gate|Eligibility secures fair opportunity
+ab -2 -2 1|Small minority loses local competition|Reduced retention among excluded players|Larger gains for marginal female qualifiers
+c -1 -1 1|Verification invites scrutiny of other women|Suspicion reduces participation|Clear rule boosts recruitment
+a 0 0 1|Fewer individual reviews but document costs|Disputes shift to classification|Cheap administration
+bc -1 -1 1|Birth category proxies puberty poorly|One rule ignores event variation|Individual assessment is unworkable
+
+#059 agree -|Rough sleeping|Police discretion on the ground of sleeping rough in public. Separate obstruction or violence already raises a different question.|Only an immediate hazard with safe accommodation and transport offered.|Reverse for a narrow power if matched precincts show fewer injuries without more displacement, loss of belongings or homelessness across adjacent streets.
+@move0 2026-10-25|Justice records commencement on 25 October. Rough sleeping is among the grounds.
+@msp0 2026|Summary Offences amendment 66, operative move-on clause. Specified exclusion can last up to 24 hours. Obstruction is a distinct ground.
+@sweep0 2025|US simulation of 400 adults projects worse health under sweeps. A scenario for a vulnerable cohort, not an NZ estimate.
+@home1 2026|Five-year NZ Housing First study of women reports hospitalisations down 65%. Selection and regression after crisis could inflate gains.
+=b ratio 24 168 < 0.5|Maximum duration as fraction of week|Even full compliance with one order cannot itself supply a week of shelter. Disappearance from one street fits displacement as well as resolution.
+ab* 1 0 2|Clear a particular frontage|People can return next day|Safer placement lasts
+b -2 -2 1|Restrict movement for sleeping|Repeated orders constrain ordinary life|Hazard removal protects agency
+ac -2 -2 0|People without alternatives bear burden|Loss of a stable contact point|Every displaced person gets a bed
+cd -1 -1 1|Outreach workers lose contact|Interrupted treatment may compound|Police connect people to care
+b -1 -1 0|Officer time replaces other work|Repeat calls across streets|Fewer emergencies offset visits
+a -1 -1 1|No mature local outcome series|Wide discretion permits selective use|Narrow criteria simplify decisions
+
+#017 agree 10.2|Primary assessments|Regular low-stakes comparable reading, writing and maths checks alongside teacher judgement, with accessible alternatives. Keep a periodic requirement.|Scores determine school sanctions or pupil tracks.|Drop the mandate if randomising timely diagnostic reports vs equivalent teacher moderation yields no better targeting or delayed independent learning gains.
+@check1 2026-start|Curriculum assessment provisions effective at start of 2026 require twice yearly checks in years 3 to 8 and alternatives for additional or language needs.
+@quiz0 2024-06-12|K-12 formative assessment meta-analysis reports g 0.25 overall and 0.22 US. Larger estimates in quasi-experiments and high school.
+@trial1 2018|EEF Embedding Formative Assessment trial involved 140 secondary schools and sustained teacher learning groups. This is a package.
+=a mul 2 6 > 6|Rounds across years 3 to 8|Repeated signals allow follow-up. Bigger quasi-experimental estimates fit selection too. No attribution of pooled gains to standardisation alone.
+ab* 1 1 0|Common scale spots missed gaps|Feedback guides reteaching|Teaching to the test inflates scores
+a 1 1 -2|Families can question judgements|Portable records help pupils changing school|Labels harden into tracks
+a 1 1 -2|Quiet learners get a second check|Compare support across schools|Language bias persists
+b 0 1 -1|Little immediate change outside tested domains|Schools share successful responses|Narrow curriculum
+c -1 -1 -1|Teachers need interpretation time|Maintain training|Sanction appeals add cost
+ac -1 0 -1|Tools differ across schools|Moderation reduces drift|High stakes encourage gaming
+
+#046 amount 4.1,4.3|State housing|Increase net habitable state stock in high-wait districts. Compare a new state dwelling against a community build or rent support, not an empty lot forever.|Acquire existing tenanted homes without net construction.|Prefer community delivery if comparable tenants get longer secure tenure per lifetime dollar there. Stop where crowd-out approaches one private build per state build.
+@social0 2026-09|MSD Housing Register 18837 ready eligible applicants outside public housing at September end, down 3.1% annually. Excludes transfers.
+@houses0 2024-budget|HUD describes funding for 1500 community-provider homes in 2025/26 and 2026/27. They are an alternative, not state additions.
+@supply0 2019-10|SIA Measuring the Impact of Social Housing summary, linked surveys. Damp and crowding improved after placement, cold did not. Life satisfaction improved.
+=ab ratio 1500 18837 < 0.1|Two-year allocation relative to one queue snapshot|A project of this size cannot house even a tenth directly. Turnover means the ratio is not a shortage estimate. Selective improvement fits better matching more than universal quality gains.
+ac* 2 2 0|House high-priority tenants|Sustain less crowded homes|Acquisition displaces equally poor tenants
+c 1 1 0|Stability lets tenants plan|Secure address supports continuity|Rigid allocations trap movers
+a 2 2 0|Applicants priced out get priority|Children keep local ties|Queue screens out hidden need
+c 0 1 -1|Build disruption|Less demand on emergency accommodation|Concentrated poverty compounds
+b -2 -1 -2|Commit capital and land|Retain asset but pay upkeep|Overpay for scarce sites
+bc -1 -1 -2|Same trades needed for repairs|Poor matches can persist|Construction queues grow
+
+#012 agree 10.2|Sexual orientation in primary lessons|Age-appropriate teaching that people can love someone of the same or another sex. Include different families. No compelled personal declarations.|A single scripted identity lesson delivered without notice or discussion.|Remove the separate lesson if cluster trials find more harassment or involuntary disclosure than inclusive stories plus ordinary anti-bullying work. Collect anonymous pupil reports.
+@edu0 2026-07|Ministry RSE parent guidance, ss91 and 51. Inform families at least every three years or upon change. Written release requests remain possible.
+@incl2 2023|Nature Human Behaviour realist review p4 identifies inclusive materials and positive examples as candidate mechanisms. It does not isolate NZ primary lessons.
+@sexmeta0 2025|Educational Research Review examines curriculum alongside policies, staff training and alliances. Safety perceptions and bullying are different outcomes.
+=a mul 3 1 > 1|School years per maximum unchanged notice interval|A family joining a year after notice can miss that conversation. Require fresh notice before lessons. A school climate explanation predicts benefits even without separate lessons.
+bc 1 1 0|Give accurate words for differences|Correct misconceptions before adolescence|One session changes little
+a* 1 1 -2|Children can name family relationships without outing themselves|Release process leaves parental choice|Public opt-outs expose beliefs
+b 2 1 -1|Children with same-sex parents see family included|Fewer assumptions of one family form|Token examples invite teasing
+c 0 1 -1|Classroom norms may shift|Peers challenge insults|Backlash spills outside class
+a -1 0 -1|Prepare teachers|Reuse short materials|Repeated conflict takes time
+ab -1 0 -1|Some staff need support|Experience improves handling of questions|Script cannot adapt to age
+
+#009 amount 11.4|Defence|Modest increase over current annual spending for trained personnel, readiness and Pacific support within the funded ramp. No automatic GDP rule.|Additional commitments beyond the whole planned expansion.|Hold if extra funding fails to improve independently audited availability or civilian emergency services meet the same tasks more cheaply. Raise faster only against a documented gap.
+@def0 2025-04|Capability Plan projects over 2% of GDP within eight years. This is an intention.
+@defencebudget0 2026-05|Budget factsheet separates $700m capital from $880m operating over four years in the $1.58bn package.
+@risk0 2025-plan|Ministry strategic assessment identifies Pacific competition and natural hazards. The spending agency also makes the threat assessment.
+=b ratio 880 4 > 100|Average additional operating package $m per year|Existing ramp already material. Total package is a poor annual proxy. The same document cannot establish that more spending would avert conflict.
+bc* 1 2 0|Improve staff retention|Readiness survives turnover|Procurement absorbs cash
+c 1 1 0|Preserve independent response choices|Less dependence on others in crises|Partner priorities determine use
+c 1 1 0|Remote communities can get assistance|Regional support capacity persists|Benefits go mainly to contractors
+ac 0 1 -1|Little immediate deterrent change|Credible burden sharing|Regional escalation costs
+b -2 -2 -2|Health capital competes|Long payroll obligations|Lifecycle costs displace resilience
+ab -1 0 -2|Training takes years|Gradual ramp feasible|Skilled vacancies persist
+
+#034 agree 4.1|Foreign residential ownership|Prevent foreign ownership broadly, including consenting nonresident investment that adds dwellings. Distinguish resident migrants from absentee buyers.|Limit only absentee acquisition of existing scarce dwellings and exempt net additions.|Favour tighter exclusion if beneficial-owner links uncover large speculative concentrations and a discontinuity at eligibility shows sustained ownership gains without lost construction.
+@stay0 2026-03-06|LINZ change permits specified investor visa holders to buy or build from $5m. Existing controls have exceptions.
+@buyers0 2024|Stats NZ March year transfer table. No citizens or resident visas on buyer side for 0.4%, corporate-only 9.2%. Does not reveal all ultimate owners.
+@cans1 2026-09|Toronto School of Cities brief 6 p1 estimates temporary price falls around 5% in Vancouver and 7 to 9% in Toronto without clear local ownership gains. Taxes differ from bans.
+=b ratio 9.2 0.4 > 10|Corporate bucket relative to measured overseas share|Measured direct flow is tiny but opaque ownership could dominate. Low flow under restrictions does not predict repeal.
+bc* 1 0 2|Fewer bidders in some suburbs|Prices adjust as supply responds|Durable local buyer gains
+a -1 -1 1|Block legitimate projects|Ownership test constrains long-term ties|Narrow residency priority accepted
+b 0 -1 1|Prospective buyers gain over sellers|Renters exposed if fewer units|First buyers retain savings
+ac -1 -1 0|Projects lose presales|Some building stalls|Exempt new supply
+a 0 0 -1|Application savings offset checks|Enforcement continues|Complex exceptions cost more
+b -1 -1 1|Trace indirect holdings|Nominee structures adapt|Registry closes gaps
+
+#054 agree -|English for work visas|Every applicant must pass a test, even a graduate educated in English or a worker on a short assignment. Proficiency and sitting an exam differ.|Job-specific proof with education substitutes and safety training.|Move toward testing if workplace incident and exploitation reports adjusted for reporting propensity improve after the extension and redundant tests add predictive value.
+@visaext0 2026-05-25|INZ extended requirements to level 3 AEWV roles from June. Two named seasonal routes remain exempt, as do job changes.
+@visa0 2026|INZ AEWV evidence rules include citizenship, work and study routes as alternatives to a test.
+@english1 2004|Bleakley and Chin p12. Childhood arrival instrument suggests English improves US earnings. Age of arrival may affect schooling too.
+=a sub 2 0 > 0|Named seasonal routes affected at minimum|Universal coverage changes low-duration cases too. Earnings premium supports competence, not incremental exam validity among English-educated applicants.
+ac* 1 1 2|Screen for communication gaps|Some applicants train|Work-specific checks prevent serious errors
+b -2 -2 1|Redundant hurdle even for fluent workers|Ability to pay gates access|Multiple forms of proof accepted
+a -2 -1 1|Short hires face high fixed costs|Poor applicants lose opportunities|Better comprehension reduces exploitation
+ac 0 -1 1|Employers adapt recruitment|Seasonal shortages spread costs|Employer training improves safety
+b -1 -1 0|Applicants buy test slots|Repeat applications add fees|Existing certificates reusable
+ab -1 -1 1|Test supply varies by location|Exam skills diverge from speech at work|Role-specific assessment fits better
+
+#039 agree 6.2|Free GP visits|Public payment of the full ordinary consultation for every patient. Compare with zero fees targeted to patients at risk plus funded appointments.|Universal payment comes with enough additional clinicians and replaces complex fee checks.|Support universality if a capacity-matched trial cuts delayed essential treatment more per dollar than targeted relief without increasing waits in deprived areas.
+@fees0 2026/27|Health NZ PHO funding includes capitation and targeted top-ups for card holders and children under 14 alongside consultation fees.
+@soda0 2026|Health and Independence report 2025, primary care. In 2024/25 adults reporting waits as a barrier were 25.5%, cost 14.9%. Reasons can overlap.
+@gpexp0 2013|Oregon lottery experiment NEJM. Medicaid reduced financial strain and depression but no significant measured physical gains at two years. Broader insurance than this change.
+=b sub 25.5 14.9 > 0|Lower bound in points reporting waits without cost|Even maximal overlap leaves a material waiting problem. It might reflect scheduling rather than doctor numbers. Eliminating fees alone does not repair it.
+bc* 1 1 2|Some patients present earlier|Continuity improves for frequent users|Early diagnosis prevents serious deterioration
+a 1 1 2|No financial test at reception|Less uncertainty about seeking care|Universality ends stigma
+ab -1 -1 1|Nonpoor existing users collect large transfers|Time-poor patients lose in queues|Hidden hardship reached
+bc -1 -1 1|More demand for finite slots|Missed appointments shift to acute services|Admissions fall
+a -2 -2 -1|Buy out every copayment|Repeated claims compete with dental coverage|Savings in administration offset part
+ab -1 -1 1|Practices need new contracts|Fees can shift to extras|Uniform pricing reduces admin
+
+#025 agree 4.3|Mining on conservation land|Prohibit extraction across public conservation land. Phase out existing operations safely. Include low-impact sites. Exploration and restoration are separate.|Immediate closure even of operations with independently verified negligible impact.|Relax to a strict no-go map if independent site audits show gains from exceptions after rehabilitation failures, downstream effects and displaced extraction abroad.
+@mine0 2026-rule|DOC access guidance distinguishes Schedule 4 restrictions from applications elsewhere.
+@raw0 2026-08-07|DOC OIAD-9413 p1. All 62 mining-related access applications processed Nov 2022 to Oct 2023 were approved. Includes inactive approvals.
+@biodiv0 2014|Offset assessment PMID 24866419 finds broad parameters inadequately capture durable compensation difficulties.
+@case0 2018|Ngāi Tai NZSC 122 summary p2 shows active protection can include iwi economic opportunity in concessions. Different activity, no direct mining holding.
+=b ratio 62 62 > 0.9|Recorded approval share|Frequent formal refusal fails for this cohort. Strong prescreening and annual renewals could yield the same record as laxity. Count neither approvals nor applications as mines.
+ac* 2 2 1|Prevent additional habitat loss|Avoid uncertain restoration debt|Only some sites face irreversible loss
+d -1 -1 -2|Remove local development choices|Iwi lose some negotiated options|Blanket override of community plans
+bc 1 2 -1|Protect downstream users|Future visitors inherit intact sites|Mining towns face long unemployment
+c 0 -1 -2|Substitute imports|Some harm moves overseas|Displaced mines much worse
+b -1 -1 -2|Finance closure oversight|Lose some royalties|Sudden transition expensive
+a 1 1 -1|Clear boundary for new operations|Avoid project-by-project offset disputes|Legacy rights trigger litigation
+
+#041 agree 6.2|Low-income adult dentistry|Pay for clinically indicated prevention and treatment through completion for low-income adults. Exclude cosmetic work, allow urgent priority.|Uncapped reimbursement on demand with no new provider capacity.|Retreat to narrower benefits if clinical audits show extractions or untreated decay unchanged despite more claims. Compare clinical exams near eligibility cutoffs.
+@oral0 2022-scheme|Work and Income permits up to $1000 nonrecoverable for immediate essential treatment in 52 weeks. Further help can require repayment.
+@healthdata0 2025|Ministry 2024/25 Health Survey annual update, oral health. 43% of adults avoided care for cost. This is not a low-income-only estimate.
+@oregon0 2018|Oregon lottery PMID 28884818. Emergency dental coverage cut reported unmet need 13.5 points but increased dental ED visits 2.6 points.
+@dent0 2021|JAMA Network Open 7637 low-income adults. Expansion with dental benefits correlated with less untreated decay. State trends may confound it.
+=a ratio 1000 52 < 20|Weekly equivalent of grant ceiling in dollars|Small weekly equivalent can still cover a single urgent visit. Oregon contradicts automatic hospital savings and suggests benefit design can channel demand.
+bd 2 2 1|Treat pain and infection|Save restorable teeth|Emergency work consumes places
+a* 2 1 1|Enable treatment without new debt|Patients can plan follow-up|Bills still easier to manage
+ab 2 2 0|Direct resources toward limited means|Less cumulative dental loss|Eligible people with transport take slots
+c -1 1 -1|Unmet cases surface in urgent care|Prevention may reduce later emergencies|Procedures expand without prevention
+a -1 -1 -2|Public outlay exceeds current grants|Maintenance visits recur|Fee inflation absorbs capacity
+cd -1 -1 -2|Provider distribution limits access|Need quality audits|Queues persist outside cities
+
+#087 amount 13.1|Taxes on wealthier people|Some increase in effective total burden on large net fortunes, especially gains escaping ordinary taxation. Allow deferral against illiquid assets. Wealth differs from current earnings.|Raise only the top wage rate and leave gains untouched.|Reverse if multiyear accrual estimates through a downturn close the gap or linked migration and entity data show the broader base raises little net revenue.
+@taxed0 2023-04|IRD High-Wealth project p9. Median family tax including company and trustee taxes 8.9% of economic income and 9.5% including GST. Selected wealthy families.
+@rates0 2025-04|Individual schedule taxes income above $180000 at 39% at the margin. It is no estimate of effective wealth taxation.
+@taxrate0 2023-12-draft|IRD interim draft p12 notes a spike below $180000 after the new rate. This could be shifting across entities or years.
+@elastic0 2012|Saez, Slemrod and Giertz JEL 50 review identification difficulties in taxable income responses. Reported income elasticity is not lost output.
+=a sub 9.5 8.9 < 1|Change including GST, points|GST alone barely changes these medians. Untaxed appreciation and temporary valuation peaks both fit a low ratio. Comparing with 39% directly would confound denominators.
+ac* 1 1 0|Narrow base differences|Fewer rewards to changing income form|More wage income diverted
+a 1 1 -1|More equal treatment of similar gains|Support legitimacy of ordinary taxation|Liquidity constraints punish ownership
+ab 2 2 0|High capacity households bear increase|More room for basic services|High earners with few assets pay
+cd -1 -1 -2|Some real investment delayed|Mobile activity may relocate|Mobile professionals exit
+ac 1 1 0|Collect on realised gains|Deferral postpones some revenue|Shifting consumes revenue
+cd -1 -1 -1|Valuations disputed|Entity tracing remains costly|Policing thresholds costly
+
+#067 amount -|Te Tiriti in law|A somewhat stronger role through specific statutory duties to engage early, explain effects and provide remedies. Keep parliamentary authority and negotiated settlements.|Open-ended judicial power to decide distribution across every statute.|Hold if enforceable clauses add only delay against equivalent negotiated protections. Compare remitted decisions and changes in outcomes across otherwise similar statutes.
+@treaty0 2026-09-14|Justice review records Cabinet approval of three omnibus bills for introduction. Proposals do not themselves change existing law.
+@case0 2018|NZSC 122 majority summary p2. Both concession applications required reconsideration, one concession quashed. Preference could not be dismissed out of hand.
+@rep1 2009|Parliament research on Māori seats records distinctive indigenous standing arguments. Representation and enforceable obligations do different work.
+=b ratio 1 2 < 1|Quashed immediately per two reconsiderations|Neither a toothless duty nor automatic allocation to mana whenua describes this decision. No inference to average success from litigated cases.
+ab* 1 2 0|Decision makers confront effects earlier|Clearer duties reduce repeat errors|New hearings change only paperwork
+bc 2 2 -1|Give practical force to Crown commitments|Preserve recourse beyond electoral majorities|Unspecified judicial discretion displaces consent
+b 1 1 -1|Local interests can contest decisions|Repair some exclusions|Resources favour repeat litigants
+ac 0 1 -1|Political disagreement persists|Reasons can sustain trust|Unpredictability reduces trust
+a -1 -1 -2|Fund participation and advice|Maintain review capacity|Court costs escalate
+b -1 0 -2|Duties differ by statute|Precedent clarifies scope|Inconsistent interpretation endures
+
+#081 amount 1,4.1,4.5|Welfare assistance|Raise real assistance on average for existing recipients, concentrated on residual hardship after rent and disability costs. Compare with present eligibility, separately from a guarantee.|Raise every schedule equally while leaving housing supply fixed.|Hold where verified disposable resources meet a basic needs budget. Divert increments to building if local rent comparisons show high capture.
+@bene0 2026-04-01|Work and Income Jobseeker, childless single age 25 plus $372.55 net weekly on M. Couple total $633.94 before supplements.
+@welfare0 2025|MSD Total Incomes overview includes support beyond main rates at April 2025. Explicitly does not test adequacy or full entitlement.
+@floor0 2026-02|Stats NZ June 2025 child poverty measure a 12.6%. Some poor children live outside benefit households.
+@cash2 2024|US guaranteed income randomisation finds reduced paid hours. Transfer was much larger than the marginal rise proposed.
+=a ratio 633.94 372.55 < 2|Couple to single schedule ratio|Less than double fits household economies of scale. It does not establish adequacy where little can be shared. Full income matters more than base rates.
+ab* 2 1 1|Additional money buys food and heat|Some gains eroded by rents|Landlords capture part
+b 1 1 1|More discretion than vouchers|Less reliance on emergency applications|Flat rises allow choice
+ac 2 2 0|Focus on high unavoidable costs|Reduce cumulative hardship|Poor nonrecipients fall further behind
+d -1 -1 -2|Some reduce paid hours|Slow employment transitions possible|Abrupt abatements worsen traps
+ab -1 -1 -2|Increase recurring transfers|Maintain real floor|Uniform index shift more costly
+b -1 0 1|Verifying extra costs burdens clients|Automate known supplements|Flat rise easy
+
+#014 agree 10.3|Tuition|Remove domestic tertiary tuition across years and pathways. Living costs remain. Restoration need not imply every historic fee was zero.|Cover only a first qualification for debt-averse entrants alongside maintenance support.|Favour broad removal if it closes more low-income completion gaps per dollar than maintenance grants after allowing for rationed places.
+@uni0 2026|IRD eligibility page. Current scheme covers eligible final study year or final two work-based years for completions by end 2026.
+@nzc0 2026|IRD confirms no eligibility for 2027 completions even for recent starters. Same policy record as eligibility.
+@tertiary0 2018-24|Education Counts first-year policy describes borrowing and participation alongside other training interventions.
+@rain0 2017|NBER 23888 English reform paired tuition with income-contingent finance. Enrolment rose and gaps narrowed alongside higher per-head funding.
+=ab sub 3 1 > 1|Extra fee years on a hypothetical three-year eligible degree completed this year|Two marginal years now, three against sunset. English expansion contradicts fees as a sufficient barrier. Funding and places changed too.
+cd 1 1 2|Some debt-averse learners enter|Lower debt for completers|Entry barriers fall for many
+a 1 1 1|Reduce reliance on loans|More freedom to choose low-paid careers|Financing fears decline
+bd -1 -1 2|Large subsidy to existing entrants|Nonstudents help finance graduates|First-in-family completion rises
+c 0 1 1|Training mix changes|Some skill spillovers|Shortage programmes fill
+ab* -2 -2 -1|Buy out multiple fee years|Fewer resources for maintenance grants|Limited guarantee costs less
+d -1 -1 0|Capacity takes time|Places rationed if budgets bind|Places expand with applicants
+
+#051 number ?|Immigrant admissions|Change the total annual number admitted to settle or stay long term. Include family and humanitarian entrants. Exclude returning citizens and short visits.|Consider only additional workers in locally verified shortage occupations with homes available.|Choose more if region-level vacancy and completion data support net additions without severe crowding. Choose fewer if infrastructure delays dominate even for marginal cohorts. Need an admissions to settlement reconciliation.
+@mig0 2026-10|Stats NZ August year provisional arrivals 134600 plus or minus 1200 including citizens. Net total 20500, net noncitizens 58800. Different denominators from visas.
+@mig2 2026-09|July year provisional noncitizen migrant arrivals 107800 vs 49100 departures. Shares eleven months with August.
+@imm0 2022-04|Productivity Commission inquiry distinguishes aggregate GDP from productivity and wellbeing.
+@oecd0 2024|OECD NZ survey finds no proven general native wage or employment harm but notes local losses including some beneficiaries.
+=b sub 107800 49100 > 50000|July year net noncitizens from gross flows|Almost half of inward flow offset by outward flow, not necessarily the same people. A net target would confound departures with admissions.
+bd* 1 1 2|Fill some vacancies|Skills complement local teams|Matched recruitment relieves critical shortages
+a 1 1 1|More people can join family|Secure settlement supports belonging|Selected workers gain options
+d -1 0 1|Local competition for some workers|New demand creates work|Shortage relief helps disadvantaged users
+ac -1 1 2|Housing demand arrives early|Some newcomers build capacity|Already spare facilities
+c -1 0 1|Advance infrastructure spending|Tax base grows|High earnings cover costs
+ab -1 -1 1|Visa decisions poorly predict stays|Revisions complicate planning|Narrow employer pathway predictable
+
+#064 agree -|Youth punishment|Harsher punishment on account of a serious offence beyond current options. Compare equal resource rehabilitation and proportionate containment of imminent risk. Include first serious offences.|Additional short containment for repeat acute danger after less restrictive measures fail.|Reverse if age-threshold or judge-assignment comparisons show lower cumulative serious victimisation including time after release, without displacement to peers.
+@yso0 2026-09|Act 65 provides specific young serious offender declarations and orders with age and eligibility conditions.
+@yso1 2026-09-26|Principal Act s2 amendment records insertion of YSO declaration definition. I do not assume programme uptake.
+@ycount0 2026|Police annual report p32 counts 814 serious and persistent offenders at June, down 26% from June 2023. Narrower than all serious cases.
+@pun1 2016|OJP summary of transfer meta-analysis warns of increased recidivism. Adult transfer differs from a sentence increment, and risk selection threatens comparisons.
+=c ratio 814 0.74 > 1000|Approximate earlier count from rounded decline|A simple rising repeat crisis fails this indicator. It predates the new law, so enforcement changes, recording and cohort trends remain rivals.
+ad 1 -2 2|Incapacitation prevents some immediate harm|Disrupted schooling and peers may raise later harm|Extra time prevents repeat serious injury
+ab -2 -2 1|Escalation ignores varying maturity|Long penalty burdens persist|Targeted containment protects liberty of victims
+c* -1 -1 1|Sweep in first serious cases|Punishment falls on vulnerable families|High-risk concentration protects communities
+d 1 -1 1|Some victims feel safer|Reintegration harder|Visible consequences deter peers
+a -1 -1 -1|Supervision costs|Aftercare still needed|Narrow group cheaper
+bc -1 0 0|No mature comparison since reform|Existing courts adapt|Structured review limits overuse
+
+#055 amount -|Workplace unions|Increase influence through voluntary organising access and meaningful consultation over pay and scheduling. No veto or compulsory membership.|Sector rules imposed without local adjustment or meaningful exit.|Hold or reduce if recognitions compared at close votes show fewer entry jobs and no improvements in hours control, safety or wage dispersion.
+@deal0 2026-02-21|Employment NZ records removal of the initial 30-day collective terms rule for new employees.
+@uniondata0 2025-03-01|Registrar returns total 435110 members, 18.39% of employees. Membership up 2.19%. Membership differs from coverage.
+@voice0 2019|OECD coordinated bargaining systems associated with lower wage inequality and higher employment across 35 countries. Institutions co-vary.
+@unionstudy0 2004|DiNardo and Lee NBER 10598. Close US certification votes show small firm effects including near-zero wages.
+=b sub 100 18.39 > 75|Employee percentage outside reported membership|Limited direct membership and close-vote results challenge an automatic large pay effect. Coordination and weak first contracts can explain divergent findings.
+cd 1 1 0|Workers negotiate schedules jointly|Greater predictable voice|Formal coverage without local bargaining
+ab* 2 2 -1|Lower cost of organising|Individual grievance less isolating|Majority binds reluctant workers
+bc 1 1 -1|Low bargaining power workers gain leverage|Some wage compression|Insiders protect seniority
+d 0 0 -1|Time spent negotiating|Retention may offset conflict|Industrial disputes spill over
+a -1 -1 -1|Employer release time|Ongoing negotiation expense|Compliance hits small firms
+c -1 0 -1|Representatives need training|Repeated talks build routines|Uniform terms fit poorly
+
+#090 agree 4.4,4.3|Annual council rates cap|Central limit on annual rates revenue growth, allowing for growth in properties. It need not cap each bill. Test a 4% ceiling.|A presumptive benchmark with locally approved exceptions for infrastructure and disasters.|Support a binding ceiling if capped councils reduce controllable costs without shifts into fees, debt or failures over a full renewal cycle.
+@rcap0 2026-08-25|Announced initial target range 2 to 4%.
+@localt0 2026-09-01|First reading release anticipates consideration from July 2027 and full effect July 2029. No operating national ceiling inferred.
+@price0 2026-10-22|September CPI release shows local authority rates and payments up 6.2% in the quarter of resets. Household prices differ from aggregate revenue.
+@city1 1997|NBER 6196 p8 describes Massachusetts limits with forced reductions and state aid. Different tax base and backstop.
+=a mul 1000 0.04 < 50|Maximum increment per $1000 of unchanged eligible base|A material constraint where renewals bunch. CPI shows bill pressure but cannot separate waste from input costs or measure breaches.
+ac* 1 0 2|Slow eligible levies|Other charges can rise|Disclosure forces real savings
+b -1 -1 1|Constrain local majorities|New dependencies on central approval|Local votes preserve consent
+c 1 -1 1|Cash-poor owners benefit|Future residents inherit deferred work|Protect pensioners without deferral
+d -1 -2 1|Growth investment delayed|Fewer serviced housing sites|Predictability lowers financing risk
+ad 0 -1 1|Savings or cuts initially offset|Catch-up costs compound|Permanent efficiency gain
+b -1 -1 -1|Define exclusions|Incentive to reclassify revenue|Exceptions require hearings
+
+#058 level 1,4.1|Minimum wage|Lift the adult hourly floor modestly in purchasing power at review, then check hours and entry hiring. Retain separate trainee rules.|A further real rise binds in low-margin firms with little wage-setting power.|Hold or reduce if matched payroll cohorts show earnings losses including missing hires in high-exposure regions beyond the pretrend.
+@wage0 2026-04-01|MBIE adult minimum $23.95 per hour. Starting and training $19.16.
+@twenty0 2004|Treasury youth reform study finds no robust adverse hours or employment effects. Comparison youth may themselves face substitution.
+@diff0 2017-12-30|Cengiz et al event study of 138 US increases. Missing low jobs largely offset around the new wage.
+@lab0 2018|Seattle NBER 25182. Incumbents gained $8 to $12 weekly on average, gains concentrated among experienced workers.
+=a mul 23.95 40 > 900|Gross weekly dollars at 40 paid hours|A 2% hourly lift vanishes at 40 divided by 1.02 hours. Job counts can stay flat as hours and entry change. Evidence rejects inevitable large losses at every margin.
+ac* 1 1 -1|Raise pay for retained hours|Some wage spillovers|Hours fall enough to offset gains
+b 1 1 0|Less dependence on bargaining individually|Outside options improve|Jobs scarcer
+d 1 1 -2|Experienced low earners benefit|Gains persist unevenly|Untried applicants excluded
+bc 0 0 -1|Small price rises offset demand|Productivity responses uncertain|Automation accelerates
+a -1 -1 -1|Higher small firm bills|Contract prices reset|Thin providers close
+ad 0 0 -1|Existing wage system|Hours compliance still needed|Unpaid hours conceal cuts
+
+#061 agree 2.2|Tobacco generation|Permanent ban on sales of tobacco to those born from 1 January 2010. Include adults and all tobacco. No possession offence or automatic inclusion of nicotine vapes.|Persistent illicit substitution plus arbitrary barriers between otherwise identical adults.|Reverse if matched birth cohorts show similar initiation with more illicit exposure or discriminatory enforcement. Compare incremental gains with universal retail controls.
+@tob0 2024|Health briefing H2024036073 p4 describes removing the former generation provisions and retaining R18.
+@repel2 2024-law|Smokefree Environments and Regulated Products Act s40 addresses sales to people under 18.
+@smoke0 2025|NZHS 2024/25 daily smoking Māori 15.0%, European/Other 5.7%. Smoking fell across ethnic groups. Aggregate vaping trends do not identify substitution.
+@ban1 2024|Tobacco Control 33 e173 NZ simulation uses a different birth cutoff and estimates a smaller contribution for generation alone than for the package. Behaviour is assumed.
+=c sub 15 5.7 > 5|Unadjusted group gap in points|Decline does not imply equitable exit. This gap is not a cohort effect. First additional sales restriction starts in 2028 as the oldest affected turn 18.
+cd* 0 2 0|No immediate extra protection under 18|Less initiation of lasting dependence|Social supply bypasses shops
+ab -1 -1 -2|Write unequal future purchase rights|Adult autonomy loss offset partly by fewer addictions|Adults face permanent exclusion
+c 1 2 -1|Signal prevention in high-burden communities|Larger absolute avoidable losses there|Enforcement burdens same communities
+d 0 1 -1|Existing users unaffected|Less household smoke exposure|Unregulated markets expand
+b 0 1 -1|Limited short-run revenue effect|Less smoking-related illness|Compliance costs dominate
+ab -1 -1 -2|Explain permanent date cutoff|Continue checks into adulthood|Retail enforcement erodes
+
+#048 agree 4.1,4.3|Rent increases|Limit unusually large increases during a continuing tenancy, with cost review and new lets initially free. No universal rent freeze.|Tight cap through turnover with conversion easy.|Reject even a loose ceiling if bond records show increased terminations and higher new-let rents outweigh displacement avoided. Include informal departures.
+@rent0 2026-rule|Tenancy Services. Ordinary increases usually at least 12 months apart and require 60 days written notice. Tribunal market comparison differs from a growth ceiling.
+@controlsf0 2017-10|Diamond et al San Francisco expansion. Covered landlords reduced rental supply by 15% including conversion. Covered tenants moved less.
+@annual0 2026|Stats NZ year to June 2025 housing costs series. Aggregate spending cannot resolve the upper tail within tenancies.
+=a ratio 60 365 < 0.2|Notice as fraction of ordinary minimum interval|Frequency control leaves magnitude open. Reduced mobility can be insurance or lock-in. Follow satisfaction and involuntary moves to tell.
+ab* 2 1 1|Prevent sudden unaffordable jumps|Some tenancies last longer|Incumbents still protected
+a 1 1 -1|Less leverage to force exit via price|More credible renewal planning|Owners cannot recover improvements
+bc 1 0 -2|Help existing vulnerable renters|Newcomers pay some premium|Deep insider divide
+b 0 -1 -2|Listings slow to adjust|Some units leave rental use|Large conversions
+ab -1 -1 -2|Review costs and lost rental return|Maintenance incentives weaken|Disinvestment accumulates
+a -1 -1 -2|Verify comparable improvements|Eviction avoidance difficult|Side payments proliferate
+
+#095 agree 7.3,7.2|Fare-free transport|Government replaces all ordinary public transport fares for all riders. Compare concessions plus more frequent service under the same budget.|Full service expansion already funded and off-peak seats plentiful.|Support universal coverage if a staged trial finds more essential trips and avoided car kilometres per dollar than frequency plus targeted passes, including rural opportunity costs.
+@bus0 2025-12|NZTA regional charts p9. Auckland and Wellington account for 79.2% of boardings and 88.3% of fare revenue.
+@free0 2022-11|NZTA RN009 first half-price survey attributed 7% of trips to discount, 3 points from car or taxi, 3 walking or cycling, 1 new.
+@tall0 2017|Tallinn fare removal study reports smaller than expected ridership growth. Different network and starting prices.
+=b ratio 3 7 < 0.5|Car or taxi share of attributed trips|Most reported additional trips did not replace motor travel. Recall and pandemic recovery matter. Do not double a half-fare response.
+bc* 1 1 2|Make frequent trips cheaper|Some new access|Large gains for underserved riders
+a 1 1 1|Simplify boarding|No eligibility gate|Access becomes universal on network
+a -1 -1 1|Concentrate savings in large cities|Unserved households fund riders|New routes reach low incomes
+b 0 0 2|Little immediate traffic change|Lost active trips offset some benefits|Strong network effects displace cars
+a -2 -2 -1|Replace revenue from existing users|Frequency competes for same funds|Ticket savings offset costs
+ac -1 -1 1|Crowding at peaks|More fleet capacity required|Spare seats easy to fill
+

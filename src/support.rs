@@ -799,6 +799,32 @@ impl Graph {
         self.chain_without(leaf_in, &[])
     }
 
+    /// Read the supported side of every node in catalogue order in a single
+    /// forward pass to closure. A contrary claim can also be supported.
+    /// No independence or consistency of the view is implied.
+    pub fn supported_mask(&self, view: &[&str]) -> Result<Vec<bool>, String> {
+        let mut granted = vec![false; self.nodes.len()];
+        let index: BTreeMap<_, _> = self
+            .meta
+            .iter()
+            .enumerate()
+            .map(|(i, m)| (m.name.as_str(), i))
+            .collect();
+        for &name in view {
+            let i = *index
+                .get(name)
+                .ok_or_else(|| format!("unknown assumption: {name}"))?;
+            if self.meta[i].kind != Kind::Assumption {
+                return Err(format!("expected assumption: {name}"));
+            }
+            granted[i] = true;
+        }
+        Ok(self.chain(&|i| match self.meta[i].kind {
+            Kind::Assumption => granted[i],
+            _ => self.nodes[i].stands(&self.db),
+        }))
+    }
+
     /// The status of one node in one view, with one witness. It builds no
     /// label, so its cost does not grow with the number of supports or cuts.
     /// Use it when `snapshot` would list more than anyone will read.

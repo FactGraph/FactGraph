@@ -1,0 +1,211 @@
+edit	class	old	new	calculations_changed	letter_changes	basis_changes
+obs.annual0.cash1A	Table 13 lower limit	39.700000000	33.900000000	home.cash1inside,home.cash1n,home.cash1rate,home.cash1relative,home.cash2inside,home.cash2relative,home.cash3inside,home.cash3relative,home.cash4inside,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash1B	Table 13 lower limit	171.900000000	161.900000000	home.cash1inside,home.cash1n,home.cash1rate,home.cash1relative,home.cash2inside,home.cash2relative,home.cash3inside,home.cash3relative,home.cash4inside,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash1C	Table 13 lower limit	165.800000000	156.400000000	home.cash1inside,home.cash1n,home.cash1rate,home.cash1relative,home.cash2inside,home.cash2relative,home.cash3inside,home.cash3relative,home.cash4inside,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash1D	Table 13 lower limit	106.800000000	98.600000000	home.cash1cover,home.cash1inside,home.cash1n,home.cash1rate,home.cash1reach,home.cash1relative,home.cash2cover,home.cash2inside,home.cash2reach,home.cash2relative,home.cash3cover,home.cash3inside,home.cash3reach,home.cash3relative,home.cash4cover,home.cash4inside,home.cash4reach,home.cash4relative,home.cashexcess,home.cashmajority,home.cashtotal,home.distinct,home.either	-	-
+obs.annual0.cash2A	Table 13 lower limit	31.900000000	27.300000000	home.cash1outside,home.cash1relative,home.cash2inside,home.cash2n,home.cash2rate,home.cash2relative,home.cash3inside,home.cash3relative,home.cash4inside,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash2B	Table 13 lower limit	137.800000000	129.900000000	home.cash1outside,home.cash1relative,home.cash2inside,home.cash2n,home.cash2rate,home.cash2relative,home.cash3inside,home.cash3relative,home.cash4inside,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash2C	Table 13 lower limit	139.900000000	130.600000000	home.cash1outside,home.cash1relative,home.cash2inside,home.cash2n,home.cash2rate,home.cash2relative,home.cash3inside,home.cash3relative,home.cash4inside,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash2D	Table 13 lower limit	71.700000000	66.200000000	home.cash1cover,home.cash1miss,home.cash1outside,home.cash1relative,home.cash2cover,home.cash2inside,home.cash2n,home.cash2rate,home.cash2reach,home.cash2relative,home.cash3cover,home.cash3inside,home.cash3reach,home.cash3relative,home.cash4cover,home.cash4inside,home.cash4reach,home.cash4relative,home.cashexcess,home.cashmajority,home.cashtotal,home.distinct,home.either	-	-
+obs.annual0.cash3A	Table 13 lower limit	52.300000000	46.800000000	home.cash1outside,home.cash1relative,home.cash2outside,home.cash2relative,home.cash3inside,home.cash3n,home.cash3rate,home.cash3relative,home.cash4inside,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash3B	Table 13 lower limit	161.300000000	152.900000000	home.cash1outside,home.cash1relative,home.cash2outside,home.cash2relative,home.cash3inside,home.cash3n,home.cash3rate,home.cash3relative,home.cash4inside,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash3C	Table 13 lower limit	120.000000000	112.400000000	home.cash1outside,home.cash1relative,home.cash2outside,home.cash2relative,home.cash3inside,home.cash3n,home.cash3rate,home.cash3relative,home.cash4inside,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash3D	Table 13 lower limit	37.100000000	32.500000000	home.cash1cover,home.cash1miss,home.cash1outside,home.cash1relative,home.cash2cover,home.cash2miss,home.cash2outside,home.cash2relative,home.cash3cover,home.cash3inside,home.cash3n,home.cash3rate,home.cash3reach,home.cash3relative,home.cash4cover,home.cash4inside,home.cash4reach,home.cash4relative,home.cashexcess,home.cashmajority,home.cashtotal,home.distinct,home.either	-	-
+obs.annual0.cash4A	Table 13 lower limit	84.200000000	77.800000000	home.cash1outside,home.cash1relative,home.cash2outside,home.cash2relative,home.cash3outside,home.cash3relative,home.cash4inside,home.cash4n,home.cash4rate,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash4B	Table 13 lower limit	179.100000000	170.100000000	home.cash1outside,home.cash1relative,home.cash2outside,home.cash2relative,home.cash3outside,home.cash3relative,home.cash4inside,home.cash4n,home.cash4rate,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash4C	Table 13 lower limit	94.500000000	87.600000000	home.cash1outside,home.cash1relative,home.cash2outside,home.cash2relative,home.cash3outside,home.cash3relative,home.cash4inside,home.cash4n,home.cash4rate,home.cash4relative,home.cashexcess	-	-
+obs.annual0.cash4D	Table 13 lower limit	20.200000000	17.200000000	home.cash1cover,home.cash1miss,home.cash1outside,home.cash1relative,home.cash2cover,home.cash2miss,home.cash2outside,home.cash2relative,home.cash3cover,home.cash3miss,home.cash3outside,home.cash3relative,home.cash4cover,home.cash4inside,home.cash4n,home.cash4rate,home.cash4reach,home.cash4relative,home.cashexcess,home.cashmajority,home.cashtotal,home.distinct,home.either	-	-
+obs.annual0.cash5A	Table 13 lower limit	169.800000000	161.900000000	home.cash1outside,home.cash1relative,home.cash2outside,home.cash2relative,home.cash3outside,home.cash3relative,home.cash4outside,home.cash4relative,home.cash5n,home.cash5rate,home.cashexcess	-	-
+obs.annual0.cash5B	Table 13 lower limit	173.800000000	165.400000000	home.cash1outside,home.cash1relative,home.cash2outside,home.cash2relative,home.cash3outside,home.cash3relative,home.cash4outside,home.cash4relative,home.cash5n,home.cash5rate,home.cashexcess	-	-
+obs.annual0.cash5C	Table 13 lower limit	53.400000000	48.400000000	home.cash1outside,home.cash1relative,home.cash2outside,home.cash2relative,home.cash3outside,home.cash3relative,home.cash4outside,home.cash4relative,home.cash5n,home.cash5rate,home.cashexcess	-	-
+obs.annual0.cash5D	Table 13 lower limit	11.400000000	9.300000000	home.cash1cover,home.cash1miss,home.cash1outside,home.cash1relative,home.cash2cover,home.cash2miss,home.cash2outside,home.cash2relative,home.cash3cover,home.cash3miss,home.cash3outside,home.cash3relative,home.cash4cover,home.cash4miss,home.cash4outside,home.cash4relative,home.cash5n,home.cash5rate,home.cashexcess,home.cashmajority,home.cashtotal,home.distinct,home.either	-	-
+obs.annual0.damp1A	Table 13 lower limit	381.600000000	369.800000000	home.damp1inside,home.damp1n,home.damp1rate,home.damp1relative,home.damp2inside,home.damp2relative,home.damp3inside,home.damp3relative,home.damp4inside,home.damp4relative,home.dampexcess	-	-
+obs.annual0.damp1B	Table 13 lower limit	68.400000000	62.600000000	home.damp1inside,home.damp1n,home.damp1rate,home.damp1relative,home.damp2inside,home.damp2relative,home.damp3inside,home.damp3relative,home.damp4inside,home.damp4relative,home.dampexcess	-	-
+obs.annual0.damp1C	Table 13 lower limit	32.300000000	28.300000000	home.damp1cover,home.damp1inside,home.damp1n,home.damp1rate,home.damp1reach,home.damp1relative,home.damp2cover,home.damp2inside,home.damp2reach,home.damp2relative,home.damp3cover,home.damp3inside,home.damp3reach,home.damp3relative,home.damp4cover,home.damp4inside,home.damp4reach,home.damp4relative,home.dampexcess,home.dampmajority,home.damptotal	-	-
+obs.annual0.damp2A	Table 13 lower limit	293.500000000	284.500000000	home.damp1outside,home.damp1relative,home.damp2inside,home.damp2n,home.damp2rate,home.damp2relative,home.damp3inside,home.damp3relative,home.damp4inside,home.damp4relative,home.dampexcess	-	-
+obs.annual0.damp2B	Table 13 lower limit	62.200000000	56.800000000	home.damp1outside,home.damp1relative,home.damp2inside,home.damp2n,home.damp2rate,home.damp2relative,home.damp3inside,home.damp3relative,home.damp4inside,home.damp4relative,home.dampexcess	-	-
+obs.annual0.damp2C	Table 13 lower limit	24.700000000	21.200000000	home.damp1cover,home.damp1miss,home.damp1outside,home.damp1relative,home.damp2cover,home.damp2inside,home.damp2n,home.damp2rate,home.damp2reach,home.damp2relative,home.damp3cover,home.damp3inside,home.damp3reach,home.damp3relative,home.damp4cover,home.damp4inside,home.damp4reach,home.damp4relative,home.dampexcess,home.dampmajority,home.damptotal	-	-
+obs.annual0.damp3A	Table 13 lower limit	295.400000000	285.200000000	home.damp1outside,home.damp1relative,home.damp2outside,home.damp2relative,home.damp3inside,home.damp3n,home.damp3rate,home.damp3relative,home.damp4inside,home.damp4relative,home.dampexcess	-	-
+obs.annual0.damp3B	Table 13 lower limit	56.100000000	50.600000000	home.damp1outside,home.damp1relative,home.damp2outside,home.damp2relative,home.damp3inside,home.damp3n,home.damp3rate,home.damp3relative,home.damp4inside,home.damp4relative,home.dampexcess	-	-
+obs.annual0.damp3C	Table 13 lower limit	17.300000000	14.300000000	case10.outside,home.damp1cover,home.damp1miss,home.damp1outside,home.damp1relative,home.damp2cover,home.damp2miss,home.damp2outside,home.damp2relative,home.damp3cover,home.damp3inside,home.damp3n,home.damp3rate,home.damp3reach,home.damp3relative,home.damp4cover,home.damp4inside,home.damp4reach,home.damp4relative,home.dampexcess,home.dampmajority,home.damptotal	-	-
+obs.annual0.damp4A	Table 13 lower limit	307.100000000	297.000000000	home.damp1outside,home.damp1relative,home.damp2outside,home.damp2relative,home.damp3outside,home.damp3relative,home.damp4inside,home.damp4n,home.damp4rate,home.damp4relative,home.dampexcess	-	-
+obs.annual0.damp4B	Table 13 lower limit	54.600000000	48.800000000	home.damp1outside,home.damp1relative,home.damp2outside,home.damp2relative,home.damp3outside,home.damp3relative,home.damp4inside,home.damp4n,home.damp4rate,home.damp4relative,home.dampexcess	-	-
+obs.annual0.damp4C	Table 13 lower limit	14.600000000	12.200000000	case10.outside,home.damp1cover,home.damp1miss,home.damp1outside,home.damp1relative,home.damp2cover,home.damp2miss,home.damp2outside,home.damp2relative,home.damp3cover,home.damp3miss,home.damp3outside,home.damp3relative,home.damp4cover,home.damp4inside,home.damp4n,home.damp4rate,home.damp4reach,home.damp4relative,home.dampexcess,home.dampmajority,home.damptotal	-	-
+obs.annual0.damp5A	Table 13 lower limit	351.400000000	340.200000000	home.damp1outside,home.damp1relative,home.damp2outside,home.damp2relative,home.damp3outside,home.damp3relative,home.damp4outside,home.damp4relative,home.damp5n,home.damp5rate,home.dampexcess	-	-
+obs.annual0.damp5B	Table 13 lower limit	47.900000000	42.400000000	home.damp1outside,home.damp1relative,home.damp2outside,home.damp2relative,home.damp3outside,home.damp3relative,home.damp4outside,home.damp4relative,home.damp5n,home.damp5rate,home.dampexcess	-	-
+obs.annual0.damp5C	Table 13 lower limit	8.700000000	6.500000000	case10.outside,home.damp1cover,home.damp1miss,home.damp1outside,home.damp1relative,home.damp2cover,home.damp2miss,home.damp2outside,home.damp2relative,home.damp3cover,home.damp3miss,home.damp3outside,home.damp3relative,home.damp4cover,home.damp4miss,home.damp4outside,home.damp4relative,home.damp5n,home.damp5rate,home.dampexcess,home.dampmajority,home.damptotal	-	-
+obs.annual0.food1A	Table 13 lower limit	425.600000000	413.900000000	home.food1inside,home.food1n,home.food1rate,home.food1relative,home.food2inside,home.food2relative,home.food3inside,home.food3relative,home.food4inside,home.food4relative,home.foodexcess	-	-
+obs.annual0.food1B	Table 13 lower limit	58.800000000	53.700000000	home.either,home.food1cover,home.food1inside,home.food1n,home.food1rate,home.food1reach,home.food1relative,home.food2cover,home.food2inside,home.food2reach,home.food2relative,home.food3cover,home.food3inside,home.food3reach,home.food3relative,home.food4cover,home.food4inside,home.food4reach,home.food4relative,home.foodexcess,home.foodmajority,home.foodtotal,home.overlap	-	-
+obs.annual0.food2A	Table 13 lower limit	335.100000000	324.300000000	home.food1outside,home.food1relative,home.food2inside,home.food2n,home.food2rate,home.food2relative,home.food3inside,home.food3relative,home.food4inside,home.food4relative,home.foodexcess	-	-
+obs.annual0.food2B	Table 13 lower limit	46.600000000	41.700000000	home.either,home.food1cover,home.food1miss,home.food1outside,home.food1relative,home.food2cover,home.food2inside,home.food2n,home.food2rate,home.food2reach,home.food2relative,home.food3cover,home.food3inside,home.food3reach,home.food3relative,home.food4cover,home.food4inside,home.food4reach,home.food4relative,home.foodexcess,home.foodmajority,home.foodtotal,home.overlap	-	-
+obs.annual0.food3A	Table 13 lower limit	351.700000000	340.400000000	home.food1outside,home.food1relative,home.food2outside,home.food2relative,home.food3inside,home.food3n,home.food3rate,home.food3relative,home.food4inside,home.food4relative,home.foodexcess	-	-
+obs.annual0.food3B	Table 13 lower limit	19.400000000	16.300000000	home.either,home.food1cover,home.food1miss,home.food1outside,home.food1relative,home.food2cover,home.food2miss,home.food2outside,home.food2relative,home.food3cover,home.food3inside,home.food3n,home.food3rate,home.food3reach,home.food3relative,home.food4cover,home.food4inside,home.food4reach,home.food4relative,home.foodexcess,home.foodmajority,home.foodtotal,home.overlap	-	-
+obs.annual0.food4A	Table 13 lower limit	370.800000000	359.400000000	home.food1outside,home.food1relative,home.food2outside,home.food2relative,home.food3outside,home.food3relative,home.food4inside,home.food4n,home.food4rate,home.food4relative,home.foodexcess	-	-
+obs.annual0.food4B	Table 13 lower limit	6.300000000	4.500000000	home.either,home.food1cover,home.food1miss,home.food1outside,home.food1relative,home.food2cover,home.food2miss,home.food2outside,home.food2relative,home.food3cover,home.food3miss,home.food3outside,home.food3relative,home.food4cover,home.food4inside,home.food4n,home.food4rate,home.food4reach,home.food4relative,home.foodexcess,home.foodmajority,home.foodtotal,home.overlap	-	-
+obs.annual0.food5A	Table 13 lower limit	406.800000000	396.000000000	home.food1outside,home.food1relative,home.food2outside,home.food2relative,home.food3outside,home.food3relative,home.food4outside,home.food4relative,home.food5n,home.food5rate,home.foodexcess	-	-
+obs.annual0.food5B	Table 13 lower limit	1.500000000	0.800000000	home.either,home.food1cover,home.food1miss,home.food1outside,home.food1relative,home.food2cover,home.food2miss,home.food2outside,home.food2relative,home.food3cover,home.food3miss,home.food3outside,home.food3relative,home.food4cover,home.food4miss,home.food4outside,home.food4relative,home.food5n,home.food5rate,home.foodexcess,home.foodmajority,home.foodtotal,home.overlap	-	-
+obs.annual0.life1A	Table 13 lower limit	130.900000000	122.600000000	home.life1cover,home.life1inside,home.life1n,home.life1rate,home.life1reach,home.life1relative,home.life2cover,home.life2inside,home.life2reach,home.life2relative,home.life3cover,home.life3inside,home.life3reach,home.life3relative,home.life4cover,home.life4inside,home.life4reach,home.life4relative,home.lifeexcess,home.lifemajority,home.lifetotal	-	-
+obs.annual0.life1B	Table 13 lower limit	73.700000000	67.100000000	home.life1inside,home.life1n,home.life1rate,home.life1relative,home.life2inside,home.life2relative,home.life3inside,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life1C	Table 13 lower limit	117.300000000	110.200000000	home.life1inside,home.life1n,home.life1rate,home.life1relative,home.life2inside,home.life2relative,home.life3inside,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life1D	Table 13 lower limit	58.700000000	53.000000000	home.life1inside,home.life1n,home.life1rate,home.life1relative,home.life2inside,home.life2relative,home.life3inside,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life1E	Table 13 lower limit	96.200000000	89.200000000	home.life1inside,home.life1n,home.life1rate,home.life1relative,home.life2inside,home.life2relative,home.life3inside,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life2A	Table 13 lower limit	98.700000000	90.900000000	home.life1cover,home.life1miss,home.life1outside,home.life1relative,home.life2cover,home.life2inside,home.life2n,home.life2rate,home.life2reach,home.life2relative,home.life3cover,home.life3inside,home.life3reach,home.life3relative,home.life4cover,home.life4inside,home.life4reach,home.life4relative,home.lifeexcess,home.lifemajority,home.lifetotal	-	-
+obs.annual0.life2B	Table 13 lower limit	76.400000000	69.800000000	home.life1outside,home.life1relative,home.life2inside,home.life2n,home.life2rate,home.life2relative,home.life3inside,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life2C	Table 13 lower limit	96.900000000	90.400000000	home.life1outside,home.life1relative,home.life2inside,home.life2n,home.life2rate,home.life2relative,home.life3inside,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life2D	Table 13 lower limit	42.400000000	37.700000000	home.life1outside,home.life1relative,home.life2inside,home.life2n,home.life2rate,home.life2relative,home.life3inside,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life2E	Table 13 lower limit	64.000000000	58.400000000	home.life1outside,home.life1relative,home.life2inside,home.life2n,home.life2rate,home.life2relative,home.life3inside,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life3A	Table 13 lower limit	79.300000000	73.700000000	home.life1cover,home.life1miss,home.life1outside,home.life1relative,home.life2cover,home.life2miss,home.life2outside,home.life2relative,home.life3cover,home.life3inside,home.life3n,home.life3rate,home.life3reach,home.life3relative,home.life4cover,home.life4inside,home.life4reach,home.life4relative,home.lifeexcess,home.lifemajority,home.lifetotal	-	-
+obs.annual0.life3B	Table 13 lower limit	70.600000000	64.300000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3inside,home.life3n,home.life3rate,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life3C	Table 13 lower limit	103.500000000	96.000000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3inside,home.life3n,home.life3rate,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life3D	Table 13 lower limit	48.900000000	43.600000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3inside,home.life3n,home.life3rate,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life3E	Table 13 lower limit	66.900000000	61.100000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3inside,home.life3n,home.life3rate,home.life3relative,home.life4inside,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life4A	Table 13 lower limit	63.400000000	58.500000000	home.life1cover,home.life1miss,home.life1outside,home.life1relative,home.life2cover,home.life2miss,home.life2outside,home.life2relative,home.life3cover,home.life3miss,home.life3outside,home.life3relative,home.life4cover,home.life4inside,home.life4n,home.life4rate,home.life4reach,home.life4relative,home.lifeexcess,home.lifemajority,home.lifetotal	-	-
+obs.annual0.life4B	Table 13 lower limit	70.900000000	65.100000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3outside,home.life3relative,home.life4inside,home.life4n,home.life4rate,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life4C	Table 13 lower limit	123.200000000	116.100000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3outside,home.life3relative,home.life4inside,home.life4n,home.life4rate,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life4D	Table 13 lower limit	58.200000000	52.700000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3outside,home.life3relative,home.life4inside,home.life4n,home.life4rate,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life4E	Table 13 lower limit	58.300000000	52.700000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3outside,home.life3relative,home.life4inside,home.life4n,home.life4rate,home.life4relative,home.lifeexcess	-	-
+obs.annual0.life5A	Table 13 lower limit	47.000000000	42.900000000	home.life1cover,home.life1miss,home.life1outside,home.life1relative,home.life2cover,home.life2miss,home.life2outside,home.life2relative,home.life3cover,home.life3miss,home.life3outside,home.life3relative,home.life4cover,home.life4miss,home.life4outside,home.life4relative,home.life5n,home.life5rate,home.lifeexcess,home.lifemajority,home.lifetotal	-	-
+obs.annual0.life5B	Table 13 lower limit	66.200000000	60.500000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3outside,home.life3relative,home.life4outside,home.life4relative,home.life5n,home.life5rate,home.lifeexcess	-	-
+obs.annual0.life5C	Table 13 lower limit	131.000000000	123.300000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3outside,home.life3relative,home.life4outside,home.life4relative,home.life5n,home.life5rate,home.lifeexcess	-	-
+obs.annual0.life5D	Table 13 lower limit	84.800000000	78.600000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3outside,home.life3relative,home.life4outside,home.life4relative,home.life5n,home.life5rate,home.lifeexcess	-	-
+obs.annual0.life5E	Table 13 lower limit	77.200000000	71.800000000	home.life1outside,home.life1relative,home.life2outside,home.life2relative,home.life3outside,home.life3relative,home.life4outside,home.life4relative,home.life5n,home.life5rate,home.lifeexcess	-	-
+obs.annual0.rent	other period or group	505.500000000	463.800000000	case20.gap,case28.buffer,joint.bothGap,joint.jointGap,joint.resources	-	-
+obs.annual0.space1A	Table 13 lower limit	4.300000000	2.900000000	case10.reach,home.space1cover,home.space1inside,home.space1n,home.space1rate,home.space1reach,home.space1relative,home.space1y,home.space2cover,home.space2inside,home.space2reach,home.space2relative,home.space3cover,home.space3inside,home.space3reach,home.space3relative,home.space4cover,home.space4inside,home.space4reach,home.space4relative,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space1B	Table 13 lower limit	20.400000000	17.400000000	case10.reach,home.space1cover,home.space1inside,home.space1n,home.space1rate,home.space1reach,home.space1relative,home.space1y,home.space2cover,home.space2inside,home.space2reach,home.space2relative,home.space3cover,home.space3inside,home.space3reach,home.space3relative,home.space4cover,home.space4inside,home.space4reach,home.space4relative,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space1C	Table 13 lower limit	456.200000000	444.200000000	home.space1inside,home.space1n,home.space1rate,home.space1relative,home.space2inside,home.space2relative,home.space3inside,home.space3relative,home.space4inside,home.space4relative,home.spaceexcess	-	-
+obs.annual0.space2A	Table 13 lower limit	4.900000000	3.200000000	case10.reach,home.space1cover,home.space1miss,home.space1outside,home.space1relative,home.space2cover,home.space2inside,home.space2n,home.space2rate,home.space2reach,home.space2relative,home.space2y,home.space3cover,home.space3inside,home.space3reach,home.space3relative,home.space4cover,home.space4inside,home.space4reach,home.space4relative,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space2B	Table 13 lower limit	19.000000000	15.900000000	case10.reach,home.space1cover,home.space1miss,home.space1outside,home.space1relative,home.space2cover,home.space2inside,home.space2n,home.space2rate,home.space2reach,home.space2relative,home.space2y,home.space3cover,home.space3inside,home.space3reach,home.space3relative,home.space4cover,home.space4inside,home.space4reach,home.space4relative,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space2C	Table 13 lower limit	356.200000000	345.200000000	home.space1outside,home.space1relative,home.space2inside,home.space2n,home.space2rate,home.space2relative,home.space3inside,home.space3relative,home.space4inside,home.space4relative,home.spaceexcess	-	-
+obs.annual0.space3A	Table 13 lower limit	3.800000000	2.500000000	home.space1cover,home.space1miss,home.space1outside,home.space1relative,home.space2cover,home.space2miss,home.space2outside,home.space2relative,home.space3cover,home.space3inside,home.space3n,home.space3rate,home.space3reach,home.space3relative,home.space3y,home.space4cover,home.space4inside,home.space4reach,home.space4relative,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space3B	Table 13 lower limit	14.800000000	12.100000000	home.space1cover,home.space1miss,home.space1outside,home.space1relative,home.space2cover,home.space2miss,home.space2outside,home.space2relative,home.space3cover,home.space3inside,home.space3n,home.space3rate,home.space3reach,home.space3relative,home.space3y,home.space4cover,home.space4inside,home.space4reach,home.space4relative,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space3C	Table 13 lower limit	349.400000000	337.600000000	home.space1outside,home.space1relative,home.space2outside,home.space2relative,home.space3inside,home.space3n,home.space3rate,home.space3relative,home.space4inside,home.space4relative,home.spaceexcess	-	-
+obs.annual0.space4A	Table 13 lower limit	1.400000000	0.500000000	home.space1cover,home.space1miss,home.space1outside,home.space1relative,home.space2cover,home.space2miss,home.space2outside,home.space2relative,home.space3cover,home.space3miss,home.space3outside,home.space3relative,home.space4cover,home.space4inside,home.space4n,home.space4rate,home.space4reach,home.space4relative,home.space4y,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space4B	Table 13 lower limit	8.600000000	6.500000000	home.space1cover,home.space1miss,home.space1outside,home.space1relative,home.space2cover,home.space2miss,home.space2outside,home.space2relative,home.space3cover,home.space3miss,home.space3outside,home.space3relative,home.space4cover,home.space4inside,home.space4n,home.space4rate,home.space4reach,home.space4relative,home.space4y,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space4C	Table 13 lower limit	365.400000000	354.700000000	home.space1outside,home.space1relative,home.space2outside,home.space2relative,home.space3outside,home.space3relative,home.space4inside,home.space4n,home.space4rate,home.space4relative,home.spaceexcess	-	-
+obs.annual0.space5A	Table 13 lower limit	0.900000000	0.100000000	home.space1cover,home.space1miss,home.space1outside,home.space1relative,home.space2cover,home.space2miss,home.space2outside,home.space2relative,home.space3cover,home.space3miss,home.space3outside,home.space3relative,home.space4cover,home.space4miss,home.space4outside,home.space4relative,home.space5n,home.space5rate,home.space5y,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space5B	Table 13 lower limit	3.200000000	1.900000000	home.space1cover,home.space1miss,home.space1outside,home.space1relative,home.space2cover,home.space2miss,home.space2outside,home.space2relative,home.space3cover,home.space3miss,home.space3outside,home.space3relative,home.space4cover,home.space4miss,home.space4outside,home.space4relative,home.space5n,home.space5rate,home.space5y,home.spaceexcess,home.spacemajority,home.spacetotal	-	-
+obs.annual0.space5C	Table 13 lower limit	402.500000000	391.200000000	home.space1outside,home.space1relative,home.space2outside,home.space2relative,home.space3outside,home.space3relative,home.space4outside,home.space4relative,home.space5n,home.space5rate,home.spaceexcess	-	-
+obs.banmodel0.package	simulation limit	594000.000000000	443000.000000000	case27.alone,case27.early,case27.later	-	-
+obs.bene0.weekly	other period or group	372.550000000	324.500000000	case20.close,case20.gap,case20.residual,joint.annualCost,joint.equivalent,joint.jointGap,joint.topup,joint.tuition	-	-
+obs.buyerpolicy1.peak	other period or group	3.300000000	0.400000000	case13.blind	-	-
+obs.buyers0.observed	other period or group	0.400000000	3.300000000	case13.blind,case13.direct,case13.upper	-	-
+obs.buyers0.opaque	constructed stress	9.200000000	1.000000000	case13.blind,case13.upper	-	-
+obs.capital0.middle	boundary	20.200000000	9.400000000	case18.erosion,case18.gap	087D>B	087
+obs.capital0.wealth	boundary	9.400000000	20.200000000	case18.erosion,case18.gap	087D>B	087
+obs.carenz1.contact	other period or group	27.000000000	21.000000000	case29.excess	-	-
+obs.carenz1.other	other period or group	21.000000000	27.000000000	case29.excess	-	-
+obs.case0.review	boundary	2.000000000	1.000000000	case19.changed	-	067
+obs.cf0.risk	constructed stress	12.400000000	2.000000000	case3.annual,case3.break,case3.clear,case3.gap	-	022
+obs.check1.freq	boundary	2.000000000	0E-9	case9.hours,case9.rounds	-	017
+obs.cit0.scope	boundary	1.000000000	0E-9	case1.days,case1.delay,case1.transport	053B>X	053
+obs.cit0.wait	boundary	30.000000000	0E-9	case1.days	-	053
+obs.citz0.grants	boundary	49120.000000000	0E-9	case1.delay,case1.transport	-	-
+obs.classroom0.duration	scenario range	30.000000000	60.000000000	case9.hours	-	-
+obs.clinic0.poor	boundary	56.800000000	29.000000000	case17.gap	-	041
+obs.clinic0.rich	boundary	29.000000000	56.800000000	case17.gap	-	041
+obs.closebooks0.closed	boundary	36.000000000	0E-9	case15.open	039B>X	039
+obs.defencebudget0.operating	boundary	880.000000000	0E-9	case12.resource,case12.scale,joint.equivalent,joint.housingBudget	009C>D	009
+obs.dent0.decay	boundary	16.800000000	0E-9	case17.disease,case17.teethBias,case17.teethHigh,case17.teethLow,case17.teethMean	-	041
+obs.dent0.decaySpan	constructed stress	17.500000000	35.000000000	case17.teethBias,case17.teethError,case17.teethHigh,case17.teethLow	-	041
+obs.dent0.visit	published limit	11.400000000	3.700000000	case17.accessBias,case17.accessHigh,case17.accessLow,case17.accessMean,case17.per	-	041
+obs.dent0.visitSpan	constructed stress	15.400000000	30.800000000	case17.accessBias,case17.accessError,case17.accessHigh,case17.accessLow	-	041
+obs.earnings0.median	constructed stress	35.960000000	33.000000000	case26.bite	-	-
+obs.edist0.districts	boundary	7.000000000	0E-9	case2.loss	073B>D	073
+obs.empirical0.child	older release	13.000000000	12.600000000	case4.potential,case5.outside	-	-
+obs.empirical0.hardship	older release	14.400000000	14.300000000	case5.outside	-	-
+obs.empirical0.med	older release	55143.000000000	55257.000000000	case20.close,case20.residual,case4.parent,case4.threshold,joint.topup	-	-
+obs.evisa0.fluent	constructed stress	87.000000000	50.000000000	case14.other	-	-
+obs.evisa0.weak	constructed stress	9.000000000	30.000000000	case14.burden,case14.frontier	-	-
+obs.food0.current	constructed stress	14.950000000	8.000000000	case5.break,case5.extra	-	-
+obs.food0.prior	boundary	10.390000000	14.950000000	case5.break,case5.extra	-	-
+obs.healthdata0.hungry	other period or group	21.400000000	18.300000000	case5.reach	-	-
+obs.houses0.homes	boundary	1500.000000000	0E-9	case10.net,case10.reach,case10.unserved,joint.dwellings,joint.fixed,joint.people	046D>X	046
+obs.hunger0.attendance	published limit	0.300000000	-0.300000000	case5.schoolBias,case5.schoolHigh,case5.schoolLow,case5.schoolMean,case5.uncertain	-	-
+obs.hunger0.width	constructed stress	1.200000000	2.400000000	case5.schoolBias,case5.schoolError,case5.schoolHigh,case5.schoolLow,case5.uncertain	-	-
+obs.inst0.balance	boundary	1028.492000000	0E-9	case25.gap	-	-
+obs.inst0.new	constructed stress	10933.882000000	10300.000000000	case25.gap,case25.growth,case25.priorIncrease,case25.short	090B>D	090
+obs.inst0.old	constructed stress	10004.232000000	10600.000000000	case25.allowed,case25.gap,case25.growth,case25.priorIncrease,case25.short	090B>D	090
+obs.jobs0.latest	constructed stress	1588.000000000	1450.000000000	case12.change	-	-
+obs.jobs0.prior	constructed stress	1553.000000000	1266.000000000	case12.change	-	-
+obs.jobs0.rate	constructed stress	7.700000000	12.000000000	case12.fall	009C>D	009
+obs.lang0.stock	other period or group	213849.000000000	185955.000000000	case0.share	-	-
+obs.mig0.net	constructed stress	20500.000000000	40000.000000000	case22.relative	-	-
+obs.mig2.in	constructed stress	107800.000000000	90000.000000000	case22.demand,case22.growth,case22.retention,joint.dwellings,joint.people	-	-
+obs.mig2.out	constructed stress	49100.000000000	60000.000000000	case22.demand,case22.growth,case22.retention,joint.dwellings,joint.people	-	-
+obs.nzfare0.fare	boundary	169.000000000	0E-9	case29.clear,case29.gross,case29.per,case29.single	095B>C	095
+obs.nzfare0.rides	constructed stress	78.700000000	100.000000000	case29.gross,case29.per,case29.single	-	-
+obs.nzschool0.price	constructed stress	3.460000000	4.000000000	case5.break	-	-
+obs.nzsmoke0.start	boundary	2009.000000000	2010.000000000	case27.years	-	-
+obs.outreach2.hours	boundary	24.000000000	0E-9	case8.week	059A>B	059
+obs.path0.buffer	constructed stress	3.600000000	13.000000000	case3.annual,case3.break,case3.clear,case3.gap	-	022
+obs.pay5.comparison	constructed stress	50.000000000	100.000000000	case4.net,case4.retained,case4.transfer	-	-
+obs.pay5.offset	boundary	1900.000000000	11400.000000000	case4.net,case4.retained	-	083
+obs.pay5.paid	constructed stress	1000.000000000	500.000000000	case4.net,case4.retained,case4.transfer	-	-
+obs.phys2.strength	published limit	0.920000000	-0.520000000	case7.unresolved,case7.upperBias,case7.upperHigh,case7.upperLow,case7.upperMean	-	-
+obs.phys2.width	older release	2.870000000	2.970000000	case7.unresolved,case7.upperBias,case7.upperError,case7.upperHigh,case7.upperLow	-	-
+obs.primarysex14.high	constructed stress	0.980000000	1.200000000	case11.safeBias,case11.safeError,case11.safeHigh,case11.safeLow	-	-
+obs.primarysex14.low	constructed stress	0.470000000	0.300000000	case11.safeBias,case11.safeError,case11.safeHigh,case11.safeLow	-	-
+obs.primarysex14.odds	boundary	0.680000000	1.000000000	case11.best,case11.safeBias,case11.safeHigh,case11.safeLow,case11.safeMean	-	-
+obs.quiz0.overall	boundary	0.250000000	0E-9	case9.contrast,case9.optimistic	-	017
+obs.quiz0.us	constructed stress	0.220000000	0.250000000	case9.contrast	-	-
+obs.rates0.top	constructed stress	39.000000000	33.000000000	case18.base,case18.breakEven,case18.margin	-	-
+obs.raw0.approved	constructed stress	62.000000000	15.000000000	case16.refusals,case16.sites	-	-
+obs.raw0.processed	constructed stress	62.000000000	72.000000000	case16.refusals	-	-
+obs.rcap0.limit	constructed stress	4.000000000	10.000000000	case25.allowed,case25.gap,case25.growth,case25.short	090B>D	090
+obs.rehouse0.adjusted	published limit	42.000000000	36.000000000	case8.secureBias,case8.secureHigh,case8.secureLow,case8.secureMean	-	-
+obs.rehouse0.housed	boundary	73.000000000	31.000000000	case8.gain,case8.se	-	059
+obs.rehouse0.usual	boundary	31.000000000	73.000000000	case8.gain,case8.se	-	059
+obs.rehouse0.width	constructed stress	12.000000000	24.000000000	case8.secureBias,case8.secureError,case8.secureHigh,case8.secureLow	-	-
+obs.rehouse1.effect	boundary	2.460000000	1.000000000	case10.base,case10.stableBias,case10.stableHigh,case10.stableLow,case10.stableMean	-	046
+obs.rehouse1.high	constructed stress	3.840000000	5.000000000	case10.stableBias,case10.stableError,case10.stableHigh,case10.stableLow	-	-
+obs.rehouse1.low	constructed stress	1.580000000	1.000000000	case10.stableBias,case10.stableError,case10.stableHigh,case10.stableLow	-	046
+obs.rent0.rise	boundary	60.000000000	90.000000000	case28.window	-	-
+obs.rentunder0.notice	boundary	90.000000000	60.000000000	case28.window	-	-
+obs.reotal0.now	constructed stress	28382.000000000	26000.000000000	case0.density,case0.gain,case0.room,case0.share	-	-
+obs.reotal0.oldSchools	other period or group	344.000000000	362.000000000	case0.density	-	-
+obs.reotal0.schools	other period or group	362.000000000	344.000000000	case0.density,case0.room	-	-
+obs.reotal0.then	other period or group	27125.000000000	28382.000000000	case0.density,case0.gain,case0.room,case0.share	-	-
+obs.roll2.g	constructed stress	255491.000000000	309601.000000000	case2.removed,case2.retained	-	-
+obs.roll2.m	boundary	309601.000000000	0E-9	case2.loss,case2.removed,case2.retained	073B>D	073
+obs.singleweight0.childWeight	other period or group	0.300000000	0.500000000	case4.parent	-	-
+obs.socialage0.queue	boundary	19002.000000000	1500.000000000	case10.unserved,joint.housingBudget	-	046
+obs.soda0.price	constructed stress	14.900000000	30.000000000	case15.clear,case15.joint,case15.lower,case15.maxreach,case15.minimum	039B>X	039
+obs.soda0.wait	constructed stress	25.500000000	10.000000000	case15.clear,case15.joint,case15.lower,case15.minimum	039B>X	039
+obs.staff0.bill	constructed stress	7044.500000000	6000.000000000	case6.ceiling,case6.pay	-	-
+obs.staff0.contract	constructed stress	6.300000000	5.300000000	case6.ceiling,case6.pay	-	-
+obs.staff0.head	boundary	63912.000000000	62654.000000000	case6.ceiling,case6.change	038X>B	038
+obs.staff0.old	other period or group	62654.000000000	65699.000000000	case6.ceiling,case6.change	038X>B	038
+obs.stafftiming0.newTime	boundary	12.600000000	13.100000000	case6.timeSaved	-	-
+obs.stafftiming0.oldTime	boundary	13.100000000	12.600000000	case6.timeSaved	-	-
+obs.stafftiming0.tasks	constructed stress	44431.000000000	45000.000000000	case6.late,case6.timeSaved	-	-
+obs.stafftiming0.timely	other period or group	43724.000000000	42230.000000000	case6.late	-	-
+obs.supp1.kept	boundary	90.000000000	0E-9	case20.annual,case20.cash,case20.close,joint.bothGap,joint.cashGap,joint.combined,joint.jointGap,joint.resources,joint.withdrawal	081D>B	081
+obs.supplyr0.mobility	constructed stress	20.000000000	5.000000000	case28.ratio	-	-
+obs.supplyr0.stock	boundary	15.000000000	0E-9	case28.ratio	-	048
+obs.taxbound0.elastic	scenario range	0.400000000	0.120000000	case18.margin	-	-
+obs.termcare0.exempt	constructed stress	160.000000000	200.000000000	joint.after,joint.before,joint.topup	-	-
+obs.termcare0.taper	constructed stress	70.000000000	50.000000000	case20.retention,joint.after,joint.before,joint.combined,joint.parttime,joint.topup	-	-
+obs.tertiary0.returning	boundary	21945.000000000	0E-9	case21.other	-	-
+obs.tertiary0.users	constructed stress	64685.000000000	30000.000000000	case21.cost,case21.other,joint.tuition	-	-
+obs.test5.early	boundary	35.000000000	15.000000000	case1.gap,case1.transport	-	053
+obs.test5.late	boundary	15.000000000	35.000000000	case1.gap,case1.transport	-	053
+obs.tobac1.late	constructed stress	98.000000000	50.000000000	case27.early,case27.later	-	-
+obs.tobac1.share	boundary	13.000000000	0E-9	case27.alone,case27.clear,case27.early,case27.later	061D>A	061
+obs.transstudy0.control	boundary	34.200000000	40.700000000	case7.force,case7.specific	-	010
+obs.transstudy0.grip	boundary	40.700000000	34.200000000	case7.force,case7.specific	-	010
+obs.transstudy0.oxygen	boundary	45.100000000	54.100000000	case7.endurance,case7.specific	-	010
+obs.transstudy0.peer	boundary	54.100000000	45.100000000	case7.endurance,case7.specific	-	010
+obs.treaty0.acts	boundary	19.000000000	0E-9	case19.breadth	-	067
+obs.treaty0.agencies	constructed stress	11.000000000	19.000000000	case19.breadth	-	-
+obs.trip0.attributed	other period or group	32.000000000	7.000000000	case29.induced	-	-
+obs.trip0.car	other period or group	12.000000000	3.000000000	case29.gross,case29.induced	-	-
+obs.uniondata0.density	constructed stress	18.390000000	50.000000000	case24.base,case24.outside,case24.point	-	-
+obs.uniondata0.members	constructed stress	435110.000000000	400000.000000000	case24.base,case24.outside,case24.point	-	-
+obs.vote26.last	boundary	5063.951000000	5491.151000000	case12.expansion,case12.growth	009C>D	009
+obs.vote26.vote	boundary	5491.151000000	5063.951000000	case12.expansion,case12.growth	009C>D	009
+obs.wage0.floor	constructed stress	23.950000000	26.000000000	case26.bite,case26.clear,case26.lag,case26.nominal,joint.after,joint.before,joint.combined,joint.earn,joint.parttime,joint.topup,joint.withdrawal,joint.work	058D>C	058
+obs.wagecut0.prior	constructed stress	23.500000000	22.000000000	case26.clear,case26.lag,case26.nominal	058D>C	058
+obs.wind1.cpi	constructed stress	3.700000000	1.000000000	case26.clear,case26.lag	058D>C	058
+obs.ycount0.count	constructed stress	814.000000000	1100.000000000	case23.cohort	-	-
+obs.yearbudget0.package	constructed stress	2146.000000000	2100.000000000	case12.scale	-	-
+obs.youthmeta10.drop	boundary	12.500000000	0E-9	case23.cohort,case23.lost	-	064

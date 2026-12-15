@@ -1,0 +1,713 @@
+&
+$cash1A annual0 39.7 33.9
+$cash1B annual0 171.9 161.9
+$cash1C annual0 165.8 156.4
+$cash1D annual0 106.8 98.6
+$life1A annual0 130.9 122.6
+$life1B annual0 73.7 67.1
+$life1C annual0 117.3 110.2
+$life1D annual0 58.7 53
+$life1E annual0 96.2 89.2
+$food1A annual0 425.6 413.9
+$food1B annual0 58.8 53.7
+$space1A annual0 4.3 2.9
+$space1B annual0 20.4 17.4
+$space1C annual0 456.2 444.2
+$damp1A annual0 381.6 369.8
+$damp1B annual0 68.4 62.6
+$damp1C annual0 32.3 28.3
+$cash2A annual0 31.9 27.3
+$cash2B annual0 137.8 129.9
+$cash2C annual0 139.9 130.6
+$cash2D annual0 71.7 66.2
+$life2A annual0 98.7 90.9
+$life2B annual0 76.4 69.8
+$life2C annual0 96.9 90.4
+$life2D annual0 42.4 37.7
+$life2E annual0 64 58.4
+$food2A annual0 335.1 324.3
+$food2B annual0 46.6 41.7
+$space2A annual0 4.9 3.2
+$space2B annual0 19 15.9
+$space2C annual0 356.2 345.2
+$damp2A annual0 293.5 284.5
+$damp2B annual0 62.2 56.8
+$damp2C annual0 24.7 21.2
+$cash3A annual0 52.3 46.8
+$cash3B annual0 161.3 152.9
+$cash3C annual0 120 112.4
+$cash3D annual0 37.1 32.5
+$life3A annual0 79.3 73.7
+$life3B annual0 70.6 64.3
+$life3C annual0 103.5 96
+$life3D annual0 48.9 43.6
+$life3E annual0 66.9 61.1
+$food3A annual0 351.7 340.4
+$food3B annual0 19.4 16.3
+$space3A annual0 3.8 2.5
+$space3B annual0 14.8 12.1
+$space3C annual0 349.4 337.6
+$damp3A annual0 295.4 285.2
+$damp3B annual0 56.1 50.6
+$damp3C annual0 17.3 14.3
+$cash4A annual0 84.2 77.8
+$cash4B annual0 179.1 170.1
+$cash4C annual0 94.5 87.6
+$cash4D annual0 20.2 17.2
+$life4A annual0 63.4 58.5
+$life4B annual0 70.9 65.1
+$life4C annual0 123.2 116.1
+$life4D annual0 58.2 52.7
+$life4E annual0 58.3 52.7
+$food4A annual0 370.8 359.4
+$food4B annual0 6.3 4.5
+$space4A annual0 1.4 0.5
+$space4B annual0 8.6 6.5
+$space4C annual0 365.4 354.7
+$damp4A annual0 307.1 297
+$damp4B annual0 54.6 48.8
+$damp4C annual0 14.6 12.2
+$cash5A annual0 169.8 161.9
+$cash5B annual0 173.8 165.4
+$cash5C annual0 53.4 48.4
+$cash5D annual0 11.4 9.3
+$life5A annual0 47 42.9
+$life5B annual0 66.2 60.5
+$life5C annual0 131 123.3
+$life5D annual0 84.8 78.6
+$life5E annual0 77.2 71.8
+$food5A annual0 406.8 396
+$food5B annual0 1.5 0.8
+$space5A annual0 0.9 0.1
+$space5B annual0 3.2 1.9
+$space5C annual0 402.5 391.2
+$damp5A annual0 351.4 340.2
+$damp5B annual0 47.9 42.4
+$damp5C annual0 8.7 6.5
+:cash1n cash1A cash1B cash1C cash1D + + +
+:cash1rate cash1D cash1n / 100 *
+:cash2n cash2A cash2B cash2C cash2D + + +
+:cash2rate cash2D cash2n / 100 *
+:cash3n cash3A cash3B cash3C cash3D + + +
+:cash3rate cash3D cash3n / 100 *
+:cash4n cash4A cash4B cash4C cash4D + + +
+:cash4rate cash4D cash4n / 100 *
+:cash5n cash5A cash5B cash5C cash5D + + +
+:cash5rate cash5D cash5n / 100 *
+:cashtotal cash1D cash2D cash3D cash4D cash5D + + + +
+:cash1reach cash1D
+:cash1miss cash2D cash3D cash4D cash5D + + +
+:cash1cover cash1reach cashtotal / 100 *
+:cash1inside cash1n cash1reach /
+:cash1outside cash2n cash3n cash4n cash5n + + + cash1miss /
+:cash1relative cash1outside cash1inside /
+:cash2reach cash1D cash2D +
+:cash2miss cash3D cash4D cash5D + +
+:cash2cover cash2reach cashtotal / 100 *
+:cash2inside cash1n cash2n + cash2reach /
+:cash2outside cash3n cash4n cash5n + + cash2miss /
+:cash2relative cash2outside cash2inside /
+:cash3reach cash1D cash2D cash3D + +
+:cash3miss cash4D cash5D +
+:cash3cover cash3reach cashtotal / 100 *
+:cash3inside cash1n cash2n cash3n + + cash3reach /
+:cash3outside cash4n cash5n + cash3miss /
+:cash3relative cash3outside cash3inside /
+:cash4reach cash1D cash2D cash3D cash4D + + +
+:cash4miss cash5D
+:cash4cover cash4reach cashtotal / 100 *
+:cash4inside cash1n cash2n cash3n cash4n + + + cash4reach /
+:cash4outside cash5n cash4miss /
+:cash4relative cash4outside cash4inside /
+:cashexcess cash2relative 1 -
+:cashmajority cash2cover 50 -
+:life1n life1A life1B life1C life1D life1E + + + +
+:life1rate life1A life1n / 100 *
+:life2n life2A life2B life2C life2D life2E + + + +
+:life2rate life2A life2n / 100 *
+:life3n life3A life3B life3C life3D life3E + + + +
+:life3rate life3A life3n / 100 *
+:life4n life4A life4B life4C life4D life4E + + + +
+:life4rate life4A life4n / 100 *
+:life5n life5A life5B life5C life5D life5E + + + +
+:life5rate life5A life5n / 100 *
+:lifetotal life1A life2A life3A life4A life5A + + + +
+:life1reach life1A
+:life1miss life2A life3A life4A life5A + + +
+:life1cover life1reach lifetotal / 100 *
+:life1inside life1n life1reach /
+:life1outside life2n life3n life4n life5n + + + life1miss /
+:life1relative life1outside life1inside /
+:life2reach life1A life2A +
+:life2miss life3A life4A life5A + +
+:life2cover life2reach lifetotal / 100 *
+:life2inside life1n life2n + life2reach /
+:life2outside life3n life4n life5n + + life2miss /
+:life2relative life2outside life2inside /
+:life3reach life1A life2A life3A + +
+:life3miss life4A life5A +
+:life3cover life3reach lifetotal / 100 *
+:life3inside life1n life2n life3n + + life3reach /
+:life3outside life4n life5n + life3miss /
+:life3relative life3outside life3inside /
+:life4reach life1A life2A life3A life4A + + +
+:life4miss life5A
+:life4cover life4reach lifetotal / 100 *
+:life4inside life1n life2n life3n life4n + + + life4reach /
+:life4outside life5n life4miss /
+:life4relative life4outside life4inside /
+:lifeexcess life2relative 1 -
+:lifemajority life2cover 50 -
+:food1n food1A food1B +
+:food1rate food1B food1n / 100 *
+:food2n food2A food2B +
+:food2rate food2B food2n / 100 *
+:food3n food3A food3B +
+:food3rate food3B food3n / 100 *
+:food4n food4A food4B +
+:food4rate food4B food4n / 100 *
+:food5n food5A food5B +
+:food5rate food5B food5n / 100 *
+:foodtotal food1B food2B food3B food4B food5B + + + +
+:food1reach food1B
+:food1miss food2B food3B food4B food5B + + +
+:food1cover food1reach foodtotal / 100 *
+:food1inside food1n food1reach /
+:food1outside food2n food3n food4n food5n + + + food1miss /
+:food1relative food1outside food1inside /
+:food2reach food1B food2B +
+:food2miss food3B food4B food5B + +
+:food2cover food2reach foodtotal / 100 *
+:food2inside food1n food2n + food2reach /
+:food2outside food3n food4n food5n + + food2miss /
+:food2relative food2outside food2inside /
+:food3reach food1B food2B food3B + +
+:food3miss food4B food5B +
+:food3cover food3reach foodtotal / 100 *
+:food3inside food1n food2n food3n + + food3reach /
+:food3outside food4n food5n + food3miss /
+:food3relative food3outside food3inside /
+:food4reach food1B food2B food3B food4B + + +
+:food4miss food5B
+:food4cover food4reach foodtotal / 100 *
+:food4inside food1n food2n food3n food4n + + + food4reach /
+:food4outside food5n food4miss /
+:food4relative food4outside food4inside /
+:foodexcess food2relative 1 -
+:foodmajority food2cover 50 -
+:space1y space1A space1B +
+:space1n space1A space1B space1C + +
+:space1rate space1y space1n / 100 *
+:space2y space2A space2B +
+:space2n space2A space2B space2C + +
+:space2rate space2y space2n / 100 *
+:space3y space3A space3B +
+:space3n space3A space3B space3C + +
+:space3rate space3y space3n / 100 *
+:space4y space4A space4B +
+:space4n space4A space4B space4C + +
+:space4rate space4y space4n / 100 *
+:space5y space5A space5B +
+:space5n space5A space5B space5C + +
+:space5rate space5y space5n / 100 *
+:spacetotal space1y space2y space3y space4y space5y + + + +
+:space1reach space1y
+:space1miss space2y space3y space4y space5y + + +
+:space1cover space1reach spacetotal / 100 *
+:space1inside space1n space1reach /
+:space1outside space2n space3n space4n space5n + + + space1miss /
+:space1relative space1outside space1inside /
+:space2reach space1y space2y +
+:space2miss space3y space4y space5y + +
+:space2cover space2reach spacetotal / 100 *
+:space2inside space1n space2n + space2reach /
+:space2outside space3n space4n space5n + + space2miss /
+:space2relative space2outside space2inside /
+:space3reach space1y space2y space3y + +
+:space3miss space4y space5y +
+:space3cover space3reach spacetotal / 100 *
+:space3inside space1n space2n space3n + + space3reach /
+:space3outside space4n space5n + space3miss /
+:space3relative space3outside space3inside /
+:space4reach space1y space2y space3y space4y + + +
+:space4miss space5y
+:space4cover space4reach spacetotal / 100 *
+:space4inside space1n space2n space3n space4n + + + space4reach /
+:space4outside space5n space4miss /
+:space4relative space4outside space4inside /
+:spaceexcess space2relative 1 -
+:spacemajority space2cover 50 -
+:damp1n damp1A damp1B damp1C + +
+:damp1rate damp1C damp1n / 100 *
+:damp2n damp2A damp2B damp2C + +
+:damp2rate damp2C damp2n / 100 *
+:damp3n damp3A damp3B damp3C + +
+:damp3rate damp3C damp3n / 100 *
+:damp4n damp4A damp4B damp4C + +
+:damp4rate damp4C damp4n / 100 *
+:damp5n damp5A damp5B damp5C + +
+:damp5rate damp5C damp5n / 100 *
+:damptotal damp1C damp2C damp3C damp4C damp5C + + + +
+:damp1reach damp1C
+:damp1miss damp2C damp3C damp4C damp5C + + +
+:damp1cover damp1reach damptotal / 100 *
+:damp1inside damp1n damp1reach /
+:damp1outside damp2n damp3n damp4n damp5n + + + damp1miss /
+:damp1relative damp1outside damp1inside /
+:damp2reach damp1C damp2C +
+:damp2miss damp3C damp4C damp5C + +
+:damp2cover damp2reach damptotal / 100 *
+:damp2inside damp1n damp2n + damp2reach /
+:damp2outside damp3n damp4n damp5n + + damp2miss /
+:damp2relative damp2outside damp2inside /
+:damp3reach damp1C damp2C damp3C + +
+:damp3miss damp4C damp5C +
+:damp3cover damp3reach damptotal / 100 *
+:damp3inside damp1n damp2n damp3n + + damp3reach /
+:damp3outside damp4n damp5n + damp3miss /
+:damp3relative damp3outside damp3inside /
+:damp4reach damp1C damp2C damp3C damp4C + + +
+:damp4miss damp5C
+:damp4cover damp4reach damptotal / 100 *
+:damp4inside damp1n damp2n damp3n damp4n + + + damp4reach /
+:damp4outside damp5n damp4miss /
+:damp4relative damp4outside damp4inside /
+:dampexcess damp2relative 1 -
+:dampmajority damp2cover 50 -
+:overlap cash1D food1B min cash2D food2B min cash3D food3B min cash4D food4B min cash5D food5B min + + + +
+:distinct cash1D food1B max cash2D food2B max cash3D food3B max cash4D food4B max cash5D food5B max + + + +
+:either cashtotal foodtotal +
+# 0
+$then reotal0 27125 28382
+$now reotal0 28382 26000
+$schools reotal0 362 344
+:gain now then -
+:room gain schools /
+$stock lang0 213849 185955
+:share gain stock / 100 *
+$oldSchools reotal0 344 362
+:density now schools / then oldSchools / -
++C~ lang0 reo0 aboriginal0
+-W! budget0
+-C? lang1
+# 1
+$grants citz0 49120 0
+$scope cit0 1 0
+$wait cit0 30 0
+$early test5 35 15
+$late test5 15 35
+:gap early late -
+:delay grants 100 / scope *
+:transport delay gap *
+:days wait scope *
++W! cit0 scope
+-S~ cit2 scope
+-C~ swiss0 votersnz0 days gap scope
++H? cit0 scope
+# 2
+$m roll2 309601 0
+$g roll2 255491 309601
+$districts edist0 7 0
+:retained m g +
+:removed m retained / 100 *
+:loss removed districts * 0 >
+-S! rep1 civicroll2 loss
++C! roll2
++S? rep1
+# 3
+$risk cf0 12.4 2
+$buffer path0 3.6 13
+:break buffer risk / 100 *
+:gap risk buffer -
+:annual gap 5 /
+:clear gap 0.100000001 -
++H~ gas0 co20 clear
+-W! budget0
+-C? etsp1
++C! path0
+# 4
+$paid pay5 1000 500
+$comparison pay5 50 100
+$offset pay5 1900 11400
+:transfer paid comparison - 12 *
+:net transfer offset -
+:retained net transfer / 100 *
+$child empirical0 13 12.6
+$med empirical0 55143 55257
+:threshold med 2 / 52 /
+$childWeight singleweight0 0.3 0.5
+:parent threshold 1 childWeight 2 * + *
+:potential child 10 *
++H~ empirical0 net potential
+-F! gdp0 bene0
++C! fin0
+-W~ cashexcess cash2miss
+-H? cash2
+# 5
+$prior food0 10.39 14.95
+$current food0 14.95 8
+$price nzschool0 3.46 4
+:extra current prior -
+:break extra 100 current - / price *
+$child empirical0 13 12.6
+$hardship empirical0 14.4 14.3
+$hungry healthdata0 21.4 18.3
+:outside hardship child - 0 max
+:reach hungry 10 *
+$attendance hunger0 0.3 -0.3
+$width hunger0 1.2 2.4
+:schoolError width 3.92 /
+:schoolMean attendance 1 precision + /
+:schoolLow schoolMean 1.96 schoolError * 1 precision + sqrt / -
+:schoolHigh schoolMean 1.96 schoolError * 1 precision + sqrt / +
+:schoolBias attendance 1.96 schoolError * 1 precision + sqrt * -
++H~ meal0 reach hungry1
+:uncertain 0 schoolLow -
+-W! hunger0 uncertain
+-F! lunch0
++C~ outside food2miss
+-H? food0
+# 6
+$head staff0 63912 62654
+$old staff0 62654 65699
+$bill staff0 7044.5 6000
+$contract staff0 6.3 5.3
+:change head old -
+:pay bill 100 contract - * 100 /
+:ceiling pay head / change *
+$tasks stafftiming0 44431 45000
+$timely stafftiming0 43724 42230
+$oldTime stafftiming0 13.1 12.6
+$newTime stafftiming0 12.6 13.1
+:late tasks timely -
+:timeSaved oldTime newTime - tasks *
++W~ change ceiling backlog1
+-W~ staff1 bureau1
+-F? staff0
++F! staff0
+# 7
+$grip transstudy0 40.7 34.2
+$control transstudy0 34.2 40.7
+$oxygen transstudy0 45.1 54.1
+$peer transstudy0 54.1 45.1
+:force grip control / 1 - 100 *
+:endurance oxygen peer / 1 - 100 *
+:specific force endurance * 0 <
+$strength phys2 0.92 -0.52
+$width phys2 2.87 2.97
+:upperError width 3.92 /
+:upperMean strength 1 precision + /
+:upperLow upperMean 1.96 upperError * 1 precision + sqrt / -
+:upperHigh upperMean 1.96 upperError * 1 precision + sqrt / +
+:upperBias strength 1.96 upperError * 1 precision + sqrt * -
++H? league0
++C! league0
+-S! safety0 sport0
+:unresolved 0 upperLow - upperHigh min
+-C~ specific phys2 unresolved
+# 8
+$hours outreach2 24 0
+$housed rehouse0 73 31
+$usual rehouse0 31 73
+:week hours 168 / 100 *
+:gain housed usual -
+:se housed 100 housed - * 469 / usual 100 usual - * 481 / + sqrt
+$adjusted rehouse0 42 36
+$width rehouse0 12 24
+:secureError width 3.92 /
+:secureMean adjusted 1 precision + /
+:secureLow secureMean 1.96 secureError * 1 precision + sqrt / -
+:secureHigh secureMean 1.96 secureError * 1 precision + sqrt / +
+:secureBias adjusted 1.96 secureError * 1 precision + sqrt * -
++W! move0 week
+-S! msp0 outreach2 week
+-C~ gain rehouse1 secureLow
++H? move0
+# 9
+$freq check1 2 0
+$overall quiz0 0.25 0
+$us quiz0 0.22 0.25
+:rounds freq 6 *
+:contrast overall us -
+:optimistic overall 1 *
+$duration classroom0 30 60
+:hours rounds duration * 3 * 60 /
++C~ check1 assessrct0 rounds
++W~ optimistic trial1
+-F! trial1 classroom0
+-S? assessrct0
+# 10
+$queue socialage0 19002 1500
+$homes houses0 1500 0
+$effect rehouse1 2.46 1
+:unserved queue homes -
+:net homes 1 *
+:base 100 effect /
+$high rehouse1 3.84 5
+$low rehouse1 1.58 1
+:stableError high ln low ln - 3.92 /
+:stableMean effect ln 1 precision + /
+:stableLow stableMean 1.96 stableError * 1 precision + sqrt / -
+:stableHigh stableMean 1.96 stableError * 1 precision + sqrt / +
+:stableBias effect ln 1.96 stableError * 1 precision + sqrt * -
+:reach homes space2reach 10 * /
+:outside damp2miss 1000 *
++H~ unserved net supply0
++C~ net stableLow
+-F! houses0 net
+-H? socialage0 homes
+# 11
+$odds primarysex14 0.68 1
+:best 1 odds sqrt - 1 odds sqrt + / 100 *
+:limit 1 0.98 sqrt - 1 0.98 sqrt + / 100 *
+$high primarysex14 0.98 1.2
+$low primarysex14 0.47 0.3
+:safeError high ln low ln - 3.92 /
+:safeMean 0 odds ln - 1 precision + /
+:safeLow safeMean 1.96 safeError * 1 precision + sqrt / -
+:safeHigh safeMean 1.96 safeError * 1 precision + sqrt / +
+:safeBias 0 odds ln - 1.96 safeError * 1 precision + sqrt * -
++C! edu0 incl2
++W~ best sexmeta0 safeLow
+-W! edu0
+-S? edu0
+# 12
+$prior jobs0 1553 1266
+$latest jobs0 1588 1450
+$rate jobs0 7.7 12
+$operating defencebudget0 880 0
+:change latest prior -
+:fall 9.6 rate -
+:resource operating 4 /
+$package yearbudget0 2146 2100
+:scale resource package / 100 *
+$vote vote26 5491.151 5063.951
+$last vote26 5063.951 5491.151
+:expansion vote last -
+:growth expansion last / 100 *
++W! risk0 rotation2
+-W! resource fall expansion
++C? change jobs0
+# 13
+$observed buyers0 0.4 3.3
+$opaque buyers0 9.2 1
+$peak buyerpolicy1 3.3 0.4
+:upper observed opaque +
+:blind peak observed - opaque / 100 *
+:direct observed 10 *
++W! direct buyerpolicy0
+-C~ stay0 cans1
+-F! upper
++H? buyerpolicy0 opaque
+# 14
+$fluent evisa0 87 50
+$weak evisa0 9 30
+:other 100 fluent -
+:burden 100 weak /
+:frontier weak 100 weak - /
++W~ weak english1
+-S! visa0 visaext0
+-F! burden frontier
++H? weak
+# 15
+$wait soda0 25.5 10
+$price soda0 14.9 30
+:minimum wait price - 0 max
+:maxreach price 100 wait - min
+:joint wait price min
+$closed closebooks0 36 0
+:open 100 closed -
+:lower price wait - 0 max
++C~ maxreach gpexp0 estimate0
+:clear minimum 0.100000001 -
+-H~ clear fees0 closed
+-C~ fees0 joint
++H? price
+# 16
+$processed raw0 62 72
+$approved raw0 62 15
+:refusals processed approved -
+:sites approved 1 *
++H~ biodiv0 minecase0 minecase1
+-C! case0
++W! mine0
+-H? mine0
+# 17
+$poor clinic0 56.8 29
+$rich clinic0 29 56.8
+$visit dent0 11.4 3.7
+$decay dent0 16.8 0
+:gap poor rich -
+:per visit 10 *
+:disease decay 10 *
+$visitSpan dent0 15.4 30.8
+$decaySpan dent0 17.5 35
+:accessError visitSpan 3.92 /
+:accessMean visit 1 precision + /
+:accessLow accessMean 1.96 accessError * 1 precision + sqrt / -
+:accessHigh accessMean 1.96 accessError * 1 precision + sqrt / +
+:accessBias visit 1.96 accessError * 1 precision + sqrt * -
+:teethError decaySpan 3.92 /
+:teethMean decay 1 precision + /
+:teethLow teethMean 1.96 teethError * 1 precision + sqrt / -
+:teethHigh teethMean 1.96 teethError * 1 precision + sqrt / +
+:teethBias decay 1.96 teethError * 1 precision + sqrt * -
++H~ gap per disease oral0 accessLow teethLow
++C! healthdata0 oral0
+-F! oregon0
+-H? fees0
+# 18
+$middle capital0 20.2 9.4
+$wealth capital0 9.4 20.2
+:gap middle wealth -
+:erosion 1 wealth middle / - 100 *
+$top rates0 39 33
+:base top 40 /
+$elastic taxbound0 0.4 0.12
+:breakEven base ln 60 100 top - / ln /
+:margin breakEven elastic -
++C~ gap erosion taxed0
++W~ gap gdp0
+-F! base rates0 taxrate0
+-H? elastic0
+# 19
+$acts treaty0 19 0
+$agencies treaty0 11 19
+$review case0 2 1
+:breadth acts agencies /
+:changed review 1 -
++S~ case0 changed
++C! rep1 ordinance0
+-W! breadth
+-S? treaty0
+# 20
+$kept supp1 90 0
+$weekly bene0 372.55 324.5
+$rent annual0 505.5 463.8
+:gap rent weekly -
+:cash kept 10 /
+:annual cash 52 *
+$med empirical0 55143 55257
+:residual med 104 / weekly -
+:close cash residual / 100 *
+$exempt termcare0 160 200
+$taper termcare0 70 50
+:retention 100 taper -
++H~ cash residual singleweight0 cash2reach
++C~ cash welfare0 carenz1
+-W! gdp0 pay5
+-C? life2miss lifeexcess
+-H? bene0
+# 21
+$users tertiary0 64685 30000
+$returning tertiary0 21945 0
+:other users returning -
+:cost users 1000 * 1000000 /
++C! uni0
+-H~ academic0 other cost
+-W! rain0
++H? nzc0
+# 22
+$in mig2 107800 90000
+$out mig2 49100 60000
+$net mig0 20500 40000
+:growth in out -
+:retention growth in /
+:demand retention 10000 *
+:relative 10000 net / 100 *
++C~ oecd0 demand
+-C~ imm0 relative migpressure0
++W? imm0
+-F! mig0
+# 23
+$drop youthmeta10 12.5 0
+$count ycount0 814 1100
+:lost drop 10 /
+:cohort count drop * 100 /
++W! yso0
+-H~ lost pun1
+-S~ yso1
++H? count youthrelease1 yso0
+# 24
+$members uniondata0 435110 400000
+$density uniondata0 18.39 50
+:base members 100 * density /
+:point base 100 /
+:outside base members -
++C~ outside deal0 unionmargin1
++W~ voice0
+-F! point unionstudy0
+-W~ unionmargin0
+-S? deal0
+# 25
+$old inst0 10004.232 10600
+$new inst0 10933.882 10300
+$limit rcap0 4 10
+$balance inst0 1028.492 0
+:allowed old 1 limit 100 / + *
+:short new allowed - 0 max
+:gap short balance +
+:growth new allowed / 1 - 100 *
+:priorIncrease new old / 1 - 100 *
++W! rcap0 price0
+-C~ short gap taxlimit0 capnz1 period0
+-F! localt0
++H? rcap0
+# 26
+$floor wage0 23.95 26
+$median earnings0 35.96 33
+$prior wagecut0 23.5 22
+$cpi wind1 3.7 1
+:bite floor median / 100 *
+:nominal floor prior / 1 - 100 *
+:lag cpi nominal -
+:hours 40 40 1.02 / -
+:clear lag 0.05 -
++C~ clear twenty0 diff0
+-W! bite hours lab0 employer2
++W! wagee1
+-H? lab0
+# 27
+$package banmodel0 594000 443000
+$share tobac1 13 0
+$late tobac1 98 50
+:alone package share * 100 /
+:early alone 100 late - * 100 /
+:later alone early -
+$start nzsmoke0 2009 2010
+:years 2010 start -
+:clear share 0.5 -
++H~ later clear smoke0
+-S! repel2
+-W! tob0 early
+-H? ban1
+# 28
+$mobility supplyr0 20 5
+$stock supplyr0 15 0
+$rent annual0 505.5 463.8
+:ratio stock mobility /
+:buffer rent 0.01 * 52 *
+$notice rentunder0 90 60
+$rise rent0 60 90
+:window notice rise -
++C~ mobility rent0
+-W! stock ratio
+-H? supplyr0
+-F! rent0 rentunder0
+# 29
+$fare nzfare0 169 0
+$rides nzfare0 78.7 100
+$car trip0 12 3
+$attributed trip0 32 7
+:per fare rides /
+:induced car attributed / 100 *
+:gross per 100 * car /
+$contact carenz1 27 21
+$other carenz1 21 27
+:excess contact other -
+:single per 2 *
++C! estonia0 mobilitysurvey0
+-C! concession0 bus0 transportnone1
+:clear fare 0.5 -
+-W~ per gross clear free0 halfprice0
++H? trip0

@@ -1,0 +1,32 @@
+4234 Counter({'estimate': 1859, 'forecast': 540, 'raw': 459, 'assume': 318, 'datum': 210, 'screen': 193, 'report': 173, 'effect': 155, 'argument': 121, 'reading': 105, 'inference': 31, 'calculation': 30, 'exposure': 20, 'joint': 20})
+072 D B B D D B B edits
+053 B D D B B D D edits obs.cit0.scope
+073 B B D D B B D edits obs.edist0.districts obs.roll2.m
+022 D D B D D B B edits
+083 D D B D D B B edits
+019 D B B D D B B edits
+038 X D C X X X D edits obs.staff0.head obs.staff0.old
+010 B B D B B B B edits
+059 A A D A A D D edits obs.outreach2.hours
+017 D B B D D D B edits
+046 D B B D D D B edits obs.houses0.homes
+012 D D B D D B B edits
+009 C C D C C C C edits obs.defencebudget0.operating obs.jobs0.rate obs.vote26.last obs.vote26.vote
+034 B D D B B D B edits
+054 A A D A A D A edits
+039 B X D X B B X edits obs.closebooks0.closed obs.soda0.price obs.soda0.wait
+025 D B B B D D D edits
+041 D D B D D D B edits
+087 D B B D D D B edits obs.capital0.middle obs.capital0.wealth
+067 D D B D D B B edits
+081 D B B D D B B edits obs.supp1.kept
+014 B D D D B B B edits
+051 X B D X X X B edits
+064 B D D B B D D edits
+055 D B B D D X B edits
+090 B D D B B D B edits obs.inst0.new obs.inst0.old obs.rcap0.limit
+058 D C B D D D D edits obs.wage0.floor obs.wagecut0.prior obs.wind1.cpi
+061 D A A D B B B edits obs.tobac1.share
+048 D B B D D B B edits
+095 B C D B B B B edits obs.nzfare0.fare
+checked 21180 policy results 210 single edits 25 answer changes 43 additional tests

@@ -1,0 +1,351 @@
+#072
+$then reotal0 27125 28382|Education Counts Table 1 July 2024 Māori-medium pupils, at least half the curriculum through Māori (51% threshold).
+$now reotal0 28382 26000|July 2025. Change the latest count to a contraction in the adverse edit.
+$schools reotal0 362 344|Schools serving these pupils in July 2025, 18 more than 2024.
+:gain now then -|One observed year's extra places occupied nationally, including demographic growth.
+:room gain schools /|Net extra pupils per current school. A scale for a next increment, no claim of spare seats.
+$stock lang0 213849 185955|2023 Census conversational speakers.
+:share gain stock / 100 *|Even one extra conversational speaker per net new place would equal only this percent of the 2023 speaker stock. Zero net speakers if all would learn anyway.
++C~ lang0 reo0 room share|Another increment on this scale seems deliverable. A parent who can speak with their child every day creates learning time outside school. Growth at the intensive margin makes this channel more credible than advertising alone. Keep local control and train additional teachers.
+-W! budget0|The same fluent tutor can be taken out of a kōhanga. Counting new places alone misses a loss in another setting.
+-C? lang1|A flat high-proficiency series could reflect a binding teacher constraint. If expansion shifts fluent hours away from home the relationship argument reverses. Different surveys and long learning lags keep me from inferring this today.
+
+#053
+$grants citz0 49120 0|DIA approvals for grants in calendar 2025. Not just adults subject to a future exam.
+$early test5 35 15|ESR supplement SA1 as reported in text, percent naturalised after 14 years in Denmark, 1994 arrival cohort.
+$late test5 15 35|Same outcome for 2001 arrivals.
+:gap early late -|Cohort fall in percentage points. Joint reforms and migrant selection prevent a test-only estimate.
+:delay grants 100 /|People delayed per one percentage point of incremental failure among a grant-sized cohort. Multiply by covered share. With free successful retries permanent denial could be zero.
+:transport delay gap *|Stress count if the entire Danish gap applied. Not a confidence limit or a causal estimate.
++W! cit0|A published common syllabus gives applicants a reason to learn how to exercise rights and makes interviews less arbitrary.
+-S~ cit2 transport|A new pass condition lets officials withhold membership despite demonstrated conduct. A contested values item can exclude a capable neighbour. Prefer teaching and practical guidance. Education gradients make the concern more than a thought experiment.
+-C! swiss0 delay|Even temporary delay can postpone reciprocal belonging. Swiss close votes support that direction, though NZ residents already vote and effects here may be smaller.
++H? cit0|If enforceable, accessible knowledge of individual protections prevented serious exploitation better than instruction alone, that would justify some burden. No incremental comparison found.
+
+#073
+$m roll2 309601 0|Registered on Māori roll, 6 August.
+$g roll2 255491 309601|General roll among electors of Māori descent.
+$districts edist0 7 0|2025 boundary calculation p4. Seven Māori districts. Population quota uses a different denominator from enrolment.
+:retained m g +|Total voters in these two groups if all re-enrol. Holding turnout constant gives no arithmetic loss of votes.
+:removed m retained / 100 *|Percent whose chosen constituency type would disappear, assuming automatic transfer.
+:loss removed districts * 0 >|Both actual use and an institutional distinction exist.
+-S! rep1 loss|Abolition removes a collective means of choosing and dismissing members. Descriptive representation by list substitutes imperfectly because a list cannot be recalled by the same electorate. Neither candidates' ancestry nor extra individual votes are needed for this objection.
++C! roll2|Common districts make neighbours seek help from the same local representative and could create broader coalitions.
++S? rep1|If an agreed replacement gives equal collective control without a separate register, separate rolls could themselves offend equal civic standing. No such replacement is part of abolition.
+
+#022
+$risk cf0 12.4 2|Commission July 2026, planned second-budget reductions at significant risk in Mt CO2e.
+$buffer path0 3.6 13|Projected headroom, Mt, same assessment. Shared projection, never two independent signals.
+:break buffer risk / 100 *|Percent failure of at-risk savings that exhausts headroom with everything else fixed.
+:gap risk buffer -|If all fail, uncovered Mt. With none failing there is still headroom.
+:annual gap 5 /|Average extra Mt per budget year in adverse case. No credit for shifting a capped tonne into another year.
++H~ gas0 co20 annual|A loss larger than the buffer is plausible, and accumulated warming cannot cheaply be undone. Reduce unit supply and fund verified uncapped changes. Pricing results elsewhere favour real reductions, though a weak cap with banked units delays them.
+-W! budget0|A forced retrofit today can crowd out warm housing now, especially for tenants unable to choose heaters.
+-C? etsp1|If surplus units and production leakage erase the additional reduction, households bear costs without buying protection. The wide 2025 stockpile range makes quantity control important.
++C! path0|Gradual predictable effort lets farms and transport users plan. A cliff at the next budget is harder on communities.
+
+#083
+$paid pay5 1000 500|QJE online 14 August 2026, US experiment monthly transfer USD.
+$comparison pay5 50 100|Control payment.
+$offset pay5 1900 11400|Annual loss of other individual income, USD, published version. Participation effect now minus 4.2 points, superseding the early paper.
+:transfer paid comparison - 12 *|Annual randomised contrast.
+:net transfer offset -|Remaining individual gain before financing and household responses.
+:retained net transfer / 100 *|Percent retained. An extra financing and abatement burden equal to the net gain exhausts it.
++H~ floor0 net|A top-up to a subsistence floor buys substantial protection if other income does not offset it one for one. A partner without control of household cash needs a personal route to payment. Work status is an unreliable test of dependency.
+-F! gdp0 bene0|A weekly dollar for a million people costs $52m a year. Gross universality is a poor way to close small shortfalls.
++C! fin0|A predictable claim can let an unpaid carer refuse an unsuitable job. Better reported security is consistent with that mechanism even if wellbeing respondents select themselves.
+-H? cash2|Financing could strip larger supplements from people with disabilities. Protect those first. A flat replacement would change my answer.
+
+#019
+$prior food0 10.39 14.95|External lunch untouched returns per 100, 2025.
+$current food0 14.95 8|Term two 2026.
+$price nzschool0 3.46 4|20 November 2025 Ministry bulletin, contributing primary average dollars per meal. Illustrative price only.
+:extra current prior -|More meals opened per hundred if previous return rate restored.
+:break extra 100 prior - / price *|Maximum extra dollars per meal for equal cost per opened meal if that recovery is achieved.
++H~ food0 meal0 extra|Reaching even a subset of hungry children with a meal they eat matters. I would pay for local menu changes conditional on measured consumption. Untouched returns leave room but skipped meals could reflect absence, and opening is not eating.
+-W! hunger0|Ministry attendance Table 2 compares changes in 2020 to 2022. Term three overall +0.3 days with interval -0.3 to +0.9. One deprived subgroup improved amid many tests. Little basis to buy attendance.
+-F! lunch0|If better matching can be required in the existing contract, buying more trays loses to direct household relief.
+-H? food0|If returns are chiefly absence or preferences and children already eat at home, redirect the increment toward families who still miss dinner.
+
+#038
+$head staff0 63912 62654|June 2026 core FTE.
+$old staff0 62654 65699|Earlier June count. Stress at December 2023 peak.
+$bill staff0 7044.5 6000|Commission 2025/26 workforce spending $m, including OPEX contractors.
+$contract staff0 6.3 5.3|Their OPEX contractor percentage. Do not mix in capital contracts.
+:change head old -|Net FTE delta. Negative with the earlier peak comparator.
+:pay bill 100 contract - * 100 /|Estimated direct spend $m by subtraction. Rounded share.
+:ceiling pay head / change *|Annual $m at average spend for reversing the change. Assumes unchanged tasks and no outsourcing, uses endpoint FTE rather than annual mean.
++W~ change ceiling|If added posts duplicate existing work, this much could buy other services. The amount indicates stakes but says nothing about marginal output.
+-W~ staff1 bureau1|If those posts process benefits or enforce compliance, foregone service or contracted replacements may cost more. A transferred unit is no new resource. I cannot rank these explanations across agencies.
+-F? staff0|If mandates expanded exactly with staffing, headcount growth alone supplies no saving. Require the missing task denominator.
++F! staff0|Fewer positions do remove direct payroll obligations before replacement. This is a weaker claim than net benefit.
+
+#010
+$grip transstudy0 40.7 34.2|Hamilton et al 2024, 23 trans women, mean absolute handgrip kg.
+$control transstudy0 34.2 40.7|21 cis women, same metric.
+$oxygen transstudy0 45.1 54.1|Relative VO2 max, trans women, mL per kg per minute.
+$peer transstudy0 54.1 45.1|Same metric, cis women.
+:force grip control / 1 - 100 *|Percent contrast in means, no adjustment for sport selection.
+:endurance oxygen peer / 1 - 100 *|Opposite sign on aerobic performance.
+:specific force endurance * 0 <|Mixed signs contradict an invariant advantage across these proxies. Neither group is a random sample of competitors.
++H? league0|Serious collision risk could require categorical protection in a particular sport. Running speed in service records does not identify injury rates or justify extending this rationale to all sports.
++C! league0|Competition for finite elite places matters even without injury. A clear category can protect years of training.
+-S! safety0 sport0|The necessary condition excludes even a player who never underwent male puberty. A rule blind to event and age imposes a certain loss of eligibility without requiring an advantage.
+-C~ specific phys2|Prefer code-specific rules. Both selection into sport and measurement can explain opposite signs. Neither warrants forced disclosure in every community contest.
+
+#059
+$hours msp0 24 0|Maximum stay-away period from an order, hours. Minors excluded and the order must be written.
+$housed rehouse0 73 31|Percent stably housed at one year in Canadian Housing First plus support trial.
+$usual rehouse0 31 73|Control, high-need participants in five cities.
+:week hours 168 / 100 *|Upper percent of one week directly cleared by one order, assuming compliance at one site. Lower bound on extra housed nights from a command alone is zero if it confers no bed and destroys none.
+:gain housed usual -|Trial contrast per 100. No assumption that all NZ rough sleepers have the same clinical needs.
+:se housed 100 housed - * 469 / usual 100 usual - * 481 / + sqrt|Illustrative standard error in points using assignment denominators. Ignores attrition and clustering.
++W! move0 week|Some neighbours and workers regain access promptly. This is strongest where conduct obstructs others, already a separate ground.
+-S! msp0 week|A peaceful adult who has nowhere to go can lose access to a public place solely for sleeping there. That is a serious liberty burden even if breach never results in prison.
+-C~ gain rehouse1|Stable location helps maintain contact with an outreach worker. Canadian trial and review support housing retention more directly than immediate health gains. No local head-to-head estimate.
++H? move0|If every order secured a safer placement in an acute hazard, the harm avoided could dominate. Clearing a street cannot be used as the outcome for that test.
+
+#017
+$freq check1 2 0|Current ordinary rounds per year.
+$overall quiz0 0.25 0|Formative assessment pooled g. Zero edit tests no learning transfer.
+$us quiz0 0.22 0.25|US subgroup. Overlaps pooled studies.
+:rounds freq 6 *|Rounds during six years. Responses to one child share teachers and underlying skill, so do not multiply effect sizes.
+:contrast overall us -|Overall minus US standardised effect. Not a between-country test.
+:optimistic overall 1 *|Benchmark if diagnostic tests deliver the full formative package effect. A zero direct gain fits the Norwegian evidence.
++C~ check1 assessrct0 rounds|Low-stakes feedback gives a family grounds to request a specific response. Norway found no overall learning gain but better reported feedback and no detected welfare loss. Keep periodic checks only with follow-through and accommodations.
++W~ optimistic trial1|Some gains possible where teachers can act on results. This weak claim alone would not justify a national testing burden.
+-F! trial1|Staff time spent scoring competes with responding to pupils. The feedback treatment includes teacher development, so testing by itself may waste that time.
+-S? assessrct0|If used to exclude children from later options, noisy early scores would become an unacceptable gate. Audit later placements conditional on independent work.
+
+#046
+$queue social0 18837 1500|Ready applicants in September snapshot.
+$homes houses0 1500 0|Use the existing community programme size as an illustrative state increment. Do not count it again as state delivery.
+$effect rehouse1 2.46 1|2019 trial review relative probability of being housed by 18 to 24 months, CI 1.58 to 3.84. Supported housing package.
+:unserved queue homes -|Even with perfect one-to-one matching and no new entries, snapshot applicants beyond that increment.
+:net homes 1 *|Maximum extra homes from this tranche if no construction is displaced. Equal displacement gives zero. Neither bound measures allocation gains from changing ownership.
+:base 100 effect /|Largest baseline housed percent compatible with transporting that ratio literally. Higher baseline success would force attenuation.
++H~ unserved net supply0|In high-wait districts I expect at least some net additions and less overcrowding. Allocate by family size, accessible design and proximity to carers. The NZ within-person improvements support the mechanism even though crisis recovery may confound them.
++C~ rehouse1 base|Secure tenure allows a parent to keep the same school and clinician. Do not count clinical improvements again. Trials bundled support and typically served a higher-risk population.
+-F! houses0|Community contracts may achieve the same matches sooner. Paying a premium for public title would need evidence of longer security.
+-H? social0|If the state buys occupied homes and displaces equally needy families, net harm is possible even when every offer is accepted.
+
+#012
+$odds primarysex14 0.68 1|LINKlusive primary subgroup adjusted odds ratio for bullying victimisation. Broad intervention. Reported interval 0.47 to 0.98.
+:best 1 odds sqrt - 1 odds sqrt + / 100 *|Maximum percentage-point reduction for any common baseline probability given this odds ratio. Conditional odds, no claim of marginal causality or orientation-specific efficacy.
+:limit 1 0.98 sqrt - 1 0.98 sqrt + / 100 *|Same envelope at the weak end of the reported interval. A null specific lesson effect remains plausible at either endpoint.
++C! edu0 incl2|Every pupil should have ordinary words to describe a classmate's family without treating their parents as an exception. The benefit is access to a truthful explanation even if measured bullying never changes. A lesson can give this without requiring an identity statement.
++W~ best sexmeta0|A supportive climate might reduce harassment. The programme envelope shows why large absolute reductions are a poor planning assumption. Staff action could explain the entire effect.
+-W! edu0|Some parents lose trust when a lesson conflicts with family teaching. Advance notice and the release process help but do not eliminate that cost.
+-S? edu0|If teaching requires assent to a belief or public disclosure, children's privacy takes precedence. Mere mention of orientation entails neither.
+
+#009
+$prior jobs0 1553 1266|NZDF response p2, June 2024 Army vacancies. Rotations affect the snapshot.
+$latest jobs0 1588 1450|June 2025 Army vacancies.
+$rate jobs0 7.7 12|Rolling Army attrition percent in June 2025, down from 9.6 in 2024. Both other services also fell.
+$operating defencebudget0 880 0|Budget operating addition $m over four years.
+:change latest prior -|Open posts changed despite lower exits.
+:fall 9.6 rate -|Attrition decrease in points. Slower exits alone have not cleared the backlog.
+:resource operating 4 /|Average annual operating increment $m, includes activities other than personnel.
++W! risk0 def0|A funded readiness margin has option value for rare Pacific emergencies. I would retain the current budget rather than make a unilateral cut.
+-W! resource fall|Improving retention and an existing expansion both weaken the case to add another dollar now. A marginal dollar can instead protect housing. I give these two considerations equal weight on the present annual base.
++C? change jobs0|If the vacancies really leave communities without emergency support rather than reflect rotations or recruitment lags, increasing the trained workforce strengthens that relationship. Require an availability measure first.
+
+#034
+$observed buyers0 0.4 3.3|March 2024 year percent with neither local citizens nor resident visas. The stress edit uses a pre-restriction peak quarter.
+$opaque buyers0 9.2 1|Percent corporate only.
+$peak buyerpolicy1 3.3 0.4|Stats NZ, March quarter 2018 peak.
+:upper observed opaque +|Maximum percent within these two buckets if every corporate purchase were foreign. Other categories may also conceal beneficial ownership.
+:blind peak observed - opaque / 100 *|Corporate foreign share needed to bring these two buckets to the old peak percent. Sensitivity comparison only. A zero opaque pool is a singular case, so test a small nonzero pool.
+:direct observed 10 *|Recorded direct purchases per thousand. Preventable subset lies between zero and this count under unchanged coverage.
++W! direct buyerpolicy0|Demand in a thin local market can matter even with few transfers. Queenstown-Lakes reached 9.7% in the earlier release. Keep restrictions on scarce existing stock.
+-C~ stay0 cans1 blind|A blanket prohibition also stops new homes financed by external owners. A renter can lose a potential long-term home. Temporary Canadian price gains without clear ownership gains weaken the claim that broader exclusion secures lasting access.
+-F! upper|Tracing ultimate control is costly and thresholds invite restructuring.
++H? peak|If the hidden share concentrates on scarce occupied homes and causes displacement, broader beneficial-owner controls may be worth that cost.
+
+#054
+$fluent evisa0 87 50|MBIE Migrant Survey 2024 p25, percent of recent migrants reporting good or very good everyday English, base 5078.
+$weak evisa0 9 30|Work visa subgroup reporting poor everyday English, percent.
+:other 100 fluent -|Percent outside good categories in the wider sample. No equivalence to failing IELTS.
+:burden 100 weak /|Tests per weak speaker even if all detected under this work-visa composition. Includes people already required to demonstrate proficiency.
+:frontier weak 100 weak - /|False positive rate that would match true detections at perfect sensitivity. Scale proportionally for lower sensitivity.
++W~ weak english1|A real communication gap can stop workers reporting abuse. The childhood language instrument is consistent with a skill return. It does not test an adult exam.
+-S! visa0 visaext0|One already qualified, English-educated applicant is enough to challenge necessity for everyone. Accept equivalent evidence even if all workplaces require communication.
+-F! burden frontier|Repeat proof spends applicant time. A small error rate among strong speakers can dominate detections. Self-reports may overstate competence.
++H? other|An independently validated role test can be essential where misunderstanding causes serious harm. Extending that claim to every job requires a separate risk demonstration.
+
+#039
+$wait soda0 25.5 10|NZHS adults reporting time barrier, percent.
+$price soda0 14.9 30|Adults reporting cost, same period.
+:minimum wait price - 0 max|Lowest wait-only share by overlap bounds.
+:maxreach price 100 wait - min|Largest cost-only share, points. Lower bound is max of zero and cost minus wait.
+:joint wait price min|Largest possible overlap. Cannot add reported reasons.
++C~ maxreach gpexp0|Financial protection and earlier contact matter. Waive fees for anyone deterred from essential care, even if short-term physical measures do not move.
+-H~ minimum fees0|Where clinicians are scarce, buying every existing visit competes with appointments for sick patients. Even the minimum wait-only group is substantial. Targeted fee relief can retain much of the first benefit.
+-C! fees0 joint|I prefer targeted relief plus a usual clinician to universal first-dollar coverage. Continuity matters for patients who would otherwise retell complex histories. This objection depends on a binding supply margin.
++H? price|If supply expands without displacing targeted care, removing all charges could reach missed need without this loss.
+
+#025
+$processed raw0 62 72|DOC historical processed applications.
+$approved raw0 62 15|Approvals in the same window. Change joint totals together or lower approvals for refusal stress.
+:refusals processed approved -|All non-approvals combined, not bad mines stopped before application.
+:sites approved 1 *|Upper count of distinct new operations only under at most one new site per application. Lower count zero because work programmes can renew.
++H~ biodiv0 sites|A restored hectare may not sustain the same endemic population. Irreplaceable habitat makes failed offsets asymmetric. I privilege the conservation purpose where an alternative source exists. No hectares are inferred from approvals.
+-C! case0|Local livelihoods and mana whenua development choices can be harmed. Include negotiated wind-down and reclamation, especially where the site is already disturbed.
++W! mine0|A common extraction boundary avoids repeated valuation disputes. Restrict the rule to public conservation holdings.
+-H? refusals mine0|If screening reliably excludes irreversible losses and displaced mines destroy more habitat elsewhere, a national ban can increase loss. Formal refusal alone cannot settle either condition.
+
+#041
+$poor clinic0 56.8 29|November 2024 Ministry analysis p9, percent avoiding dentistry for cost in the most deprived neighbourhood quintile.
+$rich clinic0 29 56.8|Least deprived. Geography is an imperfect income screen.
+$visit dent0 11.4 3.7|US expansion difference in visits, points, 95% CI 3.7 to 19.1.
+$decay dent0 16.8 0|Decrease in untreated decay, points, interval for reduction 8.0 to 25.5.
+:gap poor rich -|Area deprivation gradient, not the income treatment effect.
+:per visit 10 *|Extra annual attenders per thousand at US association. No transport gives zero. Larger change in decay may reflect intensity among existing patients.
+:disease decay 10 *|Fewer per thousand with untreated decay under the same strong transport assumption. Do not add to visits.
++H~ gap per disease oral0|A clinical improvement with comprehensive benefits is plausible. The US comparisons rely on parallel untreated trends across states. Comparing Oregon's emergency-only benefit makes routine follow-up a central condition, not an optional extra.
++C! healthdata0 oral0|Completion without fresh borrowing protects patients from choosing between a child's expenses and restoring a tooth. Clinical necessity and means restrict the claim.
+-F! oregon0|Higher use raises real staffing cost. Oregon ED use rose, so do not count emergency savings as funding.
+-H? fees0|If new claims displace urgent care and untreated disease rises, prioritise training and urgent access first.
+
+#087
+$middle capital0 20.2 9.4|IRD April 2023 fact sheet p1, Treasury middle-wealth comparison including GST net of benefits, percent of economic income.
+$wealth capital0 9.4 20.2|High-wealth comparable median, selected 311 families. Different from the gross tax medians on p9.
+:gap middle wealth -|Comparable effective gap in points.
+:erosion 1 wealth middle / - 100 *|Percent by which measured rich-family economic income would have to fall at fixed net tax to equal the comparison rate. Ratio-of-representative calculation, not a re-estimate of the median.
+$top rates0 39 33|Marginal percent on the top slice.
+:base top 40 /|Share of the old taxable base that a hypothetical 40% rate must retain to preserve 39% revenue on a top slice. Ignores other tax heads.
++C~ gap erosion taxed0|I value equal contributions for equal capacity. The denominator would need a substantial correction here. Some appreciation is volatile but access to collateral also matters. Favour broadening with loss offsets and deferral.
++W~ gap gdp0|Revenue can support cash or dental care. Assign none in advance. A gap in medians cannot be multiplied by national wealth to estimate receipts.
+-F! base rates0 taxrate0|Even modest shifting weakens a rate-only change. The observed threshold spike favours that rival over assuming a fixed base, without identifying lost production.
+-H? elastic0|If mobile capital shifts enough real activity to reduce low earners' incomes after recycling, the distributional case can reverse.
+
+#067
+$acts treaty0 19 0|Justice review final scope, Acts.
+$agencies treaty0 11 19|Responsible agencies.
+$review case0 2 1|Concession decisions requiring reconsideration in NZSC 122.
+:breadth acts agencies /|Acts per agency on average, not a count of rights lost or even amendments enacted.
+:changed review 1 -|Reconsiderations beyond the single immediate quashing. Illustrates a remedy short of automatically reallocating a concession.
++S~ case0 changed|A Crown decision can impair an undertaking even if a majority voted for it. Where decisions affect a protected interest, require the agency to address that interest and give a remedy for ignoring it. This is my extension from a particular statute.
++C! rep1|A constituency gives political voice but cannot repair a particular unlawful refusal. A durable relationship needs a place to challenge implementation.
+-W! breadth|Writing duties across domains can multiply conflicting advice. Prefer precise subject-specific language and reasons that affected neighbours can read.
+-S? treaty0|Vague open-ended authority can deny others equal notice of the law. If specificity and remedies cannot coexist I would retain the existing scope.
+
+#081
+$kept supp1 90 0|MSD evaluation of 2018 Accommodation Supplement change, about this percent remained after rent.
+$weekly bene0 372.55 324.5|Weekly net childless single 25+ Jobseeker. Edit to younger adult rate.
+$rent annual0 505.5 463.8|June 2025 year average weekly household rent among payers. Earlier year in edit.
+:gap rent weekly -|One adult paying an entire reference household rent from the main rate alone. Stress case only. Supplements, sharing, city and selection matter.
+:cash kept 10 /|Dollars from an illustrative extra $10 weekly if capture matches the supplement estimate. Zero to ten under zero to full capture.
+:annual cash 52 *|Annual residual. Cash with no explicit link to rent may shift rents less. A tight local market may shift more.
++H~ cash gap floor0|High housing exposure and observed incomplete capture make a small real increase credible. Prioritise people still missing necessities after supplements. The average rate and average rent are not a matched budget.
++C~ cash welfare0|A residual that recipients control can pay for travel to a relative who provides childcare. A direct service cannot always replace that relationship.
+-W! gdp0 pay5|Paying for a broad rise competes with childcare provision and may reduce paid hours. A reduction devoted to caring does not automatically count as a loss.
+-H? bene0|If a local increase instead goes entirely to landlords, build or supply accommodation before raising payments there.
+
+#014
+$users tertiary0 64685 30000|Education Counts 2024 first-year policy recipients including workplace learners.
+$returning tertiary0 21945 0|Recipients beginning eligible study in 2018 to 2023.
+:other users returning -|Recipients outside that group. This is a ceiling on new users induced in the year within that count. Most may have enrolled anyway.
+:cost users 1000 * 1000000 /|Gross NZ$m per $1000 at this headcount. No saving from smaller write-downs deducted. All years and the sunset comparator change scale.
++C! uni0|Removing fees changes what students owe, including capable people who would have borrowed anyway. Debt matters for household formation even without an enrolment gain.
+-H~ academic0 other cost|Ministry supplementary analysis paragraphs 27 to 28 found lower debt without visible participation gains. Given scarce support, protect rent and food for would-be students who cannot study even on a tuition waiver. This depends on maintenance support reaching them.
+-W! rain0|English per-head funding and entry grew together with fees. Under capped resources, replacing fees may restrict places. This comparison cannot identify NZ demand elasticity.
++H? nzc0|If widespread debt aversion excludes the poorest before they even apply, restoring tuition coverage could reach people a later grant misses.
+
+#051
+$in mig2 107800 90000|July year provisional inward noncitizens.
+$out mig2 49100 60000|Outward noncitizens, not necessarily previous year's entrants.
+$net mig0 20500 40000|August year total net with citizens.
+:growth in out -|July year noncitizen net. Do not combine numerically with August.
+:retention growth in /|Stationary-flow scenario only. Not an estimate of the probability an admitted person stays.
+:demand retention 10000 *|Additional residents per 10000 extra long-stay entrants if exits scale proportionally. With fixed exits, all 10000 add initially.
+:relative 10000 net / 100 *|Fixed-exit increment as a percentage of recent total net. Shows why a small admissions change can matter for planning.
++C~ oecd0 demand|A larger intake can reunite families and staff care services. Count benefits to entrants themselves. An ageing relative awaiting reunification is invisible in GDP per person.
+-C~ imm0 relative|Short-run crowding can separate existing households from schools or carers. NZ local comparisons find no clear migrant-share price effect, so a presumption of fixed housing stock is weak. I cannot order the two relationship effects for an unspecified mix.
++W? migpressure0|Under responsive construction and matched shortages I would expand. Regional sorting and internal mobility may hide displacement in historical local data.
+-F! mig0|Infrastructure commitments precede final migration estimates. This planning cost is real but cannot resolve the competing claims.
+
+#064
+$drop youthmeta10 12.5 0|Aizer and Doyle judge instrument p22, percentage-point graduation loss for US marginal juvenile incarceration.
+$count ycount0 814 1100|NZ persistent group, used only to scale a thought experiment.
+:lost drop 10 /|Expected missed graduations per ten if effect transfers completely. Zero is credible for a marginal sanction without removal from school.
+:cohort count drop * 100 /|Extreme exposure if every counted youth were at that margin. Not a national forecast, and excludes serious one-off offenders.
++W! yso0|Immediate restraint can protect others and proportionate consequences can acknowledge victims' losses. Both can exist without a blanket increase.
+-H~ lost pun1|Additional detention may increase future victimisation. Judge assignment helps with selection if judges affect later outcomes only through placement and assignment is as good as random. Neither an extra week nor NZ youth courts are the original treatment.
+-S! yso1|Preserve individual proportionality. Seriousness alone cannot decide maturity, culpability or the least restrictive effective response. A victim also has an interest in lasting safety.
++H? cohort|If extra restraint averts repeated grave injury that supported supervision cannot prevent, a specific escalation may dominate. Use net victims over follow-up, not incidents during custody alone.
+
+#055
+$members uniondata0 435110 400000|Registered union returns March 2025.
+$density uniondata0 18.39 50|Employee percentage as reported.
+:base members 100 * density /|Implied employee denominator. Approximate because of rounding and possible multiple membership.
+:point base 100 /|Extra members per one percentage point at that denominator, not jobs created or agreements signed.
+:outside base members -|Nominal nonmember population, an upper reach if organising alone were the path. Indirect agreements reach others too.
++C~ outside deal0|Give staff time to organise and raise joint concerns. A worker need not risk a lone complaint about unsafe scheduling. Retain the right to decline representation.
++W~ voice0|Compression is possible under coordination. I do not bank a wage increase given the weak close-vote results and differences between sectors.
+-F! point unionstudy0|US near-ties found little change in wages or productivity. Representation may take hours without material improvement. A close win is not necessarily a first contract.
+-S? deal0|Compulsory membership or mandatory positions on unrelated issues would sacrifice freedom of association. They are not necessary for increased voice.
+
+#090
+$old inst0 10004.232 10600|All rates $m year to June 2025. LASA.SARABE, revised. Edit changes denominator.
+$new inst0 10933.882 10300|All rates $m year to June 2026, provisional.
+$limit rcap0 4 10|Illustrative national cap percent.
+$balance inst0 1028.492 0|Operating deficit magnitude $m June 2026 year, LASA.SA1AZZ sign reversed.
+:allowed old 1 limit 100 / + *|Aggregate $m under simple retrospective cap on all rates.
+:short new allowed - 0 max|Foregone revenue $m with constant base and no exceptions. Not the bill. Includes water, ignores growth and council heterogeneity.
+:gap short balance +|Mechanical deficit magnitude $m with all other accounts fixed. Capital finance and depreciation complicate any cash interpretation.
++W! rcap0 price0|A predictable ceiling can protect households with little spare cash. A revenue ceiling alone need not protect any particular widow from a revaluation.
+-C~ short gap taxlimit0 capnz1|A binding cap can delay collective works that sustain neighbourhoods. Massachusetts spending evidence makes pure efficiency savings implausible. NZ water exclusions narrow the risk. Use deferral for hardship instead.
+-F! localt0|Reclassification and exemption hearings consume administrative time.
++H? rcap0|If a flexible cap averts forced moves and protects essential renewals better than deferral, it deserves support.
+
+#058
+$floor wage0 23.95 26|Adult hourly dollars. Hypothetical much higher starting point in edit.
+$median earnings0 35.96 33|Stats NZ wage and salary median hourly dollars June 2026.
+$prior wagecut0 23.5 22|Previous adult hourly dollars.
+$cpi wind1 3.7 1|September CPI annual percent. Windows differ from April review.
+:bite floor median / 100 *|Percent of median. Composition differs between all employees and eligible adults.
+:nominal floor prior / 1 - 100 *|Last nominal reset percent.
+:lag cpi nominal -|Illustrative shortfall against recent inflation in points. No claim of a matched real series.
+:hours 40 40 1.02 / -|Hours lost per 40 that exhaust a 2% lift before taxes and transfers.
++C~ lag twenty0 diff0|Protect the ability to plan on earnings. NZ youth comparisons and US event studies argue against assuming a large jobs loss from every small rise. An increase of order the lag, then reassessment, is defensible.
+-W! bite hours lab0|The floor is already high relative to the median and a small hours cut offsets the gain. Incumbent studies miss foregone entry. Monitor new hires.
++W! wagee1|The 2026 reset was expected to affect about 122500 workers. Reach is material, though this is not the number covered by a new rise.
+-H? lab0|If entry employment falls persistently in weak regions the costs may concentrate among people least able to bear them.
+
+#061
+$package banmodel0 594000 443000|NZ life-table package health-adjusted life-years for the population alive in 2020. Lower uncertainty endpoint for edit.
+$share tobac1 13 0|Generation-alone share of package gains, percent, in simulation.
+$late tobac1 98 50|Percent of generation gains after 2040.
+:alone package share * 100 /|Approximate standalone HALYs from rounded shares for modelled earlier cohort, not the proposal.
+:early alone 100 late - * 100 /|Gain by 2040 in that calculation.
+:later alone early -|Later gain. A later birth cutoff excludes cohorts that generated part of this result. No direct scaling to 2010.
++H~ later smoke0|Preventing initiation before dependence can protect choices decades later. I give future lives full standing. A persistent effect survives moderate substitution in principle, though the simulation does not identify real enforcement.
+-S! repel2|Adults born a day apart face different rules forever. This is a serious equality objection. I would enforce against sellers only.
+-W! tob0 early|Small early gains relative to the package make a stand-alone generational policy a weak substitute for cessation help now.
+-H? ban1|If illicit substitution replaces almost all avoided smoking and adds harms, a permanent distinction fails. Test uptake near the boundary and displacement to proxy sales.
+
+#048
+$mobility supplyr0 20 5|AER San Francisco reform reduced covered renter mobility, relative percent.
+$stock supplyr0 15 0|Relative contraction in rental supply by affected landlords.
+$rent annual0 505.5 463.8|Stats NZ weekly household rent among payers, June 2025 year. An illustrative base only.
+:ratio stock mobility /|Break-even moves per exposed dwelling if each prevented move and lost rental count equally over comparable periods. These estimates have different horizons. This is a diagnostic, not a net benefit.
+:buffer rent 0.01 * 52 *|Annual dollars protected for each percentage point of increase avoided at that base.
++C~ mobility buffer rent0|I favour protection against exceptional incumbent shocks because a forced move can sever shared care. Lower mobility is consistent with stability but also with inability to leave a discounted lease. Allow audited cost exceptions.
+-W! stock ratio|Supply loss hurts future tenants. Unit conversion need not destroy a dwelling but can end access for households unable to buy.
+-H? supplyr0|If NZ landlords respond like the treated San Francisco owners and vacancy is tight, new tenants may face severe displacement. Prefer rent insurance in that case.
+-F! rent0|Reviewing individual improvements takes adjudicator time even with a loose cap.
+
+#095
+$fare nzfare0 169 0|NZTA December 2025 update p1, displayed fare revenue $m. Use the dashboard interval, not a full year.
+$rides nzfare0 78.7 100|Same display, boardings million.
+$car trip0 12 3|Later journey survey car or taxi switch share in points. Earlier wave 3.
+$attributed trip0 32 7|Later attributed share, compared with 7 in first survey. Vary waves jointly in the interpretation.
+:per fare rides /|Average revenue dollars per boarding in this display, before collection savings. A boarding is not necessarily a journey.
+:induced car attributed / 100 *|Car share among attributed journeys. Earlier paired estimate 3/7. Large attribution shift but neither majority.
+:gross per 100 * car /|Illustrative revenue per car trip displaced if boardings equal journeys, full removal has the same switch share and revenue averages hold. No distance or congestion adjustment.
++C! estonia0|Access to work and friends can improve even when cars stay on the road. Tallinn reported 14% more use and evidence of gains among low-income residents, without a clean untreated comparator.
+-C! concession0 bus0|An unserved family cannot travel on a discount. Buy more departures and retain concessions where limited service is the bottleneck. I weigh the two access claims equally before considering resources.
+-W~ per gross free0|Much subsidy follows existing riders. NZTA waves disagree on how many trips changed. Neither justifies counting all new trips as avoided driving. Funding reliable connections looks more useful at this margin.
++H? trip0|If zero fares demonstrably prevent more missed essential visits than improved service plus passes, remove them.
+

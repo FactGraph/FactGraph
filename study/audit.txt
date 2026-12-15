@@ -1,0 +1,107 @@
+Components [(4234, ['aboriginal0'])]
+Single isolated entries []
+Numeric and support nodes 4234 Counter({'estimate': 1859, 'forecast': 540, 'raw': 459, 'assume': 318, 'datum': 210, 'screen': 193, 'report': 173, 'effect': 155, 'argument': 121, 'reading': 105, 'inference': 31, 'calculation': 30, 'exposure': 20, 'joint': 20}) edges 8930
+all final reasons and ancestors 785 Counter({'report': 152, 'datum': 142, 'assume': 129, 'argument': 121, 'raw': 121, 'effect': 97, 'screen': 23})
+active final reasons and ancestors 631 Counter({'report': 141, 'datum': 111, 'assume': 97, 'effect': 92, 'argument': 89, 'raw': 89, 'screen': 12})
+Single-edit changes 25 on 13 questions
+Table 13 lower limit {'tests': 85, 'effects': 1272, 'letters': 0, 'paths': 0}
+boundary {'tests': 46, 'effects': 104, 'letters': 15, 'paths': 36}
+constructed stress {'tests': 52, 'effects': 155, 'letters': 9, 'paths': 14}
+older release {'tests': 4, 'effects': 13, 'letters': 0, 'paths': 0}
+other period or group {'tests': 16, 'effects': 35, 'letters': 1, 'paths': 1}
+published limit {'tests': 4, 'effects': 19, 'letters': 0, 'paths': 1}
+scenario range {'tests': 2, 'effects': 2, 'letters': 0, 'paths': 0}
+simulation limit {'tests': 1, 'effects': 3, 'letters': 0, 'paths': 0}
+probe
+probe.grantOne / paths
+probe.grantTwo / paths
+probe.grantMinusOne / paths
+probe.grantPlusOne / paths
+probe.noApplicants 053X / paths 053
+probe.rentLow / paths
+probe.rentHigh / paths
+probe.housingLow / paths 046
+probe.housingHigh / paths
+probe.visitHigh / paths
+probe.decayLow / paths 041
+probe.decayHigh / paths
+probe.bullyingLow / paths 012
+probe.bullyingHigh / paths
+probe.faresFirst / paths
+probe.feesRound / paths
+probe.wageRound / paths
+probe.zeroNet 046X / paths 046 048
+probe.marginLow / paths 022
+probe.marginHigh / paths 022
+probe.growthFlat / paths
+probe.growthOne / paths
+probe.wageTie 058C / paths 058
+probe.waitTie 039X / paths 039
+probe.waitNarrow 039X / paths 039
+probe.housingOne / paths
+probe.survival 061A / paths 061
+probe.fareNearZero 095C / paths 095
+probe.hilsFeb / paths
+probe.hilsLow / paths
+probe.hilsHigh / paths 019
+probe.broad / paths 012
+probe.sceptical / paths 046 041
+probe.nearFlat / paths 012
+probe.jobFlat / paths
+probe.jobHigher / paths
+probe.netLarger / paths
+probe.olderWork / paths
+probe.waitOne 039X / paths 039
+probe.waitTwo / paths
+probe.headroomTie / paths 022
+probe.shareOne / paths
+probe.fareOne / paths
+bundle
+bundle.noCapacity 046B 051B 048B / paths 046 051 048
+bundle.noTime 072B 017B / paths 072 019 017
+bundle.staffShort 041B / paths 039 041
+bundle.noCarry 058C 048B / paths 053 083 059 046 041 064 058 048
+bundle.noAgency 072B 055X 048B / paths 072 083 067 081 055 048
+bundle.noSlack / paths 083 019 046 041 081
+family
+family.labour 055X / paths 055
+family.defence 009X / paths 009
+family.health 039X 061A / paths 019 039 041 061
+family.hils / paths 083 019 081
+family.payroll 058X / paths 058
+family.orders 059B / paths 059
+family.habitat 025B / paths 025
+family.housing 046X / paths 059 046
+family.agency / paths 038
+family.climate 022B / paths 022
+family.migration / paths 051
+family.tuition / paths 014
+family.justice / paths 064
+family.cash / paths 083 081
+family.ban 061A / paths 061
+family.sf 048B / paths 048
+family.transport 095D / paths 095
+family.local 090X / paths 090
+without.principle
+without.principle.H 039X 025B 014D 061A / paths 022 083 019 046 039 025 041 081 014 064 061
+without.principle.S 073D 010C 059B 054D / paths 053 073 010 059 054 067 064 061
+without.principle.C 072B 073A 010A 012B 034D 051B 055X 090D 058C 048B / paths 072 053 073 022 083 019 010 059 017 046 012 034 039 025 041 087 067 081 014 051 055 090 058 048 095
+without.principle.W 038D 009X 095C / paths 072 053 022 083 019 038 059 017 012 009 034 054 025 087 067 081 014 064 055 090 058 061 048 095
+without.principle.F / paths 083 019 038 017 046 034 054 041 087 051 055 090 048
+defer 009X 095X
+offset 038D 051B
+first replay checks
+20 first-score threshold pairs per question. Number disagreeing with original grade {'053': 4, '073': 8, '083': 4, '010': 8, '059': 8, '012': 4, '054': 8, '039': 5, '041': 8, '064': 8, '095': 10}
+D jeffreys
+D shrink
+D noPrice 095C
+D equal 073B 014B 064B 048C
+D rights 053A 083E 010A 054A 039D 025C 041E 014D 061C 095D
+D outcomes 083E 059B 039C 025E 041E 014D 064B 095C
+D priority 010A 054A 041E 014B 064B
+D tight 073B 022C 083B 017C 046C 009B 025C 014B 055C 058C 048C
+D rival 072B 053D 073E 022B 083A 019B 038D 010E 059E 017A 046B 012A 009B 034D 054E 039E 025A 041B 087B 067B 081C 014E 051D 064D 055B 090E 058B 061A 048A 095E
+D now 064B 090C 061B
+D future 073B 041E 090A 048C
+First to current 073AB 009DC 054BA 014CB 064AB
+Null probes and changes all retained. Letter suffixes give result in that run.

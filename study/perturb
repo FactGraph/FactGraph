@@ -1,0 +1,69 @@
+:resources case20.annual case28.buffer +
+:jointGap case20.gap case20.cash - case28.buffer 52 / -
+:work obs.wage0.floor 40 * 0.02 *
+:withdrawal 1 case20.cash joint.work / - 100 *
+:needs p.benef.1.cost p.benef.4.1.cost + p.benef.4.5.cost + p.benef.6.2.cost + p.benef.7.3.cost +
+:cashGap joint.needs case20.annual -
+:bothGap joint.needs joint.resources -
+:people case22.demand case10.net 3 * -
+:fixed 10000 case10.net 3 * -
+:dwellings case22.demand 3 / case10.net -
+:annualCost obs.bene0.weekly 0.01 * 52 * 100000 * 1000000 /
+:equivalent case12.resource joint.annualCost / 100000 *
+:tuition case21.cost joint.annualCost / 100000 *
+:housingBudget case12.resource 1000000 * obs.socialage0.queue /
+:earn obs.wage0.floor 10 *
+:before joint.earn obs.termcare0.exempt - 0 max obs.termcare0.taper * 100 / obs.bene0.weekly min
+:after joint.earn 1.02 * obs.termcare0.exempt - 0 max obs.termcare0.taper * 100 / obs.bene0.weekly min
+:parttime joint.earn 0.02 * joint.after - joint.before +
+:combined joint.parttime case20.cash +
+:topup case4.threshold obs.bene0.weekly - joint.earn - joint.before +
+V grantOne obs.citz0.grants 1
+V grantTwo obs.citz0.grants 2
+V grantMinusOne obs.citz0.grants 49119
+V grantPlusOne obs.citz0.grants 49121
+V noApplicants obs.cit0.scope 0 obs.citz0.grants 0
+V rentLow obs.annual0.rent 497.3
+V rentHigh obs.annual0.rent 513.6
+V housingLow obs.rehouse1.effect 1.58
+V housingHigh obs.rehouse1.effect 3.84
+V visitHigh obs.dent0.visit 19.1
+V decayLow obs.dent0.decay 8
+V decayHigh obs.dent0.decay 25.5
+V bullyingLow obs.primarysex14.odds 0.47
+V bullyingHigh obs.primarysex14.odds 0.98
+V faresFirst obs.trip0.car 3 obs.trip0.attributed 7
+V feesRound obs.soda0.price 14.949 obs.soda0.wait 25.451
+V wageRound obs.wind1.cpi 3.651 obs.earnings0.median 35.9551
+V zeroNet obs.houses0.homes 0 obs.supplyr0.stock 0
+V marginLow obs.cf0.risk 3.59
+V marginHigh obs.cf0.risk 3.61
+V growthFlat obs.reotal0.now 27125
+V growthOne obs.reotal0.now 27126
+V wageTie obs.wind1.cpi 1.915
+V waitTie obs.soda0.wait 14.9
+V waitNarrow obs.soda0.wait 14.91
+V housingOne obs.houses0.homes 1
+V survival obs.tobac1.share 0.01
+V fareNearZero obs.nzfare0.fare 0.01
+L noCapacity case10.argument0.bridge case10.argument1.bridge case22.argument0.bridge case28.argument0.bridge
+L noTime case0.argument0.bridge case5.argument0.bridge case9.argument0.bridge case9.argument1.bridge case11.argument1.bridge
+L staffShort case15.argument0.bridge case17.argument0.bridge case17.argument1.bridge
+L noCarry case1.argument2.bridge case4.argument0.bridge case8.argument2.bridge case10.argument1.bridge case17.argument0.bridge case23.argument1.bridge case26.argument0.bridge case28.argument0.bridge
+L noAgency case0.argument0.bridge case4.argument2.bridge case19.argument1.bridge case20.argument1.bridge case24.argument0.bridge case28.argument0.bridge
+L noSlack case4.argument0.bridge case5.argument0.bridge case10.argument0.bridge case17.argument0.bridge case20.argument0.bridge
+V hilsFeb obs.empirical0.child 12.6 obs.empirical0.hardship 14.3 obs.empirical0.med 55257
+V hilsLow obs.empirical0.child 11.7 obs.empirical0.hardship 15.6
+V hilsHigh obs.empirical0.child 14.3 obs.empirical0.hardship 13.2
+V broad prior.precision 0.04
+V sceptical prior.precision 4
+V nearFlat prior.precision 0.000001
+V jobFlat obs.termcare0.taper 0
+V jobHigher obs.termcare0.exempt 250
+V netLarger obs.inst0.new 10933.883
+V olderWork obs.stafftiming0.tasks 43183 obs.stafftiming0.timely 42230 obs.stafftiming0.newTime 13.1
+V waitOne obs.soda0.wait 15.0
+V waitTwo obs.soda0.wait 15.1
+V headroomTie obs.cf0.risk 3.7
+V shareOne obs.tobac1.share 1
+V fareOne obs.nzfare0.fare 1

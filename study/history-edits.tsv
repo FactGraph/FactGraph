@@ -1,0 +1,89 @@
+input	class	value	edited	letter changes
+obs.annual0.rent	other period or group	505.5	463.8	-
+obs.banmodel0.package	simulation limit	594000	443000	-
+obs.bene0.weekly	other period or group	372.55	324.5	-
+obs.buyerpolicy1.peak	other period or group	3.3	0.4	034B>E
+obs.buyers0.observed	other period or group	0.4	3.3	034B>E
+obs.buyers0.opaque	constructed stress	9.2	1	-
+obs.capital0.middle	boundary	20.2	9.4	087D>B
+obs.capital0.wealth	boundary	9.4	20.2	087D>B
+obs.case0.review	boundary	2	1	-
+obs.cf0.risk	constructed stress	12.4	2	-
+obs.check1.freq	boundary	2	0	-
+obs.citz0.grants	boundary	49120	0	053A>E
+obs.clinic0.poor	boundary	56.8	29	-
+obs.clinic0.rich	boundary	29	56.8	-
+obs.defencebudget0.operating	boundary	880	0	009C>D
+obs.dent0.decay	boundary	16.8	0	-
+obs.dent0.visit	published limit	11.4	3.7	-
+obs.earnings0.median	constructed stress	35.96	33	-
+obs.edist0.districts	boundary	7	0	073B>E
+obs.evisa0.fluent	constructed stress	87	50	-
+obs.evisa0.weak	constructed stress	9	30	-
+obs.food0.current	constructed stress	14.95	8	019D>B
+obs.food0.prior	boundary	10.39	14.95	019D>B
+obs.houses0.homes	boundary	1500	0	-
+obs.inst0.balance	boundary	1028.492	0	-
+obs.inst0.new	constructed stress	10933.882	10300	090B>E
+obs.inst0.old	constructed stress	10004.232	10600	090B>E
+obs.jobs0.latest	constructed stress	1588	1450	-
+obs.jobs0.prior	constructed stress	1553	1266	-
+obs.jobs0.rate	constructed stress	7.7	12	009C>D
+obs.lang0.stock	other period or group	213849	185955	-
+obs.mig0.net	constructed stress	20500	40000	-
+obs.mig2.in	constructed stress	107800	90000	-
+obs.mig2.out	constructed stress	49100	60000	-
+obs.msp0.hours	boundary	24	0	059A>B
+obs.nzfare0.fare	boundary	169	0	095B>C
+obs.nzfare0.rides	constructed stress	78.7	100	-
+obs.nzschool0.price	constructed stress	3.46	4	-
+obs.path0.buffer	constructed stress	3.6	13	-
+obs.pay5.comparison	constructed stress	50	100	-
+obs.pay5.offset	boundary	1900	11400	-
+obs.pay5.paid	constructed stress	1000	500	-
+obs.primarysex14.odds	boundary	0.68	1	-
+obs.quiz0.overall	boundary	0.25	0	-
+obs.quiz0.us	constructed stress	0.22	0.25	-
+obs.rates0.top	constructed stress	39	33	-
+obs.raw0.approved	constructed stress	62	15	-
+obs.raw0.processed	constructed stress	62	72	-
+obs.rcap0.limit	constructed stress	4	10	090B>E
+obs.rehouse0.housed	boundary	73	31	-
+obs.rehouse0.usual	boundary	31	73	-
+obs.rehouse1.effect	boundary	2.46	1	-
+obs.reotal0.now	constructed stress	28382	26000	072D>B
+obs.reotal0.schools	other period or group	362	344	-
+obs.reotal0.then	other period or group	27125	28382	072D>B
+obs.roll2.g	constructed stress	255491	309601	-
+obs.roll2.m	boundary	309601	0	073B>E
+obs.social0.queue	constructed stress	18837	1500	-
+obs.soda0.price	constructed stress	14.9	30	039A>C
+obs.soda0.wait	constructed stress	25.5	10	039A>C
+obs.staff0.bill	constructed stress	7044.5	6000	-
+obs.staff0.contract	constructed stress	6.3	5.3	-
+obs.staff0.head	boundary	63912	62654	038X>B
+obs.staff0.old	other period or group	62654	65699	038X>B
+obs.supp1.kept	boundary	90	0	081D>B
+obs.supplyr0.mobility	constructed stress	20	5	-
+obs.supplyr0.stock	boundary	15	0	-
+obs.tertiary0.returning	boundary	21945	0	-
+obs.tertiary0.users	constructed stress	64685	30000	-
+obs.test5.early	boundary	35	15	-
+obs.test5.late	boundary	15	35	-
+obs.tobac1.late	constructed stress	98	50	-
+obs.tobac1.share	boundary	13	0	061D>A
+obs.transstudy0.control	boundary	34.2	40.7	010A>B
+obs.transstudy0.grip	boundary	40.7	34.2	010A>B
+obs.transstudy0.oxygen	boundary	45.1	54.1	010A>B
+obs.transstudy0.peer	boundary	54.1	45.1	010A>B
+obs.treaty0.acts	boundary	19	0	-
+obs.treaty0.agencies	constructed stress	11	19	-
+obs.trip0.attributed	other period or group	32	7	-
+obs.trip0.car	other period or group	12	3	-
+obs.uniondata0.density	constructed stress	18.39	50	-
+obs.uniondata0.members	constructed stress	435110	400000	-
+obs.wage0.floor	constructed stress	23.95	26	058D>C
+obs.wagecut0.prior	constructed stress	23.5	22	058D>C
+obs.wind1.cpi	constructed stress	3.7	1	058D>C
+obs.ycount0.count	constructed stress	814	1100	-
+obs.youthmeta10.drop	boundary	12.5	0	-

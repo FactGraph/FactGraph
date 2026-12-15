@@ -1,0 +1,10 @@
+053 grants 0 ('E', '0') {'gap': '20', 'delay': '0', 'transport': '0'}
+053 grants 1 ('A', '0,1,2') {'gap': '20', 'delay': '0.01', 'transport': '0.20'}
+053 grants 2 ('A', '0,1,2') {'gap': '20', 'delay': '0.02', 'transport': '0.40'}
+053 grants 100 ('A', '0,1,2') {'gap': '20', 'delay': '1', 'transport': '20'}
+053 grants 49120 ('A', '0,1,2') {'gap': '20', 'delay': '491.2', 'transport': '9824.0'}
+081 rent 463.80 ('D', '0,1,2') {'gap': '91.25', 'cash': '9', 'annual': '468'}
+081 rent 505.50 ('D', '0,1,2') {'gap': '132.95', 'cash': '9', 'annual': '468'}
+048 rent 463.80 ('D', '0,1,3') {'ratio': '0.75', 'buffer': '241.1760'}
+048 rent 505.50 ('D', '0,1,3') {'ratio': '0.75', 'buffer': '262.8600'}
+Changed 31 questions 16 max per edit 1
