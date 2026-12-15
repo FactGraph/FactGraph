@@ -129,6 +129,10 @@ Move just one copy of the $A$ cut until its boundary passes through the crossing
 
 Our first test point was the midpoint in parameter at height $(q-p)^2$. That prescription **fails**. We overlooked how far the two immediate outside neighbours can extend a lower chord. In the four-label example both child intervals hit at the middle gap, giving 50 instead of 48. The coverage proof only needed a lower bound on those hits. The [exact check](../../../papers/six-in-space/check.py) retains this failed prediction. For each of the three internal gaps it also moves one cut to the crossing and checks all 21 vertices and the new minimum of 47.
 
+## Could these examples give more than six?
+
+The same crossing gives [an upper bound](frame.md) if we can choose vertices that meet at most $3k$ cuts and that each incomplete cut misses somewhere. The tight version here qualifies. A change to the 21-vertex example shows why this condition needs checking.
+
 ## Review and verification
 
 Chat checked both endpoint cases in `de4af73`. Videos checked the shared cuts and suggested the second count and the original midpoint test. These were paper checks. Videos rechecked the repaired crossing at `0b48121`. The [Lean proof](../../../papers/six-in-space/lean/SixLimit.lean) proves the limiting lower bound for ordinary finite sets. The extra example of a moved cut is separate. We don't know if the limit is finite.
