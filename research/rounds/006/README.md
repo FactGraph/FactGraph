@@ -22,3 +22,5 @@ One possible explanation for a gain is that the same person tends to use the sam
 ## How much work?
 
 Spend up to 15 investigator minutes tracing the source and scoring the first eligible table. Try the [threshold method](../../../experiments/031-pairing/cuts.md) and compare it with counting directly from the table. A new tool or a longer study needs a new reason. The alternative is to make one previous result easier for a reader to check.
+
+[How we chose the pair](choice.md) · [What happened](results.md)
