@@ -1,0 +1,29 @@
+# Six invented answers from one person. Each letter is one benefit to
+# one person. XX means two people each get X. See five.md for the sums.
+# Set C aside. Then restore C and set aside just A, or both A and B.
+observation | A. XX beats HL
+observation | B. XY beats H
+observation | C. YL beats X
+observation | D. XL beats YY
+observation | E. LL beats Y
+observation | F. H beats LL
+
+assumption | Each type keeps one positive value and values add across people
+
+claim | Two L beat Y
+support | Two L beat Y | E. LL beats Y
+support | Two L beat Y | C. YL beats X ; D. XL beats YY ; Each type keeps one positive value and values add across people
+
+claim | Three L beat X
+support | Three L beat X | C. YL beats X ; Two L beat Y ; Each type keeps one positive value and values add across people
+
+claim | Five L beat H
+support | Five L beat H | A. XX beats HL ; Three L beat X ; Each type keeps one positive value and values add across people
+support | Five L beat H | B. XY beats H ; Three L beat X ; Two L beat Y ; Each type keeps one positive value and values add across people
+
+claim | H beats two L
+support | H beats two L | F. H beats LL
+
+claim | Four L beat H
+claim | H beats four L
+oppose | Two answers at four | Four L beat H | H beats four L

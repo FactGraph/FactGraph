@@ -35,6 +35,10 @@ For $m$ replies on $n$ types with at most $k$ items per side, the sharp ceiling 
 
 Read the [proof](argument.md) or [check it in Lean](../../proof/Priority.lean) with `make proof-priority` at the repository root. `priority` builds a first set of weights for absolute priority. `unbounded_iff` checks the stopping rule. `sharp` checks the chain. The proof takes the descriptions of the benefits and the rule for adding them as given. It can't decide whether anyone should accept them.
 
+## Which replies would you have to reconsider?
+
+Ask for a [short calculation proving a particular ceiling](short.md). In [one example](five.md), six invented replies give us four ways to reach the same conclusion. A single answer matters to all four. You can try removing it in the [FactGraph reader](https://factgraph.org/try/).
+
 ## Where the question came from
 
 [The original conversation](../../internal-docs/chat/2026-12-15-objective-values.md#what-could-lean-settle) distinguished a billion from any number. We invented the small comparisons.

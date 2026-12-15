@@ -72,7 +72,7 @@ Run `make fetch` first if you haven’t downloaded the data. If you have the ori
 make check
 ```
 
-Run `make research` for the checks in 010 through 024, the offline part of 026, the age extract in 027, the adaptive planner in 028 and the offline tests in 029 through 031 and 033. These checks skip the sky data. Use `make check-recheck` to compare the short handoff in 026 with the full fit. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
+Run `make research` for the checks in 010 through 024, the offline part of 026, the age extract in 027, the adaptive planner in 028 and the offline tests in 029 through 031, 033 and 034. These checks skip the sky data. Use `make check-recheck` to compare the short handoff in 026 with the full fit. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
 
 | Lean check | Command |
 | --- | --- |
