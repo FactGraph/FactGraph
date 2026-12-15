@@ -6,7 +6,7 @@ We asked whether 44 points always suffice after ten deletions. Computing another
 
 **The test is equivalent to the proposed answer for all deletion counts.** If a polygon fails, the four-ray answer fails for every sufficiently large deletion count. One bad polygon cannot tell us where the first failure occurs. We haven't found one.
 
-Here is an exact optimization for each deletion count and the argument for the equivalence. This note uses ordinary proofs. The Lean theorem [through nine deletions](../../../papers/three-dimensions/lean/ThreeDimensions.lean) does not depend on this note.
+Here is an exact optimization for each deletion count and the argument for the equivalence. The [Lean proof of the lift](lean.md) works in every dimension. The Lean theorem [through nine deletions](../../../papers/three-dimensions/lean/ThreeDimensions.lean) does not depend on this note.
 
 ## Price a cut by the number of vertices after the first
 
