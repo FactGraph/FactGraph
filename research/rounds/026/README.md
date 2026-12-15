@@ -92,4 +92,4 @@ In particular a deficit $\delta=m-4-\tau(P)>0$ forces a strict improvement on $4
 
 A candidate obstruction needs a cover cheaper than $m-4$ at **every** subdivision vertex. Missing the intersection of two diagonals or counting a boundary as a strict hit could manufacture such a cover. A positive result for one polygon can depend on the order of those crossings. And the [failure of a fixed number of fans](../025/fans.md) only rules out a restriction on where to put the mass. Those polygons actually pass the unrestricted test.
 
-[An equivalent triangle test](triangles.md) explains when we can move all the mass off the diagonals.
+[An equivalent triangle test](triangles.md) explains when we can move all the mass off the diagonals. [Six explicit points](priority.md) meet every count on a regular decagon even though a ranking shortcut fails.
