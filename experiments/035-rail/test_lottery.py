@@ -38,6 +38,20 @@ class Prices(unittest.TestCase):
                         expected.add(t+2)
                     self.assertCountEqual(seen, expected)
 
+    def test_alternating_sheet_at_six_prices(self):
+        # Asking the whole selected list first costs 4 + 2/3 on this sheet.
+        flags = 0
+        for ticket in threshold.tickets(6):
+            seen = []
+
+            def answer(k):
+                seen.append(k)
+                return k % 2 == 1
+
+            flags += threshold.interview(6, ticket, answer) is None
+            self.assertEqual(len(seen), 4)
+        self.assertEqual(flags, 4)
+
     def test_missed_reversal(self):
         def forget(n, ticket, reply):
             # A working identification rule with no checks.

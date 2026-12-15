@@ -62,7 +62,9 @@ $$
 
 ## What about the cost on a sheet with a reversal?
 
-It can cost more if we commit to asking every selected question up front. Use this order instead.
+A second reader suggested `yes, no, yes, no, yes, no` at six prices. The odds all say yes. We ask six and hear no. With chance $2/3$ we check four and catch a reversal. The evens all say no. We ask one and hear yes. With chance $2/3$ we check three and catch a reversal. Either way the bill averages $4\frac23$. That's **over** our budget of $4\frac13$.
+
+We can move the check earlier.
 
 1. Bisect the selected list between the free yes and no. Use the lower middle when there's a choice. Keep the half between a yes and a no. Even on a sheet with reversals the search finds a consecutive such pair, and the replies so far agree with the bracket.
 2. Ask the intervening question if any. Do the extra check from the rule above **now**. Stop on a contradiction.
@@ -70,7 +72,9 @@ It can cost more if we commit to asking every selected question up front. Use th
 
 On any sheet we would hear the same verdict as before. If the selected parity fits, bisection finds its unique boundary. If it doesn't, we have to find a mismatch by the end.
 
-For $n\ge12$, each selected list has at least six entries. Bisection on $s\ge6$ entries reads at most $\lceil\log_2(s+1)\rceil\le s-3$ of them. At least three remain. Before early stops, each choice of parity costs at most $2-1/m$ questions in addition to the selected list. At an endpoint with no intervening question, the extra check alone costs at most one.
+On that alternating sheet we now ask two selected prices and one intervening price. The fourth question either detects a reversal or finishes the selected list. We always pay four.
+
+For $n\ge12$, each selected list has at least six entries. Bisection on $s\ge6$ entries reads at most $\lceil\log_2(s+1)\rceil\le s-3$ of them. At least three remain. Before early stops, each choice of parity costs at most $2-1/m$ questions in addition to the selected list. An extra check has probability one only if the first no is at one or the last yes is at an odd $n$. Neither needs an intervening question. In all other cases the extra probability is at most $1-1/m$.
 
 * If one selected list contains a reversal, that branch saves at least one selected question in expectation. Either we stop before step 3, or a mismatch remains among at least three positions. Pick any such mismatch. In one of the two orders we can reach it from the left and in the other from the right. On average at least one position lies after it.
 * If both lists fit but the whole sheet has a reversal, the two probabilities of stopping at step 2 sum to at least one. Each such stop saves at least three selected questions.
