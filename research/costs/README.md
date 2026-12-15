@@ -95,6 +95,12 @@ The [calculator release](https://github.com/FactGraph/FactGraph/commit/cea82aed7
 
 The log opened at 00:42:06.762 UTC. The worker took it at 00:42:07 without a queue. Fetching began at 00:42:20. Verification ran from 00:42:23 to 00:47:58. The last log write was at 00:47:58.584. The run passed 190 Rust, 308 Python and 37 JavaScript test invocations as well as the proofs. The browser checks ran separately. Copying the latest comparable time gives **352 seconds** for the next warm run on B.
 
+## Fourth scored run
+
+[Adding the gap checks and downloadable examples](https://github.com/FactGraph/FactGraph/commit/74c1fd0a7a08eaee18892672eabbb1003e626cee) took the warm run on B to **352.5 seconds**. The forecast missed by half a second. With 352.503 seconds before rounding, the next comparable forecast is **353 seconds**.
+
+On 15 December the log opened at 01:03:19.145 UTC. Pickup was in the same second. Fetching began at 01:03:31. Verification ran from 01:03:35 to 01:09:11. The final log write was at 01:09:11.648. We counted 190 Rust, 310 Python and 41 JavaScript test invocations. The proofs passed. We ran the interactive checks separately in Chromium and WebKit.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
