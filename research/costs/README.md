@@ -127,6 +127,12 @@ The forecast of 356 seconds was close to the time inside `make verify`. It misse
 
 The forecast of 373 seconds overshot by 14.432 seconds. The previous six forecasts all came in too low. This time the suite grew by twelve invocations and **finished sooner**. The next forecast by the same rule is **359 seconds**. Checks added after this run don't enter the timing.
 
+## Eighth scored run
+
+[The 27-person examples](https://github.com/FactGraph/FactGraph/commit/05bb0cca42abecf0b8095110dd4ccff089e3d204) passed on 15 December. The log opened at 02:31:13.933 UTC. Pickup followed at 02:31:14. Fetching began at 02:31:23. Verification ran from 02:31:27 to 02:37:10. The last write was at 02:37:10.774. This run counted 190 Rust, 336 Python and 44 JavaScript test invocations. We ran the browser checks separately.
+
+The forecast of 359 seconds overshot the elapsed **356.841 seconds** by 2.159. The next comparable forecast is **357 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
