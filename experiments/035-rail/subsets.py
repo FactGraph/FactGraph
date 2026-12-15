@@ -10,25 +10,28 @@ def det4(a, b, c, d):
                for j, value in enumerate(a) if value)
 
 
-def directions(rows):
-    """One primitive vector on each nonnegative intersection ray."""
+def intersections(rows):
+    """A primitive ray and the comparisons used to locate it (axes are always given)."""
     dim = len(rows[0])
     if dim not in (4, 5) or any(len(row) != dim for row in rows):
         raise ValueError("Expected four or five attributes")
     axes = tuple(tuple(int(i == j) for i in range(dim)) for j in range(dim))
-    planes = tuple(dict.fromkeys(axes + tuple(rows)))
+    planes = axes + tuple(rows)
     det = det3 if dim == 4 else det4
-    seen = set()
-    for block in combinations(planes, dim - 1):
+    for indices in combinations(range(len(planes)), dim - 1):
+        block = [planes[i] for i in indices]
         ray = tuple((-1)**j * det(*(r[:j]+r[j+1:] for r in block)) for j in range(dim))
         if min(ray) < 0 < max(ray):
             continue
         divisor = gcd(*ray)
         if divisor:
             v = tuple(abs(x)//divisor for x in ray)
-            if v not in seen:
-                seen.add(v)
-                yield v
+            yield v, sum(1 << (i - dim) for i in indices if i >= dim)
+
+
+def directions(rows):
+    """One primitive vector on each nonnegative intersection ray."""
+    return dict.fromkeys(v for v, _ in intersections(rows))
 
 
 def close_down(table, n):
