@@ -92,10 +92,10 @@
     }
   },
   "calculator": {
-    "revision": "5eaf8fb3a3d1d211e2ec87d3b22cf346452d15d3",
+    "revision": "728c900004fdc74bb171883f2fd0f733e45aa1cf",
     "premise": "Calculator page and browser check",
     "files": {
-      "docs/overlap/index.html": "23074dd5d69a58d97a866ecafc6d34cb450a9ca8a555a5b184212d9bbf2d2753",
+      "docs/overlap/index.html": "80f7468d2b98869fb4d5d6169a8d53d10f5f50fd291d488c38f528da9c0a036c",
       "docs/overlap/lab.js": "997fcb7c57d76b65a6d22c0b9a2d4ecbb8af9bb654b0e0894624d6887dbfcdd1",
       "docs/overlap/limits.js": "ac16598605b45aa119dd2fe1211f4341d1040dedcc76d7fce0fa86d725202888",
       "docs/overlap/overlap.css": "b3cfa8e732c63dc0ba2e166c6ac7c974d40747e93f065ecc09c8bef227b78096",
@@ -170,13 +170,13 @@
     }
   },
   "note": {
-    "revision": "0a1698e71d6e40b3e27f42b93cc2ece3db94baec",
+    "revision": "728c900004fdc74bb171883f2fd0f733e45aa1cf",
     "premise": "Note, controls and linked browser check",
     "files": {
       "docs/blog/the-same-27/groups.css": "3f7a06de0265980f5d9a11e0c86e5885cc7e8a5540db4257f9d393e4c603676a",
       "docs/blog/the-same-27/groups.js": "fe53724f0600534e4210aef29bd9695c0924d6491423c0860d47916c9a13936f",
       "docs/blog/the-same-27/groups.png": "5b73476607c7116344f84acfec4aacf92eae2912d204555920edad38aff28c13",
-      "docs/blog/the-same-27/index.html": "c9dae86322ed2ea3635ca1638606eaaac84008aa97a249025758dcffe89c0797",
+      "docs/blog/the-same-27/index.html": "420ecd2aee149e8a2aadcbdd5d4fe20388922b3d6169ee1422ad9a608a8323f0",
       "docs/blog/the-same-27/pairs.js": "d20b0dc93e0a258eccdec708db9155ad00d24a3e14ad036809260720d60cf671",
       "experiments/030-overlap/check_linked.cjs": "1f9c11daa2a611e6b37edf14b9b298d99769d12807d2391241395db4ba3c0985",
       "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb"
@@ -213,10 +213,10 @@
     }
   },
   "reader_page": {
-    "revision": "b4994f9137699da28e33cb0b2cf2efb333964534",
+    "revision": "728c900004fdc74bb171883f2fd0f733e45aa1cf",
     "premise": "The page and display test match the tested copies",
     "files": {
-      "docs/try/index.html": "48e5844505d8b3d695939e350adfd4034ae968f1611813357bb8aebe0f639342",
+      "docs/try/index.html": "18108bd91133a143fd92b54feaccf37e52f3167850c37e2d44aa1d9bf5566c45",
       "docs/try/app.js": "fddf8e63e2d20d4a8c296fb1cfd9a355557cbf362f6791c31063ea0e94fd21c1",
       "docs/try/reader.css": "62ed0c9c052f9dde489a6c8136e4349a062fd4a867f839f9d9fe5bcfd7c766db",
       "experiments/032-reader/browser.cjs": "f4e492005a8883dc265c2fc9325533039a06a040903b9c412985152ea8c5a35b"
