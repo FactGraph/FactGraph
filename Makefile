@@ -1,4 +1,4 @@
-.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-interview proof-hidden proof-directions prepare-announcements research
+.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-interview proof-hidden proof-directions proof-pairs prepare-announcements research
 
 # Rebuild the browser module on a machine with wasm32-unknown-unknown.
 reader:
@@ -191,16 +191,22 @@ proof-priority: proof-interview
 	  lean -DwarningAsError=true -R ../../proof -o "$$out/Priority.olean" ../../proof/Priority.lean; \
 	  LEAN_PATH="$$out:$$LEAN_PATH" lean -DwarningAsError=true -R ../../proof ../../proof/Certificate.lean'
 
-proof-directions:
-	cd experiments/004-cyrus && lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Analysis.Convex.Radon Mathlib.Data.Fintype.Perm Mathlib.Data.Fintype.Powerset Mathlib.Data.Real.Basic Mathlib.LinearAlgebra.Dimension.Finrank Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+proof-directions proof-pairs:
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Analysis.Convex.Radon Mathlib.Data.Fintype.Perm Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.Sum Mathlib.Data.Real.Basic Mathlib.LinearAlgebra.Dimension.Finrank Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
 	cd experiments/004-cyrus && lake env sh -ec '\
 	  src=../../papers/positive-k-bases/lean; out=$$(mktemp -d); \
 	  cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; export LEAN_PATH="$$out:$$LEAN_PATH"; \
 	  for name in Directions Blocks SmallCovers Hemisphere Growth Affine Packing Audit; do \
 	    lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
-	  done'
+	  done; \
+	  if test "$@" = proof-pairs; then \
+	    src=../../papers/set-pairs/lean; \
+	    for name in Exchange Reserve Star Charge Ground Parameters Shape Tuza Critical Keys PairsAudit; do \
+	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
+	    done; \
+	  fi'
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-hidden proof-directions check-galaxy check-recheck
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-hidden proof-pairs check-galaxy check-recheck
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py

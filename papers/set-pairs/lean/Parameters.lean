@@ -14,28 +14,39 @@ open Family
 
 variable {α ι : Type} [Fintype α] [DecidableEq α] [Fintype ι] {n b : ℕ}
 
-private theorem decline {r N : ℕ} (hr : b ≤ r) (lt : r < N)
+private theorem many {r : ℕ} (hb : 2 ≤ b) (hr : b < r) :
+    r+1-b < r.choose b := by
+  have h := Nat.choose_succ_succ (r-1) (b-1)
+  simp only [Nat.succ_eq_add_one, Nat.sub_add_cancel (by omega : 1 ≤ b),
+    Nat.sub_add_cancel (by omega : 1 ≤ r)] at h
+  have low := choose_more (by omega : 1 ≤ b-1) (by omega : b-1 ≤ r-1)
+  have pos := Nat.choose_pos (show b ≤ r-1 by omega)
+  omega
+
+private theorem decline {r N : ℕ} (hb : 2 ≤ b) (hr : b < r) (lt : r < N)
     (after : (b+1)*(N-r) ≤ N) :
-    r+1 + (N-(r+1)) * (r+1).choose b ≤ r + (N-r) * r.choose b := by
+    r+1 + (N-(r+1)) * (r+1).choose b < r + (N-r) * r.choose b := by
   have v : (N-(r+1))*(r+1) < (N-r)*(r+1-b) := by
     have e : N-(r+1)+1 = N-r := by omega
     have h : (N-r)*(r+1-b) + (N-r)*b = (N-(r+1))*(r+1) + (r+1) := by
       rw [← mul_add, Nat.sub_add_cancel (by omega : b ≤ r+1), ← e, add_mul, one_mul]
     rw [add_mul, one_mul, mul_comm b] at after
     omega
-  have t : (N-(r+1)) * (r+1).choose b < (N-r) * r.choose b := by
-    apply Nat.lt_of_mul_lt_mul_right (a := r+1-b)
-    rw [mul_assoc, ← Nat.choose_mul_succ_eq, mul_right_comm (N-r), ← mul_assoc,
-      mul_right_comm (N-(r+1))]
-    exact Nat.mul_lt_mul_of_pos_right v (Nat.choose_pos hr)
+  have gap := Nat.mul_le_mul_right (r.choose b) (Nat.succ_le_of_lt v)
+  rw [Nat.succ_mul, mul_right_comm (N-(r+1)), mul_assoc (N-(r+1)), Nat.choose_mul_succ_eq,
+    ← mul_assoc, mul_right_comm (N-r)] at gap
+  have h : ((N-(r+1)) * (r+1).choose b + 1) * (r+1-b) < (N-r) * r.choose b * (r+1-b) := by
+    rw [add_mul, one_mul]
+    exact lt_of_lt_of_le (Nat.add_lt_add_left (many hb hr) _) gap
+  have := Nat.lt_of_mul_lt_mul_right h
   omega
 
 /-- The same choice of core size maximizes both the private count
 and the total, including the core. -/
-theorem full_peak (hb : 1 ≤ b) (hn : (b+1)^2 ≤ n) (r : ℕ)
+theorem full_peak (hb : 2 ≤ b) (hn : (b+1)^2 ≤ n) (r : ℕ)
     (_ : b ≤ r) (hr : r ≤ n+b) :
     r + (n+b-r) * r.choose b ≤ lower n b := by
-  obtain ⟨room,le,val,_⟩ := parameters hb hn
+  obtain ⟨room,le,val,_⟩ := parameters (show 1 ≤ b by omega) hn
   rcases le_total r (core n b) with left | right
   · apply Nat.add_le_add left
     have t := term (b := b) (show n+b-r ≤ n+b by omega)
@@ -45,8 +56,22 @@ theorem full_peak (hb : 1 ≤ b) (hn : (b+1)^2 ≤ n) (r : ℕ)
       rw [val, show n+b-core n b = n-core n b+b by omega]
     | succ r ge ih =>
       have num : n+b-r ≤ (n+b)/(b+1) := by unfold core at ge; omega
-      exact (decline (by omega) hr ((Nat.mul_le_mul_left _ num).trans
-        (Nat.mul_div_le _ _))).trans (ih (by omega) (by omega))
+      exact (decline hb (by omega) hr ((Nat.mul_le_mul_left _ num).trans
+        (Nat.mul_div_le _ _))).le.trans (ih (by omega) (by omega))
+
+theorem unique_peak (hb : 2 ≤ b) (hn : (b+1)^2 ≤ n) {r : ℕ} (hr : r ≤ n+b)
+    (eq : lower n b ≤ r + (n+b-r) * r.choose b) : r = core n b := by
+  have room := (parameters (show 1 ≤ b by omega) hn).1
+  rcases lt_trichotomy r (core n b) with h | h | h
+  · have t := term (b := b) (show n+b-r ≤ n+b by omega)
+    rw [Nat.sub_sub_self hr] at t
+    exact ((not_lt_of_ge eq) (Nat.add_lt_add_of_lt_of_le h t)).elim
+  · exact h
+  · obtain _ | r := r
+    · omega
+    have num : n+b-r ≤ (n+b)/(b+1) := by unfold core at h; omega
+    exact ((not_lt_of_ge eq) ((decline hb (by omega) hr ((Nat.mul_le_mul_left _ num).trans
+      (Nat.mul_div_le _ _))).trans_le (full_peak hb hn r (by omega) (by omega)))).elim
 
 private theorem cp (x b : ℕ) : x.choose b ≤ x^b :=
   calc
@@ -54,7 +79,7 @@ private theorem cp (x b : ℕ) : x.choose b ≤ x^b :=
     _ ≤ _ := by rw [← Nat.descFactorial_eq_factorial_mul_choose]; exact Nat.descFactorial_le_pow _ _
 
 def factor (b : ℕ) := 3 * (1 + 2^b)
-def allowance (b : ℕ) := 1 + (factor b)^(b+1)*(b+1)*b*b*scale b
+def allowance (b : ℕ) := 1 + (factor b)^(b+1)*(b+1)*b*(b+1)*scale b
 def cutoff (b : ℕ) :=
   (b+1)^2 + (b+1) + 3 * scale b * threshold b (allowance b)
 
@@ -99,12 +124,12 @@ theorem prepared (hb : 2 ≤ b) (hn : cutoff b ≤ n) :
     have coef := (cp (width n b) (b+1)).trans (Nat.pow_le_pow_left width_le _)
     rw [mul_pow] at coef
     calc
-      _ ≤ (factor b)^(b+1)*d^(b+1)*(b+1)*b*b :=
+      _ ≤ (factor b)^(b+1)*d^(b+1)*(b+1)*b*(b+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ coef))
-      _ ≤ (factor b)^(b+1)*(scale b * lower n b)*(b+1)*b*b :=
+      _ ≤ (factor b)^(b+1)*(scale b * lower n b)*(b+1)*b*(b+1) :=
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
           (Nat.mul_le_mul_left _ high)))
-      _ = lower n b * ((factor b)^(b+1)*(b+1)*b*b*scale b) := by ring
+      _ = lower n b * ((factor b)^(b+1)*(b+1)*b*(b+1)*scale b) := by ring
       _ ≤ _ := Nat.mul_le_mul_left _ (Nat.le_add_left _ _)
 
 /-- Fixed short side, sufficiently large long side. -/

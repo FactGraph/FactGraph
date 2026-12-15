@@ -15,7 +15,7 @@ variable {α ι : Type} [DecidableEq α] [Fintype ι] {n b : ℕ}
 namespace Family
 variable (P : Family α ι n b) {u : α} {L : ℕ}
 
-private theorem choose_more {k m : ℕ} (hk : 1 ≤ k) (hm : k ≤ m) :
+theorem choose_more {k m : ℕ} (hk : 1 ≤ k) (hm : k ≤ m) :
     m + 1 - k ≤ m.choose k := by
   induction m with
   | zero => omega
