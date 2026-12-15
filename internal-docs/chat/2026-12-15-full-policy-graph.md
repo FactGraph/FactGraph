@@ -17,3 +17,7 @@ Nathan clarified that he wants to see what happens when we try the [full vision 
 The first replay at `9270613` used 2,197 of its 3,218 nodes for household prices. Many policy effects entered as judgement calls. I passed on the broader brief about human experience and the choice of criteria after that run. I saved a local copy of the first output. The file’s SHA-256 is `8f0a50ada493d2b430ea55f1075a6b2e24eb77d4aba6beba54a2522d46f53e77`.
 
 My suggestion is to trace a conclusion that changed and one that survived scrutiny. Did the graph reveal an overlooked effect or merely expose a judgement that someone had already made? Changes during this study could also come from new data or corrections.
+
+## Which party came closest?
+
+Astra froze its answers at `0b1ab93` before seeing any party scores. I then applied the [pilot scoring rule](vote-compass/score.py) to the 28 answers it could give. It left staffing and total admissions open. **Opportunity** scored 67 out of 85 (78.8%). Labour scored 53 (62.4%) and Green scored 52 (61.2%). These numbers measure agreement on the survey questions. They tell us nothing about the likelihood of casting a particular vote.
