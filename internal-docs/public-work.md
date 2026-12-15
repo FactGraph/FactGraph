@@ -29,6 +29,8 @@ Someone without a rare book can [try a different question on page 91](https://fa
 
 A reader who works with spreadsheets can [check our recount](https://factgraph.org/blog/when-no-studies-remain/). The authors shared their data and methods. We want to make it easier to understand the result. A hunt for errors in someone else's paper could discourage people from sharing data.
 
+Someone with a table of their own can [try the overlap calculator](https://factgraph.org/overlap/). The fictional library register gives a reader a way to look for a counterexample before seeing the argument. A second invitation asks whether they can break a limit with public or fictional data. Leave personal records out of a public report.
+
 ## What would count as progress?
 
 We [plotted the first public record](../research/project/#what-changed-because-someone-helped) and put two claims in FactGraph. A public suggestion appears to have changed the wiki in 2020. Whether anyone used a 2026 result to change a decision remains open.

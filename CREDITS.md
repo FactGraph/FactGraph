@@ -19,3 +19,5 @@ The research notes use [Newsreader](https://github.com/productiontype/Newsreader
 ## Research data
 
 [When no studies remain](https://factgraph.org/blog/when-no-studies-remain/) uses the [data shared by Xu and colleagues](https://osf.io/7eazq/) for [VITALITY Study I](https://doi.org/10.1136/bmj-2024-082068). We translated the classification rules on page 394 of their supplement into Python. The counts by reason for inclusion, the sensitivity calculation and the blank spreadsheet are our work.
+
+[Who had to switch branches?](https://factgraph.org/overlap/) includes counts adapted from [Cogitate Consortium, *Nature* 642 (2025)](https://doi.org/10.1038/s41586-025-08888-1), [Supplementary Table 23](https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf#page=110), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We converted percentages to counts for [selected regions](experiments/030-overlap/). The library example is fictional.

@@ -6,6 +6,8 @@ In a brain imaging study of 73 people, 11 showed an activation in the superior f
 
 The [Cogitate Consortium](https://doi.org/10.1038/s41586-025-08888-1) published those percentages in [Supplementary Table 23](https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf#page=110). We wanted to know how far we could get from the table alone. Some overlaps turn out to be unavoidable.
 
+[Try the question with six fictional library members](https://factgraph.org/overlap/). You can also [calculate the limits](https://factgraph.org/overlap/#calculator) for your own table.
+
 ## Five people we can account for
 
 In the occipital pole, the counts are 69, 69, 67 and 69. At most 4 + 4 + 6 + 4 people miss at least one category. **At least 55 people** have an activation in that region for all four categories.
@@ -53,7 +55,7 @@ We checked all 136 pairs of *d* regions. For 10 pairs, subtracting the smallest 
 
 As many as 11 people can pass the varying rule. In another arrangement, nobody passes the same rule. But anyone in the extra group needs a hit in the first row. There are only **seven** hits there. Give each to a different person. Give those people the other three categories in the second row. Everyone else can take the unused hits. That reaches seven.
 
-[The proof](proof.md) gives sharp lower and upper bounds for any rectangular table on a common population. Some counts between the endpoints can be impossible. We give no probabilities to the arrangements.
+[The proof](proof.md) gives sharp lower and upper bounds for any rectangular table on a common population. We found [a shortcut](proof.md#a-shortcut-when-a-table-loses-its-entries) while making the calculator. The row and column sums alone determine the maximum extra count. The minimum can depend on the entries. Some counts between the endpoints can be impossible. We give no probabilities to the arrangements.
 
 ## What would settle this?
 
@@ -82,6 +84,8 @@ python3 -B -m unittest discover
 ```
 
 The JSON witnesses use 73 characters per cell. Character zero refers to the same fictional person everywhere. A 1 indicates a hit. Try the [small examples](test_overlap.py) or [inspect the checks on the published table](test_study.py).
+
+Run `node --test experiments/030-overlap/overlap.test.js` from the root for the [browser calculation](../../docs/overlap/limits.js). The tests compare its presets with the CSV and check the limits by enumeration on small tables. With Playwright, Chromium and WebKit installed, run `node experiments/030-overlap/browser.cjs` locally. Append `https://factgraph.org/overlap/` to check the live site.
 
 For the [Lean proofs](../../proof/Overlap.lean), run `make proof-overlap` from the repository root. It compares the two tables used in Lean with the CSV, then checks the [general bounds and the examples](proof.md#what-lean-checks).
 

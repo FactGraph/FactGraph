@@ -40,15 +40,15 @@ Suppose we have $N$, the row sums $s_i$ and the column sums $t_j$. We know they 
 
 Consider the row formula. Add $a_{ij}$ to the smaller of the two numbers in each term. We get $\min(N,t_j)$. This gives
 
-$
+$$
 R_i + s_i = \sum_j \min(N,t_j).
-$
+$$
 
 For the columns, row $i$ needs at least $f_i=\max(0,s_i-(c-1)N)$ people who hit every cell in that row. In any one column those people use up hits that can't count towards extra. The term in $C_j$ for row $i$ is exactly $a_{ij}-f_i$, since the other columns have $(c-1)N-s_i+a_{ij}$ misses in that row. Hence
 
-$
+$$
 C_j + \sum_i f_i = t_j.
-$
+$$
 
 It suffices to check the row with the largest sum and the column with the smallest sum. Taking the smaller of these two bounds and $N$ gives the maximum.
 
@@ -61,7 +61,7 @@ The **minimum** can change. Take two people and these tables.
 
 Every row and column in either table adds up to two. In A we could give the first person all four hits. In B both people have exactly the two diagonal hits and both must count as extra.
 
-We found the shortcut while writing a calculator. [The Python code](overlap.py) uses the original cell formulas. The calculator uses only the sums for the maximum.
+We found the shortcut while writing a calculator. [The Python code](overlap.py) uses the original cell formulas. The [calculator](https://factgraph.org/overlap/#calculator) uses only the sums for the maximum.
 
 ## Minimum
 

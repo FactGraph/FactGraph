@@ -316,3 +316,20 @@ footer nav { min-height: 7rem; flex-wrap: wrap; row-gap: .5rem; }
   .entry img { width: 100%; max-height: 15rem; object-fit: cover; }
   .contents h1 { font-size: clamp(2.75rem, 10vw, 4.8rem); }
 }
+
+.interactive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .65em 1.8em;
+  font: 400 1.08rem/1.4 var(--sans);
+  margin-block: 0 2.4rem;
+}
+.interactive > span { color: var(--warm); font-size: .78em; text-transform: uppercase; letter-spacing: .14em; }
+.interactive a { text-decoration: none; }
+.interactive a span { color: var(--warm); padding-left: .2rem; }
+.interactive a:hover { text-decoration: underline; }
+@media (max-width: 810px) {
+  .interactive { font-size: 1rem; }
+  .interactive > span { flex-basis: 100%; }
+}

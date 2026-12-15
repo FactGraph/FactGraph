@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who had to switch branches? · FactGraph</title>
+  <meta name="description" content="Move eight library visits between six people. Then use the overlap calculator to see how much your own counts can tell you about the people behind them.">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta property="og:title" content="Who had to switch branches?">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:url" content="https://factgraph.org/overlap/">
+  <meta property="og:description" content="Two library branches kept visitor counts. How many people could have visited both days without returning to the same branch?">
+  <link rel="canonical" href="https://factgraph.org/overlap/">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/jost.woff2">
+  <link rel="stylesheet" href="overlap.css">
+  <script defer src="limits.js"></script>
+  <script defer src="lab.js"></script>
+</head>
+<body>
+  <nav class="page" aria-label="Main">
+    <a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt=""> FactGraph</a>
+    <a class="skip" href="#calculator">Calculator <span aria-hidden="true">↓</span></a>
+    <a href="../blog/">Research notes</a>
+  </nav>
+
+  <main>
+    <section class="page puzzle" aria-labelledby="question">
+      <header>
+        <p class="kicker">The overlap problem</p>
+        <h1 id="question">Who had to <em>switch branches?</em></h1>
+        <p>Six people have library cards. On Monday and Tuesday, the North branch has one visitor each day. South has three. Anyone can visit both branches in a day.</p>
+        <p class="challenge">How many could visit both days without returning to the same branch?</p>
+      </header>
+
+      <div id="register" hidden>
+        <div class="toolbar">
+          <h2>Library visits</h2>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <table id="visits" aria-describedby="instruction">
+          <caption class="sr">Each member has a numbered column. A filled circle records a visit.</caption>
+          <thead>
+            <tr><th scope="col">Member</th><th scope="col">01</th><th scope="col">02</th><th scope="col">03</th><th scope="col">04</th><th scope="col">05</th><th scope="col">06</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">North <span>Mon</span></th></tr>
+            <tr><th scope="row">North <span>Tue</span></th></tr>
+            <tr><th scope="row">South <span>Mon</span></th></tr>
+            <tr><th scope="row">South <span>Tue</span></th></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Both days</th></tr></tfoot>
+        </table>
+        <div class="score" aria-label="Totals for these visits">
+          <div><strong id="both">3</strong>Both days</div>
+          <span aria-hidden="true">=</span>
+          <div class="regular"><strong id="regular">2</strong><b aria-hidden="true">✓</b> Same branch</div>
+          <span aria-hidden="true">+</span>
+          <div class="changed"><strong id="changed">1</strong><b aria-hidden="true">⇄</b> Had to switch</div>
+        </div>
+        <p id="instruction">To move a visit, select a filled circle and then an empty one in the same row.</p>
+        <div class="actions">
+          <button id="undo" type="button" disabled>Undo</button>
+          <button id="reveal" type="button">Show the maximum</button>
+        </div>
+        <p id="spoken" class="sr" role="status" aria-atomic="true"></p>
+      </div>
+
+      <noscript>
+        <p>JavaScript runs the puzzle and calculator. You can also try this on paper. Draw four rows for North on Monday, North on Tuesday, South on Monday and South on Tuesday. Give each person a column. Put one dot in each of the first two rows and three dots in each of the last two. Count the people with one dot at each branch on different days.</p>
+      </noscript>
+    </section>
+
+    <details class="page answer" id="answer">
+      <summary>How do we know when to stop?</summary>
+      <div>
+        <p><strong>Two people at most.</strong> Anyone who had to switch made at least one visit to North. The entire register has only two North visits.</p>
+        <p>Send member 01 to North on Monday and South on Tuesday. Send 02 the other way. Let 03 and 04 visit South both days. That uses all eight visits.</p>
+        <p>As many as four people could have visited both days. It’s also possible that nobody returned to the same branch. Those two extremes can’t happen together.</p>
+        <div class="variants" hidden>
+          <button type="button" id="four">Show four who returned</button>
+          <button type="button" id="none">Show no returns</button>
+        </div>
+      </div>
+    </details>
+
+    <section id="calculator" aria-labelledby="calc-title">
+      <div class="page">
+        <p class="kicker">From headcounts to people</p>
+        <h2 id="calc-title">Overlap calculator</h2>
+        <p class="lead">Use a row for each branch and a column for each day. Count each person once per cell. We call that a hit. Use the same group throughout. Each person can have hits in any combination of cells.</p>
+        <div class="calculator" hidden>
+          <form autocomplete="off">
+            <div class="presets" role="group" aria-label="Load an example">
+              <button type="button" data-example="library">Library</button>
+              <button type="button" data-example="pair">Two regions</button>
+              <button type="button" data-example="marked">17 regions</button>
+            </div>
+            <label for="population">People in the group</label>
+            <input id="population" inputmode="numeric" value="6" spellcheck="false" aria-describedby="private err">
+            <label for="counts">Counts</label>
+            <p id="format">Paste a table without headings. Separate counts with spaces, tabs or commas. Fill every cell, including zeros.</p>
+            <textarea id="counts" rows="4" spellcheck="false" autocapitalize="off" wrap="off" aria-describedby="format err">1 1
+3 3</textarea>
+            <p id="err" role="alert"></p>
+            <button type="submit">Calculate</button>
+            <p id="private">Your counts stay in this browser.</p>
+          </form>
+
+          <section class="result" aria-labelledby="result-title">
+            <h3 id="result-title">How many people?</h3>
+            <p id="context"></p>
+            <p id="pending" hidden>Press Calculate to see the limits for your changes.</p>
+            <div id="computed">
+              <table id="results">
+                <caption class="sr">Each minimum and maximum is attainable separately.</caption>
+                <thead><tr><th scope="col">Who counts</th><th scope="col">Fewest</th><th scope="col">Most</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">One row covers every column</th><td></td><td></td></tr>
+                  <tr><th scope="row">Every column has a hit somewhere</th><td></td><td></td></tr>
+                  <tr><th scope="row">Every column has a hit, but it takes several rows</th><td></td><td></td></tr>
+                </tbody>
+              </table>
+              <p class="caveat">Each minimum and maximum is possible on its own. Some numbers in between may be impossible.</p>
+              <details>
+                <summary>Check the last maximum</summary>
+                <ol id="calculation"><li></li><li></li><li></li></ol>
+                <p>The smallest of these three limits gives the maximum. <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/030-overlap/proof.md#a-shortcut-when-a-table-loses-its-entries">See the arithmetic and proof</a>.</p>
+              </details>
+            </div>
+          </section>
+          <p id="announced" class="sr" role="status" aria-atomic="true"></p>
+        </div>
+        <noscript><p>Read the <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/030-overlap/proof.md">formula for a table of any size</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="page further" aria-label="Two things to try">
+      <section>
+        <h2>Can we miss a number?</h2>
+        <p>Give two people a two-by-two table with a 1 in each cell. If one person gets just the two diagonal hits, the other must take the opposite corners. Both need two rows. In every other arrangement, neither does. Zero and two work. One doesn’t.</p>
+        <p>Now put a 2 in two opposite corners and zeros elsewhere. The row and column sums stay the same. The maximum stays at two, as it must. The minimum rises to two as well.</p>
+        <div class="variants" hidden>
+          <button type="button" data-example="ones">Try four ones</button>
+          <button type="button" data-example="corners">Try two twos</button>
+        </div>
+      </section>
+      <section>
+        <h2>What started this?</h2>
+        <p>A study of 73 people reports brain activation for four kinds of images. Each row is a brain region. Can we tell how many people showed activation for all four in the same region?</p>
+        <p>Try two regions or the 17 marked <em>d</em> in <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf#page=110">Supplementary Table 23</a>. We converted the percentages to counts. The limits describe what the counts allow. The scans could tell us more.</p>
+        <p><a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/030-overlap/">Read the study example</a> · <a href="https://github.com/FactGraph/FactGraph/blob/main/proof/Overlap.lean">Lean proof</a></p>
+      </section>
+    </section>
+
+    <aside class="page invitation">
+      <h2>Can you beat a maximum?</h2>
+      <p>If you find a table that breaks one of these limits, <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml">show us how</a>. Use fictional people and public counts. A report of where you got stuck helps too.</p>
+    </aside>
+  </main>
+  <footer class="page">
+    <p>Study data adapted from the <a href="https://doi.org/10.1038/s41586-025-08888-1">Cogitate Consortium, <cite>Nature</cite> (2025)</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    <a href="../blog/">Research notes <span aria-hidden="true">→</span></a>
+  </footer>
+</body>
+</html>
