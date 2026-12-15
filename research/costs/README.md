@@ -171,6 +171,12 @@ The forecast of 387 seconds exceeded **384.842 seconds** by 2.158. That gives **
 
 The forecast of 385 seconds fell short of **400.363 seconds** by 15.363. Our next forecast is **400 seconds** for a comparable run.
 
+## Fifteenth scored run
+
+[The proof of the short sums](https://github.com/FactGraph/FactGraph/commit/f6448bfff76a9cadd906c9bc3e4c4e41b2a40109) passed on 15 December. The log opened at 06:22:45.699 UTC. Pickup came at 06:22:46 and fetching began at 06:22:58. Verification ran from 06:23:01 to 06:29:30. The last write was at 06:29:30.440. We counted 196 Rust, 384 Python and 51 JavaScript test invocations. The new Lean file changed none of those counts.
+
+The forecast was 400 seconds. The run took **404.742 seconds**, a miss of 4.742 seconds. The next forecast is **405 seconds** for a comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
