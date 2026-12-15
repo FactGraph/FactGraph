@@ -1,5 +1,7 @@
 # How large can a positive $k$-basis be?
 
+**Follow-up.** [The ground set of intersecting set pairs](../set-pairs/) determines the exact maximum for each fixed $k\ge3$ in sufficiently large dimension. The gap in dimension nine remains open.
+
 **FactGraph · Preprint 3 · 15 December 2026 UTC**
 
 [Read the eleven-page paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Earlier work](prior-art.md) · [Experiments](../../experiments/037-directions/)

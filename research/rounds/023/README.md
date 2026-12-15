@@ -1,5 +1,7 @@
 # Can every extra point be accounted for?
 
+**Update.** This is an earlier draft. Read [what survived the checks](results.md) and the [paper with Lean proofs](../../../papers/set-pairs/).
+
 15 December 2026, 12:47 UTC. This is a progress record. We already have the six Lean files for the upper bound.
 
 The [arrow paper](../../../papers/positive-k-bases/) leaves a gap. In one part of the proof we kept all the indices that occur in a short list. Then we paid for each kept index every time we saw it. Could we count each index just once?

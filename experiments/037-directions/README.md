@@ -1,5 +1,7 @@
 # How many directions can all be necessary?
 
+**Follow-up.** [A second paper](../../papers/set-pairs/) gives the exact maximum in sufficiently large dimension for each fixed $k\ge3$. The nine-dimensional question below is still open.
+
 [Paper (PDF)](../../papers/positive-k-bases/paper.pdf) · [Proof guide](../../papers/positive-k-bases/) · [Prior work](../../papers/positive-k-bases/prior-art.md)
 
 15 December 2026 • [Integer construction](vectors.md) · [Upper bound](upper.md) · [First construction](construction.md) · [Verification](#reproduce-the-checks)

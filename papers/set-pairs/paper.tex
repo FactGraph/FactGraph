@@ -32,8 +32,8 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/set-pairs}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/99d1ad4a0fc2af52484ffbbec9db7b29fe4e3eb8/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
-\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/99d1ad4a0fc2af52484ffbbec9db7b29fe4e3eb8/papers/positive-k-bases/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/caa08801ef65b45f117a918f5a5f55457cafe313/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/caa08801ef65b45f117a918f5a5f55457cafe313/papers/positive-k-bases/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\dd}{\mathcal D}
 \newcommand{\PP}{\mathbb P}
 \newcommand{\HH}{\mathcal H}
@@ -44,7 +44,7 @@
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
-\linespread{1.045}
+\linespread{1.115}
 \setlength{\emergencystretch}{1.4em}
 \raggedbottom
 \begin{document}
@@ -99,6 +99,13 @@ The proof of the upper bound starts on page~\pageref{sec:orders}.
 Section~\ref{sec:constants} gives $n_0(2)=40\,000$.
 The result on positive bases uses a much larger threshold.
 
+\linehead{Why count orders?}
+The private sets contribute $s\binom pb$ elements. The difficulty is
+to account for the other $p$. If a short side cannot make a certain
+exchange, some orders go unused. If it can make every exchange,
+many short sides have to share the same elements. Either fact helps
+us bound the number of distinct elements.
+
 \clearpage
 \section{A small example}\label{sec:sample}
 Take $n=4$ and $b=2$. Formula~\eqref{eq:w} gives $s=2$ and $p=4$.
@@ -133,7 +140,10 @@ and the green squares count. Pale dots mark absences.}
 \linehead{Try deleting two elements.}
 Delete 1 and 2. The first long side survives intact. Every other
 long side loses at least one element. Delete $a$ and $b$ instead and the
-last four long sides survive. If we drop the first row altogether, the pair $12$ now meets every remaining long side. Each of the six rows is necessary for surviving two deletions.
+last four long sides survive. In general, deleting $0$, $1$ or $2$ core elements leaves $6$, $3$ or
+$1$ candidate rows. The remaining $2$, $1$ or $0$ deletions cannot hit
+all their private parts. Drop any row and the short side of that row
+now meets every remaining long side.
 
 \linehead{Why the range matters.}
 The picture gives a lower bound. Theorem~\ref{thm:main} gives no upper
@@ -172,9 +182,11 @@ positive products in every nonzero direction.
 \end{theorem}
 
 \noindent All families are finite. We count indices even when sets
-or points agree. The examples work with distinct entries.
+or points agree. The examples work with distinct entries. The $b$-core
+consists of points still in the convex hull after any deletion of at most
+$b$ entries.
 Sections~\ref{sec:critical}--\ref{sec:depth} give definitions and
-prove the first three claims. At equality there is a forced list of
+prove the first three claims. Equality in part 2 forces a list of
 small contradictions (Section~\ref{sec:forced}).
 
 \linehead{Two questions from geometry.}
@@ -230,6 +242,7 @@ This meets $B_l$ since $B_l\ne D$. For any other $j$ in the group, some
 element of $B_j$ lies in $S_l\setminus B_l$. It lies outside $D$ since
 the two intersections with $D$ agree.
 
+In particular $v\in F$ since $F$ meets $B_i$ and avoids $D$.
 In the order restricted to $S_i\cup F$, ask for $D$ first, in any order,
 then $v$. This has probability at least $1/Q$. No short side is
 complete before $v$ since each meets $F$. At $v$ the side $B_i$ is
@@ -238,7 +251,7 @@ have to finish strictly earlier. Hence no index wins.
 
 
 \clearpage
-\noindent\emph{Multiplicity.}
+\noindent\emph{Proof of Lemma~\ref{lem:extra} continued.}
 One order can serve several gaps. In each, $v$ is the first instant
 at which any side finishes. For fixed $i$ this also determines $w$, the
 only element of $S_i\setminus B_i$ seen by then. For two participating
@@ -285,8 +298,8 @@ Then $S_i\subseteq S_j$. If $j$ is also complete their supports agree.
 Write $B_j=B_i-\{v\}+\{w\}$. Take $x\in S_i\setminus B_j$.
 There is a short side $B_l=B_i-\{v\}+\{x\}$, using $l=i$ if $x=v$.
 It differs from $B_j$ and must meet $S_j\setminus B_j$.
-Only $x$ can do so. This proves the inclusion, and reversing roles
-proves the equality.
+Only $x$ can do so. Every point of $S_i\cap B_j$ is already in $S_j$. This proves
+the inclusion, and reversing roles proves the equality.
 \end{proof}
 
 \clearpage
@@ -332,7 +345,7 @@ replacement targets of its gaps. At most $R$ choices were excluded.
 Replace any element other than $u$ by $w$. The resulting short side
 exists and is complete.
 
-At this complete index, say $j$, choose a fresh $w$ in the same way.
+At this complete index $j$, use the very $w$ we just inserted.
 Lemma~\ref{lem:walk} supplies $a=\binom{r_j-1}{b-1}$ distinct sides.
 Each complete one contributes $1/a$. Each incomplete one contributes
 at least $1/L$. Since $a\ge r_j+1-b\ge L$, these suffice.
@@ -454,7 +467,7 @@ A family $(F_j)$ in $\RR^{n-1}$ is an obstruction if every point
 misses at least $b+1$ sets. A \emph{contradiction} is a set of indices
 whose sets have empty intersection. Ordinary Helly says that every
 contradiction contains one of size at most $n$. Hence an obstruction
-has a robust list of such small contradictions. After any $b$ deletions,
+has a robust list of such small contradictions. After at most $b$ deletions,
 take a contradiction among the survivors and apply Helly.
 
 Retain an inclusion-minimal robust list of small contradictions.
@@ -512,7 +525,10 @@ auxiliary ones are nonpositive. Some is negative, so $B_{T,j}=-Z>0$.
 
 All witnesses lie on $Z=s+1$. On that plane each form is nonconstant.
 Requiring each to be nonpositive gives the desired minimal obstruction
-in dimension $n-1$ at the choice of $p$ in \eqref{eq:w}.
+in dimension $n-1$ at the choice of $p$ in \eqref{eq:w}. Its half-spaces
+are distinct. Equal proper half-spaces would give positively proportional
+affine forms on the plane, hence positively proportional linear forms
+since the plane spans $\RR^n$.
 
 \clearpage
 \section{A list every certificate must contain}\label{sec:forced}
@@ -600,6 +616,15 @@ has $x\cdot w=\epsilon(s+1)>0$. The nonnegative products for $v_i-x$
 at $w$ can therefore occur only at the $k$ old hits. At least $k$ are
 required, so every entry remains necessary. This proves part 3.
 
+\linehead{Arbitrary point sets.}
+The same upper bound holds for an infinite set if we use the ordinary
+convex hull. Take a finite subset whose hull contains the point. Branch
+on deleting each of its entries in turn. At each node take another
+finite witness from the remaining set and continue to depth $b$.
+For any $b$ deletions, follow a deleted entry whenever it spoils the
+current witness. Some witness survives. The finite union of the tree
+therefore suffices and we can apply the finite result.
+
 \clearpage
 \section{From the sphere to a single hemisphere}\label{sec:sphere}
 We turn to the last assertion of Theorem~\ref{thm:geom}. Let
@@ -648,7 +673,7 @@ at equality (Section~\ref{sec:end}).
 \section{An edge with no hits}\label{sec:equator}
 In the chosen subfamily, take all inclusion-minimal sets of rows that
 supply one hit everywhere on $G$. Call them edges. Each has size at
-most $n$ by Helly on the affine slice. After any $b$ deletions the
+most $n$ by Helly on the affine slice. After up to $b$ deletions the
 remaining rows cover $G$, so they contain an edge. As before take
 a minimal robust list of edges $E_i$ and choose transversals $B_i$ of
 the others. We can choose each $B_i$ in the union of the edges.
@@ -755,7 +780,7 @@ Each would have to be $B_i$ by \eqref{eq:cross}.
 Every omitted witness vanishes on all rows in $A\setminus J$.
 \end{lemma}
 \begin{proof}
-For any unflawed $j$ of support $A$, its full edge sees both signs
+Fix any unflawed $j$ of support $A$. Its full edge sees both signs
 on every nonzero $y\in L_1$ by Lemma~\ref{lem:blank}. Since its rows
 outside $U$ avoid $Y$, both signs must occur on $A\setminus B_j$.
 
@@ -776,28 +801,29 @@ vanishing of $E_i$, all of which persist on negation.
 Intersect $L_1$ with the kernels of the rows in $A\setminus J$ and
 call the resulting subspace $L_2$. Every nonzero vector of $L_2$
 has a positive row in $A$ by the first paragraph of the proof of
-Lemma~\ref{lem:small}. This row lies in $J$. Consequently evaluation
+Lemma~\ref{lem:small}. This row lies in $A\cap J$. Consequently evaluation
 on $J$ is injective on $L_2$, so $\dim L_2\le e$. Define
 \[
- H_0=e\max_{0\le x\le e+2b} x\binom{e+2b-x}{b}.
+ H_0=e\max_{0\le x\le e+2(b-1)} x\binom{e+2(b-1)-x}{b-1}.
 \]
 
 \linehead{Bounded omissions.}
-We claim $h\le H_0$. For each $a\in J$ restrict to the part of
-$L_2$ where $v_a\cdot y=1$, ignoring empty slices.
-All original rows together supply at least $k$ hits there.
-As on page~\pageref{sec:critical}, select a minimal robust list of
-small contradictions to the weak inequalities $v_i\cdot y\le0$.
-Each edge has size at most $e$ by Helly. Every row hit at any point
-with exactly $k$ hits on that slice must occur in the list. Otherwise
-the other $b$ hits would meet every edge.
+We claim $h\le H_0$. For each $a\in A\cap J$ take the slice of
+$L_2$ where $v_a\cdot y=1$, ignoring empty slices. Row $a$ lies in
+$U$ and cannot be omitted. Drop it. The other rows still supply at
+least $b$ hits on the slice. As on page~\pageref{sec:critical}, select
+a minimal list of contradictions robust to $b-1$ deletions. Each edge
+has size at most $e$ by Helly. At a point with exactly $b$ remaining
+hits each must occur in the list. Otherwise the other $b-1$ hits
+would meet every edge.
 
-For completeness, form pairs as before for this list. Its union has
-size at most $\sum_i(e+2b-r_i)$ by \eqref{eq:count} and
-$|U|\le bm$. Each term is bounded by
-$\max_x x\binom{e+2b-x}b/\binom{r_i}b$. Sum the disjoint win
-probabilities. There are at most $e$ slices and every omitted witness
-rescales onto one by Lemma~\ref{lem:small}. This proves the claim.
+Form pairs with short size $b'=b-1$. Their union has size at most
+$\sum_i(e+2b'-r_i)$ by \eqref{eq:count} and $|U'|\le b'm'$ for
+the new list. Each term is at most
+$\max_x x\binom{e+2b'-x}{b'}/\binom{r_i}{b'}$.
+Sum the disjoint win probabilities. There are at most $e$ slices.
+Every omitted witness rescales onto one by Lemma~\ref{lem:small}
+and has just $b$ remaining hits there. This proves the claim.
 
 \linehead{No omissions.}
 Suppose $l$ is omitted with witness $y$. Assume
@@ -824,14 +850,14 @@ contradicts Lemma~\ref{lem:blank}.
 Here are explicit choices for \eqref{eq:big} and \eqref{eq:last}. Use
 $D,L$ from Section~\ref{sec:constants} and put
 \begin{gather*}
- c=2^kD,\qquad q=7c+1,\qquad f=4qk(L+2),\qquad e=3b^2 f,\\
+ c=2^kD,\qquad q=\lfloor\sqrt{7c}\rfloor+1,\qquad f=4qk(L+2),\qquad e=3b^2 f,\\
  r_0=2k+f+e+2b+\big[b+e+b\big((L+1)H_0+k\big)\big],\\
  n_1(b)=n_0(b)+q r_0,\qquad r=\lfloor n/q\rfloor .
 \end{gather*}
 At $n\ge n_1(b)$ we have $r\ge r_0$ and $qr\le n\le2qr$.
 Thus \eqref{eq:last} holds. Also $|F(Y)|\le(L+2)2nk\le fr$.
 Since $n\ge2k$, \eqref{eq:lower} gives $n^k\le cW$. Using
-$n^b\ge q^b r^b\ge qr^b$ and $r^b\ge\max(2k,fr)$ gives
+$n^b\ge q^b r^b\ge q^2 r^b>7cr^b$ and $r^b\ge\max(2k,fr)$ gives
 \[
  2nk+(n+b)\left(2\binom rb+fr\right)
  \ \le\ 7nr^b\ <\ W .
@@ -841,16 +867,18 @@ the remaining inequality in \eqref{eq:big} follows.
 
 We have proved $|\dd|\le W$ and shown that at equality the chosen
 open hemisphere already needs every row. Section~\ref{sec:build}
-attains $W$. This completes the proof of Theorem~\ref{thm:geom}.
-For $b=2$ this sufficient $n_1$ is about $5.58\cdot10^{43}$.
+attains $W$. The chart on $g\cdot y=-1$ therefore gives the forced list from
+Section~\ref{sec:forced}. This completes the proof of Theorem~\ref{thm:geom}.
+For $b=2$ we have $q=55$ and $H_0=e\lfloor(e+2)^2/4\rfloor$.
+The sufficient $n_1(2)$ is about $9.26\cdot10^{27}$.
 It gives no information about the first dimension of equality.
 
 \linehead{Some chosen witnesses may still lie on the equator.}
 In \eqref{eq:blocks} split the core into disjoint groups of $2k$,
 ignoring a remainder. For each group take $w$ equal to $1$ on half,
 $-1$ on the other half and zero elsewhere. In each private form replace
-$D_T$ by a sum over the same indices with coefficients at least one.
-Choose them so the sum at each $w$ equals $w_j$. Both signs survive
+$D_T$ by $D_{T,j}(z)=\sum_{i\in U\setminus T}c_{T,j,i}z_i$.
+Choose $c_{T,j,i}\ge1$ with $D_{T,j}(w)=w_j$ for every group. Both signs survive
 outside every $T$, so starting with ones we can increase one coefficient
 of the required sign in each group independently.
 
@@ -859,7 +887,8 @@ and their own outside sums vanish. The coverage proof still works, since
 in the chosen blocks all outside coordinates are nonpositive.
 The private forms vanish at $\pm w$. Each direction hits precisely
 $k$ core rows. Use these as witnesses for those rows. Any $g$ as in
-Lemma~\ref{lem:orient} has to vanish on all these independent directions.
+Lemma~\ref{lem:orient} must vanish on the $\lfloor p/(2k)\rfloor$
+independent directions $w$.
 
 \clearpage
 \section{Verification guide}\label{sec:check}
@@ -870,7 +899,7 @@ The search described in our \href{https://github.com/FactGraph/FactGraph/blob/ma
 cannot establish priority.
 
 \linehead{Reproduce the check.}
-At the \href{https://github.com/FactGraph/FactGraph/tree/99d1ad4a0fc2af52484ffbbec9db7b29fe4e3eb8}{linked revision}
+At the \href{https://github.com/FactGraph/FactGraph/tree/caa08801ef65b45f117a918f5a5f55457cafe313}{linked revision}
 run \texttt{make proof-pairs} from the repository root. This uses
 Lean and Mathlib v4.25.2. Links below open source files.
 In the second column, names in the new proof are relative to
@@ -896,6 +925,7 @@ Flaws and support & \src{Ledger}{Family.few}, \src{Anchor}{Family.anchor}, \src{
 Confinement and omission bound & \src{Omission}{Chart.Selected.confined}, \src{Retention}{Chart.Selected.bounded}\\
 No omissions and sufficient size & \src{Retention}{Chart.Selected.retains}, \src{Threshold}{Chart.eventual}\\
 Strict maximum and equality & \src{Sphere}{Chart.exact\_sphere}, \src{Sphere}{Chart.Tests.tight}\\
+Numerical examples & \src{Threshold}{Chart.count\_example}, \src{Threshold}{Chart.strict\_example}\\
 Transitive axiom checks & \src{PairsAudit}{PairsAudit.lean}\\
 \bottomrule
 \end{tabular}
@@ -908,9 +938,10 @@ conditions. The paper uses the cone proof instead.
 
 \linehead{Scope.}
 The comparison with prior work, positive-hull equivalence, examples of
-extra contradictions and the equatorial example are paper arguments.
-The code proves the integer inequalities behind both sufficient sizes.
-The decimal approximation to $n_1(2)$ is a calculation outside Lean.
+extra contradictions, the infinite-set extension and the equatorial
+example are paper arguments.
+Lean checks the sufficient sizes, including the full integer
+$n_1(2)=9\,255\,182\,096\,249\,861\,932\,675\,384\,390$.
 
 \clearpage
 \section{Questions left open by these proofs}

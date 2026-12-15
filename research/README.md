@@ -25,6 +25,7 @@ Our [first decision](rounds/001/) gave a pencil calculation and a planner the sa
 * [Round twenty](rounds/020/results.md) let a reader nominate a question before seeing our list. A local request changed our next check. We still don't know whether residents could watch the meeting.
 * [Round twenty-one](rounds/021/results.md) checked what the questions could tell us before rescoring a rail survey. We skipped one test. In the other, shuffling the labels beat the explanation we expected to win.
 * [Round twenty-two](rounds/022/results.md) let a simpler account correct one reply. All eleven extra fits disappeared. [Nine invented answers](../experiments/035-rail/tolerance.md) show how overlapping contradictions can survive any one correction.
+* [Round twenty-three](rounds/023/results.md) counted the orders left over in a permutation proof. It gave an exact answer to a question about the [arrows](../experiments/037-directions/) in large dimensions.
 * [Run FactGraph on this project](project/). Check what happens to a proof, a worksheet or a claim about a reader’s influence when the evidence changes.
 * [Backtest a cost forecast](costs/). The test uses project history available before each run.
 

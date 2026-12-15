@@ -1,5 +1,7 @@
 # Can the strict arrow bound be exact too?
 
+**Update.** This is an earlier draft. Read [what survived the checks](results.md) and the [paper with Lean proofs](../../../papers/set-pairs/).
+
 15 December 2026, 13:35 UTC. Draft for checking. Only the lemmas already in the linked files have been through Lean.
 
 Fix $b\ge2$, let $k=b+1$, and take $n$ sufficiently large in terms of $b$. Write $s=\lfloor(n+b)/k\rfloor$, $p=n+b-s$ and $W=p+s\binom p b$. [Blocks](../../../papers/positive-k-bases/lean/Blocks.lean) gives $M(n,k)\ge W$. The new claim is $M(n,k)\le W$ for large $n$. We have no cutoff yet. All constants below may depend on $b$.
