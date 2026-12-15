@@ -215,6 +215,7 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	    for name in Arithmetic Sizes Prices PricesLarge PairsGraph Cut Minimal Leaf Payments Restrictions Finish Orders OrderCount Account Every Threefold Simplex SetCore Weights TwoCore HalfCertificate Pentagon TwoAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
+	    lean -DwarningAsError=true -R ../../research/rounds/027 ../../research/rounds/027/Pruning.lean; \
 	  fi; \
 	  if test "$@" = proof-three-dimensions || test "$@" = proof-beyond-four; then \
 	    src=../../papers/three-dimensions/lean; \
