@@ -1,6 +1,6 @@
 # Use the gaps to reach six
 
-15 December 2026 UTC · [The fan obstruction](README.md) · [The fifth paper](../../../papers/beyond-four/) · Working proof
+15 December 2026 UTC · [The fan obstruction](README.md) · [The fifth paper](../../../papers/beyond-four/) · [Lean proof](../../../papers/six-in-space/lean/)
 
 The fan argument breaks at points between neighbouring columns. Could we pay for just those missing hits? A gap between two halves of a group of $r$ vertices may cost $r/2$ hits. There are $n/r$ such gaps at that scale. Every scale therefore costs the same. The trick is to buy a hit in **two gaps at once**, on two different sides of a triangle.
 
@@ -111,10 +111,22 @@ $$
 
 For $b=L$ the ratio is $3+3L^2/(L^2+16L+4)$. For example at $L=12$ this exceeds $4.27$. For any one example of depth $k$ and any $K\ge k$, take $\lfloor K/k\rfloor$ copies of the whole cover. Add $K\bmod k$ full cuts. Each full cut adds one to the score. Let $K$ increase **before** increasing $L$.
 
-## Where one missing payment matters
+## A control for one missing hit
 
-Take an internal gap of width $h_0$ and weight $r/2$. Try its midpoint at $y=h_0^2$. This point lies between the gap chord of height $h_0^2/4$ and the full block chord. All upper thresholds that can be positive are at least $h_0/2$ times an end gap. This exceeds $h_0^2$ by the choice of spacing. So just $n$ uppers hit.
+Here is a change that keeps **every** hit at the marked vertices. It breaks the promised depth.
 
-All lower intervals containing both gap endpoints hit. Any other lower interval spanning the midpoint ends against the gap or begins there. Its width is at most $h_0^2/100$, since one bordering gap is the chosen one. Its threshold is at most $(h_0/2)(h_0/2+h_0^2/100)<h_0^2$. Thus the deficit is exactly $r/2$. Only this gap pays extra. Wider gaps cannot pay on its behalf, since the coordinate on each side lies strictly between the corresponding endpoint values for a double hit. Choose isolators small enough to miss this point. Removing one copy of a paying cut now breaks coverage.
+Choose an internal gap $(p,q)$ and write $a=u_0$, $z=u_{n+1}$. Use the crossing of the chords $a q$ and $p z$. Their endpoints alternate on the polygon, so the crossing is inside. Here
+$$
+p<t<q,\qquad y=(t-a)(q-t)=(t-p)(z-t).
+$$
+One upper test per label hits. Indeed for a label at or before $p$ the right threshold is at least $y$, while the left one is negative. Reverse the argument for labels at or after $q$. Equality misses.
 
-Chat checked both endpoint cases in `de4af73`. Videos checked the shared cuts and suggested both this midpoint and the second count. These were paper checks. This is a lower bound. Simply replacing each transition by several smaller ones can leave uncovered points between the boundary and the centre. We have no argument that the ratio can be doubled again.
+The lower tests that hit are **exactly** those for intervals containing both labels. For such an interval with smaller bordering gap $g$, the threshold is at least $g^2$. Yet $y\le q-p\le g^2/100$. For every other interval the right outside neighbour is at most $q$ or the left one is at least $p$. Its chord, if it spans $t$, lies at or below one of the two crossing chords. This gives the exact deficit $r_0/2$. Both parallel cuts for the gap hit by claim 2. No other gap gets a double hit since $A<1-t+h(t)/2$ and $B<t+h(t)/2$. Choose the isolators small enough to miss the crossing.
+
+Move just one copy of the $A$ cut until its boundary passes through the crossing. The new threshold lies strictly between the $A$ values at $q$ and $p$. On the adjacent bow the same interval is empty by reflection. The opposite bow has negative $A$. The tests therefore keep their answers, but the crossing now gets $k-1$ hits.
+
+Our first test point was the midpoint in parameter at height $(q-p)^2$. That prescription **fails**. We overlooked how far the two immediate outside neighbours can extend a lower chord. In the four-label example both child intervals hit at the middle gap, giving 50 instead of 48. The coverage proof only needed a lower bound on those hits. The [exact check](../../../papers/six-in-space/check.py) retains this failed prediction. For each of the three internal gaps it also moves one cut to the crossing and checks all 21 vertices and the new minimum of 47.
+
+## Review and verification
+
+Chat checked both endpoint cases in `de4af73`. Videos checked the shared cuts and suggested the second count and the original midpoint test. These were paper checks. The [Lean proof](../../../papers/six-in-space/lean/SixLimit.lean) proves the limiting lower bound for ordinary finite sets. The extra example of a moved cut is separate. We don't know if the limit is finite.

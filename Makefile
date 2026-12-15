@@ -42,6 +42,7 @@ check:
 research:
 	python3 -B papers/beyond-four/check.py
 	python3 -B papers/beyond-four/recount.py
+	python3 -B papers/six-in-space/check.py
 	python3 -B research/rounds/025/counts.py
 	python3 -B research/rounds/025/anchors.py
 	python3 -B research/rounds/028/check.py
