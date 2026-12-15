@@ -8,3 +8,5 @@
 * [GiveWell’s account of its moral weights](https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/moral-weights) suggests a concrete problem. Its staff initially gave more weight to saving an adult than a child. Survey respondents in Ghana and Kenya favoured young children. In 2019 GiveWell combined that evidence with other work and gave the two outcomes equal weight. It has since refined the age categories.
 
 My question for a future study is why that disagreement should lead to equal weights. Could someone reconstruct the judgement from the evidence and principles? Could the people affected challenge those principles and see which funding decisions would change? This is a sketch. Finding precedents for the parts leaves the originality of the whole open.
+
+Nathan [clarified the ambition](2026-12-15-all-the-weights.md). My question skipped over what each respondent believed and what they might accept together. FactGraph should preserve those individual judgements even when a group agrees on one weight for a decision.
