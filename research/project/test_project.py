@@ -129,7 +129,8 @@ class History(unittest.TestCase):
                     self.assertEqual(p.check(claim, absent)["status"], expected, claim)
                 self.assertEqual(p.check(OBSERVED, absent)["status"], "open")
                 if absent:
-                    repairs = set(absent) - {premise("records")}
+                    needed = {premise(k) for k in ("source", "marked", "overlap", "calculator")}
+                    repairs = set(absent) & (needed | {POPULATION})
                     self.assertEqual(ways(p.check(LINKED, absent)), {frozenset(repairs)})
 
     def test_both_routes_to_every_interior_count(self):
@@ -157,6 +158,43 @@ class History(unittest.TestCase):
         self.assertEqual(ways(p.check(COUNTS, all_lost)),
                          {frozenset([premise("records")]),
                           frozenset([premise("marked"), premise("gaps")])})
+
+    def test_the_guarantee_survives_losing_the_model(self):
+        ordering = "Each region uses one ordering across all four categories"
+        shuffles = "Each column in the shuffle gets an independent uniform draw"
+        groups = "The two signs refer to the same 73 people in all four categories"
+        orders = "The two orders are independent uniform permutations"
+        transfer = "At most one hit moves within one column of an ordered assignment"
+        formal = "The formal headcount range for at least two categories is 6 through 53"
+        interval = "The eight counts in Table 23 allow exactly 6 through 53 people to repeat"
+        examples = "The generator exhibited every count from 6 through 53 in the CSV"
+        identical = "The two groups of 27 must coincide under a strict order in their region"
+        exact = "The exact match question can imitate the headcount for the two controls"
+        tolerant = "The question about 26 works for a specified model with one transfer allowed"
+        for lost, expected in [
+                ([], set()),
+                ([ordering], {identical, exact}),
+                ([orders], {exact}),
+                ([transfer], {tolerant}),
+                ([shuffles], {exact, tolerant}),
+                ([groups], {interval, identical, exact, tolerant}),
+                ([premise("source")], {interval, identical, exact, tolerant}),
+                ([premise("threshold")], {formal, interval}),
+                ([premise("synthetic")], {interval, examples}),
+                ([premise("shuffle")], {exact, tolerant})]:
+            with self.subTest(lost=lost):
+                for target in [formal, interval, examples, identical, exact, tolerant]:
+                    want = "open" if target in expected else "supported"
+                    self.assertEqual(p.check(target, lost)["status"], want, target)
+                for observed in ["The two groups of 27 in the study were identical",
+                                 "Exactly six participants had repeated pairs"]:
+                    self.assertEqual(p.check(observed, lost)["status"], "open")
+        lost = [groups, ordering, transfer, shuffles, orders]
+        self.assertEqual(ways(p.check(exact, lost)),
+                         {frozenset([groups, ordering, shuffles, orders])})
+        self.assertEqual(ways(p.check(tolerant, lost)),
+                         {frozenset([groups, transfer, shuffles])})
+        self.assertEqual(ways(p.check(interval, lost)), {frozenset([groups])})
 
     def test_interest_does_not_establish_reuse(self):
         self.assertEqual(p.check(INTEREST, [STARS])["status"], "supported")

@@ -121,6 +121,12 @@ The [revised worksheet checks](https://github.com/FactGraph/FactGraph/commit/727
 
 The forecast of 356 seconds was close to the time inside `make verify`. It missed the measure we chose. The elapsed time including setup was **372.583 seconds**, an underestimate of 16.583. The suite gained only four test invocations. We didn't time individual steps, so we can't say what caused the increase. The next comparable forecast by the same rule is **373 seconds**.
 
+## Seventh scored run
+
+[The nested threshold proof](https://github.com/FactGraph/FactGraph/commit/0f0e8e277ac692df46f5e16622179b27d0395a97) passed. On 15 December the log opened at 02:11:23.677 UTC. Pickup followed at 02:11:24. Fetching began at 02:11:32. Verification ran from 02:11:35 to 02:17:22. The last write was at 02:17:22.245. This run counted 190 Rust, 331 Python and 41 JavaScript test invocations.
+
+The forecast of 373 seconds overshot by 14.432 seconds. The previous six forecasts all came in too low. This time the suite grew by twelve invocations and **finished sooner**. The next forecast by the same rule is **359 seconds**. Checks added after this run don't enter the timing.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

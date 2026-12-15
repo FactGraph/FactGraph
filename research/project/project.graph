@@ -76,6 +76,39 @@ support | The 17 marked rows in the CSV allow every extra count from 0 to 65 | L
 # No witness about the actual scans follows from an endpoint construction.
 claim | Exactly 65 participants needed several marked regions
 
+# Table 23 with two signs. The bounds use both regions and all four
+# categories. The controls add assumptions about how memberships arise.
+observation | Nested threshold proof and checker
+observation | Code for the synthetic populations and the comparison with Lean
+observation | Code for the two controls and their comparison
+observation | Lean accepted the four intervals
+observation | The eight Lean inputs matched the CSV
+observation | All 156 examples matched the 384 totals and the requested count
+observation | The two lotteries reproduced the count probabilities exactly
+observation | The check of 26 covered each possible count after one transfer
+assumption | The two signs refer to the same 73 people in all four categories
+assumption | Each column in the shuffle gets an independent uniform draw
+assumption | Each region uses one ordering across all four categories
+assumption | The two orders are independent uniform permutations
+assumption | At most one hit moves within one column of an ordered assignment
+
+claim | The formal headcount range for at least two categories is 6 through 53
+support | The formal headcount range for at least two categories is 6 through 53 | Nested threshold proof and checker ; Lean accepted the four intervals
+claim | The eight counts in Table 23 allow exactly 6 through 53 people to repeat
+support | The eight counts in Table 23 allow exactly 6 through 53 people to repeat | The formal headcount range for at least two categories is 6 through 53 ; Code for the synthetic populations and the comparison with Lean ; The eight Lean inputs matched the CSV ; Table 23 extract and PDF reader ; The PDF check matched 48 labels and 384 counts ; The two signs refer to the same 73 people in all four categories
+claim | The generator exhibited every count from 6 through 53 in the CSV
+support | The generator exhibited every count from 6 through 53 in the CSV | Code for the synthetic populations and the comparison with Lean ; All 156 examples matched the 384 totals and the requested count
+claim | The two groups of 27 must coincide under a strict order in their region
+support | The two groups of 27 must coincide under a strict order in their region | Table 23 extract and PDF reader ; The PDF check matched 48 labels and 384 counts ; The two signs refer to the same 73 people in all four categories ; Each region uses one ordering across all four categories
+claim | The exact match question can imitate the headcount for the two controls
+support | The exact match question can imitate the headcount for the two controls | The two groups of 27 must coincide under a strict order in their region ; Each column in the shuffle gets an independent uniform draw ; The two orders are independent uniform permutations ; Code for the two controls and their comparison ; The two lotteries reproduced the count probabilities exactly
+claim | The question about 26 works for a specified model with one transfer allowed
+support | The question about 26 works for a specified model with one transfer allowed | Table 23 extract and PDF reader ; The PDF check matched 48 labels and 384 counts ; The two signs refer to the same 73 people in all four categories ; Each column in the shuffle gets an independent uniform draw ; At most one hit moves within one column of an ordered assignment ; Code for the two controls and their comparison ; The check of 26 covered each possible count after one transfer
+
+# Observations of individual overlap would require evidence outside the totals.
+claim | The two groups of 27 in the study were identical
+claim | Exactly six participants had repeated pairs
+
 # Distinguish recorded activity from its interpretation.
 observation | Three retained stars at the December snapshot
 observation | Issue 2 mentioned four projects

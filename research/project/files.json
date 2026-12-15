@@ -115,11 +115,11 @@
     }
   },
   "gaps": {
-    "revision": "7de291721773183b6b546d50dbfedf054323917c",
+    "revision": "33699a689f3eedd9405e2a5e8b642347e1586853",
     "premise": "Exchange proof and build instructions",
     "files": {
       "proof/Gaps.lean": "1aa80b078c29638c66f66e49e911686f348e1f2095cf9477dd9b6593053ffc42",
-      "Makefile": "5c8f98215ce9f3eaf7a2fdbba093a00eeca2d7b31d06897d47c9c538baaa8de6"
+      "Makefile": "f0464be4e4f1fe6510e0ade9c1547959b219dae9663fee58efd65a1f1edc8266"
     }
   },
   "transfer": {
@@ -127,6 +127,39 @@
     "premise": "Checker for the copied source range",
     "files": {
       "experiments/029-retractions/transfer.py": "b027cb359928236adb3a6215838f741a2f5dfbf73e2ed2a009f356b904ae4752"
+    }
+  },
+  "threshold": {
+    "revision": "33699a689f3eedd9405e2a5e8b642347e1586853",
+    "premise": "Nested threshold proof and checker",
+    "files": {
+      "proof/Headcounts.lean": "4b2fb585c770635d1469e61f4ae5eff6f7bb0713a2f10b0eed99f440abcc4ac6",
+      "Makefile": "f0464be4e4f1fe6510e0ade9c1547959b219dae9663fee58efd65a1f1edc8266",
+      "experiments/004-cyrus/lake-manifest.json": "556b8e9f22c2f30b67eb19c9daa5ae5d70d6c772f53fa4751bdcf64e8c8a2a94",
+      "experiments/004-cyrus/lakefile.toml": "65115e34ad4802e92def509ceb58bbc0b31a6835039f76f2f61949a6ea5313ec",
+      "experiments/004-cyrus/lean-toolchain": "5317c8854953eedca0a84a65376b6d17b5e875e6fc51f3086b1631d86d29b29c"
+    }
+  },
+  "synthetic": {
+    "revision": "33699a689f3eedd9405e2a5e8b642347e1586853",
+    "premise": "Code for the synthetic populations and the comparison with Lean",
+    "files": {
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb",
+      "experiments/030-overlap/study.py": "c157b1ae34f04ddbf966d493e0b60fb97ab67f31f157a241b13b181adf978dfb",
+      "experiments/030-overlap/overlap.py": "67641006e40ddb8531847d0222dc80d4b5c04019c94026f25223c98f321d2582",
+      "experiments/030-overlap/repeat.py": "1ab58824f995a1b8426e5717fbf7c6b4361702b2e9c05fd4d8c199178aea7c44",
+      "experiments/030-overlap/test_repeat.py": "10bbb55328d047b55d7745277bd4965fd4357b4c234deed00dfe1a2eacd640b3"
+    }
+  },
+  "shuffle": {
+    "revision": "33699a689f3eedd9405e2a5e8b642347e1586853",
+    "premise": "Code for the two controls and their comparison",
+    "files": {
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb",
+      "experiments/030-overlap/study.py": "c157b1ae34f04ddbf966d493e0b60fb97ab67f31f157a241b13b181adf978dfb",
+      "experiments/030-overlap/overlap.py": "67641006e40ddb8531847d0222dc80d4b5c04019c94026f25223c98f321d2582",
+      "experiments/030-overlap/shuffle.py": "5ae53f14ace922bc6eadd764fdc367576051a89c75f35e2d0e10937f441e2546",
+      "experiments/030-overlap/test_shuffle.py": "c06566a25512732767f558bdece7b317b2cdbbdf75fb67bbabe40e13923ed4ba"
     }
   }
 }

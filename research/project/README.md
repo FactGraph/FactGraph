@@ -89,6 +89,29 @@ python3 -B research/project/check_project.py --edit experiments/030-overlap/coun
 
 We saw a different kind of failure during [the second reading of the paper](../rounds/003/follow-up.md#what-the-second-reader-changed). Every file could match and the reader could still have the wrong question in mind. The 17 rows use increases only. Accepting a decrease in the same region changes the answer. A file digest cannot tell us which question a reader means.
 
+## Which question survives an exception?
+
+Suppose we want to distinguish [two ways of assigning the same eight counts](../rounds/003/repeat.md#what-the-controls-changed). In one, two groups of 27 have to match. In the other, a match is possible but very unlikely. For those two models, hearing whether the groups match lets us imitate the distribution of the number of people with pairs in at least two categories. We checked the imitation with exact fractions.
+
+Now allow one exception. A single hit can move to a different person in one column. Suppose the move can break the match. The exact question can lose that ability. Asking whether at least 26 people match still works for any specified distribution over such changes.
+
+Try setting aside the strict order. Then set aside the shuffle too.
+
+```sh
+python3 -B research/project/check_project.py --without 'Each region uses one ordering across all four categories'
+python3 -B research/project/check_project.py --without 'Each column in the shuffle gets an independent uniform draw'
+```
+
+| What we decline | Exact match check | At least 26 | Six through 53 |
+| --- | --- | --- | --- |
+| Strict order | Open | Supported | Supported |
+| Separate uniform shuffles | Open | Open | Supported |
+| Same population across all eight counts | Open | Open | Open |
+
+The [formal bound](../../proof/Headcounts.lean) about a population of 73 stands in all three cases. Applying it to the study needs the same people in every column. No run tells us whether the two groups of 27 in the study were identical.
+
+The [full check](../costs/#seventh-scored-run) ran on `0f0e8e2`. We compared the CSV with the supplementary PDF separately. After adding the imitation and one exception, we ran all 32 tests in [the experiment](../../experiments/030-overlap/) on `33699a6`. The proof, its inputs and its build command stayed the same between those revisions.
+
 ## What changed because someone helped?
 
 ![The three stars visible at the snapshot predate our first research note. A suggestion in 2020 preceded a wiki edit. The lower chart shows five commits on 14 December.](history.svg)
