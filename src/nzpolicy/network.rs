@@ -9,7 +9,8 @@
 //!
 //! A reading is a claim. Its antecedents are the source observations and
 //! one interpretation assumption. It is never an observation. The evidence
-//! seal does not cover readings or case text; [`manifest_sha256`] does.
+//! seal covers the evidence. [`Network::open_sealed`] also requires the saved
+//! [`Prepared::manifest_sha256`] for the case definitions and readings.
 //! [`Network::seals_cover`] re-runs the gate. A stored flag is not authority.
 //!
 //! Portfolio nodes are not antecedents of letter nodes.
@@ -577,13 +578,15 @@ impl Network {
     }
 
     /// Gate first. Refuses a missing or mismatched freeze before rehearsal.
-    /// Does not call [`gate::derive_letters`].
+    /// Supply the manifest hash recorded before replay, independently of the
+    /// current case and reading files. Does not call [`gate::derive_letters`].
     pub fn open_sealed(
         freeze_file: Option<&[u8]>,
         protocol_bytes: &[u8],
         evidence_bytes: &[u8],
         cases: &[Case],
         readings: &[Reading],
+        expected_manifest: &str,
     ) -> Result<Self, NetError> {
         let ticket = gate::open_scoring(freeze_file, protocol_bytes, evidence_bytes).map_err(NetError::Gate)?;
         if ticket.letters_emitted() {
@@ -593,6 +596,11 @@ impl Network {
         if prepared.evidence_sha256 != ticket.evidence_sha256() {
             return Err(NetError::Gate(GateError::Mismatch {
                 field: "evidence_sha256",
+            }));
+        }
+        if prepared.manifest_sha256 != expected_manifest {
+            return Err(NetError::Gate(GateError::Mismatch {
+                field: "manifest_sha256",
             }));
         }
         assemble(
@@ -612,18 +620,25 @@ impl Network {
         rows_sha(&self.rows).ok().as_deref() != Some(self.original_rows_sha.as_str())
     }
 
-    /// Re-runs the gate. Ignores [`Self::freeze_checked`].
+    /// Recheck the original inputs against the saved freeze and manifest.
+    /// This makes no claim about the currently selected view or retractions.
     pub fn seals_cover(
         &self,
         freeze_file: Option<&[u8]>,
         protocol_bytes: &[u8],
         evidence_bytes: &[u8],
+        expected_manifest: &str,
     ) -> Result<bool, NetError> {
         if self.rows_changed() {
             return Ok(false);
         }
         let ticket = gate::open_scoring(freeze_file, protocol_bytes, evidence_bytes).map_err(NetError::Gate)?;
-        Ok(ticket.evidence_sha256() == self.evidence_sha256 && !ticket.letters_emitted())
+        Ok(ticket.evidence_sha256() == self.evidence_sha256
+            && self.protocol_seal() == Some(ticket.protocol_seal())
+            && self.input_seal() == Some(ticket.input_seal())
+            && self.manifest_sha256 == expected_manifest
+            && manifest_hash(&self.evidence_sha256, &self.cases, &self.readings)? == expected_manifest
+            && !ticket.letters_emitted())
     }
 
     pub fn evidence_sha256(&self) -> &str {
@@ -2482,13 +2497,47 @@ mod tests {
     }
 
     #[test]
+    fn sealed_inputs_require_the_recorded_cases_and_readings() {
+        let protocol = include_bytes!("../../research/nzpolicy/protocol.md");
+        let evidence = serde_json::to_vec(&rows()).unwrap();
+        let proto = gate::seal_protocol(protocol).unwrap();
+        let freeze = gate::bind_evidence(&proto, &evidence).unwrap().to_json_bytes();
+        let c = case("synthetic_transfer");
+        let r = reading();
+        let prepared = prepare(&evidence, &[c.clone()], &[r.clone()]).unwrap();
+        let expected = &prepared.manifest_sha256;
+        let verify = |case: Case, reading: Reading, digest: &str| {
+            Network::open_sealed(Some(&freeze), protocol, &evidence, &[case], &[reading], digest)
+        };
+        let mut changed_case = c.clone();
+        changed_case.mechanisms[0].effects[0].per_person_nzd = num("syn_extra");
+        let mut changed_reading = r.clone();
+        changed_reading.value = 1.0;
+        for attempted in [
+            verify(changed_case, r.clone(), expected),
+            verify(c.clone(), changed_reading, expected),
+            verify(c.clone(), r.clone(), ""),
+        ] {
+            assert!(matches!(
+                attempted,
+                Err(NetError::Gate(GateError::Mismatch { field: "manifest_sha256" }))
+            ));
+        }
+        let net = verify(c, r, expected).unwrap();
+        assert!(!net.seals_cover(Some(&freeze), protocol, &evidence, "wrong").unwrap());
+        let unsealed = Network::open(prepared.clone()).unwrap();
+        assert!(!unsealed.seals_cover(Some(&freeze), protocol, &evidence, expected).unwrap());
+    }
+
+    #[test]
     fn seal_is_rechecked_and_does_not_cover_a_replacement() {
         let protocol = include_str!("../../research/nzpolicy/protocol.md").as_bytes();
         let evidence = serde_json::to_vec(&rows()).unwrap();
         let proto = gate::seal_protocol(protocol).unwrap();
         let input = gate::bind_evidence(&proto, &evidence).unwrap();
         let freeze = input.to_json_bytes();
-        let err = Network::open_sealed(None, protocol, &evidence, &[case("synthetic_transfer")], &[reading()]);
+        let expected = prepare(&evidence, &[case("synthetic_transfer")], &[reading()]).unwrap().manifest_sha256;
+        let err = Network::open_sealed(None, protocol, &evidence, &[case("synthetic_transfer")], &[reading()], &expected);
         assert!(err.is_err());
         let net = Network::open_sealed(
             Some(&freeze),
@@ -2496,19 +2545,20 @@ mod tests {
             &evidence,
             &[case("synthetic_transfer")],
             &[reading()],
+            &expected,
         )
         .unwrap();
         assert!(net.freeze_checked());
-        assert!(net.seals_cover(Some(&freeze), protocol, &evidence).unwrap());
+        assert!(net.seals_cover(Some(&freeze), protocol, &evidence, &expected).unwrap());
         assert_ne!(net.manifest_sha256(), net.evidence_sha256());
         assert!(!net.status("synthetic_transfer").unwrap().study_answer_emitted);
         assert!(model::study_answers().is_none());
         let replaced = net.replaced("syn_benefit", 200.0).unwrap();
         assert!(!replaced.freeze_checked());
-        assert!(!replaced.seals_cover(Some(&freeze), protocol, &evidence).unwrap());
+        assert!(!replaced.seals_cover(Some(&freeze), protocol, &evidence, &expected).unwrap());
         let mut bad_evidence = evidence.clone();
         bad_evidence.push(b' ');
-        assert!(net.seals_cover(Some(&freeze), protocol, &bad_evidence).is_err());
+        assert!(net.seals_cover(Some(&freeze), protocol, &bad_evidence, &expected).is_err());
     }
 
     // A quadratic benefit peaks at the candidate move. Vary the candidate

@@ -69,3 +69,15 @@ The Rust run passed 53 library tests and two integration tests. The compiler rep
 cargo test --locked --lib --test nzpolicy_review
 python3 -B -m unittest discover -s research/nzpolicy -p test_expand.py
 ```
+
+## Could we change a formula and still pass the freeze check?
+
+Yes, in the first implementation. The input seal covered the protocol and the evidence. The graph also recorded a hash of the case definitions and interpretations. It never compared that hash with a copy saved before replay.
+
+The runner added a required argument to `Network::open_sealed` and `Network::seals_cover`. Before the first replay, record `Prepared::manifest_sha256` in a separate commit alongside the input seal and the code revision. Use that recorded hash for every replay of the same model. Recomputing the expected hash from the files under test would defeat the check.
+
+The new test keeps the evidence fixed and changes one formula. It then restores the formula and changes one interpretation. Both attempts must fail before evaluation. An empty hash must also fail. A graph opened without checking the freeze cannot later claim that it passed.
+
+The check covers the starting inputs. It says nothing about whether the formulas are sound, when the hash was recorded or which assumptions a researcher subsequently withdrew.
+
+The rerun passed 54 library tests and two integration tests. The same four cases passed the parameter check again. No policy answers were calculated.
