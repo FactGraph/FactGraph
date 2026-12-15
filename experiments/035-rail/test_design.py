@@ -6,6 +6,7 @@ from random import Random
 import unittest
 
 from choices import answering_left, sheets
+import budget
 import design
 
 
@@ -100,6 +101,26 @@ class Design(unittest.TestCase):
             self.assertEqual(trial[4], rows[4])
             self.assertEqual(design.collapse(trial), design.collapse(rows))
             self.assertEqual(sum(bool(x[3]) for x in trial), 2)
+
+    def test_pair_certificate(self):
+        zero = (0,)*4
+        self.assertTrue(budget.fits_pair(zero, zero))
+        self.assertFalse(budget.fits_pair(zero, (0, 0, -1, 0)))
+        self.assertTrue(budget.fits_pair((2, -1, 0, 0), (-4, 2, 0, 0)))
+        self.assertFalse(budget.fits_pair((2, -1, -1, 0), (-4, 2, 0, 0)))
+        rng = Random(397)
+        for _ in range(120):
+            pair = tuple(tuple(rng.randint(-2, 2) for _ in range(4)) for _ in range(2))
+            self.assertEqual(budget.fits_pair(*pair), bool(sheets(pair)[0] >> 3 & 1))
+
+    def test_cheap_decision_can_stop_or_stay_open(self):
+        yes = ((1, 0, 0, -1, 0), (-2, 0, 0, 0, 1))
+        no = CHAIN[:3]
+        self.assertEqual(budget.quick([yes, no]), "score")
+        self.assertEqual(budget.quick([yes, no, no]), "skip")
+        self.assertEqual(budget.quick([CHAIN]), "open")
+        self.assertEqual(budget.exact([CHAIN]), "score")
+        self.assertEqual(budget.direct([CHAIN, yes]), 6)
 
     def test_independent_draws(self):
         self.assertEqual(design.distribution([Fraction(1, 2), Fraction(1, 3)]),

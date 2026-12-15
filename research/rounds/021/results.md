@@ -52,4 +52,4 @@ The second price changed **169 correct answers and 23 errors into passes**. It a
 
 **Decision.** Keep the check on the questions. We wouldn't use the eleven extra fits to recommend collecting a second price. The same people and questions supplied several comparisons. None tests a new passenger's next choice. We have no evidence here about actual purchases.
 
-[Run or inspect the checks](../../../experiments/035-rail/design.md) · [Swiss data and limitations](../013/results.md#what-we-know-about-the-choices) · [Dutch data and limitations](../018/results.md)
+[Did we save time?](budget.md) · [Run or inspect the checks](../../../experiments/035-rail/design.md) · [Swiss data and limitations](../013/results.md#what-we-know-about-the-choices) · [Dutch data and limitations](../018/results.md)
