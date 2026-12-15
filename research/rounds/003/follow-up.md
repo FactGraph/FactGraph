@@ -26,3 +26,5 @@ We got a [proof](../../../experiments/030-overlap/proof.md) and [complete exampl
 All 30,276 small tables matched direct enumeration. The separate bounds suffice for the largest possible extra count using all 17 regions marked *d*. The joint bound improves the answer for 10 of the 136 pairs drawn from those regions. This comparison came after we saw the counts.
 
 One test expectation was wrong. For the two rows in the example we initially wrote seven for the maximum under the same-region rule. The row minima are one and ten, which can cover eleven distinct people. Seven is the ceiling on those who pass **only** the varying rule.
+
+[The Lean check](../../../experiments/030-overlap/proof.md#what-lean-checks) took about eleven more minutes to develop through the first clean run. It covers both general endpoints and the examples about 65 and five. It uses a different matching argument from the program. A second human or agent hasn't reviewed the argument or the mapping from the paper yet.

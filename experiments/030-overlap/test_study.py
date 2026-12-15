@@ -54,6 +54,23 @@ class Study(unittest.TestCase):
         self.assertEqual(tuple(map(sum, zip(*d))), (148, 65, 77, 65))
         self.assertEqual(sum(map(min, d)), 50)
 
+    def test_exact_inputs_to_the_lean_theorems(self):
+        with (HERE / "counts.csv").open() as f:
+            _, *rows = list(csv.reader(f))
+        data = [list(map(int, row[3:7])) for row in rows if "d" in row[2]]
+        pole, = [list(map(int, row[3:7])) for row in rows if row[1] == "Pole_occipital"]
+        proof = (HERE.parents[1] / "proof" / "Overlap.lean").read_text(encoding="utf-8")
+        start = proof.index("def marked ")
+        end = proof.index("private theorem fits ", start)
+        expected = (
+            f"def marked (i : Fin {len(data)}) (j : Fin 4) : ℕ :=\n"
+            "  let data := [\n    " + ",\n    ".join(map(str, data)) + "]\n"
+            "  (data.getD i.val []).getD j.val 0\n\n"
+            "def poleCount (j : Fin 4) : ℕ :=\n"
+            f"  {pole}.getD j.val 0\n\n"
+        )
+        self.assertEqual(proof[start:end], expected)
+
     def test_all_published_endpoints(self):
         with (HERE / "counts.csv").open() as f:
             header, *raw = list(csv.reader(f))

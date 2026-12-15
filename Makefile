@@ -1,4 +1,4 @@
-.PHONY: serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages prepare-announcements research
+.PHONY: serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap prepare-announcements research
 
 serve:
 	cargo run --locked --release -- serve
@@ -130,7 +130,12 @@ proof-ages:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.SpecialFunctions.Log.Basic Mathlib.Tactic.Linarith
 	cd experiments/004-cyrus && lake env lean ../../proof/Recalibration.lean
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages check-galaxy check-recheck
+proof-overlap:
+	python3 -B experiments/030-overlap/test_study.py Study.test_exact_inputs_to_the_lean_theorems
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Combinatorics.Hall.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Fintype.BigOperators Mathlib.Tactic.Linarith
+	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Overlap.lean
+
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap check-galaxy check-recheck
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py

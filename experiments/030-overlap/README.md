@@ -1,6 +1,6 @@
 # Were they the same people?
 
-In a brain imaging study of 73 people, 11 showed an activation in the superior frontal gyrus for faces. The counts were 8 for objects, 12 for letters and 9 for false fonts. Every category reached more than 10% of the group.
+In a brain imaging study of 73 people, 11 showed an activation in the superior frontal gyrus for faces. The counts were 8 for objects, 12 for letters and 9 for false fonts. For each category that works out to more than 10% of the group.
 
 **How many people responded to all four categories in that region?** The totals fit eight. They also fit zero. Put the same eight people into each group, or use 40 different people.
 
@@ -8,7 +8,7 @@ The [Cogitate Consortium](https://doi.org/10.1038/s41586-025-08888-1) published 
 
 ## Five people we can account for
 
-In the occipital pole, the counts are 69, 69, 67 and 69. At most 4 + 4 + 6 + 4 people miss any of the four. **At least 55 people** have an activation in that region for all four categories.
+In the occipital pole, the counts are 69, 69, 67 and 69. At most 4 + 4 + 6 + 4 people miss at least one category. **At least 55 people** have an activation in that region for all four categories.
 
 Now take the 17 regions marked *d* in the table. For each person, ask whether any one of those regions has an activation for all four categories. The region can differ from person to person.
 
@@ -18,7 +18,7 @@ The smallest count in a row puts a ceiling on the number that row can contribute
 2 + 1 + 2 + 2 + 7 + 2 + 5 + 10 + 8 + 0 + 0 + 2 + 3 + 3 + 0 + 2 + 1 = 50.
 ```
 
-So **at least five people** qualify at the occipital pole and lack a single *d* region covering all four categories. They might have activations in several of those regions. They needn't be the same five under every arrangement.
+So **at least five people** qualify at the occipital pole and lack a single *d* region covering all four categories. They might have activations in several of those regions. The counts don't identify individuals.
 
 ## What if the region can change with the stimulus?
 
@@ -51,7 +51,7 @@ We checked all 136 pairs of *d* regions. For 10 pairs, subtracting the smallest 
 | `G_and_S_cingul-Mid-Ant` | 1 | 1 | 3 | 2 |
 | `G_front_middle` | 21 | 10 | 14 | 13 |
 
-Up to 11 people can pass the varying rule. Zero people can pass the same rule in a different arrangement. But anyone in the extra group needs a hit in the first row. There are only **seven** hits there. Give each to a different person. Give those people the other three categories in the second row. Everyone else can take the unused hits. That reaches seven.
+As many as 11 people can pass the varying rule. In another arrangement, nobody passes the same rule. But anyone in the extra group needs a hit in the first row. There are only **seven** hits there. Give each to a different person. Give those people the other three categories in the second row. Everyone else can take the unused hits. That reaches seven.
 
 [The proof](proof.md) gives sharp lower and upper bounds for any rectangular table on a common population. Some counts between the endpoints can be impossible. We give no probabilities to the arrangements.
 
@@ -63,7 +63,7 @@ These questions came out of [an unsuccessful attempt to use a report scale to di
 
 ## Reading the source
 
-* [Section 8.1.2, printed pages 109 to 111](https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf#page=110), describes an additional analysis at the participant level. The supplement reports 73 participants for the final fMRI test. We assume the same group throughout. The [table code](https://github.com/Cogitate-consortium/cogitate-msp1/blob/e60764df21ab63d39ffa726a0dd38c2b6f1e3e9a/coglib/fmri/putative_ncc_tables/02_putative_ncc_subject_level_tables.py#L170-L213) uses a single list of participants across categories.
+* [Section 8.1.2, printed pages 109 to 111](https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf#page=110), describes an additional analysis at the participant level. The supplement reports 73 participants for the final fMRI test. We assume the same group throughout. The [authors' code](https://github.com/Cogitate-consortium/cogitate-msp1/blob/e60764df21ab63d39ffa726a0dd38c2b6f1e3e9a/coglib/fmri/putative_ncc_tables/02_putative_ncc_subject_level_tables.py#L170-L213) uses a single list of participants across categories.
 * A hit requires at least one voxel in the region passing the activation test for the category. Different categories can use different voxels. The authors treat deactivation separately. A miss on our activation rule can coexist with a deactivation. A person can also have both in different voxels.
 * Footnote *d* marks regions where the authors say an effect would challenge integrated information theory. Eight also carry *c*, which marks regions the global neuronal workspace proponents didn't identify as relevant. We keep both readings visible. The full second block includes rows marked *a* that the authors distinguish from prefrontal cortex.
 * Our artificial assignments respect the counts. We imposed no additional anatomical, statistical or physiological constraints. We didn't estimate overlap in the scans. Neither a miss nor a hit settles what a person consciously saw.
@@ -82,6 +82,8 @@ python3 -B -m unittest discover
 ```
 
 The JSON witnesses use 73 characters per cell. Character zero refers to the same fictional person everywhere. A 1 indicates a hit. Try the [small examples](test_overlap.py) or [inspect the checks on the published table](test_study.py).
+
+For the [Lean proofs](../../proof/Overlap.lean), run `make proof-overlap` from the repository root. It compares the two tables used in Lean with the CSV, then checks the [general bounds and the examples](proof.md#what-lean-checks).
 
 To check the extract, download the [supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf) and pass the file to `python3 -B study.py --pdf path/to/supplement.pdf`. This optional check uses Poppler's `pdftotext`. It checks the SHA-256 digest before reading PDF pages 110 and 111. We matched the region names to the [authors' list](https://github.com/Cogitate-consortium/cogitate-msp1/blob/e60764df21ab63d39ffa726a0dd38c2b6f1e3e9a/coglib/fmri/putative_ncc_tables/02_putative_ncc_subject_level_tables.py#L40-L90) to separate footnote letters. Each printed percentage matches exactly one integer count out of 73 when rounded to two decimals.
 

@@ -91,3 +91,17 @@ $$
 For **varying**, an empty column disqualifies a person. Apply the previous result to the transposed table of misses, then subtract from $N$ and reverse the endpoints.
 
 The code in [overlap.py](overlap.py) uses all three constructions. The [checks](test_overlap.py) also count outcomes by enumerating the possible individual patterns on small tables. We use standard results from probability bounds and graph theory. We haven't established priority for the formula.
+
+## What Lean checks
+
+[Overlap.lean](../../proof/Overlap.lean) takes finite row and column types and integer counts. `Attain n a k` asks for a group of size $k$ inside the people who meet the extra rule. Other people may meet the rule too.
+
+* `attainable_iff` proves that such a group exists exactly when $k$ is at most the population size and passes every row and column bound.
+* `outside_iff` gives the corresponding criterion for $k$ people outside that group. Use the complement to get the minimum.
+* `endpoints` checks the 17 marked rows. It proves that 65 can meet the extra rule, 66 cannot, and all 73 can be outside.
+* `at_least_five` and `five_attained` compare those regions with the occipital pole. At least five people who respond to all four categories in the pole have no one marked region covering them all. Exactly five is possible.
+* `varying_covers_all` constructs a case where all the people with four pole responses have coverage if the region can change. The 65 construction leaves eight people out. Make four miss faces in the pole and the other four miss objects there.
+
+The proof uses [Hall's marriage theorem in Mathlib](https://github.com/leanprover-community/mathlib4/blob/v4.25.2/Mathlib/Combinatorics/Hall/Finite.lean). Give each requirement $k$ copies. A cell offers the first tickets to row copies and the last to column copies. The union contains all $k$ tickets whenever both requirements apply. The same cut inequalities prove Hall's condition. For colouring, the proof completes the graph to a regular bipartite multigraph and removes one perfect matching at a time. Python uses augmenting paths and colour exchanges instead.
+
+Run `make proof-overlap` from the root. The target checks the Lean input definitions against the extracted counts. Lean checks the theorems on those numbers using the standard axioms it prints. A [separate test](test_study.py) checks the synthetic assignments. The interpretation of the paper, the PDF extraction and the Python implementations remain outside the formal proof.
