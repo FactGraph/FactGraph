@@ -41,6 +41,12 @@ $$
 2(N-A)\le T\le 2A.
 $$
 
+We can do better if we keep track of the intermediate hits too. Among the $T$ pairs, let $R$ count those where **all** $h$ intermediate vertices are hit. Their $D(H)$ is at least $2(h-(h-1))-1=1$. We had charged them $-1$. Thus
+
+$
+N\le A+T/2-R.
+$
+
 ## How close does the example come?
 
 In the [tight version](six.md#a-second-way-to-count), choose all three corners and both ends of every block. An upper cut misses one end of its own block. No lower cut hits the frame. Each shared cut hits a corner and misses another. An isolating cut hits just its designated vertex. Consequently the frame fits. The counts are
@@ -53,6 +59,21 @@ In the [tight version](six.md#a-second-way-to-count), choose all three corners a
 | Corner isolators | $3W$ |
 
 Thus $A=3k-6bn$ and $N\le6k-12bn$. The count $N=3k+3bQ$ has $N/k$ tending to six as $b=L$ grows. So no smaller constant works for the class with such a frame. This is a statement about tight covers. It gives no upper bound on an unrelated cover at the same depth.
+
+The improved count is **exact for every block size in the construction**. Each nonempty gap between frame vertices is a block. Count the cuts that hit just one end of this block.
+
+* All $2n$ upper cuts for the block qualify. Each misses at least one numbered vertex as well.
+* The $2n$ end isolators qualify. They hit no numbered vertex.
+* For every weighted gap inside the block the two parallel cuts qualify. This gives $2W$ pairs. A parallel cut at an end gap can take every numbered vertex while missing the adjacent end. Exactly one of the two directions does so at each end, giving $n/2+n/2=n$ pairs counted in $R$.
+* The remaining cuts hit either both ends or neither.
+
+Therefore $T=3b(4n+2W)$ and $R=3bn$. Inserting these numbers gives
+
+$
+A+T/2-R=3k+3b(W-n)=3k+3bQ=N.
+$
+
+For the [integer example](../../../papers/six-in-space/check.py), use zero-based indices $0,1,6,7,8,13,14,15,20$ in the list returned by `example()`. Directly counting the signs gives $A=120$, $T=96$, $R=12$. All nine crossings have depth 48. Keeping only the frame gives the loose estimate 240. The refined count gives $120+48-12=156$. That is an upper bound for covers with these recorded incidences. It does not show that 156 points suffice for every set with 47 deletions.
 
 ## A frame can cost too much
 
@@ -84,6 +105,6 @@ Replace each vertex by a cluster of 702 extreme vertices in the polygon with tho
 
 One could keep just one vertex per cluster. More generally we can always discard vertices while retaining a hit for every cut. Tightness and coverage continue to hold on the smaller hull. Can we then always get the desired estimate?
 
-**Still no.** Take $R=100{,}000$ copies of the clustered cover. At each of its $m=21\cdot702=14{,}742$ vertices add one pair as above. The singleton cut now forces that vertex to stay in any thinning. The new depth is $K=117R+m$. The previous two alternatives cost at least $703R$ and $708R$, respectively. Even $703R>6K$ since $R>6m$. The new total $354R+2m$ still satisfies the desired bound by a wide margin. Here removing the extra pairs as complete layers would expose the simpler example. A proof by frames would need some further move of this kind.
+**Still no.** Take $R=100{,}000$ copies of the clustered cover. At each of its $m=21\cdot702=14{,}742$ vertices add one pair as above. The singleton cut now forces that vertex to stay in any thinning. The new depth is $K=117R+m$. In the estimate using $B$ and the omissions, the previous two alternatives cost at least $703R$ and $708R$, respectively. Even $703R>6K$ since $R>6m$. The new total $354R+2m$ still satisfies the desired bound by a wide margin. Here removing the extra pairs as complete layers would expose the simpler example. A proof by frames would need some further move of this kind.
 
 This calculation is on paper. The Lean proof in the sixth paper concerns the lower bound.
