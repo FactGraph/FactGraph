@@ -1,6 +1,6 @@
 # Can a bad polygon give a counterexample in space?
 
-15 December 2026 UTC · [Round 25](../025/) · [The three-dimensional paper](../../../papers/three-dimensions/)
+15 December 2026 UTC · [Round 25](../025/) · [The earlier paper](../../../papers/three-dimensions/) · [New paper](../../../papers/beyond-four/) · [Review and display checks](review.md)
 
 We asked whether 44 points always suffice after ten deletions. Computing another table of crossings might settle that case. We chose to check what a failure of the [polygon test](../025/README.md) would mean first. We had only proved the implication in one direction. We could have spent a long time trying to prove a statement stronger than we needed.
 

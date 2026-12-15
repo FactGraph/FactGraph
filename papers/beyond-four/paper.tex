@@ -32,8 +32,8 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/beyond-four}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/5dce91b8b77d72ea33f846e36bec91bacbce8e3c/papers/beyond-four/lean/#1.lean}{\texttt{#2}}}
-\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/5dce91b8b77d72ea33f846e36bec91bacbce8e3c/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/74704a340b1bc67d296ded0361b3439238a0f124/papers/beyond-four/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/74704a340b1bc67d296ded0361b3439238a0f124/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\cuts}[2]{\gh{papers/beyond-four/#1}{\texttt{#2}}}
 \newcommand{\core}{\operatorname{core}}
 \newcommand{\conv}{\operatorname{conv}}
@@ -42,7 +42,7 @@
 \definecolor{rust}{HTML}{A34621}
 \definecolor{mist}{HTML}{EFF6F4}
 \definecolor{sea}{HTML}{0B7664}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/5dce91b8b77d72ea33f846e36bec91bacbce8e3c/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/74704a340b1bc67d296ded0361b3439238a0f124/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -618,8 +618,16 @@ For cut number $\ell$ in the supplied order take
 \[
              v_\ell=\ell\bigl(10^{10}u-(1,1,1)\bigr).
 \]
-The shift is a choice to check. The program \cuts{recount.py}{recount.py}
-reconstructs both files, including their order.
+The program \cuts{recount.py}{recount.py} reconstructs both lists
+and checks the crossing from page~\pageref{wrong} after the shift.
+In both versions its direction is
+\[
+ (21917218111595,\; 3131031158891,\; -214).
+\]
+There were two zeros before shifting. Afterwards neither version
+has any. With even spacing there are just 302 positive products.
+Deleting those 302 already defeats that set. The clustered version
+has 310. We still need to check all other directions.
 
 \linehead{Checking necessity.}
 The independent \cuts{check.py}{check.py} uses only the two lists.
@@ -735,7 +743,7 @@ can go, since each has a test of depth $k$. This proves the identity.
 \clearpage
 \section{Checking the argument}\label{guide}
 
-From the \href{https://github.com/FactGraph/FactGraph/tree/5dce91b8b77d72ea33f846e36bec91bacbce8e3c}{repository root}
+From the \href{https://github.com/FactGraph/FactGraph/tree/74704a340b1bc67d296ded0361b3439238a0f124}{repository root}
 run \texttt{make proof-beyond-four} with Lean and Mathlib v4.25.2.
 The file links below point to the version used here.
 

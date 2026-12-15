@@ -259,6 +259,10 @@ The run took **992.221 seconds**. We used a fresh Linux worker. The log records 
 
 The Make trace took 967.198 seconds. Its combined geometry proof took 356.999 seconds. That is 166.457 more than the last run. A further 160.255 seconds of the increase came **before** that step. We cannot isolate the effect of the cold cache from the change of worker. Copying the last total gives **992 seconds** for the next run. As a second forecast on a warm worker, keep the earlier setup and substitute only the observed new proof time. That gives **820 seconds**.
 
+## Twenty-eighth run, before pickup
+
+We keep **992 seconds** from the last delivery and the **820-second** estimate for the same job on a warm worker. This time the geometry proof has thirty new Lean files. The last sixteen added about 166 seconds. Using ten seconds per file and allowing ten seconds for the Python checks gives a separate forecast of **1,130 seconds**. We will use the first available build slot and keep the outcome even if the cache is cold.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

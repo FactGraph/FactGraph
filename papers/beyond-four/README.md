@@ -31,6 +31,8 @@ python3 -B papers/beyond-four/recount.py
 | Clustered | 310 | 310 | 310 |
 | Even | 310 | 302 | 302 |
 
+The common crossing in both constructions has direction $(21917218111595,3131031158891,-214)$. Two products are zero before shifting. After the shift there are no zeros. The clustered version has 310 positives. With even spacing there are only 302, so deleting those 302 alone breaks the promise. The script checks these counts directly on the integer points.
+
 In a separate check we doubled all the point coordinates and reversed both input lists. The direct test still passed. When we built the integer points with even spacing, every witness still passed but the circle check rejected the result. The [research notes](../../research/rounds/026/) trace the failed tests and the earlier, larger example.
 
 ## What the proof covers

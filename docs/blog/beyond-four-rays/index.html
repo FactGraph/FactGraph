@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The two points we couldn’t spare · FactGraph</title>
-  <meta name="description" content="Erase any 309 of these 1,242 points and you can still balance at zero. Pick one to drop first. I’ll find 309 more that make it impossible.">
+  <meta name="description" content="Four spokes suggest we need only 1,240 points to stay in balance after any 309 erasures. Here are 1,242. Can you spare even one?">
   <meta name="theme-color" content="#0a1017">
   <link rel="canonical" href="https://factgraph.org/blog/beyond-four-rays/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -18,7 +18,7 @@
   <meta property="og:title" content="The two points we couldn’t spare">
   <meta property="og:url" content="https://factgraph.org/blog/beyond-four-rays/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="Erase any 309 of these 1,242 points and you can still balance at zero. Pick one to drop first. I’ll find 309 more that make it impossible.">
+  <meta property="og:description" content="Four spokes suggest we need only 1,240 points to stay in balance after any 309 erasures. Here are 1,242. Can you spare even one?">
   <meta property="og:image" content="https://factgraph.org/blog/beyond-four-rays/proof.png">
   <meta property="og:image:alt" content="Point 2 is crossed out. All 309 other points on the positive side are gold.">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
   <div class="intro">
     <p class="eyebrow">Mathematics <span>Note 10</span></p>
     <h1>The two points <em>we couldn’t spare</em></h1>
-    <p class="deck">Erase any 309 of these 1,242 points and you can still balance at zero. Pick one to drop first. I’ll find 309 more that make it impossible.</p>
+    <p class="deck">Four spokes suggest we need only 1,240 points to stay in balance after any 309 erasures. Here are 1,242. Can you spare even one?</p>
     <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
   </div>
   <figure id="field" aria-label="Choose a point from the example">
@@ -76,11 +76,11 @@
 <div class="prose">
 <p>Why would you ever keep 1,242 points to make one average? In three dimensions you can make the same average with at most four of them if you get to choose the weights.</p>
 <p>That’s an attractive way to shrink a long list. It has a catch. Suppose some of the data might be withdrawn tomorrow. If you throw out everything but those four, one withdrawal could cost you an answer the full list would still give.</p>
-<p>We wanted to know how much you have to keep to protect that answer. We thought we saw a pattern. Then we found the set above.</p>
+<p>How much do you have to keep to protect that answer? We found a way to balance at zero after any 309 erasures. Then we tried to save space. I’ll let you pick the first point to leave out. Once I know your choice, I get 309 erasures.</p>
 
 <h2>Try losing point 2</h2>
 <p>Think of each dot as a place to put a weight. Each place has three coordinates. The grid shows the <a href="points.csv" download>order in the file</a>. The actual places are scattered in space. After the erasures you can put as much or as little weight as you like at each remaining place. You have to use some weight. Your aim is to balance at zero in all three coordinates at once.</p>
-<p>Look at the first coordinate alone. Point 2 has a positive one. So do the 309 gold dots. If you’ve crossed out point 2, I can erase the other 309. The largest first coordinate left is <strong>−27</strong>. No average of negative numbers gets you back to zero.</p>
+<p>Look at the first coordinate alone. Point 2 has a positive one. So do the 309 points marked in gold at the start. If you’ve crossed out point 2, I can erase the other 309. The largest first coordinate left is <strong>−27</strong>. No average of negative numbers gets you back to zero.</p>
 <p data-points hidden><a href="#field">Pick another dot</a> or type a number from 1 to 1,242. I might have to tilt the dividing plane to get you this time. The page tries the directions in <a href="tests.csv" download>this list</a> until it finds one that puts your dot and exactly 309 others on the positive side. Every other dot is strictly on the negative side.</p>
 <details id="working" data-points hidden>
   <summary>Check the arithmetic for point <span id="row-id">2</span></summary>
@@ -98,7 +98,7 @@
 <h2>Where the two extra points came from</h2>
 <p>Our previous example used <a href="../forty-points/">four spokes</a>. Draw a line from the centre of a tetrahedron out to each corner. Put ten points along each line. Erase nine anywhere. At least one point survives on each spoke, enough to balance at the centre. We proved that forty points always suffice for nine erasures.</p>
 <p>For 309 erasures the same recipe gives 310 on each spoke. That’s 1,240. It works for the tetrahedron. Would 1,240 always be enough?</p>
-<p><strong>No. The dots above belong to a different arrangement.</strong> Even 1,241 of them can fail. It’s easy to show how a set breaks. The hard part is showing that it ever worked. What if I could win without you crossing out a point first?</p>
+<p><strong>No. The dots above belong to a different arrangement.</strong> Even 1,241 of them can fail. We don’t know whether 1,242 always suffice. It’s easy to show how a set breaks. The hard part is showing that it ever worked. What if I could win without you crossing out a point first?</p>
 
 <h2>The check that missed eight</h2>
 <p>We had 363 ways to tilt a plane. Each put exactly 310 dots on the positive side. Every dot came up at least once. That’s how I can beat you after your first move.</p>
@@ -137,7 +137,8 @@
     <p id="explain">All thirteen chords are above the crossing. Some are so close they look like one line.</p>
   </figcaption>
 </figure>
-<p>Space the endpoints evenly within each group and eight lines drop below the crossing. That leaves just 302 hits. This arrangement fails even though all 363 tests still pass. <a href="paper.pdf#page=10">Page 10</a> shows the two versions side by side.</p>
+<p>Space the endpoints evenly within each group and eight lines drop below the crossing. That leaves just <strong>302 hits</strong>. We checked this direction again after converting the points to integers. In the evenly spaced version, 302 scores are positive and 940 are negative. None is zero. I can erase the 302 positives and waste my last seven erasures anywhere. I win without your help.</p>
+<p>That one direction proves the evenly spaced version fails. The clustered version passes this test, but one success can’t tell us it survives. We <a href="paper.pdf#page=11">checked every direction</a> by sweeping the circles where a score can change sign. The lowest count was 310. <a href="paper.pdf#page=10">Page 10</a> shows the two versions side by side.</p>
 <p>That’s the part of the result we’d take back to the original problem of shrinking a list. “I can show why every item matters” and “the whole list does what I promised” need separate checks.</p>
 
 <h2>How many do we really need?</h2>
