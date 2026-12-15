@@ -88,6 +88,8 @@ At [`3b075bf`](https://github.com/FactGraph/FactGraph/commit/3b075bf51ee973e8067
 
 At [`c869a5f`](https://github.com/FactGraph/FactGraph/commit/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02) we added `proof-three-dimensions`. The overlap test in a clean export on macOS returned 0, 2 and 0. Both previews matched. The combined proof target passed on Linux in 321 seconds including the first Mathlib download. The instructions record still concerns the overlap test alone.
 
+At [`3f4d801`](https://github.com/FactGraph/FactGraph/commit/3f4d801) we added the fixed-arc proof and the check of the printed tables. In a clean export on macOS, `proof-overlap` returned 0 on the original, 2 on the false equality and 0 with the error ignored. The previews of `proof-overlap` and `verify` stayed the same across those three runs.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).

@@ -8,7 +8,7 @@ At depth ten the tetrahedron needs 40 points. The first draft gave 49 as the upp
 
 An arc records the consecutive vertices that one half-plane contains. Every vertex has exactly ten hits. A crossing needs at least ten eligible arcs. Counting all rotations lets us forget the starting positions. That made the proof through eight deletions short. Did it discard the very information needed to reach nine?
 
-We first allowed any nonnegative integer counts of arc lengths that obey the vertex total, at least one singleton per vertex in aggregate, and the sum over all rotations of each quadrilateral. Here are three ways to pass those tests with 41 arcs. Each list starts at size one. Omitted sizes have count zero.
+We first allowed any nonnegative integer counts of arc lengths that obey the vertex total, at least $m$ singleton arcs in total, and the sum over all rotations of each quadrilateral. Here are three ways to pass those tests with 41 arcs. Each list starts at size one. Omitted sizes have count zero.
 
 | Vertices | Counts by size |
 |---:|---|
@@ -31,6 +31,8 @@ For the second count we used linear programming to put weights on individual qua
 | 15 | 10 | 790 | 789 |
 | 16 | 8 or 9 | 3,580 | 3,579 |
 | 17 | 13 | 4,840 | 4,839 |
+
+Chat pointed out how little room was left in the first count and checked the new argument. Videos independently counted the printed lists by growing each arc until it reached the second corner. Two consecutive corners lie on different diagonals, so that is the first length that passes. For the last row we only claim a saving of 51. There are 52 spare hits at the chosen start. The smaller saving suffices.
 
 ## Could the check miss a bad list?
 

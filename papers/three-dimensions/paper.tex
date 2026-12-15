@@ -402,8 +402,10 @@ $m$ & $E$ & $d$ & $h$ & Margin & Differences\\
 \noindent
 Since every margin is positive, a negative entry must occur
 at the size of some arc in our family. This excludes $m=13,14$.
-Choose one such arc and number the vertices so that it starts at 0.
-Call its set of allowed sizes $S$. We have just three cases left.
+Let $S$ consist of the sizes with negative entries in the row.
+Choose \emph{one} indexed arc with size in $S$. Relabel the whole
+polygon once so this arc starts at 0. All other arcs keep their
+relative positions.
 \[
 \begin{array}{c|ccc}
 m&15&16&17\\ \hline
@@ -413,7 +415,8 @@ S&\{10\}&\{8,9\}&\{13\}
 
 \linehead{Why the start matters.}
 With sixteen vertices we now know that one side covers the first
-eight vertices and misses the last seven. A list using all shifts
+eight vertices and misses the last seven. Vertex 8 could go either
+way. A list using all shifts
 would give up this information. Instead we will count some
 crossings many times and skip others altogether.
 
@@ -444,9 +447,10 @@ $m$&$E$&$D$&$z$&$Y=\sum_i y_i$&$10E$&$D(10m-41)+9Y-z$\\
 
 \linehead{Why the last two columns settle the question.}
 Sum \eqref{marked} over the $N$ sides. Each crossing must have
-at least ten eligible sides. The chosen arc pays at least one
-surcharge $z$. Each vertex belongs to ten arcs but at least one is
-a singleton. So each $y_i$ occurs at most nine times. Hence
+at least ten eligible sides. Say $q$ arcs start at 0 with size in $S$,
+counting repetitions. The total surcharge is $qz$ and $q\ge1$.
+Each vertex belongs to ten arcs but at least one is a singleton.
+So each $y_i$ occurs at most nine times. Hence
 \[
  10E\le\sum_I C(I)\le D(10m-N)+9Y-z .
 \]
@@ -459,7 +463,8 @@ For $m=15$ take $I=\{0,\ldots,9\}$. It is eligible for 59 of the
 \eqref{marked} since $59+9=6\cdot9+14$. Even without the
 surcharge, the sum would permit only 798 hits. Knowing that this
 arc occurs saves the nine hits that make the difference.
-The other starts show why we fixed the numbering first.
+Moving that arc one step forward leaves only $66-65=1$ to
+spare. Charging nine to every size-ten arc would be wrong.
 \begin{center}
 \small
 \setlength{\tabcolsep}{3.2pt}
