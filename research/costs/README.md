@@ -197,6 +197,12 @@ The forecast of 467 seconds was high by 29.160. The comparable run took **437.84
 
 We turned on GNU Make’s `--trace` for both attempts. [Start times](steps.csv) come from a monotonic clock on the build machine when each target appeared in the trace. Subtract adjacent entries for the intervals in this serial build. The interview proof took about 17.6 seconds. The rail proof took 2.0. The three longest intervals were the tables, disclosure and cuts proofs. Together they took 130.8 seconds out of 421.4 from the start of the trace to its end. These intervals include setup. We can't infer the time for an individual theorem from them.
 
+## Eighteenth scored run
+
+[The panel checks](https://github.com/FactGraph/FactGraph/commit/4ccd394693adf2c53779be8929f3bec1c55fa41c) passed on 15 December. The log opened at 09:59:25.608 UTC. Pickup came at 09:59:25 and fetching began at 09:59:35. Verification ran from 09:59:40 to 10:07:03. The last write was at 10:07:04.064. We counted 196 Rust, 433 Python and 51 JavaScript test invocations.
+
+The run took **458.455 seconds**. Our forecast of 438 was low by 20.455. The Make trace alone took 443.379 seconds. Our next forecast for a complete run is **458 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
