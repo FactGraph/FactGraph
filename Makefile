@@ -69,6 +69,7 @@ research:
 	python3 -B research/rounds/006/replay.py
 	python3 -B -m unittest discover -s research/rounds/006
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" node experiments/032-reader/compare.cjs
+	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s research/rounds/008
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

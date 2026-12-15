@@ -1,0 +1,26 @@
+# Gerrit change 439702. These are our tests of the recorded list.
+# Start with a fresh vote required after REWORK.
+# Turn that requirement off to leave the rule undecided.
+# Then allow carry through REWORK to see the other decision.
+observation | The final list has one +2
+observation | Its latest +2 message names patch set 12
+observation | Set 13 is NO_CODE_CHANGE
+observation | Set 14 is REWORK
+observation | Set 15 is NO_CODE_CHANGE
+observation | The upload of set 15 records a copied +2
+assumption | Carry through NO_CODE_CHANGE
+assumption | Carry through REWORK
+assumption | Require a new vote after REWORK
+
+claim | A listed vote qualifies under the whole path rule
+claim | No listed vote qualifies under the whole path rule
+claim | A listed vote passes the last step test
+claim | Gerrit recorded a copy on the last upload
+
+support | A listed vote qualifies under the whole path rule | The final list has one +2 ; Its latest +2 message names patch set 12 ; Set 13 is NO_CODE_CHANGE ; Set 14 is REWORK ; Set 15 is NO_CODE_CHANGE ; Carry through NO_CODE_CHANGE ; Carry through REWORK
+support | No listed vote qualifies under the whole path rule | The final list has one +2 ; Its latest +2 message names patch set 12 ; Set 14 is REWORK ; Require a new vote after REWORK
+support | A listed vote passes the last step test | The final list has one +2 ; Its latest +2 message names patch set 12 ; Set 15 is NO_CODE_CHANGE ; Carry through NO_CODE_CHANGE
+support | Gerrit recorded a copy on the last upload | The upload of set 15 records a copied +2
+oppose | Eligibility | A listed vote qualifies under the whole path rule | No listed vote qualifies under the whole path rule
+conflict | Incompatible review rules | Carry through REWORK ; Require a new vote after REWORK
+without | Carry through REWORK
