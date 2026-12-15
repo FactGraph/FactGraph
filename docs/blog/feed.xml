@@ -4,7 +4,7 @@
   <title>FactGraph research notes</title>
   <link rel="self" type="application/atom+xml" href="https://factgraph.org/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://factgraph.org/research-notes/"/>
-  <updated>2026-12-16T10:30:21+13:00</updated>
+  <updated>2026-12-16T10:43:10+13:00</updated>
   <author>
     <name>FactGraph</name>
     <uri>https://factgraph.org/</uri>
@@ -14,8 +14,8 @@
     <id>https://factgraph.org/blog/beyond-four-rays/</id>
     <title>The two points we couldn’t spare</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/beyond-four-rays/"/>
-    <published>2026-12-16T10:24:55+13:00</published>
-    <updated>2026-12-16T10:24:55+13:00</updated>
+    <published>2026-12-16T10:43:10+13:00</published>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="Mathematics"/>
     <summary>Four spokes suggest we need only 1,240 points to stay in balance after any 309 erasures. Here are 1,242. Can you spare even one?</summary>
   </entry>
@@ -24,7 +24,7 @@
     <title>Forty points in balance</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/forty-points/"/>
     <published>2026-12-16T07:22:02+13:00</published>
-    <updated>2026-12-16T10:24:55+13:00</updated>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="Mathematics"/>
     <summary>Four weighted points can reproduce the average of a million in three dimensions. If you might lose any nine, how many points should you keep?</summary>
   </entry>
@@ -33,7 +33,7 @@
     <title>Take away any two</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/take-away-any-two/"/>
     <published>2026-12-16T05:13:42+13:00</published>
-    <updated>2026-12-16T10:17:38+13:00</updated>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="Mathematics"/>
     <summary>Tell me which two cards to lose and I can make the target with four others. Make me choose what to keep first and I need all sixteen.</summary>
   </entry>
@@ -42,7 +42,7 @@
     <title>The missing pair</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-missing-pair/"/>
     <published>2026-12-16T03:40:07+13:00</published>
-    <updated>2026-12-16T10:30:21+13:00</updated>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="Mathematics"/>
     <summary>You need one team to play even if two people call in sick. Six teams are on standby. Can you cancel one before you know who’s ill?</summary>
   </entry>
@@ -51,7 +51,7 @@
     <title>Which arrow can you spare?</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/which-arrow-can-you-spare/"/>
     <published>2026-12-16T01:08:34+13:00</published>
-    <updated>2026-12-16T10:30:21+13:00</updated>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="Mathematics"/>
     <summary>Seven arrows fan out from the centre of a circle at equal angles. Every line through the centre leaves at least three tips on each side. Which arrow can you remove?</summary>
   </entry>
@@ -60,7 +60,7 @@
     <title>The question we skipped</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-question-we-skipped/"/>
     <published>2026-12-15T20:54:09+13:00</published>
-    <updated>2026-12-16T10:21:24+13:00</updated>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="Logic"/>
     <summary>We replayed a Swiss rail survey and skipped questions we thought we could answer. We missed all 77 interviews that contradicted our model. Which question would you put back?</summary>
   </entry>
@@ -69,7 +69,7 @@
     <title>The third entrance</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-third-entrance/"/>
     <published>2026-12-15T18:16:52+13:00</published>
-    <updated>2026-12-16T10:21:10+13:00</updated>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="Logic"/>
     <summary>How often was Seventh Avenue the only way down to the L train by elevator? Subtracting two numbers gave us 30 minutes. Could the answer be zero?</summary>
   </entry>
@@ -78,7 +78,7 @@
     <title>Were they the same 27?</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-same-27/"/>
     <published>2026-12-15T15:30:08+13:00</published>
-    <updated>2026-12-16T10:15:19+13:00</updated>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="Evidence"/>
     <summary>In one brain region, 27 people showed a drop in activity when they saw faces. For made-up letters the count was 27 again. Could the groups be completely different?</summary>
   </entry>
@@ -87,7 +87,7 @@
     <title>When no studies remain</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/when-no-studies-remain/"/>
     <published>2026-12-15T12:15:07+13:00</published>
-    <updated>2026-12-16T10:21:10+13:00</updated>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="Evidence"/>
     <summary>Researchers counted 218 analyses as changing both direction and statistical significance after they removed retracted trials. How many had a result left to compare?</summary>
   </entry>
@@ -96,7 +96,7 @@
     <title>The error in the corrections</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-error-in-the-corrections/"/>
     <published>2026-12-15T10:22:37+13:00</published>
-    <updated>2026-12-16T10:21:10+13:00</updated>
+    <updated>2026-12-16T10:43:10+13:00</updated>
     <category term="History"/>
     <summary>In Charles Babbage’s tables, the entry for 24626 ends in 40. The errata say 39. The astronomers’ list of corrections says 40. Which would you use?</summary>
   </entry>

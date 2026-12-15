@@ -263,6 +263,14 @@ The Make trace took 967.198 seconds. Its combined geometry proof took 356.999 se
 
 We keep **992 seconds** from the last delivery and the **820-second** estimate for the same job on a warm worker. This time the geometry proof has thirty new Lean files. The last sixteen added about 166 seconds. Using ten seconds per file and allowing ten seconds for the Python checks gives a separate forecast of **1,130 seconds**. We will use the first available build slot and keep the outcome even if the cache is cold.
 
+## Twenty-eighth run, after delivery
+
+[The five papers](https://github.com/FactGraph/FactGraph/commit/5418f9693ed294eea901af53c1662d66eac40258) passed the full Linux check. The log opened at 21:17:42.631 UTC on 15 December. Pickup was at 21:17:43 and fetching began at 21:17:58. Verification ran from 21:18:02 to 21:37:36. The last write came at 21:37:36.378. We counted 196 Rust, 453 Python and 74 JavaScript test invocations.
+
+The run took **1,193.746 seconds**. The forecast of 992 seconds missed by 201.746. Allowing for the new proof gave 1,130 seconds and missed by 63.746. The 820-second comparison assumed a warm worker and the earlier job. The log records a fresh clone of Mathlib and 104 Rust compilations. We didn't hold the setup or the work fixed.
+
+The Make trace took 1,173.374 seconds. The geometry step rose from 356.999 to 491.258 seconds. The work before it took another 76.468 seconds compared with the previous run. The extra time in geometry was less than half the 300 seconds we allowed for thirty new files. Dividing that difference by thirty would mix changes in the older checks with the cost of the new ones. Copying this total gives **1,194 seconds** next time. A separate check of the new 119 bound runs only part of the suite, so it won’t count as the next full run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

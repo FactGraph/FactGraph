@@ -28,3 +28,9 @@ BROWSER=webkit node experiments/037-directions/choose-browser.cjs http://127.0.0
 ```
 
 Both engines checked the directions, marks and scores for all 1,242 choices. At widths of 375 and 320 pixels we checked seven choices and both spacings. An early version kept the erased dots on screen briefly after the verdict. We removed the delay. A separate test found an intermediate integer in the chord diagram too large to represent reliably. We now compare the two sides using whole numbers and round only when drawing. Each browser rejected eleven changes, including a wrong survivor count in the caption, a false score, a hidden explanation and a line at the wrong height. These are checks of what we display. They cannot tell us whether the explanation made sense to a new reader.
+
+## Which version passed?
+
+[The full Linux run](../../costs/#twenty-eighth-run-after-delivery) checked all five papers at `5418f96`. We reran `make proof-beyond-four` on Linux at `3876151` when we added the [119 bound](../../../papers/two-deletions/three-hits.md). [Editorial checked the update](https://github.com/FactGraph/FactGraph/commit/207eb4f) in both notes and the reader.
+
+The next command looked for the reader in an empty build directory. With `FACTGRAPH_REHEARSAL_GRAPH` set to the executable under `CARGO_TARGET_DIR`, all 14 project tests passed at `8e13e18`. A separate JavaScript test still expected to see 171 in bold where the updated note now gives 119. [We checked both numbers](https://github.com/FactGraph/FactGraph/commit/47b6ee7) against their respective proofs. At that revision Linux passed all 14 project tests and all 74 JavaScript tests. On a temporary copy we changed each of five figures in turn, including 171 and 119. The revised check rejected all five changes.
