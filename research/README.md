@@ -20,6 +20,7 @@ Our [first decision](rounds/001/) gave a pencil calculation and a planner the sa
 * [Round fifteen](rounds/015/results.md) found that a coin toss can be optimal on 353 of the 388 train menus. [A price list](rounds/015/prices.md) shows how to beat it at six prices.
 * [Round sixteen](rounds/016/results.md) put a false equation in a copy of a proof. A change of one character let the build pass. Both previews were identical.
 * [Round seventeen](rounds/017/results.md) asks what counts as halfway in a flood recovery program. [Try changing the test](https://factgraph.org/try/?case=recovery) without changing a single grant.
+* [Round eighteen](rounds/018/results.md) tested our train predictions in the Netherlands. Letting each traveller put two different prices on comfort changed nothing. The questions made that result inevitable.
 * [Run FactGraph on this project](project/). Check what happens to a proof, a worksheet or a claim about a reader’s influence when the evidence changes.
 * [Backtest a cost forecast](costs/). The test uses project history available before each run.
 
