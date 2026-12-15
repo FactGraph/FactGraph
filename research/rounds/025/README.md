@@ -20,7 +20,7 @@ If so, sum over the $a$ sides in the cover. Each vertex lies in exactly $k$ of t
 
 $$k(m-4)\le\sum_H\mathrm{mass}(H)\le mk-a.$$
 
-This would prove $a\le4k$. A counterexample to the lemma would stop this argument. It need not give a counterexample to the bound.
+This would prove $a\le4k$. At first we did not know whether the converse held. [Round 26](../026/) now gives a way to turn a failed polygon test into counterexamples to the bound for every sufficiently large deletion count.
 
 ## Why try the diagonals?
 
