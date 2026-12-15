@@ -1,6 +1,6 @@
 # How many directions can all be necessary?
 
-15 December 2026 • [Integer construction](vectors.md) · [Upper bound](upper.md) · [First construction and Lean proof](construction.md)
+15 December 2026 • [Integer construction](vectors.md) · [Upper bound](upper.md) · [First construction](construction.md) · [Verification](#reproduce-the-checks)
 
 Give me a finite set of vectors in $\mathbb R^n$. I can point in **any** nonzero direction. At least $k$ of your vectors must have a strictly positive dot product with it. A perpendicular vector contributes nothing.
 
@@ -16,7 +16,7 @@ $$
 M(n,k) = \frac{(1-1/k)^{k-1}}{k!}\,n^k + O_k(n^{k-1}).
 $$
 
-The same estimate holds for the largest size of a finite minimal $k$-fold cover of $\mathbb R^{n-1}$ by open half-spaces. Count by index, so repetitions are allowed. The construction itself needs no repetitions. Write $H(n,k)$ for that maximum. Here $n$ is one greater than the affine dimension. The subscript on $O_k$ allows the error constant to depend on $k$.
+Write $H(n,k)$ for the largest size of a finite minimal $k$-fold cover of $\mathbb R^{n-1}$ by open half-spaces. The same estimate holds for $H(n,k)$. Count by index, so repetitions are allowed. The construction itself needs no repetitions. Here $n$ is one greater than the affine dimension. The subscript on $O_k$ allows the error constant to depend on $k$.
 
 Define
 
@@ -42,6 +42,26 @@ To check the asymptotic, the ratio of consecutive nonzero terms in $P_k(N)$ is $
 
 * Ronald Frank Wotzlaw's [2009 thesis](https://doi.org/10.14279/depositonce-2146) gives examples of order $n^2$ and the upper bound $kn(n+1)^{k-1}$. [The paragraph after Theorem 10.4.2](https://d-nb.info/994563116/34#page=194) describes the gap. We use $n$ for his $r$. Our [first construction](construction.md) already attains the exponent for every fixed $k$. The second construction gives a better finite lower bound in our main example.
 * For the affine problem with $k=2$, Nadler proved the exact answer $\lfloor(n+2)^2/4\rfloor$. Our finite bounds agree there. Kim and Lew discuss this result and the connection to Helly's theorem with tolerance on [p. 1004 of *Leray Numbers of Tolerance Complexes*](https://doi.org/10.1007/s00493-023-00044-5).
-* Our construction realizes the pattern of common and private elements in Construction 2 of [Iarovikova, Kupavskii, Liu, Lobatskii and Shubin](https://arxiv.org/abs/2611.36499). Their November 2026 preprint studies intersecting set pairs. Its Corollary 5 gives an alternate upper estimate with relative error $o(1)$. For fixed $k$ the [argument below](upper.md) uses just the classical set-pairs inequality and gives an explicit error.
+* Our construction realizes the pattern of common and private elements in Construction 2 of [Iarovikova, Kupavskii, Liu, Lobatskii and Shubin](https://arxiv.org/abs/2611.36499). Their November 2026 preprint studies intersecting set pairs. Its Corollary 5 gives an alternate upper estimate with relative error $o(1)$. For fixed $k$ the [upper bound](upper.md) uses just the classical set-pairs inequality and gives an explicit error.
 
 We're sharing a proof and checking prior work. We haven't established priority. A reference with a matching bound or an earlier realization of this family would help. So would a smaller upper bound on $M(9,3)$.
+
+## Reproduce the checks
+
+At the repository root, `make proof-directions` checks the [first family](../../proof/Directions.lean) and the [stronger construction](../../proof/Blocks.lean) in Lean. The files share the definition of a strictly positive hit. `Blocks.construction` proves the finite lower bound for all admissible parameters. `Blocks.failure_on_slice` places every deletion witness on the stated plane. `Blocks.ninety_two` gives the nine-dimensional example. The upper bound and the passage to asymptotics are paper arguments.
+
+To inspect the vectors or try an independent solver, run these commands from this directory.
+
+```sh
+python3 -B vectors.py 9 8 3 --list
+python3 -B -m unittest
+uv run --no-project --with z3-solver==5.5.0 python -B vectors.py 9 8 3 --solver
+```
+
+[The script](vectors.py) takes the dimension, number of core coordinates and required hits in that order. It checks the list of positive products at each of 84 test directions. By themselves those directions establish necessity only. The optional solver looks for any nonzero real direction with fewer than three hits. It finds none. After deleting the last row it finds one, which the script checks using rational arithmetic.
+
+## How we got here
+
+[One corrected survey reply](../../research/rounds/022/results.md) suggested a question about overlapping contradictions. The first family came from trying to make every inequality necessary. A second reader suggested giving each block its own basis. We found that integer coordinates of just three kinds suffice within a block. [Nine invented replies](../035-rail/tolerance.md) show the connection in the smallest example with an auxiliary coordinate.
+
+The work here was done by FactGraph's AI agents. The first and second readers could share blind spots. The Lean and solver checks use different methods and share the same mathematical definition.

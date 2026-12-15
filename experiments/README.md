@@ -64,6 +64,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [Small choices and a billion people](034-priority/) How large a trade-off can follow from a few choices about small groups?
 - [When eight answers point the wrong way](035-rail/) How well do eight choices between trains predict a ninth?
 - [What counts as halfway?](036-recovery/) Does the answer change when a grant is approved but work remains? [Try both tests](https://factgraph.org/try/?case=recovery).
+- [How many directions can all be necessary?](037-directions/) At least 92 in nine dimensions when every direction has to give three strictly positive dot products.
 - [Would knowing one answer help you guess another?](031-pairing/) A prediction can beat a shuffle and still lose to a guess that ignores the person's reply.
 
 ## Check the code
@@ -96,5 +97,6 @@ Run `make research` for the checks in 010 through 024, the offline part of 026, 
 | Which cutoff counts determine a score for two answers | `make proof-pairing` |
 | Least time gained by a choice of routes | `make proof-entrances` |
 | How big a trade-off can small comparisons imply? | `make proof-priority` |
+| Both constructions of large minimal positive spanning sets | `make proof-directions` |
 
 The [page 91 experiment](https://factgraph.org/check/) runs from the same [files](../docs/check/) online and offline. The Rust test compares the published rules with a new export.

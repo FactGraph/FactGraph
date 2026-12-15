@@ -21,16 +21,21 @@ abbrev Space (p q : ℕ) := (Fin p ⊕ Fin q) → ℝ
 abbrev Block (p k : ℕ) := {s : Finset (Fin p) // s.card = k - 1}
 abbrev Label (p q k : ℕ) := (Fin p × Fin k) ⊕ (Block p k × Fin q)
 
-def dot (v w : Space p q) : ℝ := ∑ i, v i * w i
+section
+variable {I : Type} [Fintype I]
 
-def hits (D : Finset (Space p q)) (w : Space p q) : Finset (Space p q) :=
+def dot (v w : I → ℝ) : ℝ := ∑ i, v i * w i
+
+def hits (D : Finset (I → ℝ)) (w : I → ℝ) : Finset (I → ℝ) :=
   D.filter fun v => 0 < dot v w
 
-def spans (k : ℕ) (D : Finset (Space p q)) : Prop :=
+def spans (k : ℕ) (D : Finset (I → ℝ)) : Prop :=
   ∀ w, w ≠ 0 → k ≤ (hits D w).card
 
-def minimal (k : ℕ) (D : Finset (Space p q)) : Prop :=
+def minimal (k : ℕ) (D : Finset (I → ℝ)) : Prop :=
   spans k D ∧ ∀ E, E ⊂ D → ¬spans k E
+
+end
 
 /-- For c indexed from zero the multipliers are 0, 2, 3, ..., k. -/
 def coeff (c : Fin k) : ℕ := if c.val = 0 then 0 else c.val + 1
