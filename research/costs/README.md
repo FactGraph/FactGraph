@@ -251,6 +251,14 @@ The run took **539.587 seconds**. Carrying forward 485 seconds would have missed
 
 The run took **653.596 seconds**. Carrying forward 540 seconds would have missed by 113.596. Allowing for the new proof brought the forecast to 604 seconds, still low by 49.596. The Make trace took 634.229 seconds. It spent 190.542 seconds on the new proof target, close to the 188 we allowed for that step. The next forecast for a comparable run is **654 seconds**.
 
+## Twenty-seventh scored run
+
+[The proof through nine deletions](https://github.com/FactGraph/FactGraph/commit/86816f109b1b25d424b864810f0d9fd1349d21ad) passed on 15 December. The log opened at 18:22:51.004 UTC with immediate pickup. Fetching began at 18:23:11. Verification ran from 18:23:15 to 18:39:23. The last write was at 18:39:23.225. We counted 196 Rust, 453 Python and 71 JavaScript test invocations.
+
+The run took **992.221 seconds**. We used a fresh Linux worker. The log records a Lean download and 104 Rust compilations. Copying the last time of 654 seconds would have missed by 338.221 seconds. We allowed another 160 seconds for the new proof. That forecast of 814 seconds missed by 178.221. There was no queue, so we kept the miss.
+
+The Make trace took 967.198 seconds. Its combined geometry proof took 356.999 seconds. That is 166.457 more than the last run. A further 160.255 seconds of the increase came **before** that step. We cannot isolate the effect of the cold cache from the change of worker. Copying the last total gives **992 seconds** for the next run. As a second forecast on a warm worker, keep the earlier setup and substitute only the observed new proof time. That gives **820 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

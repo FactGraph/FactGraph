@@ -41,3 +41,7 @@ We kept the number of crossings fixed and changed one corner of the first quadru
 The [verification guide](../../../papers/three-dimensions/) includes a way to check the typeset lists. We compared all 770 arc placements to the second inequality. Lean also verifies the reduction from ordinary finite sets of points in three dimensions. The Python check starts at the tables.
 
 The first case left open here is ten deletions. Increasing the number of tests can buy another isolated case. A proof of the [polygon mass condition](README.md) would settle every remaining case at once. The [390 arcs](crossings.md#an-arc-count-that-cannot-be-a-cover) show why a method that only counts eligible arcs eventually has to change.
+
+## Checking the whole project
+
+Before the full run we allowed 814 seconds. The last run took 654. We allowed 130 more for the increase from 191 to 321 seconds on a [trial of the proof](../../project/README.md) and another 30 for the final lists. [The check at 86816f1](../../costs/README.md#twenty-seventh-scored-run) took 992.221 seconds on a fresh worker. The increase for the combined geometry proof was 166.457 seconds. We underestimated the time needed by the other steps.
