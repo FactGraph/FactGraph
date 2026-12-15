@@ -76,4 +76,14 @@ In the control we can keep the original frame. A new pair for a vertex outside i
 
 For a frame of three vertices every cut hitting just one or two costs at most twice its number of frame hits. A cut hitting all three has the same property if it misses at most five vertices. Hence **to need more than $6k$ cuts, every triple of vertices must be hit together by some cut that omits at least six other vertices**. This necessary condition is on the chosen list of cuts. It does not say such a cut forces the list to be large.
 
+## Can we always choose a better frame?
+
+Chat checked the condition on triples and found a way to defeat the last estimate **for every frame**. Start with the 354 cuts above. Tighten all inequalities a little. The minimum on the polygon of the 117th largest affine value is positive by compactness. Use a shift smaller than this minimum and every positive vertex value. The depth stays high enough and every vertex now has strict signs.
+
+Replace each vertex by a cluster of 702 extreme vertices in the polygon with those same signs. Repeatedly cutting off a corner very close to it adds one extreme vertex at a time. The smaller polygon inherits coverage. If a frame skips one cluster, the cut missing just that cluster costs $703>6k$ on the right. If it meets every cluster, all 354 cuts hit and miss the frame, so $2B=708>6k$. Neither failure says the cover itself needs more than $6k$ cuts.
+
+One could keep just one vertex per cluster. More generally we can always discard vertices while retaining a hit for every cut. Tightness and coverage continue to hold on the smaller hull. Can we then always get the desired estimate?
+
+**Still no.** Take $R=100{,}000$ copies of the clustered cover. At each of its $m=21\cdot702=14{,}742$ vertices add one pair as above. The singleton cut now forces that vertex to stay in any thinning. The new depth is $K=117R+m$. The previous two alternatives cost at least $703R$ and $708R$, respectively. Even $703R>6K$ since $R>6m$. The new total $354R+2m$ still satisfies the desired bound by a wide margin. Here removing the extra pairs as complete layers would expose the simpler example. A proof by frames would need some further move of this kind.
+
 This calculation is on paper. The Lean proof in the sixth paper concerns the lower bound.
