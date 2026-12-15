@@ -7,3 +7,9 @@
 **What exists.** [Miroslav Lžičař’s map](https://github.com/mireklzicar/riemann-proof-map) follows over a million declarations from one result. [LeanAtlas](https://github.com/VANvonZHANG/LeanAtlas) maps Mathlib. [MathGalaxy](https://bingyingzizz.github.io/mathgalaxy/en/) organises concepts for exploration. The [lev experiments](https://robertboy18.github.io/lev/checking.html) already reuse external checks of parts of a Lean build.
 
 **Open.** Can two projects from different library versions share a place on the map without implying their proofs can be combined? What could a visitor recognise on the journey back out?
+
+## Watching mathematics appear
+
+**Nathan’s follow-up.** He particularly likes a time slider that shows discoveries over the history of mathematics. He would keep the full data on a server and load the details of a proof when someone selects it. A longer-term experiment might trace connections from formal mathematics to questions about morality. Whether those links exist and what they establish are open questions.
+
+**My reading.** Give a result and its proofs separate histories. Someone might discover a result centuries before anyone writes down the proof a visitor sees today. A date might record the earliest surviving account, with other discoveries known independently. Keep positions stable while the date changes so a visitor can watch a familiar result acquire a surprising new connection. At a distance the browser could show the density of discoveries in a region and fetch individual points as the visitor approaches.
