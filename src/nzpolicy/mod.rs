@@ -5,9 +5,13 @@
 //! `bind_evidence` later binds that seal to bundle bytes. `open_scoring`
 //! refuses a missing or mismatched input freeze. A match still does not emit
 //! a letter.
+//!
+//! `review` is not a freeze input and not a scoring entry. It records where
+//! the hashed closer-rule and clause 15 diverge, and it does not adopt a repair.
 
 mod contract;
 mod gate;
+pub mod review;
 
 pub use contract::{
     gap_below_half_modest, map_agree_ppm, map_change, ppm_from_percent_hundredths,

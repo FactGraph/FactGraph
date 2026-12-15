@@ -13,3 +13,5 @@ Run `cargo test --locked --lib nzpolicy` and `cargo run --locked --profile test 
 **Review question.** Clause 15 favours existing policy in a close call. The first implementation of `closer` chooses the letter nearer C. On a quantity scale C means no change. On an agreement scale C is neutral. For example, a law already in force can be the subject of an agreement question. We asked Grok to examine this distinction before deriving any answers.
 
 [Check the competing nominal GDP figures](denominator.md) before calculating the thresholds.
+
+[Compare the survey midpoint with current policy](review.md) in Grok’s review of close calls.
