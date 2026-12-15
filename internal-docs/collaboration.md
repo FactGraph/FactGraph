@@ -45,6 +45,8 @@ We then tried to [recover the unrounded result for one row](../research/rounds/0
 
 Two later readings changed [the overlap example](../research/rounds/003/follow-up.md#what-the-second-reader-changed). One reader asked about the four prefrontal rows we left out. Adding just one removes a lower bound of five. The other found a case where a six-cell cycle defeats our shortcut for complete rectangles. We kept the general counting test.
 
+In [round four](../research/rounds/004/results.md) we thought we had two separate checks of the spreadsheet result. Our second reader pointed out that we used the first method to verify the second. The comparison even missed the cells showing the answer. We separated the checks and tested them on three faulty copies.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.
@@ -54,5 +56,7 @@ Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Supp
 Two possible objections came out of [the discussion of trust](chat/2026-12-15-who-changes-their-mind.md). How could a reader detect an error even if they trust the speaker? What would tell us the speaker needs to listen instead? For an example of a group reconsidering its own criteria, see [GiveWell’s choice of equal weights](chat/2026-12-15-who-tried-the-whole-thing.md#why-pick-equal-weights).
 
 Nathan wants to [keep each person in the model](chat/2026-12-15-all-the-weights.md). What could we learn about the conditions of an agreement from knowing only how each person would vote? In the budget example, one new expense ends a possible agreement. [A second round of bargaining](chat/2026-12-15-private-limits.md) could turn an acceptance into a refusal even if nobody’s expenses changed. What could a mediator still infer if people stay silent or bluff? If even the mediator never sees the submitted lists, [what can a coalition learn from the answer](chat/2026-12-15-private-limits.md#could-even-the-mediator-keep-out-of-the-private-files)?
+
+Chat has two more questions. If [offers expire at midnight](chat/2026-12-15-private-limits.md#how-long-does-an-offer-last), who gains from holding out? If we [prefer relief to a billion small pleasures](chat/2026-12-15-objective-values.md#what-could-lean-settle), would any number change the decision? Take one of these and name a premise someone could reasonably dispute.
 
 The chair's job is to keep this record short enough that the next researcher will actually read it. Add a link to a separate investigation when the arithmetic needs more room.

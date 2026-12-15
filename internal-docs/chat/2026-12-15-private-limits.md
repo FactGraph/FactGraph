@@ -25,3 +25,11 @@ One sketch from the chat uses the [54 river drafts](../../experiments/020-packag
 What can three delegations learn by comparing their inputs with the answer? Suppose each lists only draft 17. They learn whether the fourth delegation listed that draft. A fixed priority order can reveal more. Suppose the three list every draft and the rule picks the first common one. A result of 17 then reveals sixteen omissions as well as one inclusion. Failure reveals all 54 omissions.
 
 This is a question for later work. Could we change the rule to hide more of the submitted list? Which conclusions follow from any correct answer? The [one-announcement model](../../experiments/024-odds/) lets us ask about one fact at a time. To use it here we'd have to specify what each observer already knows and when a party can decline to participate.
+
+## How long does an offer last?
+
+Nathan suggested that a country could authorise $4 billion in each of the first two rounds. If both fail it might authorise $6 billion in the third. The $4 billion can be an honest offer for this round. Nobody had to say it was the most the country could ever contribute. A failed round tells us that the current offers fell short. We still don't know whether an agreement is possible.
+
+In the river example, give each authorisation an expiry date. Suppose the first three delegations approve a package today. The fourth approves it tomorrow. Under a common deadline at the end of the week the package qualifies tomorrow. If each approval lapses at midnight the talks could end without agreement. A chair who combines answers from different rounds must know when each party agreed to be bound.
+
+For a later comparison, keep the parties’ private limits the same. Let approvals accumulate in one version and expire in the other. What does each failure reveal? Who can afford to wait? Could a rule that finds more agreements also leave the people facing the greatest cost of delay with worse terms?
