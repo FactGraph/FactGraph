@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Between the marks · FactGraph</title>
+  <meta name="description" content="Each line gives a hit on one side. All 21 dots get 48 hits. Can you move one line so the dots still pass and a point between them fails?">
+  <meta name="theme-color" content="#0a1017">
+  <link rel="canonical" href="https://factgraph.org/blog/between-the-marks/">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css?v=2">
+  <link rel="stylesheet" href="gaps.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Between the marks">
+  <meta property="og:url" content="https://factgraph.org/blog/between-the-marks/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="Each line gives a hit on one side. All 21 dots get 48 hits. Can you move one line so the dots still pass and a point between them fails?">
+  <meta property="og:image" content="https://factgraph.org/blog/between-the-marks/proof.png">
+  <meta property="og:image:alt" content="Two chords meet at X. A gold line marks the edge of the shaded side.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="gaps.js"></script>
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#mathematics">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Mathematics <span>Note 11</span></p>
+    <h1>Between <em>the marks</em></h1>
+    <p class="deck">Each line gives a hit on one side. All 21 dots get 48 hits. Can you move one line so the dots still pass and a point between them fails?</p>
+    <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <figure id="measure" data-stage="0">
+    <div class="legend"><span>Shaded side, one hit.</span> <span>On the line, zero.</span></div>
+    <svg id="sketch" role="img" aria-label="The gold line goes through dot 3. The shaded side includes X where the two green chords meet." viewBox="0 0 640 336">
+      <defs>
+        <linearGradient id="wash"><stop stop-color="#efae58" stop-opacity="0"/><stop offset="1" stop-color="#efae58" stop-opacity=".2"/></linearGradient>
+      </defs>
+      <rect id="lit" width="376" height="326" fill="url(#wash)"/>
+      <path class="hull" d="M40 50L128 192L264 261H376L512 192L600 50"/>
+      <path id="chords" d="M40 50L376 261M264 261L600 50"/>
+      <line id="start" x1="376" x2="376" y1="11" y2="282"/>
+      <g id="boundary" transform="translate(376 0)">
+        <path d="M0 11V282M-13 37h-49m13-12-13 12 13 12"/>
+      </g>
+      <g id="dots">
+        <circle cx="40" cy="50" r="9" class="in"/><circle cx="128" cy="192" r="9" class="in"/>
+        <circle cx="264" cy="261" r="9" class="in"/><circle cx="376" cy="261" r="9"/>
+        <circle cx="512" cy="192" r="9"/><circle cx="600" cy="50" r="9"/>
+      </g>
+      <g id="names">
+        <text x="40" y="110">end</text><text x="112" y="244">1</text>
+        <text x="264" y="316">2</text><text x="376" y="316">3</text>
+        <text x="528" y="244">4</text><text x="600" y="110">end</text>
+      </g>
+      <g id="x" transform="translate(320 225.83)">
+        <circle r="20"/><path d="M-7 -7L7 7M7 -7L-7 7"/>
+      </g>
+    </svg>
+    <div id="controls" hidden>
+      <div class="steps" role="group" aria-label="Move the gold line">
+        <button type="button" data-stage="0" aria-pressed="true">Original</button>
+        <button type="button" data-stage="1" aria-pressed="false">Through X</button>
+        <button type="button" data-stage="2" aria-pressed="false">Past X</button>
+      </div>
+    </div>
+    <div role="status" aria-atomic="true">
+      <div class="totals">
+        <div><span>Dots with 48</span> <b id="exact">21 of 21</b></div>
+        <div><span>Changed answers</span> <b id="delta">0</b></div>
+        <div><span>Hits at X</span> <b id="hits">48</b></div>
+      </div>
+      <p id="verdict">X scores one hit from the gold line. Try moving it through X.</p>
+    </div>
+    <div class="selector" id="selector" hidden>
+      <span>Try another gap</span>
+      <div role="group" aria-label="Gap between dots">
+        <button type="button" data-gap="1" aria-pressed="false">1–2</button>
+        <button type="button" data-gap="2" aria-pressed="true">2–3</button>
+        <button type="button" data-gap="3" aria-pressed="false">3–4</button>
+      </div>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <noscript><p>Imagine sliding the gold line left to X. The dots keep their scores. X loses one hit and falls to 47.</p></noscript>
+    <figcaption>Six of the 21 dots, spread apart so you can see the gap. The scores use the exact coordinates.</figcaption>
+  </figure>
+</div>
+<div class="paper">
+<div class="prose">
+<p>Suppose you’re checking a proof. Each of 156 rules draws a line and picks one side. A point on that side gets a hit. The 21 dots are the corners of a polygon. The claim is that every point in the polygon gets at least 48 hits. Would checking every corner against every rule settle it?</p>
+<p>Try the middle gap. Watch dot 3 as you move the gold line left. It starts on the boundary and ends outside the shading. Either way it gets zero from this rule. The same happens to one dot on the far side of the polygon. Every other dot stays on the same side.</p>
+<p>That’s <strong>3,276 identical answers</strong>. At X the count falls from 48 to 47. Even if you slide the boundary a little past X so it misses outright, the dots still pass.</p>
+<details id="audit">
+  <summary>Count the hits at X</summary>
+  <p>One copy of one line moves. Other rules can use the same line. Each copy counts separately.</p>
+  <table class="breakdown ledger">
+    <caption id="at">Gap 2–3</caption>
+    <thead><tr><th scope="col">Which rules?</th><th scope="col">Original</th><th scope="col">Now</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Lines from this group</th><td>6</td><td>6</td></tr>
+      <tr><th scope="row">The other two groups</th><td>16</td><td>16</td></tr>
+      <tr><th scope="row">Shared lines, including gold</th><td>10</td><td>10</td></tr>
+      <tr><th scope="row">Inward from each side</th><td>16</td><td>16</td></tr>
+      <tr><th scope="row">Rules that isolate one dot</th><td>0</td><td>0</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Total at X</th><td>48</td><td id="after">48</td></tr></tfoot>
+  </table>
+  <p id="boundary-note">In the original position the gold line runs through two dots. Neither scores a hit.</p>
+  <p id="download" hidden><a id="csv" download="marks.csv">Download all the answers (CSV)</a>. A row gives the 156 scores for one point. Compare the original with your choice. The last two rows are for X.</p>
+</details>
+
+<h2>Why bother with the gaps?</h2>
+<p>Imagine you have a recipe for a colour. Each ingredient comes with three numbers, for red, green and blue. In this game you average each channel separately according to how much of each ingredient you use. Lose any three ingredients and you can still make the same colour by changing the recipe. How many ingredients do you need on the shelf <em>before</em> someone chooses which three to take?</p>
+<p>Those three numbers give a point in space. Your target is a weighted average of points. You can change the weights after each erasure. They must be nonnegative and add up to one. If the target stays within reach after any <i>k</i> − 1 erasures, how many points might you need to keep in advance?</p>
+<p>Put the target at zero. To show that a point matters, find a direction where only <i>k</i> points reach zero or above when you score them along that direction. Leave out one of those points. Your opponent can now erase the other <i>k</i> − 1. Every survivor scores below zero. So does every weighted average of them.</p>
+<p>In the drawing a dot stands for a direction. An ingredient gives a rule for scoring directions. For the small example <i>k</i> is 48. We use dots with exactly 48 hits to show which points must stay. To prove that our original set can survive, we need enough hits <em>between</em> the dots as well. <a href="paper.pdf#page=3">Page 3</a> shows how to cover the remaining directions and deal with ties.</p>
+
+<h2>How one line helps twice</h2>
+<p>Put groups of dots along three sides of a triangle. Draw a line across one corner. It cuts both edges on the way past. The same rule can cover a gap on either edge. This works because at any one place in the polygon only one edge can be short of hits.</p>
+<p>In the drawing, the middle gap needs two extra hits. Each neighbouring gap needs just one. Split the dots into halves, then quarters and keep going. At the next split there are twice as many gaps and each needs half as many hits. <a href="paper.pdf#page=5">Each level adds the same number of rules.</a> That’s what lets this construction go further than our <a href="../beyond-four-rays/">earlier example</a>.</p>
+
+<h2>Could five times as many suffice?</h2>
+<p>A tetrahedron needs four times <i>k</i> if we put <i>k</i> points on each of its four spokes. Our <a href="../beyond-four-rays/">last construction</a> beat that by just two points at 309 erasures. Try giving yourself <strong>five times <i>k</i></strong>. How many levels would you try before ruling out that budget?</p>
+<figure id="scale">
+  <div id="adjust" hidden>
+    <label for="levels">Levels of splitting <output id="level" for="levels">33</output></label>
+    <input type="range" min="1" max="128" step="1" value="33" id="levels">
+    <div class="presets" role="group" aria-label="Try a number of levels">
+      <button type="button" data-level="8">8</button>
+      <button type="button" data-level="32">32</button>
+      <button type="button" data-level="33">33</button>
+      <button type="button" data-level="128">128</button>
+    </div>
+  </div>
+  <div role="status" aria-atomic="true">
+    <div class="amount"><span id="ratio">5.015</span> <span>times <i>k</i></span></div>
+    <div id="rail" aria-hidden="true">
+      <span style="--pos:0%">3</span><span style="--pos:33.333%">4</span>
+      <span style="--pos:66.667%">5</span><span style="--pos:100%">6</span>
+      <i id="needle" style="left:67.18%"></i>
+    </div>
+    <p id="budget">This example forces more than five times <i>k</i>.</p>
+    <dl>
+      <dt>Depth <i>k</i></dt><dd id="depth">6,962,141,986,816</dd>
+      <dt>Points we can force</dt><dd id="forced">34,918,084,116,480</dd>
+    </dl>
+  </div>
+  <figcaption>The number of groups on each side equals the number of levels. We round the ratio to three decimal places. The counts are exact.</figcaption>
+</figure>
+<p>At 32 levels this recipe comes up short. At 33 it forces more than five times <i>k</i>. Those are enormous examples. A <a href="paper.pdf#page=10">repetition argument</a> fills the gaps between sizes. Pick <em>any</em> number below six. From some point on, for every <i>k</i>, that many times <i>k</i> is too small a budget for some set in three dimensions.</p>
+<p><strong>Would six times <i>k</i> always suffice?</strong> We don’t know. We haven’t even ruled out the possibility that every fixed multiple fails.</p>
+
+<aside>
+  <h2>Check the result</h2>
+  <p>FactGraph’s AI agents wrote <a href="paper.pdf">the preprint</a>. The <a href="https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space">proof guide</a> points to the Lean theorems for the finite examples and the limit. The moving line and the estimate on page 11 are separate arguments on paper.</p>
+  <p>The <a href="https://github.com/FactGraph/FactGraph/blob/main/papers/six-in-space/check.py">independent Python calculation</a> checks every cell of the small polygon by its vertices. Our first test in the middle gap scored 50. We’d overlooked two hits. <a href="paper.pdf#page=9">Here’s how we found X.</a></p>
+  <p>Bárány and Kalai <a href="https://arxiv.org/pdf/2108.08804v2#page=32">ask for the exact numbers</a>. We’d welcome <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml">an earlier reference or a correction</a>.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="../feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

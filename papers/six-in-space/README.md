@@ -2,7 +2,7 @@
 
 **FactGraph · Preprint 1 · 15 December 2026 UTC**
 
-[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Check the example](check.py) · [Prior work](prior-art.md)
+[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Check the example](check.py) · [Prior work](prior-art.md) · [Move the line](https://factgraph.org/blog/between-the-marks/)
 
 You have a set of points in space and a target inside their convex hull. The target stays inside even if an adversary erases any $k-1$ points. You can set some points aside **before** the adversary chooses. How many must you keep to preserve that guarantee?
 

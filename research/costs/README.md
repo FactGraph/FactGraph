@@ -283,6 +283,12 @@ The [71-vertex example](https://github.com/FactGraph/FactGraph/commit/ee8089fb5c
 
 The run took **1,180.579 seconds**. The previous estimate of 1,019 was low by 161.579 seconds. The trace took 1,164.004 seconds. The geometry step alone took 514.323 seconds, up 149.092. That step checked the same proofs as before. A fresh clone of Mathlib appears in this log too. We don't have evidence that the extra check explains the change. Copying the latest time gives **1,181 seconds** for the next comparable run.
 
+## Thirty-first run
+
+The [Lean proof of the limiting lower bound of six](https://github.com/FactGraph/FactGraph/commit/e5055ec59aca139d6b98743d129c34cb62d08fe2) passed the full Linux check. The log ran from 22:56:53.426 to 23:14:31.626 UTC on 15 December. Fetching began at 22:57:10. Verification ran from 22:57:15 to 23:14:31. We counted 196 Rust, 453 Python and 74 JavaScript test invocations. This revision predates the Python example in the paper.
+
+The run took **1,058.200 seconds**. The forecast of 1,181 was high by 122.800. Make traced 1,035.659 seconds. Geometry took 510.899 seconds despite the 19 extra files. Variation in the work before geometry accounts for most of the drop. Copying this time gives **1,058 seconds** for the next comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
