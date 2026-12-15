@@ -89,6 +89,12 @@ The [next warm run on B](https://github.com/FactGraph/FactGraph/commit/79b1e22ea
 
 We counted 190 Rust, 307 Python and 32 JavaScript test runs. One Python check of the study inputs runs twice. The Lean proofs take time but contribute nothing to that test count. This run included [six new theorems](../../experiments/030-overlap/proof.md#what-lean-checks). We can't tell how much of the increase they explain. The next comparable forecast is 350 seconds.
 
+## Third scored run
+
+The [calculator release](https://github.com/FactGraph/FactGraph/commit/cea82aed70e4d6ed8f01b868ec92772802667717) took **351.8 seconds** on B on 15 December. The prediction of 350 seconds was 1.8 seconds short. The earlier misses were 31.5 and 15.3 seconds short. All three underestimates came while we were adding work to the check. We need more runs before changing the rule.
+
+The log opened at 00:42:06.762 UTC. The worker took it at 00:42:07 without a queue. Fetching began at 00:42:20. Verification ran from 00:42:23 to 00:47:58. The last log write was at 00:47:58.584. The run passed 190 Rust, 308 Python and 37 JavaScript test invocations as well as the proofs. The browser checks ran separately. Copying the latest comparable time gives **352 seconds** for the next warm run on B.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
