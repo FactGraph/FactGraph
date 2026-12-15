@@ -15,3 +15,13 @@ Return to the [three people setting a budget](2026-12-15-all-the-weights.md). Ta
 For a future study, let the delegations in the river talks refuse, stay silent or misstate their positions. Compare a single confidential offer with a procedure that can reopen. Track missed agreements, gains from bluffing and what others can infer. Change who sees the concessions to test the cost of losing face. Could the chair find a better package without making a refusal the best way to get one?
 
 Starting points include [strategic delay](https://doi.org/10.2307/2297563), [filtered communication](https://doi.org/10.1016/S0304-4068(03)00048-X), [unanimity with many parties](https://doi.org/10.2307/2298018) and [face-saving under observation](https://www.sciencedirect.com/science/article/pii/002210316890053X).
+
+## Could even the mediator keep out of the private files?
+
+Nathan proposed computing an agreement over private preferences, ranges and forecasts. Each delegation could decrypt just its own answer. [Secure multiparty computation](https://csrc.nist.gov/Projects/pec/threshold) can give different participants private results. A [zero-knowledge proof](https://csrc.nist.gov/Projects/pec/zkproof) could establish that the result follows a public rule applied to inputs the delegations committed to. People can still bluff when choosing those inputs.
+
+One sketch from the chat uses the [54 river drafts](../../experiments/020-packages/). Each delegation keeps its model at home and privately marks the packages it would allow. Agree on a rule before submitting anything. Return one common draft if there is one. Otherwise say that none matched. A match triggers a request for consent.
+
+What can three delegations learn by comparing their inputs with the answer? Suppose each lists only draft 17. They learn whether the fourth delegation listed that draft. A fixed priority order can reveal more. Suppose the three list every draft and the rule picks the first common one. A result of 17 then reveals sixteen omissions as well as one inclusion. Failure reveals all 54 omissions.
+
+This is a question for later work. Could we change the rule to hide more of the submitted list? Which conclusions follow from any correct answer? The [one-announcement model](../../experiments/024-odds/) lets us ask about one fact at a time. To use it here we'd have to specify what each observer already knows and when a party can decline to participate.

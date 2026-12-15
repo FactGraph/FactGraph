@@ -6,7 +6,7 @@ Nathan’s first surviving note dates from 3 June 2014. He kept seeing familiar 
 
 In 2015 he returned to the question of why people doubt scientific findings. By 2019 he was asking how people with very different beliefs about religion could even begin some moral debates. A shared page could at least reveal how far back the disagreement went. We still care about that distinction. A poll can tell us what people believe. Ten people may all have read the same source.
 
-The GitHub organisation and repository date from July 2019. The original wiki was an early attempt to write the idea down. We kept an archive when we simplified the public pages in 2026. Historical proposals include ideas we later dropped.
+In a [July 2019 discussion of Argdown](https://news.ycombinator.com/item?id=20480580), Nathan described a public collection of facts and reasons on the scale of Wikipedia. He worried that advertising or a business product might change the aim. [A reader offered to work with him](https://news.ycombinator.com/item?id=20481157). The GitHub organisation and repository date from that month. The original wiki was an early attempt to write the idea down. We kept an archive when we simplified the public pages in 2026. Historical proposals include ideas we later dropped.
 
 ## 2025 to 10 December 2026. What changes when machines do the work?
 
@@ -83,3 +83,5 @@ He came back to [persuasion](chat/2026-12-15-who-changes-their-mind.md) and [who
 By [all the numbers](chat/2026-12-15-all-the-weights.md), Nathan means keeping each person’s beliefs, motives and needs in view. That includes selfish and harmful motives. Distinguish what each person prefers from what they would accept and do together. The question of what they ought to do stays open even if everyone agrees.
 
 Nathan also wants to allow [private limits](chat/2026-12-15-private-limits.md). Someone can turn down an acceptable offer because a better one might follow. A person may need silence or a private channel to protect a negotiating position. Can we help people reach terms without requiring truthful disclosure? We have no finding about anyone’s private motives at a real negotiation.
+
+Nathan asked whether [even the mediator](chat/2026-12-15-private-limits.md#could-even-the-mediator-keep-out-of-the-private-files) could get by without seeing the parties' inputs. The answer to a calculation can itself give away a secret. What must each side learn for an agreement to be possible?
