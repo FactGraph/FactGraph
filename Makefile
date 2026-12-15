@@ -1,4 +1,4 @@
-.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing prepare-announcements research
+.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances prepare-announcements research
 
 # Rebuild the browser module on a machine with wasm32-unknown-unknown.
 reader:
@@ -66,6 +66,7 @@ research:
 	python3 -B -m unittest discover -s experiments/029-retractions
 	python3 -B -m unittest discover -s experiments/030-overlap
 	python3 -B -m unittest discover -s experiments/031-pairing
+	python3 -B -m unittest discover -s experiments/033-entrances
 	python3 -B research/rounds/006/replay.py
 	python3 -B -m unittest discover -s research/rounds/006
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" node experiments/032-reader/compare.cjs
@@ -156,7 +157,11 @@ proof-pairing:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Ring
 	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Paired.lean
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing check-galaxy check-recheck
+proof-entrances:
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Finset.Lattice.Union Mathlib.Data.Finset.Max Mathlib.Algebra.Order.BigOperators.Group.Finset
+	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Entrances.lean
+
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances check-galaxy check-recheck
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py
