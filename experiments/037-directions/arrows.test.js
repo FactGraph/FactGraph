@@ -73,7 +73,7 @@ test("a reader can try either side, exact ties and the zero-vector exception", (
   }
 });
 
-test("the article, the finite table and the two Lean statements give the same bounds", () => {
+test("the note keeps the first paper’s bounds separate from the team count", () => {
   const source = name => readFileSync(join(__dirname, "../../papers/positive-k-bases", name), "utf8");
   const n = 9, k = 3, p = 8;
   const pairs = m => m * (m-1) / 2;
@@ -82,7 +82,19 @@ test("the article, the finite table and the two Lean statements give the same bo
   const affine = Math.max(...Array.from({length:N+1}, (_, x) => x * pairs(N-x)));
   const high = affine + n*k;
   assert.equal(low, rows.length);
-  assert.ok(article.includes("<strong>" + low + " and " + high + "</strong>"));
+  const [original, update] = article.split('<p id="team-bound">');
+  assert.ok(original.includes("first paper put the nine-dimensional maximum between " +
+    low + " and " + high + "."));
+  const teams = Math.max(...Array.from({length:n+3}, (_, x) => x + (n+2-x) * pairs(x)));
+  const now = teams + n*k;
+  const paragraph = update.split("</p>")[0];
+  assert.ok(paragraph.includes("bring " + high + " down to <strong>" + now + "</strong>"));
+  assert.ok(paragraph.includes("allows " + affine + " arrows for witnesses on one slice and " + n*k));
+  assert.ok(paragraph.includes("cuts the first allowance to " + teams + "."));
+  assert.ok(paragraph.includes("<strong>" + low + " and " + now + "</strong>"));
+  const later = source("../two-deletions/lean/Threefold.lean");
+  assert.ok(later.includes("theorem nine_strict {D : Finset (Fin 9 → ℝ)} (h : Directions.minimal 3 D) :\n" +
+    "    D.card ≤ " + now + " := by"));
   assert.ok(source("paper.tex").includes("9 & 3 & 3 & 8 & $" + low + "$ to $" + affine +
     "$ & $" + low + "$ to $" + high + "$"));
   assert.ok(source("lean/Blocks.lean").includes("(Fin 9 → ℝ), D.card = " + low + " ∧ minimal 3 D"));
