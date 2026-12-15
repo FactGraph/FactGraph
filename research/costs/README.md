@@ -74,6 +74,21 @@ The log opened at 23:41:37.864 UTC on 14 December 2026. The worker picked up the
 
 For planning a delivery, the 18 seconds before verification matter too. For diagnosing a slow proof, the total is too coarse. For a future warm run on B, copying the last comparable time now gives 335 seconds.
 
+## Second scored run
+
+The [next warm run on B](https://github.com/FactGraph/FactGraph/commit/79b1e22ea2eb5c5ed468dcc03d988289fb1b1679) took **350.3 seconds** on 15 December 2026. The forecast of 335 seconds was 15.3 seconds short.
+
+| Stage | UTC |
+| --- | --- |
+| Log opened | 00:22:10.699 |
+| Worker pickup, no queue notice | 00:22:11 |
+| Fetch started | 00:22:22 |
+| Verification started | 00:22:27 |
+| Verification finished | 00:28:00 |
+| Last log write | 00:28:01.023 |
+
+We counted 190 Rust, 307 Python and 32 JavaScript test runs. One Python check of the study inputs runs twice. The Lean proofs take time but contribute nothing to that test count. This run included [six new theorems](../../experiments/030-overlap/proof.md#what-lean-checks). We can't tell how much of the increase they explain. The next comparable forecast is 350 seconds.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
