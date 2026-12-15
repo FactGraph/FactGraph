@@ -108,7 +108,8 @@
 <h2>One order, two ways to count it</h2>
 <p>For a different schedule, pick one stopping pair per team. Call everyone in at least one such pair a regular. Shuffle just those names. When you check one team, you can skip anyone outside its pair and its roster. Two teams still can’t win the same shuffle. Each pair contains a player on the other team. For both teams to win, each pair would have to finish first.</p>
 <p>This counting argument goes back to <a href="https://doi.org/10.1007/BF01904851">Béla Bollobás</a>. We wanted to know what a missing pair costs when teams can skip different letters.</p>
-<p>Consider just three letters in the order <strong class="letters">A B C</strong>. One team has the pair AC and needs it to finish before B. Another has BC and needs it to finish before A. Both lose when C comes last.</p>
+<p>In the table of 24 orders, leave out team 1. Find <strong class="letters">A B C D</strong>. Team 2 has AC and needs C to come before B. Team 4 has BC and needs C to come before A. Both pairs finish at C. Both lose.</p>
+<p>Could someone else win? The pair AB is missing, so no pair finishes before C. A winner would have to finish strictly before <em>every</em> other pair.</p>
 <figure class="double">
   <table>
     <caption>Two ways to get the missing pair</caption>
@@ -118,11 +119,13 @@
       <tr><th scope="row">B<del>C</del></th><td>A</td><td>AB</td></tr>
     </tbody>
   </table>
-  <figcaption>AB and BA name the same pair. The order A B C counts once.</figcaption>
+  <figcaption>AB and BA name the same pair. The order A B C D counts once.</figcaption>
 </figure>
-<p>Each of two possible swaps leads to the missing pair. The same order, A B C, is evidence for both. Adding up the chances of the two events would count that order twice.</p>
+<p>Swap C for B in team 2’s pair. Swap C for A in team 4’s pair. Both explain why the <em>same</em> order went unused. Adding the two chances together would give us twice the credit.</p>
 <p><a href="paper.pdf#page=4">Pages 4 and 5</a> show how to reserve some unused orders for each missing replacement. No order can appear in more than two of those reservations when the pairs have two people. At the other extreme, if no replacements are missing, every possible pair on one common list of regulars has to be there.</p>
-<p>Here’s why that helps. For people outside the pairs, just count places on the rosters. That can only overcount. A regular who appears in a lot of pairs can be counted a little at a time across those pairs. If someone appears in too few, some swaps must be missing. The unused orders give us room to count that person too. <a href="paper.pdf#page=6">Pages 6 and 7</a> turn that trade into an inequality.</p>
+<p>Here’s why that helps. For people outside the pairs, just count places on the rosters. That can only overcount. For regulars, share the cost of counting each person across the pairs that name them.</p>
+<p>On the original sheet, count a third of A in each of AB, AC and AD. That gives one whole A. Leave out team 1 and you get just two thirds. The missing AB explains the shortfall.</p>
+<p>The fractions in the proof depend on how many letters a team sees. If the shares fall short of one whole person, some swaps involving that person must be missing. The unused orders give us room to make up the difference. <a href="paper.pdf#page=6">Pages 6 and 7</a> turn that trade into an inequality.</p>
 
 <h2>A list with four trillion names</h2>
 <p>For teams of 40,000, take 26,668 regulars. Make one team for every pair of them. Put all the <em>other</em> regulars on it and fill the last 13,334 places with people who only play once.</p>

@@ -55,4 +55,4 @@ Take a dated baseline before changing a channel. Record how someone says they fo
 
 If no one responds, try to distinguish a hard-to-find invitation from an impossible request. Test the path first. An absence of public replies alone cannot tell us how many people found the work useful.
 
-[The missing pair](https://factgraph.org/blog/the-missing-pair/) lets readers try the order count before opening the [second paper](../papers/set-pairs/). A useful test would be to give someone two teams with stopping pairs AC and BC, then ask why the order ABC cannot be charged twice at full value. Passing the display checks gives no answer to that question.
+[The missing pair](https://factgraph.org/blog/the-missing-pair/) lets readers try the order count before opening the [second paper](../papers/set-pairs/). A useful test would be to give someone the team sheet without team 1, then ask why the order ABCD cannot be charged twice at full value. Passing the display checks gives no answer to that question.
