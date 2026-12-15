@@ -1,0 +1,91 @@
+{
+  "even": {
+    "errors seen directly": "46",
+    "extra questions": "1329/2",
+    "half": {
+      "asked again": "773/2",
+      "contradictions": "431/10",
+      "errors on unflagged sheets": "353/10"
+    },
+    "independent": {
+      "asked again": "1381/4",
+      "contradictions": "335/8",
+      "errors on unflagged sheets": "305/8"
+    },
+    "people": 388,
+    "people with errors": 77,
+    "sheet": {
+      "asked again": "194",
+      "contradictions": "77/2",
+      "errors on unflagged sheets": "46"
+    },
+    "skipped": 1329,
+    "skipped, wrong": {
+      "1, 0": 3,
+      "2, 0": 39,
+      "2, 1": 4,
+      "2, 2": 1,
+      "3, 0": 132,
+      "3, 1": 27,
+      "3, 2": 1,
+      "4, 0": 113,
+      "4, 1": 26,
+      "4, 2": 5,
+      "4, 3": 3,
+      "5, 0": 24,
+      "5, 1": 8,
+      "5, 2": 2
+    },
+    "wrong": 92
+  },
+  "first": {
+    "errors seen directly": "53",
+    "extra questions": "1035/2",
+    "half": {
+      "asked again": "331",
+      "contradictions": "1279/28",
+      "errors on unflagged sheets": "4741/140"
+    },
+    "independent": {
+      "asked again": "73887/256",
+      "contradictions": "1417/32",
+      "errors on unflagged sheets": "1193/32"
+    },
+    "people": 388,
+    "people with errors": 77,
+    "sheet": {
+      "asked again": "179",
+      "contradictions": "77/2",
+      "errors on unflagged sheets": "53"
+    },
+    "skipped": 1035,
+    "skipped, wrong": {
+      "0, 0": 30,
+      "1, 0": 49,
+      "1, 1": 5,
+      "2, 0": 92,
+      "2, 1": 13,
+      "3, 0": 65,
+      "3, 1": 15,
+      "3, 2": 2,
+      "4, 0": 58,
+      "4, 1": 13,
+      "4, 2": 7,
+      "4, 3": 1,
+      "5, 0": 12,
+      "5, 1": 9,
+      "5, 2": 1,
+      "5, 3": 2,
+      "5, 4": 1,
+      "6, 0": 2,
+      "6, 1": 2,
+      "6, 2": 2,
+      "6, 3": 1,
+      "6, 5": 1,
+      "7, 0": 3,
+      "7, 1": 1,
+      "8, 3": 1
+    },
+    "wrong": 106
+  }
+}
