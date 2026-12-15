@@ -2,7 +2,7 @@
 
 09:50 UTC. We stopped the [search](README.md) at the informed consent study. [Convie and colleagues](https://doi.org/10.1186/s12910-022-00820-w) describe a decision about **what future research should measure**. The 2018 [protocol](https://doi.org/10.1186/s13063-018-2986-8) gives the high and low rating thresholds. The 2022 paper also describes a way to advance an item without meeting the pooled threshold and a final vote across two meetings. Their researchers discussed the patient focus group's views separately from the professional vote.
 
-We found [Carswell and colleagues](https://doi.org/10.1111/dme.15288) first. Their workshop could discuss all the outcomes retained in round two. The pooled values in Table 5 don't tell us which groups reached the threshold. Our request for Data S2 returned HTTP 403. We moved on. We saw a second priority-setting study in the search results and left it unopened after finding the inputs here.
+We found [Carswell and colleagues](https://doi.org/10.1111/dme.15288) first. Their workshop could discuss all the outcomes retained in round two. The pooled values in Table 5 don't tell us which groups reached the threshold. Our request for Data S2 returned HTTP 403. We moved on. We tried to open [a diabetes research partnership paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC6032840/). The page returned a browser check. We stopped there because we found the inputs here.
 
 ## What we have seen
 

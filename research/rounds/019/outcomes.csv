@@ -1,0 +1,41 @@
+measure,groups,pool,high,high_pct,low,low_pct,meeting_1,meeting_2,final
+Knowledge measured by test,L,0,,,,,,,0
+How informed the patient feels,L,0,,,,,,,0
+Clinician judges patient knowledge,,0,,,,,,,0
+Patient judges clinician knowledge,,0,,,,,,,0
+How informed the clinician feels,,0,,,,,,,0
+Patient wants more information,CRL,0,87,69.0,4,3.2,6,2,0
+Satisfaction with information,PCRL,1,115,91.3,0,0,,,1
+Having a choice,PCRL,1,118,93.7,0,0,,,1
+Confidence in decision,PCL,1,112,89.6,1,0.8,7,3,1
+Owning the decision,PCRL,1,114,91.2,0,0,,,1
+Influence of other people,,0,,,,,,,0
+Satisfaction with communication,PC,1,109,87.2,1,0.8,1,8,1
+External assessment of communication,,0,,,,,,,0
+Trust in clinician,PCRL,1,115,92,2,1.6,,,1
+Trust in hospital,P,1,90,72,4,3.2,0,0,0
+Trust in medicine,P,0,,,,,,,0
+Clock time,,0,,,,,,,0
+Enough time,CRL,1,95,76,2,1.6,4,8,1
+Number of consultations,,0,,,,,,,0
+Interval before procedure,,0,,,,,,,0
+Accompanying person,,0,,,,,,,0
+Emergency setting,R,0,,,,,,,0
+Consent method,P,0,,,,,,,0
+Patient appraisal of process,PCRL,1,106,84.8,1,0.8,,,1
+Clinician appraisal of process,,0,,,,,,,0
+Age,,0,,,,,,,0
+Intelligence,,0,,,,,,,0
+Earlier experience of care,,0,,,,,,,0
+Motivation for surgery,,0,,,,,,,0
+Physical state,,0,,,,,,,0
+Emotional state,PR,0,,,,,,,0
+Decision style,,0,,,,,,,0
+Appetite for information,,0,,,,,,,0
+Diagnosis,P,0,,,,,,,0
+Risk perception and behaviour,,0,,,,,,,0
+Importance of consent to patient,PR,0,,,,,,,0
+Chance to ask questions,PCRL,1,112,89.6,0,0,,,1
+Reasons for seeking treatment,,0,,,,,,,0
+Common language,P,0,,,,,,,0
+Identity of consenting clinician,,0,,,,,,,0
