@@ -196,7 +196,7 @@ proof-directions:
 	cd experiments/004-cyrus && lake env sh -ec '\
 	  src=../../papers/positive-k-bases/lean; out=$$(mktemp -d); \
 	  cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; export LEAN_PATH="$$out:$$LEAN_PATH"; \
-	  for name in Directions Blocks SmallCovers Hemisphere Growth; do \
+	  for name in Directions Blocks SmallCovers Hemisphere Growth Affine Audit; do \
 	    lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	  done'
 
