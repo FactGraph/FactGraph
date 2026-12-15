@@ -77,6 +77,6 @@ On $g\cdot x<0$ the same Helly argument keeps the edge size at most $n$. The fir
 
 ## Relation to earlier bounds
 
-The affine step is the tolerance form of Helly's theorem. See [Kim and Lew, Theorems 1.1 and 6.6 and the text following 6.6](https://doi.org/10.1007/s00493-023-00044-5). The set-pair argument follows the approach in [Iarovikova et al., Section 4, Case 1](https://arxiv.org/pdf/2611.36499#page=11). Their Corollary 5 applies to our edge family with rank bound $n$ and transversal number $k$. In their notation $K(n,k-1)=P_k(n+k-1)$. The extra $b$ places in our upper bound account for the union of transversals inside the same maximization.
+The affine step is the tolerance form of Helly's theorem. See [Kim and Lew, Theorems 1.1 and 6.6 and the text following 6.6](https://doi.org/10.1007/s00493-023-00044-5). Tuza used set pairs to study critical hypergraphs. [Iarovikova et al., Section 4, Case 1](https://arxiv.org/pdf/2611.36499v1#page=11) discard elements of low degree for selected pairs. Here we restrict all the edges to the union of the transversals before applying the inequality. Their Corollary 5 applies to our edge family with rank bound $n$ and transversal number $k$. In their notation $K(n,k-1)=P_k(n+k-1)$. The extra $b$ places in our upper bound account for the union of transversals inside the same maximization.
 
 [Main result](README.md) · [Integer construction](vectors.md)

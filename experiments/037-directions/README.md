@@ -1,5 +1,7 @@
 # How many directions can all be necessary?
 
+[Paper (PDF)](../../papers/positive-k-bases/paper.pdf) · [Proof guide](../../papers/positive-k-bases/) · [Prior work](../../papers/positive-k-bases/prior-art.md)
+
 15 December 2026 • [Integer construction](vectors.md) · [Upper bound](upper.md) · [First construction](construction.md) · [Verification](#reproduce-the-checks)
 
 Give me a finite set of vectors in $\mathbb R^n$. I can point in **any** nonzero direction. At least $k$ of your vectors must have a strictly positive dot product with it. A perpendicular vector contributes nothing.
@@ -42,9 +44,9 @@ To check the asymptotic, the ratio of consecutive nonzero terms in $P_k(N)$ is $
 
 * Ronald Frank Wotzlaw's [2009 thesis](https://doi.org/10.14279/depositonce-2146) gives examples of order $n^2$ and the upper bound $kn(n+1)^{k-1}$. [The paragraph after Theorem 10.4.2](https://d-nb.info/994563116/34#page=194) describes the gap. We use $n$ for his $r$. Our [first construction](construction.md) already attains the exponent for every fixed $k$. The second construction gives a better finite lower bound in our main example.
 * For the affine problem with $k=2$, Nadler proved the exact answer $\lfloor(n+2)^2/4\rfloor$. Our finite bounds agree there. Kim and Lew discuss this result and the connection to Helly's theorem with tolerance on [p. 1004 of *Leray Numbers of Tolerance Complexes*](https://doi.org/10.1007/s00493-023-00044-5).
-* Our construction realizes the pattern of common and private elements in Construction 2 of [Iarovikova, Kupavskii, Liu, Lobatskii and Shubin](https://arxiv.org/abs/2611.36499). Their November 2026 preprint studies intersecting set pairs. Its Corollary 5 gives an alternate upper estimate with relative error $o(1)$. For fixed $k$ the [upper bound](upper.md) uses just the classical set-pairs inequality and gives an explicit error.
+* Each edge in Tuza's set system appears among our minimal contradictions. Other minimal contradictions can occur. See Construction 2 of [Iarovikova, Kupavskii, Liu, Lobatskii and Shubin](https://arxiv.org/abs/2611.36499). Their November 2026 preprint studies intersecting set pairs. Its Corollary 5 gives an alternate upper estimate with relative error $o(1)$. For fixed $k$ the [upper bound](upper.md) uses just the classical set-pairs inequality and gives an explicit error.
 
-We're sharing a proof and checking prior work. We haven't established priority. A reference with a matching bound or an earlier realization of this family would help. So would a smaller upper bound on $M(9,3)$.
+We haven't established priority. A reference with a matching bound or an earlier realization of this family would help. So would a smaller upper bound on $M(9,3)$.
 
 ## Reproduce the checks
 

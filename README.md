@@ -4,4 +4,4 @@ If a machine discovered something we couldn't have figured out ourselves, could 
 
 FactGraph is an open research project. We're exploring how people and AI could use a shared language to work out what to believe, what to do and what to investigate next.
 
-[Watch the film](https://youtu.be/Cd0NTyGRrSM) · [factgraph.org](https://factgraph.org/) · [Try FactGraph](https://factgraph.org/try/) · [Research notes](https://factgraph.org/blog/) · [Explore the ideas](ideas/) · [Project notebook](internal-docs/) · [Credits](CREDITS.md) · [MIT](LICENSE)
+[Watch the film](https://youtu.be/Cd0NTyGRrSM) · [factgraph.org](https://factgraph.org/) · [Try FactGraph](https://factgraph.org/try/) · [Research notes](https://factgraph.org/blog/) · [Papers](papers/) · [Explore the ideas](ideas/) · [Project notebook](internal-docs/) · [Credits](CREDITS.md) · [MIT](LICENSE)

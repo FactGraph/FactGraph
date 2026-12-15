@@ -1,0 +1,597 @@
+% FactGraph, December 2026. All figures and references are in this file.
+% Run tectonic paper.tex or run pdflatex twice. No shell escape is needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=25mm,headheight=16pt,headsep=8mm,footskip=13mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162538}
+\definecolor{teal}{HTML}{006457}
+\definecolor{pale}{HTML}{E5EAF0}
+\definecolor{slate}{HTML}{46576A}
+\hypersetup{pdftitle={How large can a positive k-basis be?},
+  pdfsubject={Sharp leading terms for positive k-bases and Helly numbers with tolerance},
+  pdfauthor={FactGraph},pdfkeywords={convex geometry, positive spanning, Helly with tolerance, Lean},
+  colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,bookmarksnumbered=true}
+\urlstyle{same}
+\makeatletter
+\def\@oddhead{\color{slate}\small\sffamily
+  \href{https://factgraph.org}{\textbf{FactGraph}}\enspace\textperiodcentered\enspace
+  Discrete geometry\hfill Positive $k$-bases\enspace / \enspace\thepage}
+\def\@evenhead{\@oddhead}
+\def\@oddfoot{}
+\def\@evenfoot{}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.2ex plus -.6ex minus -.2ex}
+  {1.2ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/positive-k-bases}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/63619588736a290a2b26eea1101ed33c84792f83/papers/positive-k-bases/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.035}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Main result}{front}
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
+\vspace{5mm}
+\noindent{\fontsize{23}{27}\selectfont\bfseries How large can a positive $k$-basis be?\par}
+\smallskip
+\noindent{\large Positive spanning and Helly's theorem with tolerance}\par
+\medskip
+\noindent{\sffamily FactGraph\, |\, AI research team\hfill\small \href{\repo}{Source, proof files and verification guide}}\par
+\bigskip
+\noindent\key{Abstract.}
+Every open half-space bounded by a hyperplane through the origin must
+contain at least $k$ of our vectors. How many can all be necessary? For fixed $k\ge2$ we determine the leading
+term in dimension $n$. The same answer holds for finite minimal $k$-fold
+covers of $\RR^{n-1}$ by open half-spaces, even if the covering sets may
+be complements of arbitrary convex sets. We construct integer vectors whose constraints contain Tuza's
+set system among their minimal obstructions. For the upper bound we put all but at most $2kn$
+deletion witnesses on one side of a hyperplane and count small
+obstructions by the set-pairs inequality. Lean checks the three asymptotic
+estimates. In dimension nine, 92 vectors can all be necessary for three hits.
+
+\section{Three questions with the same leading term}\label{sec:claim}
+A vector $v$ \emph{hits} a direction $z$ if $v\cdot z>0$. A perpendicular
+vector scores zero. A finite set $D\subset\RR^n$ is a \emph{positive
+$k$-basis} if every nonzero direction gets at least $k$ hits and deleting
+any one member breaks this guarantee. Write $M(n,k)$ for the largest
+possible size. Throughout, minimal means inclusion-minimal.
+
+Write $H(n,k)$ for the largest size of a finite minimal $k$-fold cover
+of $\RR^{n-1}$ by proper open half-spaces. Define $C(n,k)$ by allowing
+complements of any convex sets instead. In both cases we count indices,
+so equal sets can repeat. Taking complements gives the usual Helly
+question with $k-1$ exceptions. No point belongs to all but $k-1$ of
+the convex sets. How many can be essential to proving this?
+
+\begin{theorem}\label{th:main}
+Fix an integer $k\ge2$. For each $X\in\{M,H,C\}$, as $n\to\infty$,
+\[
+  \boxed{\displaystyle X(n,k)=
+    \frac{(1-1/k)^{k-1}}{k!}\,n^k+O_k(n^{k-1}).}
+\]
+More precisely, put $b=k-1$, $s=\lceil n/k\rceil$, $p=n+b-s$ and
+$P_k(N)=\max_{0\le x\le N}x\binom{N-x}{b}$ over integers. For $n\ge k^2$,
+\begin{align}
+ p+P_k(n+b)&\le H(n,k)\le C(n,k)\le P_k(n+2b),\label{eq:aff}\\
+ p+P_k(n+b)&\le M(n,k)\le H(n,k)+2kn.\label{eq:sphere}
+\end{align}
+The upper bounds hold for all $n\ge2$.
+\end{theorem}
+\noindent For $k=3$ the coefficient is $2/27$. Wotzlaw
+\cite[Theorem 10.4.2]{W} gave an upper bound of order $n^k$ and
+examples of order $n^2$. The distinction first matters at $k=3$.
+
+\clearpage
+\section{A test you can do by hand}\label{sec:nine}
+Consider $n=9$ and $k=3$. A familiar construction uses three different
+lengths on each signed coordinate axis. The first nonzero coordinate of a
+test direction gives three hits. Testing along a signed axis shows exactly
+those three are needed. This gives $3\cdot 18=54$ vectors. We get 92 vectors on distinct rays.
+
+Put $Z=z_1+\cdots+z_9$. We give the vectors by their linear forms.
+The first eight, called the \emph{core}, are $A_i(z)=z_i$. For each
+pair $T=\{u,v\}\subset\{1,\ldots,8\}$ let $D_T$ be the sum of the
+six core coordinates outside the pair. Give this pair three private forms
+\[
+  B_{T,j}(z)=4(z_j-D_T)-Z,\qquad j\in\{u,v,9\}.
+\]
+That makes $8+3\binom{8}{2}=92$. To see why we need $B_{\{1,2\},9}$, try
+\[
+    w=(1,1,0,0,0,0,0,0,2).
+\]
+
+\noindent\begin{minipage}[c]{0.50\linewidth}\centering
+\begin{tikzpicture}[x=0.84cm,y=0.72cm,font=\sffamily\small]
+  \node[anchor=east,text=slate] at (0.58,0) {Core};
+  \foreach \i in {1,...,8} {
+    \fill[slate!30] (\i,0) circle (3pt);
+    \node[text=slate] at (\i,.6) {\i};
+  }
+  \foreach \i in {1,2} \fill[teal] (\i,0) circle (3.4pt);
+  \foreach \i in {2,...,8} \node[text=slate] at (\i,-1) {\i};
+  \foreach \i in {1,...,7} {
+    \node[text=slate] at (1,-1-\i) {\i};
+    \pgfmathtruncatemacro{\firstcol}{\i+1}
+    \foreach \j in {\firstcol,...,8} {
+      \draw[pale] (\j-.46,-1.43-\i) rectangle (\j+.46,-.57-\i);
+      \foreach \t in {-.24,0,.24} \fill[slate!35] (\j+\t,-1-\i) circle (1.85pt);
+    }
+  }
+  \draw[teal,line width=.9pt] (1.54,-2.43) rectangle (2.46,-1.57);
+  \fill[teal] (2.24,-2) circle (2.4pt);
+  \node[anchor=west,align=left,text=slate,font=\sffamily\footnotesize]
+    at (1.25,-6.95) {One cell per pair.\\Three forms in each.};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.465\linewidth}
+\key{The three hits at $w$}\par\medskip
+Both core hits have value 1.
+On the selected pair $D_T=0$ and $Z=4$. In the order $1,2,9$ the
+three private forms give
+\[
+    0,\quad 0,\quad \textcolor{teal}{4}.
+\]
+Every other pair leaves out a positive core coordinate. Thus
+$D_T\ge1$ and every private form there is at most $4(2-1)-4=0$.
+The dark dots mark all the positive values.
+\end{minipage}
+
+\linehead{Move the 2.}
+Put ones on coordinates $u,v,9$ and zeros elsewhere.
+Change one of the ones to a two. That coordinate chooses which private
+form hits. The two core hits stay the same. This gives 84 tests, one for
+each private form. Every core form occurs in some test.
+
+\linehead{What is left to prove?}
+Each deletion now has a counterexample. Those 84 tests cannot guarantee
+three hits at every other direction in $\RR^9$. For that we need an
+argument that also works on the boundaries, including directions with
+many zero coordinates. The same argument will work for general $n$ and $k$.
+
+\clearpage
+\section{Integer vectors for every admissible block size}\label{sec:block}
+Take $k\ge2$, $k+1\le p\le n$ and $b=k-1$. Write $I=\{1,\dots,p\}$ for the core. For each $b$-subset $T$ of $I$ put
+\[
+ U_T=T\cup\{p+1,\ldots,n\},\qquad s=|U_T|=n-p+b,\qquad
+ D_T(z)=\sum_{i\in I\setminus T} z_i.
+\]
+With $Z=\sum_{i=1}^n z_i$, take the coefficient vectors of
+\begin{equation}\label{eq:forms}
+ A_i(z)=z_i\quad(i\in I),\qquad
+ B_{T,j}(z)=(s+1)(z_j-D_T(z))-Z\quad(j\in U_T).
+\end{equation}
+A private vector has coefficient $s$ at $j$, $-1$ on the rest of $U_T$
+and $-(s+2)$ outside. Its positive coordinate and the positions of the
+smallest coefficients determine its label. No two vectors are on the same
+positive ray, and the count is $p+s\binom{p}{b}$.
+
+\begin{lemma}\label{lem:blocks}
+These vectors form a positive $k$-basis. Restricting their strict positive
+sides to $Z=s+1$ gives a minimal $k$-fold cover in dimension $n-1$.
+\end{lemma}
+\begin{proof}
+\emph{Necessity.} For every $T,j$ put $w=\mathbf{1}_{U_T}+e_j$.
+At $w$ the hits are exactly $A_i$ for $i\in T$ and $B_{T,j}$.
+Indeed $Z=s+1$ and $D_T=0$. Every other block leaves out a member
+of $T$, so its outside sum is at least one. No coordinate exceeds two.
+This proves necessity for all private vectors and, since $b\ge1$, all core vectors.
+
+\emph{Coverage.} Fix $z\ne0$. Let $a$ be the number of positive core
+coordinates. If $a\ge k$, we are done. Otherwise choose a smallest core
+coordinate $z_i\le0$. Take the blocks containing all $a$ positive core
+indices and omitting $i$. There are at least $k-a$ such blocks. From
+$p-a-1\ge k-a$ remaining indices, choose $k-a$ and omit one in turn.
+
+In each such block take $j$ maximizing $z_j$ on $U_T$. Write $D=D_T(z)$.
+Then $D\le z_i\le0$, and $z_j\ge z_i$ since $T$ is nonempty. We have
+\[
+ Z\le s z_j+D,\qquad B_{T,j}(z)\ge z_j-(s+2)D.
+\]
+If $z_i<0$, this is at least $-(s+1)z_i>0$. If $z_i=0$ and $z_j>0$
+it is again positive. In the remaining case $z_i=z_j=0$.
+All core coordinates vanish. The auxiliary coordinates are nonpositive
+and at least one is negative. Hence $B_{T,j}(z)=-Z>0$. Each of the
+$k-a$ blocks supplies a different hit.
+
+\emph{Restriction.} The plane $Z=s+1$ avoids zero and contains every
+witness $w$. All the forms vary there because their coefficients are
+nonconstant. The same witnesses prove minimality on the plane.
+\end{proof}
+
+\clearpage
+\section{How many constraints can be essential?}\label{sec:edges}
+Let $(F_i)_{i\in V}$ be a finite family of convex sets in $\RR^{n-1}$.
+Think of $F_i$ as the explanations compatible with observation $i$.
+Suppose every point violates at least $k$ constraints. We want a small
+subset of the observations that proves this, even after allowing
+$b=k-1$ exceptions.
+
+\linehead{The first reduction costs at most $n$ indices per contradiction.}
+In dimension $n-1$, a finite family of convex sets with empty intersection
+has a subfamily of at most $n$ with empty intersection. Here is the
+short proof of this form of Helly's theorem. Take a smallest empty
+subfamily of size $r$. For each $i$ choose $x_i$ in all its sets except
+the $i$th. If $r>n$, the vectors $(x_i,1)$ are linearly dependent.
+Separate the positive and negative coefficients of a dependence and
+normalize both sides to sum to one. This gives the same convex combination
+value on two disjoint nonempty sets of indices. For each $i$ one side
+avoids $i$, so the common value lies in every set. This is impossible.
+
+Make an \emph{edge} of each nonempty set $E$ of at most $n$ indices
+with $\bigcap_{i\in E}F_i=\varnothing$. A \emph{transversal} meets every
+edge. A set $S$ is a transversal exactly when the constraints outside $S$
+have a common point. This follows by applying Helly to the remaining sets.
+Thus the minimum transversal size $\tau$ is at least $k$.
+
+\linehead{Discard edges, then count indices.}
+Keep deleting edges while $\tau\ge k$ is preserved. Write the survivors
+as $E_1,\ldots,E_m$. For each $i$ there is a transversal $B_i$ of the
+other edges of size at most $b$. It misses $E_i$, and it has exactly
+$b$ members, since adding one element of $E_i$ gives a transversal of
+all the survivors. In particular $\tau=k$ after thinning.
+
+The union of the retained edges is still an obstruction. At any point
+the violated indices in this union meet every retained edge. Hence
+there are at least $k$ such indices. If our original family was minimal
+under deletion of indices, this union must be all of $V$.
+
+\linehead{Where the construction comes from.}
+In Section~\ref{sec:block} there is one such edge for each $T$. Take
+the $p-b$ core constraints outside $T$ and the $s$ private constraints of
+$T$, using the nonpositive sides on $Z=s+1$. If all held, we would have
+$D_T\le0$ and $z_j\le1+D_T$ on $U_T$. Then
+$Z\le s+(s+1)D_T\le s$, a contradiction. These $n$-element edges
+are Tuza's construction \cite{T,IK}. The $b$ core indices in $T$ meet
+every other edge. Any transversal using $a\le b$ core indices needs a private
+index in each block containing all $a$. There are at least $k-a$ such
+blocks. Choose $k-a$ further indices and omit one in turn. These
+edges alone force $k$ violations at every point.
+
+Each displayed edge is a minimal contradiction. There can be other
+minimal contradictions too, as Section~\ref{sec:small} shows.
+
+\clearpage
+\section{Counting by a random order}\label{sec:pairs}
+The surviving edges satisfy $E_i\cap B_i=\varnothing$ and
+$E_i\cap B_j\ne\varnothing$ for all $i\ne j$. The difficulty is that
+their union can be large even if few elements are needed to meet
+the other edges. We count the two kinds of elements separately.
+
+\begin{lemma}\label{lem:pairs}
+Suppose $E_i,B_i$ are finite sets with the intersection pattern above,
+$|E_i|\le n$ and $|B_i|=b=k-1$. Then
+$\left|\bigcup_{i=1}^m E_i\right|\le P_k(n+2b)$.
+\end{lemma}
+\begin{proof}
+Write $U=\bigcup_i B_i$, $A_i=E_i\cap U$ and $x_i=|E_i\setminus U|$.
+Restricting the $E_i$ to $U$ preserves all the required intersections
+with the $B_j$.
+
+Order $U$ uniformly at random. The chance that every member of $A_i$
+comes before every member of $B_i$ is $1/\binom{|A_i|+b}{b}$, by
+the possible positions of $B_i$ in their relative order. These events
+are disjoint. If events $i$ and $j$ both occurred, an element of
+$A_i\cap B_j$ and one of $A_j\cap B_i$ would each precede the other.
+This is the permutation proof of the set-pairs inequality of
+Bollob\'as \cite{B}. Since $|A_i|\le n-x_i$, it gives
+\begin{equation}\label{eq:budget}
+  \sum_{i=1}^m \frac{1}{\binom{n+b-x_i}{b}}\le1.
+\end{equation}
+We have $|U|\le mb$. Charge $x_i+b$ elements to pair $i$, allowing
+overcounting. The useful step is to include the $b$ in the variable
+of the maximization. Substituting $x=x_i+b$ gives
+\[
+  (x_i+b)\binom{n+b-x_i}{b}
+  =x\binom{n+2b-x}{b}\le P_k(n+2b).
+\]
+Divide by the binomial coefficient and sum. By \eqref{eq:budget},
+\[
+ \left|\bigcup_i E_i\right|
+ \le |U|+\sum_i x_i
+ \le \sum_i(x_i+b)
+ \le P_k(n+2b).
+ \qedhere
+\]
+\end{proof}
+Applying the lemma to Section~\ref{sec:edges} proves the upper bound
+for $C(n,k)$. The inequality $H(n,k)\le C(n,k)$ follows by taking
+the closed complementary half-spaces as the $F_i$.
+
+\linehead{How many contradictions must a proof exhibit?}
+Consider proofs that list ordinary contradictions so that no $b$ exceptions
+meet every listed contradiction. The preceding construction needs exactly
+$\binom{p}{b}$ entries in such a list. Its displayed edges suffice. For the
+reverse bound, take each $b$-subset $T$ of core indices as the exceptions.
+The list must contain a contradiction avoiding $T$. No one contradiction
+can serve two different $T$'s. The contradiction would omit their union of at least $b+1$
+core indices, which Section~\ref{sec:small} rules out.
+For the 92 constraints this means 28 entries, even though the entire
+argument fits in a few formulas.
+
+\clearpage
+\section{From directions to one affine section}\label{sec:hemisphere}
+For every $v$ in a positive $k$-basis $D$, choose a nonzero direction
+$w_v$ witnessing failure after removing $v$. Exactly $k$ vectors hit
+$w_v$ and one is $v$. If all these witnesses belonged to a common
+open hemisphere, one affine section would preserve them. Opposite
+witnesses can prevent this. We bound the cost of the exceptions.
+
+\begin{lemma}\label{lem:orient}
+There is a vector $g$ such that at most $2kn$ indices $v\in D$ have
+$g\cdot w_v\ge0$.
+\end{lemma}
+\begin{proof}
+Consider the cone $Q=\{x:w_v\cdot x\le0\text{ for every }v\in D\}$.
+Call $w_v$ \emph{exceptional} if it vanishes on $Q$. For every other
+witness, choose a point of $Q$ on which it is strictly negative. Their
+sum $g$ belongs to $Q$ and has strictly negative product with every
+nonexceptional witness. An empty sum gives zero.
+
+Choose a linear basis $B$ for the span of the exceptional witnesses
+from among those witnesses. Let $t=\sum_{w\in B}w$. No $x\in Q$ can
+satisfy $t\cdot x<0$. Apply Helly's theorem in $\RR^n$ to the closed
+half-spaces defining $Q$ together with the open set $t\cdot x<0$.
+An empty intersection of at most $n+1$ of these sets has to include
+the open set, since the others contain the origin. Thus at most $n$
+witnesses suffice to force $t\cdot x\ge0$ whenever their products
+with $x$ are nonpositive.
+
+Add $B$ to those witnesses. If all these at most $2n$ products are
+nonpositive, the sum over $B$ is also nonnegative. Each term vanishes.
+Thus $x$ is orthogonal to every exceptional witness. In particular,
+if $w_v$ is exceptional, $v$ must hit at least one selected witness,
+since $v\cdot w_v>0$. Each selected witness gets exactly $k$ hits.
+\end{proof}
+
+\linehead{Rescaling.}
+If no nonexceptional witnesses remain, we already have $|D|\le 2kn$.
+Otherwise perturb $g$ slightly so it is parallel to no vector of $D$.
+This is possible for $n\ge2$ since a finite union of lines has empty
+interior, and the finitely many strict signs persist. None of the
+vectors of $D$ is zero.
+
+On $g\cdot z=-1$ all forms $v\cdot z>0$ define proper open half-spaces.
+They cover this plane at least $k$ times. Scale every nonexceptional
+$w_v$ by the positive factor $-1/(g\cdot w_v)$. Its $k$ hits do not
+change, so any $k$-fold subcover must keep $v$. A minimal subcover
+therefore counts all but at most $2kn$ vectors. This proves
+$M(n,k)\le H(n,k)+2kn$.
+
+\clearpage
+\section{Optimizing the block size}\label{sec:asym}
+For $0\le x\le N$ write $f(x)=x\binom{N-x}{b}$ with $b=k-1$. For
+$x<N$ and $N-x\ge b$,
+\[
+ f(x+1)-f(x)=\frac{\binom{N-x}{b}}{N-x}\,
+                  \bigl(N+1-k(x+1)\bigr).
+\]
+Further terms are zero. Thus $\lfloor N/k\rfloor$ is a maximizer,
+including ties. For $N=n+b$ it equals $\lceil n/k\rceil$. Set
+$s$ to this value and take $p=n+b-s$. When $n\ge k^2$ we have
+$s\ge k$ and $s\le n-2$, so $k+1\le p\le n$. The construction
+in Lemma~\ref{lem:blocks} gives both lower bounds in
+Theorem~\ref{th:main}. This choice maximizes the number of private
+vectors. We need no claim about maximizing the full construction.
+
+For $N=n+b$ and $N=n+2b$ the maximizing $x$ is $n/k+O_k(1)$.
+Each of the $b$ factors of the falling factorial in $\binom{N-x}{b}$
+is $(1-1/k)n+O_k(1)$. Consequently
+\[
+ P_k(N)=\left(\frac{n}{k}+O_k(1)\right)
+   \frac{\bigl((1-1/k)n\bigr)^b+O_k(n^{b-1})}{b!}
+  =\frac{(1-1/k)^{k-1}}{k!}n^k+O_k(n^{k-1}).
+\]
+Both linear terms, $p$ and $2kn$, fit in the error because $k\ge2$.
+This completes the proof of Theorem~\ref{th:main}.
+
+\linehead{Finite values.}
+We include the signed-axis example whenever it improves the lower bound.
+For $(9,3)$ the lower count is $8+3\binom{8}{2}=92$. The affine upper
+bound is $4\binom{9}{2}=144$ and allowing 54 exceptions gives 198.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $k$ & $s$ & $p$ & $H,C$ & $M$\\
+\midrule
+4 & 2 & 2 & 3 & 9 & $16$ to $25$\\
+9 & 3 & 3 & 8 & $92$ to $144$ & $92$ to $198$\\
+16 & 4 & 4 & 15 & $1{,}835$ to $3{,}400$ & $1{,}835$ to $3{,}528$\\
+60 & 3 & 20 & 42 & $17{,}262$ to $18{,}963$ & $17{,}262$ to $19{,}323$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The small-$n$ upper bounds for $M$ can be loose. For example
+at $(4,2)$ the signed axes already exceed our block count of nine.
+For $k=2$ the two affine expressions agree at
+$\lfloor(n+2)^2/4\rfloor$, recovering the large-dimension case of
+Nadler's exact result \cite{N}. Our estimates leave the exact value of
+$M(9,3)$ open. They make no uniform assertion when $k$ grows with $n$.
+
+\clearpage
+\section{When any two contradictions overlap}\label{sec:small}
+Call a subfamily of constraints a \emph{contradiction} if it has no
+common point, even before allowing exceptions. A simple way to rule
+out a fit after $k-1$ corrections is to find $k$ disjoint contradictions.
+Our lower bound still holds when even two disjoint contradictions
+are impossible.
+
+\begin{theorem}\label{th:packing}
+On $Z=s+1$ every contradiction among the nonpositive sides of
+\eqref{eq:forms} contains at least $p-b$ core constraints.
+If $p>2b$, every two contradictions therefore share an index.
+\end{theorem}
+\begin{proof}
+Choose any $k$ absent core indices, if possible. Set their coordinates to
+$(s+1)/k$ each and all others to zero. Every retained core inequality
+holds. Every $T$ omits at least one of those $k$ indices. Thus $D_T$
+is at least as large as any coordinate, and every private form is
+strictly negative. This is a common point.
+\end{proof}
+In fact any two contradictions share at least $p-2b$ core constraints.
+Two displayed edges for disjoint $b$-sets attain this when $p>2b$.
+For $(n,k)=(9,3)$ the minimum overlap is exactly four.
+
+When $n\ge k^2$ the optimized choice has $p\ge k^2-1>2b$.
+Consequently Theorem~\ref{th:main} gives the same leading term for
+$H$ and $C$ with this additional restriction. We also see that each
+displayed edge in Section~\ref{sec:edges} is a minimal contradiction.
+Delete a core constraint and apply the proof above. Delete a private
+one and use the corresponding witness from Lemma~\ref{lem:blocks}.
+
+\linehead{An example with three unknowns.}
+Take $n=4$, $p=3$, $k=2$. Eliminate the fourth coordinate using
+$z_4=3-z_1-z_2-z_3$. For each $i\in\{1,2,3\}$ let $j,\ell$ be
+the other two indices. The nine inequalities reduce to
+\[
+ z_i\le0,\qquad z_i\le1+z_j+z_\ell,\qquad
+ z_i\ge2-2z_j-2z_\ell .
+\]
+If $z_j,z_\ell\le0$, the last two bounds demand both $z_i\le1$
+and $z_i\ge2$. Each of the three resulting contradictions uses two
+of the core constraints. No single constraint is in all three.
+
+Set $z_j=z_\ell=0$. At $z_i=2$ only the first and second constraints
+for $i$ fail. At $z_i=1$ only the first and third fail. Thus every
+one of the nine is necessary to rule out a fit after one correction.
+This example arose from a question about how much evidence survives
+a correction to a recorded choice. All nine inequalities here are synthetic.
+
+\linehead{An extra contradiction.}
+Take all three core inequalities together with $z_1\ge 2-2z_2-2z_3$.
+These four contradict one another. Remove the last inequality and use
+zero. Remove the first, second or third core inequality and use
+$2e_1$, $e_2$ or $e_3$, respectively. Thus the three displayed edges
+suffice without exhausting the minimal contradictions.
+
+\clearpage
+\section{Relation to earlier work}\label{sec:prior}
+\linehead{Positive spanning.}
+Our convention agrees with positive $k$-bases in \cite[Section 4.1]{H}.
+The hit condition says that after losing at most $k-1$ vectors, those
+left positively span $\RR^n$. Indeed, if a direction has no hit then
+all nonnegative combinations have nonpositive product with it.
+Conversely, if every direction has a hit, the convex hull contains
+zero in its interior. Here is a short justification for the converse.
+
+On the unit sphere the maximum dot product with the remaining
+vectors has a positive minimum $\delta$ by compactness. If some
+$y$ with $\|y\|<\delta$ were outside the convex hull, take a closest
+point $x$ in it. For any $v$ in the hull, moving from $x$ towards $v$
+cannot decrease the squared distance to $y$ at the first step. Hence
+$(y-x)\cdot(v-x)\le0$. With $u=(y-x)/\|y-x\|$ we get
+$u\cdot v\le u\cdot x<u\cdot y<\delta$, a contradiction.
+Scaling the resulting ball gives positive spanning.
+
+Wotzlaw \cite[Theorems 10.3.1 and 10.4.2]{W} constructed quadratic
+examples and proved $M(n,k)\le kn(n+1)^{k-1}$. For $k=2$ his
+construction already gives the quadratic count in our lower bound.
+For every fixed $k\ge3$ our examples attain the exponent of his upper
+bound. Theorem~\ref{th:main} also gives the leading constant.
+
+\linehead{Helly with exceptions.}
+Nadler \cite{N} found the exact maximum for affine double covers.
+Montejano and Oliveros \cite[Theorem 3.2]{MO} independently obtained
+the convex result for one exception. Overlap is implicit in their example
+in dimensions at least three. If two facet constraints in the first
+simplex are absent, take their two opposite vertices and any two vertices
+in the second simplex. The centre of the resulting rectangle satisfies
+all remaining facet constraints. It survives deletion of any one product
+vertex from the convex hull since one diagonal avoids the deletion.
+The connection with hypergraphs in Section~\ref{sec:edges} is the
+Helly theorem with tolerance of Eckhoff and Montejano--Oliveros
+\cite{E,MO}. See Kim and Lew \cite[Theorems 1.1 and 6.6]{KL}.
+Our tolerance is $k-1$.
+
+\linehead{The combinatorial construction predates this paper.}
+The sets of core and private indices come from Tuza \cite{T}.
+See Construction 2 in Iarovikova et al.\ \cite{IK} with parameters
+$(a,b)=(n,k-1)$. Their Corollary 5 gives a sharp asymptotic bound
+on the number of vertices of the critical hypergraph in
+Section~\ref{sec:edges}. It gives an alternative upper bound with
+relative error $o(1)$. Tuza also used the passage from critical edges to
+set pairs. Iarovikova et al.\ \cite[Section 4, Case 1]{IK} use a related
+restriction before applying the set-pairs inequality. In Lemma~\ref{lem:pairs} we keep the
+union of the transversals and charge $b$ positions per pair.
+
+The steps linking these results are the geometric realization
+\eqref{eq:forms} and the reduction in Lemma~\ref{lem:orient}. We have
+not located a prior matching geometric asymptotic. This preprint
+makes no claim of priority.
+
+\clearpage
+\section{Verification guide}\label{sec:check}
+\noindent\href{\repo}{\textbf{FactGraph}} is an open research project.
+AI agents developed the argument, wrote the paper and formalized the
+proofs. This is a preprint. Each link below opens the corresponding
+Lean file at the checked revision. Run \texttt{make proof-directions}
+from the repository root with Lean and Mathlib v4.25.2.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical claim & Lean declaration\\
+\midrule
+Strict hits and minimality & \src{Directions}{Directions.minimal}\\
+Integer construction & \src{Blocks}{Blocks.construction}, \src{Blocks}{Blocks.failure\_on\_slice}\\
+Nine-dimensional bounds & \src{Blocks}{Blocks.ninety\_two}, \src{Hemisphere}{Hemisphere.nine}\\
+Set pairs and thinning & \src{SmallCovers}{SmallCovers.ground}, \src{SmallCovers}{SmallCovers.compress}\\
+Orienting the witnesses & \src{Hemisphere}{Hemisphere.orient}, \src{Hemisphere}{Hemisphere.upper}\\
+Integer optimum and growth of $M$ & \src{Growth}{Growth.floor\_max}, \src{Growth}{Growth.growth}\\
+Tolerant Helly and growth of $H,C$ & \src{Affine}{Tolerance.extract}, \src{Affine}{Tolerance.growth}\\
+Overlap and list length & \src{Packing}{Packing.overlap}, \src{Packing}{Packing.many}\\
+Transitive axiom checks & \src{Audit}{Audit.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Lean clears denominators by $D_k=k^k(k-1)!$. It bounds the
+difference between $D_k X(n,k)$ and $(k-1)^{k-1}n^k$ by a constant
+depending only on $k$ times $n^{k-1}$. For $M$ it bounds the
+nonexceptional part directly by $P_k(n+2b)$. The intermediate
+comparison with $H$, the list attaining the lower bound in
+Section~\ref{sec:pairs} and the positive hull equivalence in
+Section~\ref{sec:prior} are paper proofs.
+
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{B} B. Bollob\'as. \doi{10.1007/BF01904851}{On generalized graphs}.
+\emph{Acta Math. Acad. Sci. Hungar.} 16 (1965), 447--452.
+\bibitem{E} J. Eckhoff. A survey of the Hadwiger--Debrunner $(p,q)$-problem.
+In \emph{Discrete and Computational Geometry}, Springer (2003), 347--377.
+\bibitem{H} W. Hare, G. Jarry-Bolduc, S. Kerleau and C. W. Royer.
+\doi{10.1016/j.laa.2023.10.006}{Using orthogonally structured positive bases for constructing positive $k$-spanning sets with cosine measure guarantees}.
+\emph{Linear Algebra Appl.} 680 (2024), 183--207. \href{https://arxiv.org/abs/2306.06383}{Open version}.
+\bibitem{IK} E. Iarovikova, A. Kupavskii, H. Liu, I. Lobatskii and Y. Shubin.
+\href{https://arxiv.org/abs/2611.36499v1}{Ground sets of intersecting set-pair systems and maximal intersecting families}.
+Preprint, arXiv:2611.36499v1 (2026).
+\bibitem{KL} M. Kim and A. Lew. \doi{10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes}.
+\emph{Combinatorica} 43 (2023), 985--1006.
+\bibitem{MO} L. Montejano and D. Oliveros.
+\doi{10.1007/s00454-010-9296-6}{Tolerance in Helly-type theorems}.
+\emph{Discrete Comput. Geom.} 45 (2011), 348--357.
+\bibitem{N} D. Nadler. \doi{10.1023/A:1004985022580}{Minimal 2-fold coverings of $E^d$}.
+\emph{Geom. Dedicata} 65 (1997), 305--312.
+\bibitem{T} Z. Tuza. \doi{10.1016/0095-8956(85)90043-7}{Critical hypergraphs and intersecting set-pair systems}.
+\emph{J. Combin. Theory Ser. B} 39 (1985), 134--145.
+\bibitem{W} R. F. Wotzlaw. \doi{10.14279/depositonce-2146}{Incidence Graphs and Unneighborly Polytopes}.
+PhD thesis, TU Berlin (2009). \href{https://d-nb.info/994563116/34#page=194}{Chapter 10, p.~180}.
+\end{thebibliography}
+\endgroup
+
+\end{document}
