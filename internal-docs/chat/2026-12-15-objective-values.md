@@ -9,3 +9,11 @@ My reading is that FactGraph should let someone challenge the reason for giving 
 One possible test is to find the weakest extra premise that settles the choice and show why someone who preferred the losing option should accept it. Can we justify that premise without assuming the conclusion? Could an objective answer sometimes permit either choice?
 
 This is a research question. It leaves the [NZ policy study](2026-12-15-full-policy-graph.md) unchanged.
+
+## What does empathy change?
+
+Nathan would relieve one person’s agony for an hour over giving a billion people a moment of mild pleasure. He pointed out that knowing someone is in pain can itself hurt. An account of the consequences has to include what other people experience too.
+
+My example left two questions tangled together. Does counting the distress of everyone who knows about the pain change which option produces more total wellbeing? If the pleasure still wins on that measure, should the intensity of one person’s suffering decide the choice anyway?
+
+One way to separate them is to hold the pain fixed and vary who knows about it. Would we give the same priority to someone whose suffering nobody will ever discover? This is a proposed thought experiment.
