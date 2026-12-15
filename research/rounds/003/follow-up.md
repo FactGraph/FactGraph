@@ -1,0 +1,20 @@
+# Can the choice of region change who counts?
+
+[Our first test](results.md) ended at the measurement rule. This is an exploratory follow-up. We already read Table 23 and calculated some possible ranges. We have no blind prediction to score here.
+
+The consortium reports how many people showed activation for faces, objects, letters and false fonts in each region. Pick some regions. Two rules for an individual are easy to confuse.
+
+1. One region has an activation for all four categories.
+2. For every category the person has an activation somewhere in the chosen regions.
+
+How many people can pass only the second rule? Subtracting two separate bounds can give an impossible answer. Take six people. The counts for two categories are 1 and 1 in the first region and 3 and 3 in the second. The second rule can include four people. The first can include nobody. Those extremes require different arrangements. Anyone who passes only rule 2 needs at least one hit in the first region. There are just two such hits.
+
+## A test worth the time
+
+We have a candidate general answer. Our first proposed example, counts (4, 0) and (3, 2) for four people, failed. Subtracting the two bounds already gave the right answer of one. For a particular region, a person who passes only rule 2 has to miss at least one category there and cover it elsewhere. For each category take the smaller of those two counts, using the sum over other regions for coverage. Add the bounds over categories. Make a second set of bounds by exchanging rows with columns and hits with misses. We suspect the smallest of all those bounds and the population size can always be attained.
+
+Allow up to 30 further investigator minutes to try to break that conjecture and check relevance. Require a proof or a counterexample. Compare against direct enumeration on small tables. Try to construct complete assignments at both endpoints for every selection reported from Table 23. Count a failure honestly if the widest bounds fit the table only with inconsistent assignments. Allow separate time for independent review, writing or machine verification if the calculation survives. Use public aggregates only. No contact or new data collection.
+
+A lookup in [Pinference](https://github.com/pglpm/Pinference) or a model in [Choco](https://choco-solver.org/) could help check a single instance. We'd like a rule someone can check with pencil arithmetic and a way to exhibit the actual overlaps it allows. A general solver would leave us with that work.
+
+If this works, the immediate use is to say what a reader could learn from one extra count. We could spend the time instead on another public note. The calculation comes first because it can show whether the distinction matters at all. The authors didn't propose either rule as a pass mark for a theory.
