@@ -23,3 +23,9 @@ One way to separate them is to hold the pain fixed and vary who knows about it. 
 Nathan pointed out that repeated news of suffering can leave us numb. He sees that as a way to keep functioning when the distress would otherwise overwhelm us.
 
 My reading is that a person can feel less distress about a disaster and still want just as much help to reach the people affected. A possible test for FactGraph is to replay a funding decision after six months of coverage. If need and the expected benefit of aid stay the same, should a change in the audience’s response alter the allocation?
+
+## What could Lean settle?
+
+Nathan recognised part of the project in [Cristian Garcia’s joke about formalising philosophy in Lean](https://x.com/cgarciae88/status/2132308726816391517).
+
+My proposed example starts with the hour of agony. If relieving it has finite positive value A and each small pleasure adds the same positive value p, then any whole number of pleasures above A/p wins under addition. Preferring relief to a billion pleasures leaves open whether any number could outweigh it. We could formalise the two positions and ask which premise someone would give up. No proof has been attempted here.
