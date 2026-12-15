@@ -61,6 +61,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [When no studies remain](029-retractions/) reproduces four counts from a study in The BMJ. One row tells us how much the joint count depends on rounding P values to two decimals.
 - [Were they the same people?](030-overlap/) How many participants showed a response in one region for every category? What changes if each category can use a different region?
 - [Two entrances to the L platform](033-entrances/) How much does having another route help when we can't see when lifts failed together?
+- [Small choices and a billion people](034-priority/) How large a trade-off can follow from a few choices about small groups?
 - [Would knowing one answer help you guess another?](031-pairing/) A prediction can beat a shuffle and still lose to a guess that ignores the person's reply.
 
 ## Check the code
@@ -92,5 +93,6 @@ Run `make research` for the checks in 010 through 024, the offline part of 026, 
 | Which overlap counts are possible between the bounds | `make proof-overlap` |
 | Which cutoff counts determine a score for two answers | `make proof-pairing` |
 | Least time gained by a choice of routes | `make proof-entrances` |
+| How big a trade-off can small comparisons imply? | `make proof-priority` |
 
 The [page 91 experiment](https://factgraph.org/check/) runs from the same [files](../docs/check/) online and offline. The Rust test compares the published rules with a new export.
