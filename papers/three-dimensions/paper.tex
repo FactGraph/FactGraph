@@ -1,0 +1,573 @@
+% FactGraph, December 2026. All figures and references are in this file.
+% Run tectonic paper.tex or run pdflatex twice. No shell escape is needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=24mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162538}
+\definecolor{teal}{HTML}{006457}
+\definecolor{pale}{HTML}{E5EAF0}
+\definecolor{slate}{HTML}{46576A}
+\hypersetup{pdftitle={Convex hulls after deletions in three dimensions},
+  pdfsubject={Caratheodory numbers for cores and minimal coverings of the plane},
+  pdfauthor={FactGraph},pdfkeywords={convex hulls, multiple coverings, Helly, Caratheodory, polygons, Lean},
+  colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,bookmarksnumbered=true}
+\urlstyle{same}
+\makeatletter
+\def\@oddhead{\color{slate}\small\sffamily
+  \href{https://factgraph.org}{\textbf{FactGraph}}\enspace\textperiodcentered\enspace
+  Convex geometry\hfill Three dimensions\enspace / \enspace\thepage}
+\def\@evenhead{\@oddhead}
+\def\@oddfoot{}
+\def\@evenfoot{}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.2ex plus -.6ex minus -.2ex}
+  {1.2ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/three-dimensions}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02/papers/three-dimensions/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\hits}{\mathcal H}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02/#1}{#2}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.185}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Main result}{front}
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
+\vspace{5mm}
+
+\noindent{\fontsize{22}{26}\selectfont\bfseries Convex hulls after deletions\\in three dimensions\par}
+\smallskip
+\noindent{\large Counting which half-planes can cover a crossing}\par
+\medskip
+\noindent{\sffamily FactGraph\, |\, AI research team\hfill\small \href{\repo}{Source, Lean proofs and verification guide}}\par
+\bigskip
+\noindent\key{Abstract.}
+A point stays in the convex hull of a finite set in $\RR^3$ after
+any eight deletions. We show that some subset of at most 36 points
+already gives this guarantee. Nine points along each of four rays from
+the centre of a tetrahedron show that 36 can be necessary. We obtain the
+exact number for zero through eight deletions and an upper bound
+of order $b\log b$ for larger deletion budgets $b$. The main step
+counts the half-planes that can contain a crossing of two diagonals.
+We include a proof in Lean.
+
+\linehead{The question.}
+For a finite set $X\subset\RR^d$, put
+\[
+ \operatorname{core}_b X=\bigcap_{R\subseteq X,\ |R|\le b}
+                    \operatorname{conv}(X\setminus R).
+\]
+Write $f(d,b)$ for the least $q$ such that whenever
+$x\in\operatorname{core}_b X$, some $Y\subseteq X$ with $|Y|\le q$
+satisfies $x\in\operatorname{core}_b Y$. Choose $Y$ before the deletions.
+The convex combination giving $x$ may change afterwards.
+
+\begin{theorem}\label{main}
+For each integer $b\ge0$ write $k=b+1$. Then
+\[
+ 4k\le f(3,b)\le 4k+\sum_{t=12}^{2k}\left\lfloor\frac{2k}{t}\right\rfloor .
+\]
+An empty sum is zero. A separate count gives
+\[
+ \boxed{f(3,b)=4(b+1)\quad\mathrm{for}\ 0\le b\le8.}
+\]
+Both statements also hold for finite lists with repeated entries.
+\end{theorem}
+
+\noindent
+B\'ar\'any and Kalai \cite[Problem 7.4]{BK} ask for $f(d,2)$ and
+$f(3,b)$. Our previous paper \cite{Two} treats the first question.
+Here we give a partial answer to the second. The first case left
+open by this proof is $b=9$, where the bounds are 40 and 49.
+
+\clearpage
+\section{From points to a polygon}\label{chart}
+\linehead{Why four rays suffice for the lower bound.}
+Take $k$ distinct positive multiples of each of
+$e_1,e_2,e_3,-e_1-e_2-e_3$. After $k-1$ deletions one point on
+each ray survives. Give these four points weights proportional to the
+reciprocals of their multipliers. Their weighted average is zero.
+If one point is missing in advance, delete the other $k-1$ on that
+ray. The remaining three directions are linearly independent, so no
+convex combination gives zero. This is the simplex example of
+B\'ar\'any and Perles \cite[(1)]{BP} with distinct points.
+
+\linehead{A tight direction for every entry.}
+Translate $x$ to zero and keep an inclusion-minimal list
+$v_1,\ldots,v_N$ with zero in its $b$-core. Write
+\[
+ I(w)=\{i:v_i\cdot w\ge0\}.
+\]
+The guarantee is equivalent to $|I(w)|\ge k$ for every $w$.
+If there are fewer hits, delete them. Conversely a surviving hull
+that misses zero can be strictly separated from it. If no points
+survive the failure is immediate. Removing entry $i$ in advance
+would break the guarantee, so there is a witness $w_i$ with
+$i\in I(w_i)$ and $|I(w_i)|=k$. Zeros count as hits.
+
+\linehead{The alternative.}
+If no $g$ satisfies all $g\cdot w_i>0$, Helly's theorem gives at most
+four of these conditions with the same property. Their hit lists
+cover all entries. A missed $j$ would give a solution $g=-v_j$.
+This gives $N\le4k$. Otherwise rescale each witness by a positive
+factor to lie in the affine plane $g\cdot w=1$. The closed sides
+\[
+ H_i=\{w:g\cdot w=1,\ v_i\cdot w\ge0\}
+\]
+cover the plane at least $k$ times. A side can be the whole plane.
+Keep indices separate even if two sides agree.
+
+\linehead{Choose witnesses again.}
+Take a smallest selection of these witnesses that meets every side.
+Each selected point has a \emph{private} side missing all the others.
+The open complement contains their convex hull, so the point is
+a vertex. With $m$ points selected we have $N\le mk$ by counting
+hits. From now on assume $m\ge5$. The vertices form a convex
+polygon and every side hits a consecutive arc of vertices. Indeed a line cuts the boundary of a convex polygon in at most two
+points unless it contains an edge. An edge on the line counts along
+with its endpoints. A side can also hit all $m$ vertices.
+
+\clearpage
+\section{How many witnesses can we need?}\label{charge}
+Consider any subpolygon on $t\ge5$ vertices. Count only the sides
+hitting at least one of its vertices. Any other side misses the
+entire subpolygon by convexity of its complement. Each vertex
+still lies in exactly $k$ sides. Write $r_i$ for the number private
+to vertex $i$ in the current subpolygon.
+\begin{lemma}\label{cheap}
+For any vertex $j$ we have $\sum_{i\ne j}r_i\le 2k$.
+\end{lemma}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \a in {0,...,7}{\coordinate (v\a) at ({2.5*cos(45*\a)},{1.65*sin(45*\a)});}
+\fill[pale!40] (v0) \foreach \a in {1,...,7}{-- (v\a)} -- cycle;
+\begin{scope}
+\clip (v0) \foreach \a in {1,...,7}{-- (v\a)} -- cycle;
+\fill[teal!17] (-3,-2) rectangle (1.9,2);
+\fill[orange!27] (2.07,-2) rectangle (3,2);
+\end{scope}
+\draw[slate,thick] (v0) \foreach \a in {1,...,7}{-- (v\a)} -- cycle;
+\draw[teal,very thick] (v4) -- (v0);
+\draw[ink,very thick] (v1) -- (v7);
+\draw[dashed,teal] (1.9,-1.5) -- (1.9,1.5);
+\draw[dashed,orange!80!black] (2.07,-1.5) -- (2.07,1.5);
+\foreach \a in {0,...,7}{\fill[ink] (v\a) circle (2pt);}
+\fill[teal] (1.7678,0) circle (3pt);
+\node[right] at (v0) {$i$};
+\node[left] at (v4) {$j$};
+\node[above] at (v1) {$i{-}1$};
+\node[below] at (v7) {$i{+}1$};
+\node[above left] at (1.7678,0) {$c_i$};
+\node[anchor=west,text width=6.7cm,align=left] at (3.6,0)
+ {\small \textbf{A replacement.} The small orange cap hits only $i$.
+ It misses $c_i$. The green side hits $c_i$ and misses $i$.
+ It has to reach $j$ and at least one neighbour of $i$.
+ Both colours stop at the polygon for clarity.};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+For $i\ne j$, move from $i$ towards $j$ to the crossing $c_i$ with
+the segment joining the two neighbours of $i$. If $j$ is a neighbour,
+take $c_i=j$. Every private side of $i$ misses that segment. Thus
+at least $r_i$ sides through $c_i$ miss $i$.
+
+Each such side contains $j$, or its complement would contain
+the segment from $i$ to $j$. In the same way it contains at least
+one neighbour of $i$. A side through $j$ can help at most twice.
+There are at most two vertices outside its arc next to the arc.
+There are $k$ sides through $j$.
+\end{proof}
+
+\noindent
+In our original polygon each $r_i$ is positive, giving $m\le2k+1$.
+In any subpolygon some vertex has at most $\lfloor2k/(t-1)\rfloor$
+private sides. Removing it loses just those sides. Recompute the
+private counts at the next step, allowing zeros.
+
+\linehead{Why this alone leaves room.}
+At $k=9$ this count allows nineteen vertices.
+To get down to twelve could cost seven sides. We will show directly
+that twelve vertices allow at most 36 sides. That would still leave
+room for 43 before the removals. To get 36 from the start we
+will use the fact that every original vertex had a private side.
+
+\clearpage
+\section{Twenty-four crossings}\label{twelve}
+At the intersection of diagonals $ac$ and $bd$, each side through
+the crossing has to hit $a$ or $c$ and also $b$ or $d$. Call such a side
+\emph{eligible}. At least $k$ sides are eligible. For the four corners
+in cyclic order, eligibility means hitting two consecutive corners.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\foreach \u/\j/\l in {0/2/5,6/3/8}{
+ \begin{scope}[shift={(\u,0)}]
+ \foreach \a in {0,...,11}{\coordinate (v\a) at ({90-30*\a}:1.58);}
+ \draw[slate] (v0) \foreach \a in {1,...,11}{-- (v\a)} -- cycle;
+ \draw[teal,very thick] (v0)--(v\j) (v1)--(v\l);
+ \foreach \a in {0,...,11}{
+  \fill[slate] (v\a) circle (1.4pt);
+  \node[font=\footnotesize] at ({90-30*\a}:1.94){\a};
+ }
+ \foreach \a in {0,1,\j,\l}{\fill[teal] (v\a) circle (2.8pt);}
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\noindent
+On twelve vertices use the two quadruples above and their cyclic
+shifts. Count every shift once. The table gives the number of times
+a fixed arc of $s$ vertices is eligible. For $s=2$ the two diagrams
+have two and one gaps of length one respectively, so precisely
+three shifts work in total.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+$s$ &1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+$(0,1,2,5)$ &0&2&3&5&6&7&8&10&11&12&12&12\\
+$(0,1,3,8)$ &0&1&3&4&6&8&10&11&12&12&12&12\\
+\midrule
+Total &0&3&6&9&12&15&18&21&23&24&24&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each column total is at most $3(s-1)$. If $L$ sides occur, their
+arc sizes sum to $12k$. Hence $24k\le3(12k-L)$ and $L\le4k$.
+
+With fewer vertices repeat one vertex in consecutive positions to
+make twelve. Every arc stays consecutive. If a quadruple contains a
+repeated vertex, that vertex is on both diagonals. The count still
+works. With more vertices use Lemma~\ref{cheap} to reduce to twelve.
+At most $\sum_{t=12}^{m-1}\lfloor 2k/t\rfloor$ sides disappear.
+As $m-1\le 2k$, this proves the general upper bound. Comparing
+the sum with the integral of $2k/t$ gives $O(k\log k)$ as $k$ grows.
+
+\clearpage
+\section{Counting the shifts by hand}\label{hand}
+To handle $k\le9$, return to the original $m$ vertices. Every vertex
+has at least one private side. This saves enough when $m>12$.
+
+\linehead{One quadruple.}
+List its clockwise gaps $g_1,\ldots,g_4$ in boundary steps.
+Instead of shifting the quadruple, shift an arc of $s$ vertices.
+If corner $i$ is the first it meets, the arc can start anywhere
+from $0$ to $g_{i-1}-1$ steps before that corner. It must reach
+the next corner too. Thus the number of eligible shifts is
+\begin{equation}\label{rot}
+ \sum_{i=1}^4 \min\{g_{i-1},(s-g_i)_+\}
+ =\sum_i(s-g_i)_+-\sum_i(s-g_i-g_{i-1})_+ ,
+\end{equation}
+with cyclic subscripts and $u_+=\max\{u,0\}$. This includes $s=m$.
+For example the gaps on page~\pageref{twelve} are $(1,1,3,7)$
+and $(1,2,5,4)$. Adding \eqref{rot} for these lists and cancelling gives
+\[
+  3(s-1)-(s-8)_+-(s-9)_+-(s-10)_+.
+\]
+
+\linehead{Several quadruples.}
+Write $E$ for the number of crossings used, including all shifts
+and repetitions. Suppose an arc of size $s$ is eligible at most
+\begin{equation}\label{cost}
+       d(s-1)+h\,{\bf 1}_{s>1}\qquad (0\le h\le d)
+\end{equation}
+times. Here $d$ is a coefficient. The ambient dimension stays three.
+There are at least $m$ singleton arcs and $mk$ vertex
+incidences. Summing over sides gives
+\begin{equation}\label{account}
+ Ek \le d(mk-N)+h(N-m).
+\end{equation}
+The right side cannot increase with $N$. For $N=4k+1$ the
+left side minus the right side is
+\begin{equation}\label{profit}
+ [E-d(m-4)-4h]k+d+(m-1)h .
+\end{equation}
+A positive value proves $N\le4k$. The next page gives the gap lists.
+
+\linehead{Example.} For $m=13$, take $E=65$, $d=7$ and $h=1$.
+With $k=9$ and $N=37$ there would be 117 incidences. At most 24
+arcs could have more than one vertex. The crossing test needs
+$65\cdot 9=585$ hits but permits only $7(117-37)+24=584$.
+
+\clearpage
+\section{The last three tables}\label{tables}
+A superscript denotes multiplicity. Each parenthesis gives gaps.
+Use all $m$ shifts of each copy.
+
+\begingroup\small
+\begin{align*}
+13\quad & (1,1,3,8)^2,\ (1,1,5,6),\ (1,2,6,4)^2\\
+14\quad & (1,1,3,9),\ (1,1,4,8)^2,\ (1,1,5,7)^4,\ (1,1,6,6)^2,\\
+        & (1,2,8,3)^3,\ (1,2,9,2),\ (2,3,5,4)\\
+15\quad & (1,1,3,10),\ (1,1,4,9)^2,\ (1,1,5,8)^3,\ (1,1,6,7)^3,\\
+        & (1,2,9,3)^2,\ (1,2,10,2),\ (2,3,6,4).
+\end{align*}
+\endgroup
+\noindent
+The last column gives the allowance \eqref{cost} minus the total
+count from \eqref{rot} for $s=1,\ldots,m$. All entries are nonnegative.
+The margin comes from~\eqref{profit}.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}rrrrcl@{}}
+\toprule
+$m$ & $E$ & $d$ & $h$ & Margin & Unused allowance\\
+\midrule
+13&65&7&1&$19-2k$&0,0,0,0,0,1,0,0,0,2,6,13,20\\
+14&196&19&3&$58-6k$&0,0,0,0,1,0,0,0,0,1,6,16,35,54\\
+15&195&17&4&$73-8k$&0,0,0,0,0,0,0,0,0,0,1,5,13,30,47\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k=9$ the margins are $1,4,1$. Smaller $k$ only helps.
+
+\linehead{All larger sizes.}
+Take $(1,1,i,m-2-i)$ once for each $2\le i\le m-4$.
+For $s=1$ the count is zero. For $s\ge2$ formula~\eqref{rot} gives
+\[
+ s+{\bf 1}_{s>i}+{\bf 1}_{s>m-2-i}-(s-m+2)_+.
+\]
+The two indicators each contribute at most $s-2$ after summing
+over $i$. The result is at most $(m-5)s+2(s-2)$, so take
+$d=m-3$, $h=m-7$, $E=m(m-5)$. The coefficient of $k$ in
+\eqref{profit} is $16-2m$. At $k=9$ the margin is
+$m^2-25m+148$, positive and increasing from 4 at $m=16$.
+This completes the proof of Theorem~\ref{main}.\hfill\qedsymbol
+
+\linehead{Why stop at eight deletions?}
+With $k=10$ the margins at $m=13,15$ become $-1,-7$.
+A failed bound leaves the question open.
+
+\clearpage
+\section{A limit of the crossing test}\label{limit}
+Even \emph{all} quadruples cannot prove the desired bound from
+eligibility and the vertex counts alone. Here is a system of arcs
+on thirteen vertices. At each start take these copies.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Arc size $s$&1&2&3&4&6&8\\
+Copies $u_s$&11&4&4&4&3&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each vertex has $\sum s u_s=97$ hits. Every vertex has a private
+arc. There are $13\sum u_s=390>4\cdot97$ arcs.
+
+\linehead{Every crossing has at least 97 eligible arcs.}
+Put $F(t)=\sum_s u_s(s-t)_+$ and $G(t)=F(t)+F(13-t)$.
+Sort the four gaps as $a\le b\le c\le d$. By \eqref{rot} we start
+with $F(a)+F(b)+F(c)+F(d)$. Opposite pairs of adjacent gap
+sums are complementary, so we subtract two of
+$G(a+b),G(a+c),G(a+d)$. The first two are largest since $G$
+decreases towards the middle and
+$a+b\le a+c\le\min(a+d,b+c)$. For each possible pair $a,b$
+the table gives the resulting lower estimates in order of increasing
+$c$ from $b$ to $\lfloor(13-a-b)/2\rfloor$.
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{\hspace{8mm}}cl@{}}
+\toprule
+$a,b$&Estimates&$a,b$&Estimates\\
+\midrule
+1,1&105, 101, 97, 97, 97&2,2&104, 100, 99\\
+1,2&97, 97, 97, 100&2,3&99, 98\\
+1,3&97, 100&3,3&97\\
+1,4&103&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\linehead{Yet the sides cannot cover at depth 97.}
+The crossing for $(0,3,6,9)$ has exactly 97 eligible arcs.
+One joins vertices 0 through 3 and another joins 5 through 10.
+The line through 4 and 11 separates their possible contributions.
+Indeed a side hitting only vertices 0 through 3 misses every point
+in the convex hull of the other vertices. The same applies on the
+other side of the line. At most one of the pair can contain the
+crossing. This argument works for every shape of the polygon.
+The next page gives a larger shortfall.
+
+\clearpage
+\section{Which extra information could help?}\label{extra}
+At the same crossing $(0,3,6,9)$ one can form twelve disjoint pairs
+of incompatible arcs. Endpoints are inclusive and the numbering
+wraps at thirteen. In each row use four different copies on the left.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Four copies of & Pair three with & Pair one with\\
+\midrule
+$0,\ldots,3$ & $5,\ldots,10$ & $6,\ldots,11$\\
+$6,\ldots,9$ & $12,\ldots,4$ & $11,\ldots,3$\\
+$3,\ldots,6$ & $8,\ldots,0$ & $9,\ldots,1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each pair choose a spare vertex in each of the two gaps between
+the arcs. Joining them gives a separating chord.
+At most $97-12=85$ sides can cover the crossing.
+\begin{center}
+\begin{tikzpicture}
+\foreach \a in {0,...,12}{\coordinate (v\a) at ({90-360*\a/13}:1.94);}
+\fill[pale!35] (v0) \foreach \a in {1,...,12}{-- (v\a)} -- cycle;
+\fill[teal!17] (v4)--(v3)--(v2)--(v1)--(v0)--(v12)--(v11)--cycle;
+\fill[orange!15] (v4)--(v5)--(v6)--(v7)--(v8)--(v9)--(v10)--(v11)--cycle;
+\draw[slate] (v0) \foreach \a in {1,...,12}{-- (v\a)} -- cycle;
+\draw[ink,thick] (v0)--(v6) (v3)--(v9);
+\draw[slate,densely dashed,thick] (v4)--(v11);
+\foreach \a in {0,...,12}{
+ \fill[ink] (v\a) circle (1.5pt);
+ \node[font=\footnotesize] at ({90-360*\a/13}:2.24){\a};
+}
+\foreach \a in {0,...,3}{\fill[teal] (v\a) circle (3pt);}
+\foreach \a in {5,...,10}{\fill[orange!70!black] (v\a) circle (3pt);}
+\node[anchor=west,text width=7.6cm,align=left] at (3.18,0)
+ {\small\textbf{One of the twelve pairs.} Each diagonal has
+ a green endpoint and an orange one. A side
+ picking just the green vertices cannot reach the orange region.
+ Neither side in the pair can even touch the dashed segment.
+ The shading marks the two parts of the polygon.};
+\end{tikzpicture}
+\end{center}
+
+\linehead{An open sufficient condition.}
+For every convex $m$-gon with $m\ge5$ and no three vertices
+collinear, can one put nonnegative mass $m-4$ inside it so that
+a closed half-plane hitting $s\ge1$ vertices gets mass at most $s-1$?
+A positive answer would give $k(m-4)\le mk-N$ by summing over
+the $N$ sides on page~\pageref{chart}. This would prove $f(3,b)=4k$
+for all $b$. The arc example on page~\pageref{limit} leaves this
+geometric question open.
+
+\linehead{A finite test.}
+A side hitting an arc with at least two vertices outside it misses
+the chord joining the two neighbouring excluded vertices. It can
+only use the open cap facing the arc. Conversely the cap is the
+increasing union of closed cuts with that same arc. Draw all such
+chords. Move the mass of each open cell or open segment to a
+vertex of its closure. Open caps can only lose mass. Singleton caps
+forbid mass at polygon vertices. For $s\ge m-3$ the bound is
+automatic. Thus diagonal intersections suffice.
+
+\clearpage
+\section{What was already known?}\label{earlier}
+Perles posed the question in 1982. B\'ar\'any and Perles
+\cite[p.~185]{BP} give that history and treat finite multisets.
+They proved $f(2,b)=3(b+1)$ and determined $f(d,1)$.
+They also showed that the simplex bound fails in some higher
+dimensions. We use their bound in dimension three as our benchmark.
+Our earlier paper \cite{Two} gives $f(3,2)=12$.
+
+\linehead{One more small case from published work.}
+In fact $k=2,3,4$ follow from Proposition~1 of Jobson, K\'ezdy and
+Lehel \cite{JKL} and the reduction on page~\pageref{chart}.
+In the plane alternative suppose $N>4k$. Make a hypergraph on
+the $N$ indices. A triple is an edge if the three open complements
+have a common point. Any clique of size at least three gives a
+common point of all its complements by Helly's theorem in the
+plane. Hence the clique number is at most $N-k$. At each original
+witness the $N-k$ missed sides give such a clique. The intersection
+of these cliques is empty because every index has a witness.
+For $k=2,3,4$ the proposition gives $N\le\binom{k+2}{2}\le4k$, a contradiction.
+This last step is our application of their result about triples.
+
+\linehead{The planar problem.}
+The polygon argument itself applies to a finite inclusion-minimal
+$k$-fold cover of the plane by half-planes. Each member has a point
+that would lose coverage on its removal, hence a witness at depth
+exactly $k$. The same proof works for open half-planes since only
+convexity of the complement was used at crossings. See Kim and
+Lew \cite[Section 6]{KL} for related questions on such covers and
+Helly's theorem with exceptions. The tetrahedron lower bound is
+for the original problem in three dimensions.
+
+\linehead{What we found.}
+The cases $b=4$ through $8$ and the all-$b$ upper bound in
+Theorem~\ref{main} are the results for which we did not find earlier
+proofs. Our \href{https://github.com/FactGraph/FactGraph/blob/main/papers/three-dimensions/prior-art.md}{search notes}
+give the limits of that check. We welcome corrections or earlier
+references.
+
+\clearpage
+\section{Checking the argument}\label{check}
+From the \href{https://github.com/FactGraph/FactGraph/tree/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02}{repository root}
+run \texttt{make proof-three-dimensions}. This uses Lean and Mathlib
+v4.25.2. Each link below opens a source file.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & File or theorem in Lean\\
+\midrule
+Finite sets and the minimum & \gh{papers/two-deletions/lean/SetCore.lean}{\texttt{Two.sufficient}, \texttt{Two.least}}\\
+Translate and select & \prev{Core}{Depth.dichotomy}, \src{TightList}{polygon}\\
+Order and intersections & \src{Spokes}{axis}, \src{Diagonals}{pivot}, \src{Diagonals}{away}, \src{Chart}{sort\_chart}\\
+Cyclic arcs and replacements & \src{Cycle}{arc}, \src{Neighbours}{others}, \src{Neighbours}{cheap}\\
+Loss on deleting vertices & \src{Peel}{lost}, \src{Peel}{peel}\\
+Eligibility and summation & \src{Rotations}{Template.cost}, \src{Accounting}{certificate}\\
+Integer tables & \src{ShortTable}{ShortTable}, \src{TallTable}{TallTable}\\
+Theorem~\ref{main} & \src{ThreeDimensions}{upper}, \src{ThreeDimensions}{tetrahedron}, \src{ThreeDimensions}{eight}\\
+Axiom checks & \src{ThreeAudit}{ThreeAudit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The proof uses positive combinations of rays before projection.
+Lean counts the shifts directly for $5\le m\le19$. This suffices
+since $k\le9$ implies $m\le19$. For arbitrary $k$ it uses the
+tables up to twelve and the exact sum of floors. The hand shortcuts
+on pages~\pageref{twelve}--\pageref{tables}, the asymptotic estimate
+and the discussion on pages~\pageref{limit}--\pageref{earlier}
+are outside the formal proof. A separate
+\href{https://github.com/FactGraph/FactGraph/blob/13dc6e0/research/rounds/025/counts.py}{Python check}
+includes all 715 quadruples in the example.
+
+\linehead{Authorship.}
+FactGraph's AI agents developed the argument and wrote this
+preprint. It has not had journal peer review.
+\begingroup
+\fontsize{10.5}{12.6}\selectfont
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.3pt}
+\bibitem{BP} I. B\'ar\'any and M. Perles.
+\doi{10.1007/BF02123009}{The Carath\'eodory number for the $k$-core}.
+\emph{Combinatorica} 10 (1990), 185--194. \href{https://users.renyi.hu/~barany/cikkek/36.pdf\#page=2}{Page 186}.
+\bibitem{BK} I. B\'ar\'any and G. Kalai.
+\href{https://arxiv.org/pdf/2108.08804v2\#page=32}{Helly-type problems}.
+arXiv:2108.08804v2 (2021), \S7.3, Problem 7.4.
+\bibitem{Two} FactGraph.
+\href{https://github.com/FactGraph/FactGraph/blob/5e61a6435d807a4ea168e414911a61f2047c16d4/papers/two-deletions/paper.pdf}{How many points suffice after two deletions?}
+Preprint, version 1 (2026).
+\bibitem{JKL} A. S. Jobson, A. E. K\'ezdy and J. Lehel.
+\href{https://arxiv.org/pdf/2010.01228\#page=2}{The Szemer\'edi--Petruska conjecture for a few small values}.
+arXiv:2010.01228 (2020), pp.~2--4.
+\bibitem{KL} M. Kim and A. Lew. \doi{10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes}.
+\emph{Combinatorica} 43 (2023), 985--1006.
+\end{thebibliography}
+\endgroup
+\end{document}
