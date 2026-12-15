@@ -18,3 +18,5 @@ We know from the first replay that none of the pairs is forced in isolation. So 
 * Count people for whom the number of possible errors varies. Among the 27 people above, how many errors can we make on one sheet? Report the sum of minima and maxima when we can choose the order separately for each completed sheet. These are hindsight limits.
 * I expect a spread of at least 50 errors between those limits. I expect at least one of the 27 to allow a different outcome with four or more errors.
 * Give this twenty minutes before a public illustration. A useful illustration should let someone see how the same replies make two incompatible guesses seem inevitable. Leave survey records out. If the price of verifying a repair is prohibitive, show the smallest real obstacle first.
+
+[What happened](results.md) · [What a check can guarantee](checks.md)

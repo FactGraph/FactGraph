@@ -32,6 +32,10 @@ Here's why. Cover that answer. Some prices now fit. Every fit must give the oppo
 
 This reasoning works for any fixed model of binary answers. We [proved it in Lean](../../proof/Hidden.lean). It tells us where a prediction fails. It gives us no grounds to correct the passenger. Perhaps a minute made the difference between catching a connection and missing it.
 
+## What if we only ask when the possible answers differ?
+
+Then we can never hear a reply that rules out all our models. We tried this on the same rail choices. [Two question orders](../../research/rounds/014/results.md) let us finish every interview without seeing that 77 complete sheets were incompatible. FactGraph's [repairs](order.md) tell us exactly which guesses an interview can make.
+
 ## How much did combining answers help?
 
 In 1,239 of the 1,466 predictions, a single visible answer would have done. Combining answers added 191 right predictions and 36 wrong ones. [The research log](../../research/rounds/013/results.md) gives the bets we made before the test and the comparisons we tried afterwards.

@@ -34,3 +34,5 @@ Give the replay fifteen minutes. If the way we allocate checks makes little diff
 For any fixed tree that asks only where possible sheets differ, checking each remaining answer with probability at least one half is necessary to catch every incompatible sheet with probability at least one half. At a leaf, flip just that bit. The path stays the same. We could never distinguish the resulting sheet without asking for that bit.
 
 What if the interviewer also randomises the choice of questions **before** reaching the leaf? The respondent's whole sheet is fixed before the random draw. We still require exact identification on compatible sheets. Find a case where this saves questions over spending half the time asking everything, and a case where it cannot help. Compare worst expected cost over compatible sheets. Also check what happens if we count incompatible sheets in the cost. A colleague is trying this independently.
+
+[What happened](results.md) · [What a check can guarantee](checks.md)
