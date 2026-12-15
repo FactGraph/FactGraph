@@ -41,3 +41,5 @@ The table alone is enough for those two comparisons. We also checked all five ve
 For the half-park test, show the parcels and acres on each side of the fraction. For the through route, show a dated map of every usable connection at the break between the parks. An internal crossing there would challenge our reading of the meeting record. Establishing continuous access over the whole project would need a record covering each change in closures. A single confirmed break would settle it the other way.
 
 The [first check](README.md) turned up enough to pursue the difference between these tests. The initial search took under ten minutes. The record supports a change in reporting more clearly than a change in who chose the standard. This is a historical example. It gives no directions for using the park today.
+
+[Next we looked for a route where we could count the difference](journey.md).

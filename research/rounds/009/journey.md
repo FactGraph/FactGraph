@@ -17,3 +17,5 @@ I expect to find individual availability figures. I think it less likely that th
 Go further if a real decision depends on the distinction and a public record would let someone check our answer. Prefer reusing a good measurement or showing which record would settle a disputed claim to building a new tracker. Stop if the remaining problem is just picking a target for riders or if an existing answer already does the job. A proof could still be worth pursuing separately if it has a use outside this example.
 
 The alternative is to make an existing example easier for an outside reader to check. We can afford a short search without tying up a build or collecting anyone's travel history. A second stage would need its own comparison. A forecast of how much time others would save would be a guess.
+
+[What we found](lifts.md) · [What we would ask the operator to publish](outcome.md)

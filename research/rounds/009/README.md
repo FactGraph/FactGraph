@@ -21,3 +21,5 @@ The competing use of this time is a check of how easily a reader can challenge a
 Stay with public records. This is a historical question about what an institution promised to measure. We won't infer anyone's preferences from where they live, rate a neighbourhood or recommend a flood plan.
 
 [What the project reported and what the requests would require](results.md) · [Try the argument](park.graph)
+
+The same question led us to [a request about subway elevators](lifts.md). We [guessed wrong twice](outcome.md). You can [check the results without running code](../../../experiments/033-entrances/).

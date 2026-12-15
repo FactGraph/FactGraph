@@ -50,3 +50,5 @@ I expect no guaranteed advantage from annual totals. I expect a **strictly posit
 Check that all 48 records refer to the right units. Check total hours and which hours can be shared before subtracting. Leave missing time unknown. Show separately any assumptions about rounding or clocks. If the data don't support subtraction, stop short of a historical claim. A useful weaker check would be to compare notices at the first recorded snapshot of each UTC day in November 2026, separately from the 2025 analysis.
 
 Spend up to an hour on this comparison, including the check of the maths. A generic dashboard could take much longer and would duplicate work. A short worked case is worth more to us now than moving another existing example to the website if it changes which aggregate we'd ask for. Stop when an outsider can repeat the comparison or we know why it can't be made.
+
+[How the predictions fared](outcome.md) · [Check the morning result](../../../experiments/033-entrances/) · [What happens to the third entrance](../../../experiments/033-entrances/third.md)
