@@ -49,7 +49,7 @@ There are 55 higher answers on each side and 70 exact matches. Try changing one 
 
 The same trick works around each cutoff we use. Look at the square in rows $i,i+1$ and columns $j,j+1$. If two opposite corners hold a record each, we can move one from each of those corners to the two others. Only the cutoff through the centre of that square can detect the move. In our example every cell immediately above or below the main diagonal is occupied. That's enough for all 13 moves.
 
-Follow any successful strategy on this table. If it skips a count needed for its answer, the corresponding change leaves the entire conversation intact. The correct answer changes. So all the necessary questions must occur on **one path**. The same argument works if we only want to know which side leads and we must distinguish a tie. We didn't require the [additional association condition](methods.md#the-shuffle) for this result.
+Follow any successful strategy on this table. If it skips a count needed for its answer, the corresponding change leaves the entire conversation intact. The correct answer changes. So all the necessary questions must occur on **one path**. The direction example also settles the cost of distinguishing three outcomes. Either age could lead or the two could tie. This argument leaves open the cost of a yes or no question such as “Does the child lead?” We didn't require the [additional association condition](methods.md#the-shuffle) for this result.
 
 ## What if we already have the unordered pairs?
 
@@ -82,6 +82,6 @@ python3 -B -m unittest discover -s experiments/031-pairing
 make proof-pairing
 ```
 
-[Lean](../../proof/Paired.lean) starts the scales at zero. It proves the reconstruction formula, the fixed-question criterion across all histograms and the need to ask about an available square on a sufficient path. It also checks the two coefficient patterns and the [triangle test](labels.md). The specific table, its four cycles and the translation from the survey charts are separate checks.
+[Lean](../../proof/Paired.lean) starts the scales at zero. It proves the reconstruction formula, the fixed-question criterion across all histograms and the need to ask about an available square on a sufficient path. It also checks the two coefficient patterns and the [triangle test](labels.md). The case with unordered pairs uses the separate argument above for both bounds. Python checks the table, the four cycles and the binary score. The chart transcription and the step from a path to a strategy are checks on paper.
 
 [What we expected before the test](../../research/rounds/005/cuts.md)

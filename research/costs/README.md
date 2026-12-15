@@ -133,6 +133,12 @@ The forecast of 373 seconds overshot by 14.432 seconds. The previous six forecas
 
 The forecast of 359 seconds overshot the elapsed **356.841 seconds** by 2.159. The next comparable forecast is **357 seconds**.
 
+## Ninth scored run
+
+[The proof about pairs](https://github.com/FactGraph/FactGraph/commit/ea081378138f1f13eb96ba8f8807df69e8e6704a) passed on 15 December. The log opened at 03:04:12.328 UTC. Pickup was in the same second. Fetching began at 03:04:22. Verification ran from 03:04:25 to 03:10:26. The last write was at 03:10:26.301. We counted 190 Rust, 350 Python and 44 JavaScript test invocations.
+
+The forecast of 357 seconds fell short of the elapsed **373.973 seconds** by 16.973. The next comparable forecast is **374 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

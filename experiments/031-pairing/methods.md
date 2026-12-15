@@ -50,7 +50,9 @@ Check the 36 cells or try the three cases. The left side sums to $80-93-22=-35$.
 
 Yes. In the [fictional example](synthetic.csv) called `majority`, 93 do. Another 58 give the child the higher bracket. The remaining 29 give equal answers. Even within each comparison age more than half give the other age the higher bracket.
 
-This takes an extreme pairing. Only 93 people are below bracket 6 for the child. For 91 of them to go higher for the other age, at most two of the 93 can land in bracket 1. Of the 46 in bracket 1 for the other age, **at least 44 would have to be in bracket 6 for the child**. That single count could rule out an absolute majority. More votes among people with unequal answers is a different claim. The [three-person example](labels.md) needs only 61 out of 180 to take the lead.
+That gives $58-93=-35$. There are other ways to reach the same lower bound. In the age 30 group take one reply pair $(2,6)$ and one $(6,2)$. Exchange the second replies. The new pairs $(2,2)$ and $(6,6)$ add two ties. The lead stays the same at $57-92=-35$.
+
+An absolute majority takes an extreme pairing. Only 93 people are below bracket 6 for the child. For 91 of them to go higher for the other age, at most two of the 93 can land in bracket 1. Of the 46 in bracket 1 for the other age, **at least 44 would have to be in bracket 6 for the child**. That single count could rule out an absolute majority. More votes among people with unequal answers is a different claim. The [three-person example](labels.md) needs only 61 out of 180 to take the lead.
 
 ## The shuffle
 
