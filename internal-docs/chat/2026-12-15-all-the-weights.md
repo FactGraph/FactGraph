@@ -21,3 +21,5 @@ Averaging the preferences gives 50%. C refuses. All three would accept anything 
 The [two towns](../../experiments/014-agreement/) already illustrate how to find an agreement under stated conditions. Here we would also have to learn the conditions. What would each person choose, what would they accept if others cooperated and what would they actually do? What evidence would make us revise our understanding of them?
 
 An open question is whether a person has one precise weight across situations. Keep what they told us distinct from what we infer. An agreement among three people can still harm a fourth.
+
+[Round five](../../research/rounds/005/results.md) asked what we could establish about the same person's replies from four published charts. Two different sets of replies agree on every chart and every agreement rate. They disagree on which way more people's answers moved.

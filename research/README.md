@@ -7,6 +7,7 @@ Our [first decision](rounds/001/) gave a pencil calculation and a planner the sa
 * [Our second decision](rounds/002/) spent eleven minutes looking for a more precise number. We found two ways to reconstruct the same event counts and [a reason to leave the question open](rounds/002/results.md).
 * [The third attempt](rounds/003/) tried to distinguish theories of consciousness by changing a report scale. [The same answers fit two different brain maps](rounds/003/results.md). A question about one of the study tables led to [a proof about missing numbers](rounds/003/exchanges.md).
 * [The fourth round](rounds/004/results.md) asked what a passing build left out. It turned up a spreadsheet check that passed when we reversed the two numbers we told readers to look at.
+* In [round five](rounds/005/results.md) we tried to predict one survey answer from another. Changing how we scored the same guesses could reverse the result.
 * [Run FactGraph on this project](project/). Check what happens to a proof, a worksheet or a claim about a reader’s influence when the evidence changes.
 * [Backtest a cost forecast](costs/). The test uses project history available before each run.
 

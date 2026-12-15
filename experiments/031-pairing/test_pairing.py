@@ -116,6 +116,17 @@ class Pairing(unittest.TestCase):
             )
             self.assertTrue(mean < bound < upper)
 
+    def test_same_binary_score_opposite_exact_verdict(self):
+        rows = self.tables["cycle"].copy()
+        for age, number in zip(AGES, (1, 2, 3)):
+            for _ in range(number):
+                rows.remove((age, 1, 2))
+                rows.remove((age, 2, 1))
+                rows.extend([(age, 1, 1), (age, 2, 2)])
+        check(rows, self.source)
+        self.assertTrue(positive(rows))
+        self.assertEqual(score(rows), Scores(123, 71, 54, 55, 50))
+
     def test_cycle(self):
         before, after = self.tables["cycle"], self.tables["reversed"]
         self.assertEqual(anonymous(before), anonymous(after))

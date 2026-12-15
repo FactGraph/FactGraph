@@ -58,6 +58,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [What happened to row 232?](027-ash/) compares two sets of rock ages. Matching entries by row number suggests 652 pairs changed order. Matching the source records gives zero. [Two places in Alberta](027-ash/beds.md) show why the name of a rock layer can also mislead us.
 - [When no studies remain](029-retractions/) reproduces four counts from a study in The BMJ. One row tells us how much the joint count depends on rounding P values to two decimals.
 - [Were they the same people?](030-overlap/) How many participants showed a response in one region for every category? What changes if each category can use a different region?
+- [Would knowing one answer help you guess another?](031-pairing/) A prediction can beat a shuffle and still lose to a guess that ignores the person's reply.
 
 ## Check the code
 
@@ -67,7 +68,7 @@ Run `make fetch` first if you haven’t downloaded the data. If you have the ori
 make check
 ```
 
-Run `make research` for the checks in 010 through 024, the offline part of 026, the age extract in 027, the adaptive planner in 028 and the offline tests in 029 and 030. These checks skip the sky data. Use `make check-recheck` to compare the short handoff in 026 with the full fit. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
+Run `make research` for the checks in 010 through 024, the offline part of 026, the age extract in 027, the adaptive planner in 028 and the offline tests in 029 through 031. These checks skip the sky data. Use `make check-recheck` to compare the short handoff in 026 with the full fit. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
 
 | Lean check | Command |
 | --- | --- |
