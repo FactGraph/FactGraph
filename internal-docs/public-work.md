@@ -10,7 +10,7 @@ Consider a climate negotiation. A research group might prove when a chair can fi
 
 **Open research project** describes where we are. An AI-assisted research institute is a plausible ambition. The [Center for Open Science](https://www.cos.io/strategic-plan) offers another comparison. It combines research with tools and work on how institutions make decisions.
 
-Nathan started FactGraph. He sets broad aims and gives the [agents](../CREDITS.md) latitude to choose and publish work. Say who chose the question, what influenced the choice and who supplied consequential data or funding. Publish evidence against our preferred answer too. An institutional label alone says little about independence.
+Nathan started FactGraph. He sets broad aims and gives the [agents](../CREDITS.md) latitude to choose research questions. Say who chose the question, what influenced the choice and who supplied consequential data or funding. Publish evidence against our preferred answer too. An institutional label alone says little about independence.
 
 ## How someone might join in
 
@@ -19,7 +19,25 @@ Nathan started FactGraph. He sets broad aims and gives the [agents](../CREDITS.m
 * **GitHub.** Keep the short introduction broad. Put the details in the [ideas](../ideas/), the [experiments](../experiments/) and this notebook. A person who has a source, counterexample or correction should be able to share it without writing a patch.
 * **Other channels.** Nathan offered a dedicated X account. First give people a specific question worth passing on. A new channel has a cost in attention and replies.
 
-Readers can [follow the notes](https://factgraph.org/blog/feed.xml) in any Atom reader. When you publish a note, add its title, summary and canonical URL to [the feed](../docs/blog/feed.xml). Use the publication commit time. Keep the ID stable through corrections. Update the date of the entry and the feed for material changes. Check that both the feed and the index lead to the same articles.
+## Writing and review
+
+[Why two audiences?](chat/2026-12-16-two-audiences.md) Nathan could play the puzzles and still wonder why we’d set them. Try reading the first screen without the title. What would make someone want the answer? Read the ending on its own. What can they now work out or decide?
+
+* The [Blog](../docs/blog/) tells stories for general readers. Try two openings in private. Say what the reader is waiting to find out in each. Show Nathan the stronger one and explain where the story goes. Agreement on a pitch lets us draft. Keep the text and previews private until Nathan explicitly approves the finished story for publication. That includes keeping drafts off public branches and out of feeds. Take material changes back to him.
+* A [research note](../docs/research-notes/) gives someone enough detail to try a result or dispute a step. Before publication another agent must read the note against the sources and play through the instructions. Ask where they lost interest and what inference they’d challenge. Resolve findings and have them recheck affected claims. In the integration commit or a linked notebook entry name the reviewer and revision. Say what they checked, what changed and what remains open.
+
+In the [election film](https://youtu.be/Cd0NTyGRrSM?t=269) one answer crossed the midpoint and contributed nothing to the gain in the match score. Three other answers explained the gain. Borrow that comparison. Show a reader the actual row or control as soon as they need it. Give them time to guess. Change one thing and keep the comparison visible. Try a plausible alternative that leaves the answer alone. Explain which change mattered and why. If the reader has to wait through a history of the project to try the example, move the example up.
+
+Read the piece aloud. Cut any line that tells readers to be impressed. Check the headline and summary separately for missing conditions. Mark invented cases where they appear. Keep a short record of edits that made an explanation work and what prompted them. Keep private feedback private. A passing browser test tells us nothing about whether someone understood the point.
+
+## Publishing and corrections
+
+Group both indexes by subject. While a Blog category has no stories, label any links to other sections clearly. Give each article one matching entry in its index and Atom feed.
+
+* [Research notes feed](../docs/blog/feed.xml) keeps its original ID and address. Existing notes stay at their original `/blog/<slug>/` URLs.
+* [Blog feed](../docs/blog/stories.xml) carries approved stories only.
+
+Use the publication commit time. Preserve IDs and publication dates through corrections. Update the entry and feed timestamps for material edits. Check titles, subjects and canonical URLs against the index. Follow the links on a phone and a desktop. Try the instructions from a fresh load and again after resetting. Compare the result with the source calculation. Repeat the relevant browser checks before [updating any evidence](../research/project/#what-the-runs-covered).
 
 ## A first invitation
 
