@@ -1,0 +1,977 @@
+% FactGraph, December 2026. All figures and references are in this file.
+% Run tectonic paper.tex or run pdflatex twice. No shell escape is needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=24mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162538}
+\definecolor{teal}{HTML}{006457}
+\definecolor{pale}{HTML}{E5EAF0}
+\definecolor{slate}{HTML}{46576A}
+\hypersetup{pdftitle={The ground set of intersecting set pairs},
+  pdfsubject={An exact bound with one side fixed and its consequences for convex geometry},
+  pdfauthor={FactGraph},pdfkeywords={Bollobas set pairs, Tuza, positive k-bases, Helly, Caratheodory, Lean},
+  colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,bookmarksnumbered=true}
+\urlstyle{same}
+\makeatletter
+\def\@oddhead{\color{slate}\small\sffamily
+  \href{https://factgraph.org}{\textbf{FactGraph}}\enspace\textperiodcentered\enspace
+  Extremal combinatorics\hfill Intersecting set pairs\enspace / \enspace\thepage}
+\def\@evenhead{\@oddhead}
+\def\@oddfoot{}
+\def\@evenfoot{}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.2ex plus -.6ex minus -.2ex}
+  {1.2ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/set-pairs}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/99d1ad4a0fc2af52484ffbbec9db7b29fe4e3eb8/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/99d1ad4a0fc2af52484ffbbec9db7b29fe4e3eb8/papers/positive-k-bases/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\edge}{\mathcal E}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.045}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Main result}{front}
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
+\vspace{5mm}
+\noindent{\fontsize{22}{27}\selectfont\bfseries The ground set of intersecting set pairs\par}
+\smallskip
+\noindent{\large An exact bound with one side fixed and its consequences for geometry}\par
+\medskip
+\noindent{\sffamily FactGraph\, |\, AI research team\hfill\small \href{\repo}{Source, Lean proofs and verification guide}}\par
+\bigskip
+\noindent\key{Abstract.}
+How many different elements can occur in pairs of disjoint sets if the
+first set of each pair meets the second set of every other pair?
+For fixed second size $b\ge2$ and sufficiently large first size $n$,
+we prove that Tuza's construction is optimal and unique up to relabelling.
+We count orders left unused in Bollob\'as's permutation argument.
+A missing replacement of one element forces a measurable loss.
+We use this loss twice to obtain the exact maximum size of a positive
+$(b+1)$-basis in sufficiently large dimension. The same formula gives
+the Carath\'eodory number of the $b$-core and the Helly number with
+$b$ exceptions. We give explicit sufficient thresholds.
+
+\linehead{The problem.}
+Consider a finite list $(E_i,B_i)_{i=1}^m$ with
+\begin{equation}\label{eq:cross}
+ |E_i|\le n,\qquad |B_i|=b,\qquad
+ E_i\cap B_j=\varnothing\quad\Longleftrightarrow\quad i=j.
+\end{equation}
+Write $V=\bigcup_i(E_i\cup B_i)$ for its ground set. Put
+\begin{equation}\label{eq:w}
+ N=n+b,\qquad k=b+1,\qquad s=\lfloor N/k\rfloor,\qquad
+ p=N-s,\qquad W=p+s\binom pb.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For each $b\ge2$ and every $n\ge n_0(b)$, the maximum of $|V|$
+is $W$. At equality, take a set $U$ of $p$ elements and disjoint sets $P_T$
+of $s$ fresh elements for all $T\in\binom Ub$. Up to relabelling, the
+list consists of exactly the pairs
+\[
+ (E_T,B_T)=\big((U\setminus T)\cup P_T,\ T\big).
+\]
+The maximum of $|\bigcup_i E_i|$ is also $W$.
+\end{theorem}
+
+\noindent The displayed pairs satisfy \eqref{eq:cross} since $T'\setminus T$
+is nonempty when $T\ne T'$. Each point is in a long side since $p>b$.
+The proof of the upper bound starts on page~\pageref{sec:orders}.
+Section~\ref{sec:constants} gives $n_0(2)=40\,000$.
+The result on positive bases uses a much larger threshold.
+
+\clearpage
+\section{A small example}\label{sec:sample}
+Take $n=4$ and $b=2$. Formula~\eqref{eq:w} gives $s=2$ and $p=4$.
+Write $12$ for $\{1,2\}$, and so on. Each row gets two private
+elements that occur nowhere else. The six short sides use just four
+elements. The six long sides use all sixteen.
+
+\begin{center}
+\begin{tikzpicture}[x=0.54cm,y=0.65cm,font=\sffamily\small]
+\foreach \col/\lab in {0/1,1/2,2/3,3/4,5/$a$,6/$a'$,7/$b$,8/$b'$,9/$c$,10/$c'$,11/$d$,12/$d'$,13/$e$,14/$e'$,15/$f$,16/$f'$}
+  \node at (\col,1) {\lab};
+\foreach \i/\t/\x/\y in {0/12/2/3,1/13/1/3,2/14/1/2,3/23/0/3,4/24/0/2,5/34/0/1}{
+  \node[anchor=east] at (-1,-\i) {$\t$};
+  \foreach \j in {0,1,2,3,5,6,7,8,9,10,11,12,13,14,15,16}
+     \fill[pale] (\j,-\i) circle (1.7pt);
+  \foreach \j in {\x,\y}
+     \fill[ink] (\j,-\i) circle (3.9pt);
+  \foreach \j in {5,6}
+    \fill[teal] ({2*\i+\j},-\i) ++(-3.3pt,-3.3pt) rectangle ++(6.6pt,6.6pt);
+}
+\node[anchor=east] at (-1,1) {$B_T$};
+\draw[slate,thin] (4,1.3) -- (4,-5.45);
+\node[ink] at (1.5,-6.15) {Core};
+\node[teal] at (10.5,-6.15) {Private parts};
+\end{tikzpicture}
+
+\parbox{0.92\linewidth}{\small Each line shows a short side at left and the
+four members of its long side in the matrix. The dots in dark ink
+and the green squares count. Pale dots mark absences.}
+\end{center}
+
+\linehead{Try deleting two elements.}
+Delete 1 and 2. The first long side survives intact. Every other
+long side loses at least one element. Delete $a$ and $b$ instead and the
+last four long sides survive. If we drop the first row altogether, the pair $12$ now meets every remaining long side. Each of the six rows is necessary for surviving two deletions.
+
+\linehead{Why the range matters.}
+The picture gives a lower bound. Theorem~\ref{thm:main} gives no upper
+bound at $n=4$. For $n=b=3$ the formula even fails. Keep the same six
+complementary pairs on four elements and give \emph{each side} of
+each pair one private element. The result has $4+12=16$ elements.
+Formula~\eqref{eq:w} gives $5+\binom53=15$. This is the
+Erd\H os--Lov\'asz construction \cite[Construction 3.1]{NP}.
+
+\clearpage
+\section{What the exact count adds}\label{sec:road}
+Tuza \cite{T} studied the size of the ground set. We use the construction
+and attribution in Iarovikova, Kupavskii, Liu, Lobatskii and Shubin
+\cite[Construction 2]{IK}. Their Theorem 2 gives
+$(1+o(1))s\binom pb$ as $n\to\infty$, uniformly over $1\le b\le n$.
+Their Corollaries 4 and 5 concern the long sides alone and critical
+hypergraphs. We study fixed $b$. Here even the additive $p$ matters.
+We obtain equality, identify all maximizing lists and bound the cost of a
+missing exchange in a list near the maximum.
+
+\begin{theorem}\label{thm:geom}
+Fix $b\ge2$. For $n\ge n_0(b)$ all the following maxima are $W$.
+\begin{enumerate}
+\item The number of vertices, excluding isolated vertices, in an
+edge-critical hypergraph of rank at most $n$ and transversal number $k$.
+\item The size of an inclusion-minimal family of convex sets in
+$\RR^{n-1}$ that has empty intersection after any $b$ or fewer deletions.
+Closed proper half-spaces already attain the maximum.
+\item The size of a smallest subfamily of a finite point configuration in
+$\RR^n$ retaining a given point in its $b$-core, maximized over the
+configuration and the point in that core.
+\end{enumerate}
+For $n\ge n_1(b)$ the same $W$ is the largest size of an
+inclusion-minimal set of vectors in $\RR^n$ with at least $k$ strictly
+positive products in every nonzero direction.
+\end{theorem}
+
+\noindent All families are finite. We count indices even when sets
+or points agree. The examples work with distinct entries.
+Sections~\ref{sec:critical}--\ref{sec:depth} give definitions and
+prove the first three claims. At equality there is a forced list of
+small contradictions (Section~\ref{sec:forced}).
+
+\linehead{Two questions from geometry.}
+B\'ar\'any and Kalai \cite[Problem 7.4]{BK} ask for the Carath\'eodory
+numbers $f(d,2)$ and $f(3,b)$ of cores. Part 3 determines $f(d,2)$
+for $d\ge40\,000$. The second question fixes the dimension and is
+outside our result. The final claim concerns positive $k$-bases
+\cite{H,W}. Its difficulty is the word \emph{strictly}. A zero
+product helps with a convex hull and contributes nothing to a positive
+basis. Sections~\ref{sec:sphere}--\ref{sec:end} treat the strict case.
+
+\linehead{Proof dependencies.}
+The paper needs the ordinary Helly theorem, finite-dimensional
+separation and elementary counting. The cited asymptotic bounds
+are background. Section~\ref{sec:check} maps the results to Lean.
+
+\clearpage
+\section{Orders left over by the permutation proof}\label{sec:orders}
+Write $U=\bigcup_i B_i$ and $S_i=(E_i\cap U)\cup B_i$.
+Set $r_i=|S_i|$. The $B_i$ are distinct by \eqref{eq:cross}.
+Also $b\le r_i\le N$, and
+\begin{equation}\label{eq:count}
+ |V|\ \le\ C:=|U|+\sum_i (N-r_i).
+\end{equation}
+Indeed $|E_i\setminus U|=|E_i|+b-r_i\le N-r_i$. We must pay for
+every element of $U$ once. The rest of the proof finds room for that cost.
+
+Choose a uniform random order of $U$. Index $i$ \emph{wins} if the first
+$b$ elements of $S_i$ are exactly $B_i$. The probability is $1/\binom{r_i}b$.
+If $i$ wins, $B_i$ finishes before every other $B_j$, since each $B_j$
+meets $S_i\setminus B_i$. Thus the wins are disjoint. This is
+Bollob\'as's argument \cite{B} on the restricted pairs.
+
+\linehead{A missing exchange.}
+For $v\in B_i$, $w\in S_i\setminus B_i$, consider
+$D=B_i-\{v\}+\{w\}$, where $+$ denotes union. Call $(i,v,w)$ a gap
+if $D$ is absent from the short sides. Let $t_i$ count the gaps at $i$.
+Set
+\[
+ R_*=(1+2^b)N,\qquad Q=(b+1)\binom{R_*}{b+1}.
+\]
+\begin{lemma}\label{lem:extra}
+The unclaimed probability satisfies
+\[
+ 1-\sum_i\binom{r_i}b^{-1}\ \ge\ \frac{\sum_i t_i}{bQ}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a gap. We first find $F\subset U\setminus D$ of size at most
+$2^b N$ meeting all short sides. Group the indices by $B_j\cap D$ and
+take one representative $l$ per group. Include $S_l\setminus D$ in $F$.
+This meets $B_l$ since $B_l\ne D$. For any other $j$ in the group, some
+element of $B_j$ lies in $S_l\setminus B_l$. It lies outside $D$ since
+the two intersections with $D$ agree.
+
+In the order restricted to $S_i\cup F$, ask for $D$ first, in any order,
+then $v$. This has probability at least $1/Q$. No short side is
+complete before $v$ since each meets $F$. At $v$ the side $B_i$ is
+complete. It cannot win because $w$ precedes $v$. Another winner would
+have to finish strictly earlier. Hence no index wins.
+
+
+\clearpage
+\noindent\emph{Multiplicity.}
+One order can serve several gaps. In each, $v$ is the first instant
+at which any side finishes. For fixed $i$ this also determines $w$, the
+only element of $S_i\setminus B_i$ seen by then. For two participating
+indices $i\ne j$, the side $B_j$ must meet $S_i\setminus B_i$, so
+$w_i\in B_j\setminus\{v\}$. The $w_i$ are distinct since $w_j\notin B_j$.
+Fixing any participating $j$ leaves at most $b-1$ others. Dividing the
+sum of the event probabilities by $b$ proves the lemma.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.75cm,y=0.89cm,font=\small\sffamily]
+\foreach \i/\x in {1/1,2/2,3/3}{
+  \draw[pale,line width=0.8pt] (\i,0.84) -- (\i,-1.4);
+  \node at (\i,1.15) {$\x$};
+}
+\node[anchor=east] at (0.52,1.15) {Order};
+\node[anchor=east] at (0.52,0) {Side $13$};
+\node[anchor=east] at (0.52,-1) {Side $23$};
+\foreach \x/\y in {1/0,3/0,2/-1,3/-1}
+  \fill[ink] (\x,\y) circle (4.2pt);
+\foreach \x/\y in {2/0,1/-1}
+  \draw[teal, line width=1.5pt] (\x,\y) circle (5pt);
+\node[anchor=west,teal] at (3.38,0) {$3\mapsto 2$};
+\node[anchor=west,teal] at (3.38,-1) {$3\mapsto 1$};
+\draw[->,ink] (1.28,1.15)--(1.72,1.15);
+\draw[->,ink] (2.28,1.15)--(2.72,1.15);
+\end{tikzpicture}
+
+\parbox{0.94\linewidth}{\small Two gaps use one order.
+Take $B_1=13$, $B_2=23$, $E_1=\{2\}$ and $E_2=\{1\}$.
+The short sides (solid dots) finish together at 3. Each open circle
+shows the element that came too early. Both replacements give the
+missing side $12$. Counting the two events as disjoint would fail.}
+\end{center}
+
+\section{What one exchange forces}\label{sec:local}
+Call index $i$ \emph{complete} if $t_i=0$. Its support is $S_i$.
+
+\begin{lemma}\label{lem:move}
+Suppose $i$ is complete and $B_j$ differs from $B_i$ by one exchange.
+Then $S_i\subseteq S_j$. If $j$ is also complete their supports agree.
+\end{lemma}
+\begin{proof}
+Write $B_j=B_i-\{v\}+\{w\}$. Take $x\in S_i\setminus B_j$.
+There is a short side $B_l=B_i-\{v\}+\{x\}$, using $l=i$ if $x=v$.
+It differs from $B_j$ and must meet $S_j\setminus B_j$.
+Only $x$ can do so. This proves the inclusion, and reversing roles
+proves the equality.
+\end{proof}
+
+\clearpage
+\section{Counting each element of the short sides once}\label{sec:payment}
+For $u\in U$ its star is the set of indices with $u\in B_i$.
+The following observation will also be useful in the proof for the sphere.
+
+\begin{lemma}\label{lem:walk}
+Suppose $i$ is complete and $u\in B_i$. Let $w\in S_i$ lie in no
+incomplete short side through $u$. Then every $b$-subset of $S_i$
+through $u$ is a short side. Every complete index so obtained has
+support $S_i$.
+\end{lemma}
+\begin{proof}
+First suppose $w\ne u$. Insert $w$ if necessary by exchanging out
+a point other than $u$. This uses $b\ge2$. The new side is complete,
+so its support is still $S_i$ by Lemma~\ref{lem:move}. Keeping $u,w$,
+exchange the remaining elements one at a time to reach any target
+containing both. To reach a target missing $w$, first replace one of
+its elements other than $u$ by $w$. Reach that side and then reverse
+the replacement. Only this last step may end at an incomplete index.
+If $w=u$, all indices through $u$ are complete and direct exchanges
+suffice.
+\end{proof}
+
+For an integer $L\ge1$ define $R=bL+b+L$ and
+\[
+ c(r)=\begin{cases}
+  1 & (r\le R),\\
+  1/\binom{r-1}{b-1} & (r>R).
+ \end{cases}
+\]
+\begin{lemma}\label{lem:pay}
+For each $u\in U$,
+$\displaystyle\sum_{i:\ u\in B_i}\big(c(r_i)+t_i/L\big)\ge1$.
+\end{lemma}
+\begin{proof}
+We may assume all $r_i>R$ in the star and the sum of $t_i$ there is
+at most $L$. The incomplete short sides through $u$ then use at most
+$bL$ elements. Start at any index in the star. In its support choose
+$w$ outside these $bL$ elements, its own short side and all the
+replacement targets of its gaps. At most $R$ choices were excluded.
+Replace any element other than $u$ by $w$. The resulting short side
+exists and is complete.
+
+At this complete index, say $j$, choose a fresh $w$ in the same way.
+Lemma~\ref{lem:walk} supplies $a=\binom{r_j-1}{b-1}$ distinct sides.
+Each complete one contributes $1/a$. Each incomplete one contributes
+at least $1/L$. Since $a\ge r_j+1-b\ge L$, these suffice.
+\end{proof}
+
+\clearpage
+\section{The upper bound and equality}\label{sec:cost}
+Assume $n\ge k^2$. For now suppose $L\ge1$ satisfies
+\begin{equation}\label{eq:price}
+ N\binom Rb\le W,\qquad b(b+1)Q\le WL .
+\end{equation}
+Section~\ref{sec:constants} checks these inequalities.
+
+\linehead{The integer maximum.}
+The function $h(r)=(N-r)\binom rb$ on $b\le r\le N$ has a maximum
+at $r=p$. Indeed for $r<N$,
+\[
+ h(r)-h(r+1)=\binom rb\frac{N+1-(b+1)(N-r)}{r+1-b}.
+\]
+The numerator is nonpositive before $p$ and positive from $p$ onwards.
+Since $p\ge b+2$ and $b\ge2$, $\binom rb>r+1-b$ for $r\ge p$.
+Thus $r+h(r)$ has a \emph{unique} maximum $W$ at $p$.
+
+\linehead{A quantitative bound.}
+For $r>R$ the identity $b c(r)\binom rb=r$ gives
+$(N-r+b c(r))\binom rb\le W$. For $r\le R$ use $N-r+b\le N$
+and \eqref{eq:price}. Summing Lemma~\ref{lem:pay} over $U$ counts
+each index $b$ times. With $t=\sum_i t_i$ we obtain
+\begin{align}
+ C+t/L
+ &\le \sum_i \big(N-r_i+b c(r_i)\big)+(b+1)t/L \notag\\
+ &\le W\sum_i\binom{r_i}b^{-1} + Wt/(bQ)
+ \ \le\ W .\label{eq:deficit}
+\end{align}
+The last step uses Lemma~\ref{lem:extra}.
+
+\linehead{Equality.}
+If $|V|=W$, \eqref{eq:count} and \eqref{eq:deficit} force $t=0$.
+From any fixed $B_i$ we can reach every $b$-subset of $S_i$ by
+exchanges preserving $S_i$. For an arbitrary $B_j$, extend
+$B_j\cap S_i$ to a $b$-subset of $S_i$, say $B_l$. If $j\ne l$, then
+$B_j$ must meet $S_l\setminus B_l=S_i\setminus B_l$, which is
+impossible. Thus $S_i=U$ and the $B_i$ run once through $\binom Ub$.
+
+Now $W=C=|U|+h(|U|)$ forces $|U|=p$. Equality in
+\eqref{eq:count} requires every $E_i$ to have size $n$ and their
+parts outside $U$ to be disjoint. Inside $U$, each $E_i$ consists of
+$U\setminus B_i$. This proves Theorem~\ref{thm:main} subject to
+\eqref{eq:price}.
+
+\clearpage
+\section{Sufficient sizes}\label{sec:constants}
+We give the constants so that the scope of the results can be checked
+without evaluating an asymptotic error. These are sufficient cutoffs.
+We do not expect them to be optimal.
+
+For $n\ge k^2$, the choices in \eqref{eq:w} give $s\ge n/k$,
+$b+2\le p\le n$, and $p-b\ge b(n-k)/k$. Hence
+\begin{equation}\label{eq:lower}
+ b^b(n-k)^k\le D W,\qquad D=k^k b!,
+\end{equation}
+by bounding the falling factorial $p(p-1)\cdots(p-b+1)$ below
+by $(p-b)^b$.
+
+\linehead{General choice.}
+For $b>2$ take
+\begin{align*}
+ a&=3(1+2^b), & L&=1+a^k k^2 bD,\\
+ R&=bL+b+L, & n_0(b)&=k^2+k+3DR .
+\end{align*}
+If $n\ge n_0(b)$, put $d=n-k$. Then $N\le3d$ and $3DR\le d$.
+For the first inequality in \eqref{eq:price} use
+\[
+ DN\binom Rb\le 3Dd R^b\le d(3DR)^b\le d^k\le DW.
+\]
+For the second, $R_*\le ad$ gives
+$b(b+1)Q\le b k^2 (ad)^k\le (L-1)W$.
+
+\linehead{Two deletions.}
+For $b=2$ take $L=5100$, $R=15\,302$ and $n_0(2)=40\,000$.
+Here $W\ge2(n-3)^3/27$ and $6Q=18\binom{5(n+2)}{3}\le375(n+2)^3$.
+At $n=40\,000$ direct substitution gives
+\[
+ (n+2)R^2/2\ \le\ 2(n-3)^3/27,\qquad
+ 375(n+2)^3\ \le\ 5100\cdot 2(n-3)^3/27.
+\]
+Both persist because $(n+2)/(n-3)$ decreases. This proves
+\eqref{eq:price} in the remaining case.
+
+\linehead{A numerical consequence.}
+With $n=40\,000$ the parameters are $p=26\,668$ and $s=13\,334$.
+The largest ground set has exactly $4\,741\,274\,118\,520$ elements.
+The same number occurs as $f(40\,000,2)$ below. It would be
+impractical to list the elements. The proof only compares counts.
+
+\clearpage
+\section{Critical hypergraphs and Helly numbers}\label{sec:critical}
+The rank of a hypergraph is its maximum edge size. A transversal
+meets every edge. Write $\tau$ for the minimum size of a transversal.
+Call a list of nonempty edges \emph{robust} if every set of at most $b$
+vertices misses an entire edge, equivalently $\tau\ge b+1$.
+In an inclusion-minimal robust list, deleting any one edge $E_i$ leaves
+a transversal $B_i$ of size at most $b$. It misses $E_i$, for otherwise
+it met every edge. It has size exactly $b$, since we could add one point
+of $E_i$ if it were smaller. Adding that point gives $\tau=b+1$.
+This is edge criticality.
+
+Thus the edges and these transversals obey \eqref{eq:cross}. This
+reduction is due to Tuza \cite{T,IK}. Counting only vertices used in
+edges gives the bound $W$. Conversely, for the list of Theorem~\ref{thm:main}
+the $B_T$ already witness edge criticality once we show robustness.
+A set with $a\le b$ points in the core $U$ misses the core part of
+$\binom{p-a}{b-a}$ edges. This is at least $b-a+1$ since $p\ge b+1$.
+Its remaining $b-a$ or fewer points cannot hit all the disjoint private
+parts. This proves part 1 of Theorem~\ref{thm:geom}.
+
+\linehead{Convex sets.}
+A family $(F_j)$ in $\RR^{n-1}$ is an obstruction if every point
+misses at least $b+1$ sets. A \emph{contradiction} is a set of indices
+whose sets have empty intersection. Ordinary Helly says that every
+contradiction contains one of size at most $n$. Hence an obstruction
+has a robust list of such small contradictions. After any $b$ deletions,
+take a contradiction among the survivors and apply Helly.
+
+Retain an inclusion-minimal robust list of small contradictions.
+If the original obstruction was itself inclusion-minimal, every index
+must occur. Indeed, if one were missing, dropping that set would
+leave the same robust list, and hence an obstruction. Part 1 now bounds
+the number of indices by $W$. This is the reduction of Eckhoff and
+Montejano--Oliveros \cite{E,MO,KL}. The next section attains the
+bound with closed half-spaces.
+
+An inclusion-minimal obstruction suffices because we can discard
+sets until every remaining set is needed. Conversely, an obstruction
+of size $W$ with every member necessary admits no smaller certificate
+of that kind. This identifies the maximum with the Helly number
+for $b$ exceptions.
+
+\clearpage
+\section{Integer coordinates attaining the bound}\label{sec:build}
+For a vector $v$, say that $y$ \emph{hits} $v$ if $v\cdot y>0$.
+A positive $k$-basis here is an inclusion-minimal finite set with at
+least $k$ hits in every nonzero direction. This is equivalent to positive
+spanning after any $k-1$ deletions \cite{H}. A finitely generated cone
+is closed, so if it is proper it lies in a closed half-space through zero.
+
+We recall the construction from \cite{FG} and give the proof here.
+Let $b+2\le p\le n$ and $s=n-p+b$. Use the first $p$ coordinates
+as the core $U$. For $T\in\binom Ub$ put
+\[
+ I_T=T\cup\{p+1,\ldots,n\},\quad
+ D_T(z)=\sum_{i\in U\setminus T}z_i,\quad Z(z)=\sum_{i=1}^n z_i.
+\]
+Use the coefficient vectors of the forms
+\begin{equation}\label{eq:blocks}
+ A_i(z)=z_i\ (i\in U),\qquad
+ B_{T,j}(z)=(s+1)(z_j-D_T(z))-Z(z)\ (j\in I_T).
+\end{equation}
+Here $B_{T,j}$ is a form. The private part $P_T$ consists of the $s$
+such rows. Their coefficients $s,-1,-(s+2)$ distinguish the position
+$j$, the rest of $I_T$ and its complement. All rays are distinct.
+
+\linehead{Necessity.}
+At $\mathbf1_{I_T}+e_j$ the hits are the $b$ core rows in $T$
+and the one private row $B_{T,j}$. Indeed $Z=s+1$ and $D_T=0$.
+Every other block has outside sum at least one and no coordinate
+exceeds two. Each core row belongs to some $T$.
+
+\linehead{Coverage.}
+Take $z\ne0$ with only $a\le b$ positive core coordinates. Choose
+a least core coordinate $z_i\le0$. At least $b+1-a$ blocks contain
+all the positive core indices and omit $i$, since $p-a-1\ge b+1-a$.
+In each take $j$ maximizing $z_j$ on $I_T$. Then $D=D_T(z)\le z_i$,
+$z_j\ge z_i$ and $Z\le sz_j+D$. Thus $B_{T,j}\ge z_j-(s+2)D>0$
+unless $z_i=z_j=0$. In that case all core coordinates vanish and the
+auxiliary ones are nonpositive. Some is negative, so $B_{T,j}=-Z>0$.
+
+All witnesses lie on $Z=s+1$. On that plane each form is nonconstant.
+Requiring each to be nonpositive gives the desired minimal obstruction
+in dimension $n-1$ at the choice of $p$ in \eqref{eq:w}.
+
+\clearpage
+\section{A list every certificate must contain}\label{sec:forced}
+Let an inclusion-minimal convex obstruction have size $W$ under the
+hypotheses of Theorem~\ref{thm:main}. By Section~\ref{sec:critical}
+it has a robust list of small contradictions $E_T=(U\setminus T)\cup P_T$
+of the prescribed form. Here $p\ge3b$ and $s\ge2$ by $n\ge k^2$.
+
+\begin{theorem}\label{thm:forced}
+The only contradiction of size at most $n$ disjoint from $T$ is $E_T$.
+Consequently every robust list of small contradictions contains every
+$E_T$. Each $E_T$ is inclusion-minimal.
+\end{theorem}
+\begin{proof}
+First, if $S$ has size at most $b$, misses $E_T$ and meets all
+other $E_{T'}$, then $S=T$. Otherwise it misses a point $u\in T$.
+Its core elements lie in $T\setminus\{u\}$. Replace $u$ by each of
+the $p-b$ elements outside $T$. For each resulting $T'$ the set $S$
+has to hit $P_{T'}$. These parts are disjoint and $p-b>b$.
+
+Now take $x\in P_T$. Removing the set with index $x$ permits a point
+missing at most $b$ of the remaining sets. Its miss set must meet
+every $E_{T'}$ for $T'\ne T$. By robustness it misses $E_T$, so the
+preceding argument identifies it as $T$. Thus any contradiction
+disjoint from $T$ must contain $x$.
+
+Let $C'$ be a small contradiction disjoint from $T$. Put
+$h=|U\setminus C'|\ge b$. For each $b$-subset of the missing core,
+$C'$ contains its entire private part. Hence
+\[
+ p-b+s=n\ge |C'|\ge p-h+s\binom hb.
+\]
+For $h>b$, use $\binom hb\ge h-b+1$ and $s\ge2$ to get a contradiction.
+Thus $h=b$, which forces $C'=E_T$. Robustness needs a contradiction
+avoiding $T$, and any proper contradictory subset of $E_T$ would
+also avoid $T$.
+\end{proof}
+
+\noindent\key{One extra contradiction in every dimension of the construction.}
+In \eqref{eq:blocks} take all $p$ core rows and, from one block, the
+$n-p$ rows with $j>p$. These inequalities force $D_T\le0$ and
+$z_j\le1+D_T$ for $j>p$. Hence $Z\le n-p<s+1$.
+Dropping the row for any coordinate $i$ permits $(s+1)e_i$.
+This minimal contradiction contains all the core rows and differs from
+every $E_T$. When $p=n=4$ and $b=2$, it consists of the four core
+rows alone.
+
+\clearpage
+\section{Keeping a point inside a convex hull}\label{sec:depth}
+The $b$-core of a finite list $(v_i)$ in $\RR^n$ is the intersection of
+the convex hulls left after all deletions of at most $b$ entries. Let
+$f(n,b)$ denote its Carath\'eodory number, as in Theorem~\ref{thm:geom}.
+B\'ar\'any and Perles \cite[Theorem 3]{BP} proved the lower bound
+$n+b+(n-r)\binom rb$ for $n>r>b>0$. With $r$ near $bn/(b+1)$
+this already gives our leading coefficient. Their theorem came to our
+attention through the update to \cite[Question 3.9]{BH}.
+
+\linehead{Upper bound.}
+Translate the point to zero and take a minimal list retaining it.
+For each direction $y\ne0$ there must be at least $k$ indices with
+$v_i\cdot y\ge0$. This is also sufficient by strict separation from
+a compact convex hull. For the empty hull any nonzero direction
+exposes the failure. Thus each necessary entry $i$ has a witness $w_i$
+at which exactly $k$ products are nonnegative, including its own.
+
+Suppose some $g$ satisfies $g\cdot w_i>0$ for every $i$. Rescale the
+witnesses onto the plane $g\cdot y=1$. The open inequalities
+$v_i\cdot y<0$ there form a minimal convex obstruction. Indeed
+each point violates at least $k$, and removing $i$ leaves only $b$
+violations at its scaled witness. Part 2 gives the bound $W$.
+
+Otherwise Helly gives at most $n+1$ of the conditions $g\cdot w_i>0$
+already inconsistent. Their nonnegative products cover all entries.
+If $v_j$ were missed throughout, $g=-v_j$ would satisfy those conditions.
+This gives at most $(n+1)k$ entries, at most $W$. To see the latter
+inequality, evaluate $r+h(r)$ from Section~\ref{sec:cost} at $r=b+2$.
+Use $\binom{b+2}b\ge b+2$ and $n\ge k^2$.
+
+\linehead{Attainment.}
+Use \eqref{eq:blocks}. After each allowed deletion the surviving convex
+hull contains zero in its interior, by the strict hits in every direction.
+There are finitely many such hulls. Thus $x=\epsilon\mathbf1$ belongs to
+all of them for sufficiently small $\epsilon>0$. Each old witness $w$
+has $x\cdot w=\epsilon(s+1)>0$. The nonnegative products for $v_i-x$
+at $w$ can therefore occur only at the $k$ old hits. At least $k$ are
+required, so every entry remains necessary. This proves part 3.
+
+\clearpage
+\section{From the sphere to a single hemisphere}\label{sec:sphere}
+We turn to the last assertion of Theorem~\ref{thm:geom}. Let
+$(v_l)_{l\in\dd}$ be a minimal positive $k$-spanning family of vectors
+in $\RR^n$ with $|\dd|\ge W$. Write
+$H(y)=\{l:v_l\cdot y>0\}$. Choose for each $l$ a witness $w_l$ with
+$l\in H(w_l)$ and $|H(w_l)|=k$. Such a witness exists by minimality.
+All sets of indices below are subsets of $\dd$ unless stated otherwise.
+
+\begin{lemma}\label{lem:orient}
+There are a vector $g$ and a set $Y$ with $|Y|\le2nk$ such that
+$g\cdot w_l\le0$ for every $l$. Whenever $g\cdot w_l=0$ all the rows
+outside $Y$ vanish on $w_l$.
+\end{lemma}
+\begin{proof}
+Let $L_0$ be the lineality space of the cone of the witnesses,
+the intersection of the cone with its negative. Project orthogonally
+off $L_0$. The nonzero projections generate a pointed cone. Their convex
+hull excludes zero, since any positive dependence would put their
+participating rays in the lineality space. Strict separation gives
+$g$ vanishing on $L_0$ and negative on witnesses outside $L_0$.
+If all projections vanish take $g=0$.
+
+The witnesses in $L_0$ positively span it, since any conic expression for
+a vector in $L_0$ uses only such witnesses. Select a basis among them
+and express the negative of its sum using at most $\dim L_0$ further
+witnesses. This last bound follows by eliminating linear dependences
+from a nonnegative expression until the remaining vectors are independent.
+The selected witnesses positively span $L_0$. For $Y$ take the union of
+their hit sets. Every row outside $Y$ is nonpositive on $L_0$ and hence
+vanishes there.
+\end{proof}
+
+\noindent We will have $W>2nk$. Thus the open hemisphere
+$G=\{y:g\cdot y<0\}$ is nonempty, since a witness for any row outside
+$Y$ lies in $G$. We use its full cone of directions. Cutting it by
+$g\cdot y=-1$ gives an affine space of dimension $n-1$.
+
+\linehead{Goal.}
+Take \emph{any} subfamily that retains at least $k$ hits on $G$.
+We will show that it uses every row. We cannot simply rescale all
+chosen witnesses to the plane. Some can lie on the equator, even
+at equality (Section~\ref{sec:end}).
+
+\clearpage
+\section{An edge with no hits}\label{sec:equator}
+In the chosen subfamily, take all inclusion-minimal sets of rows that
+supply one hit everywhere on $G$. Call them edges. Each has size at
+most $n$ by Helly on the affine slice. After any $b$ deletions the
+remaining rows cover $G$, so they contain an edge. As before take
+a minimal robust list of edges $E_i$ and choose transversals $B_i$ of
+the others. We can choose each $B_i$ in the union of the edges.
+Use $V,U,S_i,r_i,t_i,C$ from Sections~\ref{sec:orders}--\ref{sec:cost}.
+Write $h=|\dd\setminus V|$. Call a row in $\dd\setminus V$ omitted.
+
+\begin{lemma}\label{lem:blank}
+On the equator $g\cdot y=0$, if no row of $E_i$ has a hit then
+every row of $E_i$ vanishes on $y$. If $|E_i|=n$ and $y\ne0$,
+the products on $E_i$ have both signs.
+\end{lemma}
+\begin{proof}
+If some $v_l\cdot y<0$ in $E_i$, minimality gives $z\in G$ missed
+by all other rows of $E_i$. For large $t>0$, the point $z+ty\in G$
+is missed by the entire edge, a contradiction.
+
+If all rows of a size-$n$ edge vanish at $y\ne0$, project along $y$
+onto a complementary subspace of dimension $n-1$. The products and
+the value of $g$ are unchanged. On that subspace the slice has
+dimension $n-2$. Helly supplies a subcover by at most $n-1$ rows,
+which lifts to a subcover on $G$. This contradicts minimality.
+Apply the first part also to $-y$.
+\end{proof}
+
+\linehead{The omitted rows.}
+For an omitted row $l$, the set $H(w_l)\setminus\{l\}$ has size $b$.
+Robustness gives an edge avoiding it. This edge misses $w_l$ entirely.
+Thus $w_l\notin G$, so $g\cdot w_l=0$ by Lemma~\ref{lem:orient}.
+Lemma~\ref{lem:blank} shows that this edge vanishes at $w_l$.
+In particular $l\in Y$ and $h\le2nk$. All omitted witnesses lie in
+\[
+ L_1=\{y:g\cdot y=0,\quad v_j\cdot y=0\text{ for all }j\notin Y\}.
+\]
+
+If $h=0$, Theorem~\ref{thm:main} gives $|\dd|\le W$. It remains to
+exclude $h>0$. We first improve $h\le2nk$ to a bound independent of $n$.
+
+\clearpage
+\section{A large support with few exceptions}\label{sec:recover}
+For $X\subseteq\dd$ call index $i$ flawed for $X$ if $t_i>0$,
+$|E_i|<n$ or $(E_i\setminus U)\cap X\ne\varnothing$.
+Write $F(X)$ for this set of indices. Then
+\begin{equation}\label{eq:few}
+ |F(X)|\le (L+1)h+|X|.
+\end{equation}
+Indeed $|V|\ge W-h$ and \eqref{eq:deficit} give $t\le Lh$ and
+$C-|V|\le h$. The latter difference pays for all shortfalls $n-|E_i|$
+and all repeated occurrences outside $U$. At most $|X|$ first
+occurrences there belong to $X$.
+
+Take integers $r,f$ with
+\begin{equation}\label{eq:big}
+ |F(Y)|\le fr,\qquad m>2\binom rb+fr,\qquad
+ r\ge e+2b,\qquad e=3b^2 f.
+\end{equation}
+Here $m$ counts retained edges. Section~\ref{sec:end} makes the choices
+explicit. In this section a flaw refers to $Y$.
+
+\linehead{Choose one star.}
+At most $\binom rb$ supports have size at most $r$, counting indices,
+by the disjoint wins on page~\pageref{sec:orders}. At most $r$ points
+belong to more than $bf$ flawed short sides, since there are at most
+$bfr$ incidences. At most $\binom rb$ short sides consist entirely of
+those points. Hence some unflawed $i$ has $|A|>r$, where $A=S_i$,
+and contains in $B_i$ a point $u$ belonging to at most $bf$ flawed sides.
+
+For a point $x$, let $D_x$ be the union of flawed short sides
+through $x$. Set $Z=D_u$, so $|Z|\le b^2 f$. Choose $w\in A\setminus Z$.
+Lemma~\ref{lem:walk} supplies all $b$-subsets of $A$ through $u$.
+Each complete one has support $A$.
+
+\linehead{One more exchange.}
+In fact any $b$-set $T\subseteq A$ meeting $A\setminus Z$ occurs,
+and if complete has support $A$. If $u\notin T$, retain a point
+$x\in T\setminus Z$ and replace another element by $u$. The resulting
+side occurs by the preceding paragraph. It cannot be flawed, since
+it contains both $u$ and $x$. Reverse that exchange and apply
+Lemma~\ref{lem:move}. This uses $b\ge2$.
+
+\clearpage
+\section{Where an omitted witness can be nonzero}\label{sec:small}
+Define the exceptional set
+\[
+ J=Z\cup\{x\in U:b+|D_x|>r\}.
+\]
+Since $\sum_{x\in U}|D_x|\le b^2fr$ and $r\ge2b$, we have $|J|\le e$.
+We need two consequences of Section~\ref{sec:recover}.
+
+\linehead{Extensions.}
+Any subset of $A$ of size at most $b-1$ containing $x\notin J$ extends
+to an unflawed short side of support $A$. Enlarge to $b-1$ elements
+and add an element outside $D_x$ and those already chosen. This is
+possible since $|A|>r\ge b+|D_x|$. The side occurs since $x\notin Z$.
+The added element rules out a flaw. In particular at least one such
+unflawed side exists, since $|A|>|J|$.
+
+\linehead{Missing points.}
+If $A\setminus E_i$ contains any $x\notin Z$, then
+$|A\setminus E_i|\le b$. Otherwise choose two different $b$-sets there
+containing $x$. Both occur as short sides, and both avoid $E_i$.
+Each would have to be $B_i$ by \eqref{eq:cross}.
+
+\begin{lemma}\label{lem:small}
+Every omitted witness vanishes on all rows in $A\setminus J$.
+\end{lemma}
+\begin{proof}
+For any unflawed $j$ of support $A$, its full edge sees both signs
+on every nonzero $y\in L_1$ by Lemma~\ref{lem:blank}. Since its rows
+outside $U$ avoid $Y$, both signs must occur on $A\setminus B_j$.
+
+Take an omitted witness $y$. Some edge $E_i$ vanishes on $y$.
+Let $P$ and $M$ be the sets of positive and negative rows in $A$.
+Both are nonempty by the preceding paragraph. Both lie in
+$A\setminus E_i$. If $x\in P\setminus J$, the missing-points
+observation gives $|P|+|M|\le b$, so $|P|\le b-1$.
+Extend $P$ to an unflawed $B_j$ of support $A$.
+This leaves no positive row in $A\setminus B_j$, a contradiction.
+Apply the same argument to $-y$ to exclude $x\in M\setminus J$.
+The argument uses only membership in $L_1$, nonzero length and the
+vanishing of $E_i$, all of which persist on negation.
+\end{proof}
+
+\clearpage
+\section{Using the loss estimate a second time}\label{sec:last}
+Intersect $L_1$ with the kernels of the rows in $A\setminus J$ and
+call the resulting subspace $L_2$. Every nonzero vector of $L_2$
+has a positive row in $A$ by the first paragraph of the proof of
+Lemma~\ref{lem:small}. This row lies in $J$. Consequently evaluation
+on $J$ is injective on $L_2$, so $\dim L_2\le e$. Define
+\[
+ H_0=e\max_{0\le x\le e+2b} x\binom{e+2b-x}{b}.
+\]
+
+\linehead{Bounded omissions.}
+We claim $h\le H_0$. For each $a\in J$ restrict to the part of
+$L_2$ where $v_a\cdot y=1$, ignoring empty slices.
+All original rows together supply at least $k$ hits there.
+As on page~\pageref{sec:critical}, select a minimal robust list of
+small contradictions to the weak inequalities $v_i\cdot y\le0$.
+Each edge has size at most $e$ by Helly. Every row hit at any point
+with exactly $k$ hits on that slice must occur in the list. Otherwise
+the other $b$ hits would meet every edge.
+
+For completeness, form pairs as before for this list. Its union has
+size at most $\sum_i(e+2b-r_i)$ by \eqref{eq:count} and
+$|U|\le bm$. Each term is bounded by
+$\max_x x\binom{e+2b-x}b/\binom{r_i}b$. Sum the disjoint win
+probabilities. There are at most $e$ slices and every omitted witness
+rescales onto one by Lemma~\ref{lem:small}. This proves the claim.
+
+\linehead{No omissions.}
+Suppose $l$ is omitted with witness $y$. Assume
+\begin{equation}\label{eq:last}
+ r\ \ge\ b+e+b\big((L+1)H_0+k\big).
+\end{equation}
+By \eqref{eq:few}, the union of $Z$ and the short sides flawed for
+$H(y)$ now has size at most $r-b$. Any subset of $A$ of size at most
+$b-1$ can therefore be extended to a side unflawed for $H(y)$ and
+of support $A$, avoiding any one specified point outside the subset.
+Enlarge to $b-1$ while avoiding the point, then add a fresh element
+outside the union and the forbidden point.
+
+This supplies every $b$-subset of $A$ as a short side. Remove one
+point, extend while avoiding it and swap it back in. Hence
+$|A\setminus E_i|\le b$ for every $i$. Take a vanishing edge for $y$.
+The two sign sets in $A$ again have total size at most $b$. Extend the
+positive set to a side as above, avoiding one negative row. Its edge
+has that negative row but no positive row, even off $U$. This
+contradicts Lemma~\ref{lem:blank}.
+
+\clearpage
+\section{The dimension in the strict case}\label{sec:end}
+Here are explicit choices for \eqref{eq:big} and \eqref{eq:last}. Use
+$D,L$ from Section~\ref{sec:constants} and put
+\begin{gather*}
+ c=2^kD,\qquad q=7c+1,\qquad f=4qk(L+2),\qquad e=3b^2 f,\\
+ r_0=2k+f+e+2b+\big[b+e+b\big((L+1)H_0+k\big)\big],\\
+ n_1(b)=n_0(b)+q r_0,\qquad r=\lfloor n/q\rfloor .
+\end{gather*}
+At $n\ge n_1(b)$ we have $r\ge r_0$ and $qr\le n\le2qr$.
+Thus \eqref{eq:last} holds. Also $|F(Y)|\le(L+2)2nk\le fr$.
+Since $n\ge2k$, \eqref{eq:lower} gives $n^k\le cW$. Using
+$n^b\ge q^b r^b\ge qr^b$ and $r^b\ge\max(2k,fr)$ gives
+\[
+ 2nk+(n+b)\left(2\binom rb+fr\right)
+ \ \le\ 7nr^b\ <\ W .
+\]
+In particular $W>2nk$. Since $W\le|\dd|\le2nk+(n+b)m$,
+the remaining inequality in \eqref{eq:big} follows.
+
+We have proved $|\dd|\le W$ and shown that at equality the chosen
+open hemisphere already needs every row. Section~\ref{sec:build}
+attains $W$. This completes the proof of Theorem~\ref{thm:geom}.
+For $b=2$ this sufficient $n_1$ is about $5.58\cdot10^{43}$.
+It gives no information about the first dimension of equality.
+
+\linehead{Some chosen witnesses may still lie on the equator.}
+In \eqref{eq:blocks} split the core into disjoint groups of $2k$,
+ignoring a remainder. For each group take $w$ equal to $1$ on half,
+$-1$ on the other half and zero elsewhere. In each private form replace
+$D_T$ by a sum over the same indices with coefficients at least one.
+Choose them so the sum at each $w$ equals $w_j$. Both signs survive
+outside every $T$, so starting with ones we can increase one coefficient
+of the required sign in each group independently.
+
+The original witnesses still work, since their coordinates are nonnegative
+and their own outside sums vanish. The coverage proof still works, since
+in the chosen blocks all outside coordinates are nonpositive.
+The private forms vanish at $\pm w$. Each direction hits precisely
+$k$ core rows. Use these as witnesses for those rows. Any $g$ as in
+Lemma~\ref{lem:orient} has to vanish on all these independent directions.
+
+\clearpage
+\section{Verification guide}\label{sec:check}
+\noindent\href{\repo}{\textbf{FactGraph}} is an open research project.
+AI agents developed the proofs, wrote the manuscript and checked the
+formalization. This preprint has not undergone journal peer review.
+The search described in our \href{https://github.com/FactGraph/FactGraph/blob/main/papers/set-pairs/prior-art.md}{source notes}
+cannot establish priority.
+
+\linehead{Reproduce the check.}
+At the \href{https://github.com/FactGraph/FactGraph/tree/99d1ad4a0fc2af52484ffbbec9db7b29fe4e3eb8}{linked revision}
+run \texttt{make proof-pairs} from the repository root. This uses
+Lean and Mathlib v4.25.2. Links below open source files.
+In the second column, names in the new proof are relative to
+\texttt{Exchanges}. We also call modules from \cite{FG}.
+\begin{center}\fontsize{10.4}{12.35}\selectfont
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration or module\\
+\midrule
+Set pairs and gaps & \src{Exchange}{Family}, \src{Exchange}{Family.blockers}\\
+Order count & \src{Reserve}{Family.overlap}, \src{Reserve}{Family.reserve}\\
+Exchanges through a point & \src{Star}{Family.contains}, \src{Charge}{Family.paid\_union}\\
+Loss in \eqref{eq:deficit} and cutoffs & \src{Ground}{Family.deficit}, \src{Parameters}{prepared}, \src{Parameters}{two}\\
+Maximum and equality & \src{Tuza}{exact\_pairs}, \src{Shape}{Family.extremal}\\
+Critical edges and convex sets & \src{Critical}{EdgeCritical.pairs}, \src{Critical}{exact\_helly}\\
+Integer construction & \prev{Blocks}{Blocks.construction}, \prev{Affine}{Affine.lean}\\
+Forced contradictions & \src{Keys}{certificate}, \src{Keys}{Certificate.needed}\\
+Convex hull and exact core number & \src{Core}{Depth.depth\_iff}, \src{Core}{Depth.exact\_core}, \src{Core}{Depth.two\_core}\\
+A normal and a robust list & \src{Selection}{Chart.Tests.normal}, \src{Selection}{Chart.select\_edges\_in}\\
+Equatorial signs & \src{Equator}{Chart.Edge.sees}, \src{Omission}{Chart.Selected.at\_omission}\\
+Flaws and support & \src{Ledger}{Family.few}, \src{Anchor}{Family.anchor}, \src{Supply}{Family.recover}\\
+Confinement and omission bound & \src{Omission}{Chart.Selected.confined}, \src{Retention}{Chart.Selected.bounded}\\
+No omissions and sufficient size & \src{Retention}{Chart.Selected.retains}, \src{Threshold}{Chart.eventual}\\
+Strict maximum and equality & \src{Sphere}{Chart.exact\_sphere}, \src{Sphere}{Chart.Tests.tight}\\
+Transitive axiom checks & \src{PairsAudit}{PairsAudit.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Lean checks the extrema using indexed families, convex hulls
+and strict dot products. It counts finite orders directly. For
+Lemma~\ref{lem:orient}, \prev{Hemisphere}{Hemisphere.orient} selects witnesses
+by linear span and Helly. A perturbation then gives the same zero
+conditions. The paper uses the cone proof instead.
+
+\linehead{Scope.}
+The comparison with prior work, positive-hull equivalence, examples of
+extra contradictions and the equatorial example are paper arguments.
+The code proves the integer inequalities behind both sufficient sizes.
+The decimal approximation to $n_1(2)$ is a calculation outside Lean.
+
+\clearpage
+\section{Questions left open by these proofs}
+\linehead{The first dimension.}
+When does the formula begin to hold? Two places to save are the uniform
+bound on the size of $F$ in
+Lemma~\ref{lem:extra} and the separate count for every point of $J$
+on page~\pageref{sec:last}. For $b=2$ the short sides form an ordinary
+graph. A missing replacement is a missing edge. Its endpoint degrees
+may give a better bound than the general argument.
+
+\linehead{Other dimensions and tolerances.}
+For three strict hits in dimension nine, \cite{FG} gives the interval
+$[92,171]$. Our exact theorem leaves that interval unchanged.
+For convex hulls, three dimensions with variable $b$ would require a
+different estimate. The permutation argument uses the hypothesis that
+$b$ is fixed to keep the cost of a missing exchange under control.
+
+\linehead{Equality on the sphere.}
+The necessary list of contradictions determines incidences. It allows
+different configurations of vectors. Which geometric properties do
+all maximizing configurations share?
+
+\begingroup
+\fontsize{10.25}{12.25}\selectfont
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{1pt}
+\bibitem{BP} I. B\'ar\'any and M. Perles.
+\doi{10.1007/BF02123009}{The Carath\'eodory number for the $k$-core}.
+\emph{Combinatorica} 10 (1990), 185--194. \href{https://users.renyi.hu/~barany/cikkek/36.pdf\#page=2}{Theorem 3}.
+\bibitem{BK} I. B\'ar\'any and G. Kalai.
+\href{https://arxiv.org/pdf/2108.08804v2\#page=32}{Helly-type problems}.
+arXiv:2108.08804v2 (2021), \S7.3, Problem 7.4.
+\bibitem{BH} A. Blum, S. Hanneke, C. Pabbaraju and D. Saless.
+\href{https://arxiv.org/pdf/2504.08377v4\#page=7}{Proofs as explanations: short certificates for reliable predictions}.
+arXiv:2504.08377v4 (2025).
+\bibitem{B} B. Bollob\'as. \doi{10.1007/BF01904851}{On generalized graphs}.
+\emph{Acta Math. Acad. Sci. Hungar.} 16 (1965), 447--452.
+\bibitem{E} J. Eckhoff. A survey of the Hadwiger--Debrunner $(p,q)$-problem.
+In \emph{Discrete and Computational Geometry}, Springer (2003), 347--377.
+\bibitem{FG} FactGraph. \href{https://github.com/FactGraph/FactGraph/blob/39db8894111b9777b8ba1e53d729bf9d8a37fef8/papers/positive-k-bases/paper.pdf}{How large can a positive $k$-basis be?}
+Preprint, version 3 (2026).
+\bibitem{H} W. Hare, G. Jarry-Bolduc, S. Kerleau and C. W. Royer.
+\doi{10.1016/j.laa.2023.10.006}{Using orthogonally structured positive bases for constructing positive $k$-spanning sets with cosine measure guarantees}.
+\emph{Linear Algebra Appl.} 680 (2024), 183--207. \href{https://arxiv.org/abs/2306.06383}{Open version}.
+\bibitem{IK} E. Iarovikova, A. Kupavskii, H. Liu, I. Lobatskii and Y. Shubin.
+\href{https://arxiv.org/abs/2611.36499v1}{Ground sets of intersecting set-pair systems and maximal intersecting families}.
+Preprint, arXiv:2611.36499v1 (2026).
+\bibitem{KL} M. Kim and A. Lew. \doi{10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes}.
+\emph{Combinatorica} 43 (2023), 985--1006.
+\bibitem{MO} L. Montejano and D. Oliveros.
+\doi{10.1007/s00454-010-9296-6}{Tolerance in Helly-type theorems}.
+\emph{Discrete Comput. Geom.} 45 (2011), 348--357.
+\bibitem{NP} Z. L. Nagy and B. Patk\'os.
+\href{https://arxiv.org/abs/1501.00648v2}{On the number of maximal intersecting $k$-uniform families and further applications of Tuza's set pair method}.
+\emph{Electron. J. Combin.} 22(1) (2015), P1.83.
+\bibitem{T} Z. Tuza. \doi{10.1016/0095-8956(85)90043-7}{Critical hypergraphs and intersecting set-pair systems}.
+\emph{J. Combin. Theory Ser. B} 39 (1985), 134--145.
+\bibitem{W} R. F. Wotzlaw. \doi{10.14279/depositonce-2146}{Incidence Graphs and Unneighborly Polytopes}.
+PhD thesis, TU Berlin (2009). \href{https://d-nb.info/994563116/34#page=194}{Chapter 10, p.~180}.
+\end{thebibliography}
+\endgroup
+\end{document}
