@@ -1,4 +1,4 @@
-import SixLimit
+import SixRate
 
 /-! Verify the axiom dependencies for the main steps. -/
 
@@ -65,3 +65,15 @@ import SixLimit
 /-- info: 'Nested.six_limit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Nested.six_limit
+
+/-- info: 'Nested.six_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nested.six_rate
+
+/-- info: 'Nested.rate_barrier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nested.rate_barrier
+
+/-- info: 'Nested.scores_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nested.scores_far

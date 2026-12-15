@@ -199,7 +199,7 @@ proof-priority: proof-interview
 
 proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-beyond-four proof-six:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Analysis.Convex.Radon Mathlib.Data.Fintype.Perm Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.Sum Mathlib.Data.Real.Basic Mathlib.LinearAlgebra.Dimension.Finrank Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
-	@if test "$@" != proof-directions; then cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.Convex.Topology Mathlib.Analysis.LocallyConvex.Separation Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.Data.Nat.Choose.Bounds Mathlib.Tactic.LinearCombination Mathlib.Data.Fin.VecNotation Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity; fi
+	@if test "$@" != proof-directions; then cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.Convex.Topology Mathlib.Analysis.LocallyConvex.Separation Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.Data.Nat.Choose.Bounds Mathlib.Tactic.LinearCombination Mathlib.Data.Fin.VecNotation Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity $(if $(filter proof-six,$@),Mathlib.Analysis.SpecialFunctions.Log.Basic); fi
 	cd experiments/004-cyrus && lake env sh -ec '\
 	  src=../../papers/positive-k-bases/lean; out=$$(mktemp -d); \
 	  cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; export LEAN_PATH="$$out:$$LEAN_PATH"; \
@@ -233,7 +233,7 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	  fi; \
 	  if test "$@" = proof-six; then \
 	    src=../../papers/six-in-space/lean; \
-	    for name in SixLedger SixTree SixBuild SixLocal SixLabels SixBonus SixContact SixGaps SixGrid SixSites SixPanels SixParallel SixPairs SixInside SixDeck SixDepth SixTight SixLimit SixAudit; do \
+	    for name in SixLedger SixTree SixBuild SixLocal SixLabels SixBonus SixContact SixGaps SixGrid SixSites SixPanels SixParallel SixPairs SixInside SixDeck SixDepth SixTight SixLimit SixRate SixAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'

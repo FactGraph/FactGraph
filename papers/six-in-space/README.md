@@ -64,10 +64,13 @@ This builds the Lean files for all six papers in a temporary directory. The [ver
 | 7 | When both shared tests hit | [`both` and `block_depth`](lean/SixPairs.lean) |
 | 8 | Real cuts, coverage everywhere and exact counts at marks | [`Good.paid`](lean/SixPanels.lean), [`deck_paid`](lean/SixDeck.lean), [`central`](lean/SixInside.lean), [`coverage`](lean/SixDepth.lean), [`tight` and `six_finite`](lean/SixTight.lean) |
 | 10 | Repetition and the limiting lower bound | [`propagate`](../beyond-four/lean/RepeatCover.lean), [`least_needed`](../beyond-four/lean/Limit.lean), [`eventually_six` and `six_limit`](lean/SixLimit.lean) |
+| 11 | How quickly the bound approaches six | [`by_band`, `six_rate`, `rate_barrier` and `scores_far`](lean/SixRate.lean) |
 
-In Lean `Nested.mass L` is $Q$ and `Nested.depthK b L` is $k$. The ratio in `Bow` takes the deletion count $k-1$. [SixAudit](lean/SixAudit.lean) checks 16 axiom lists. The proof uses propositional extensionality, classical choice and quotient soundness.
+In Lean `Nested.mass L` is $Q$ and `Nested.depthK b L` is $k$. The ratio in `Bow` takes the deletion count $k-1$. [SixAudit](lean/SixAudit.lean) checks 19 axiom lists. The proof uses propositional extensionality, classical choice and quotient soundness.
 
-The [moving line](paper.pdf#page=9) and the [rate of the estimate](paper.pdf#page=11) are paper arguments outside Lean. The coefficient 42 on page 11 describes how well we can do by varying these parameters and repeating these scores. It places no upper bound on $F_k$.
+**Why 42?** Each extra group on every side increases the depth by $2^{L-1}(L+14)$. Its contribution to the shortfall from six is $42$ times $2^{L-1}$. Use as many groups as the target depth allows. In [SixRate](lean/SixRate.lean) we fix an accuracy parameter $n$ and take $L=nt$ when $\lfloor\log_2 K\rfloor$ lies between $(n+1)t$ and $(n+1)(t+1)-1$. This gives a whole band of depths with coefficient at most $42+85/n$ for large enough $t$. Letting $n$ grow gives the same estimate as [page 11](paper.pdf#page=11). The bound on what repetition can achieve applies only to this numerical recipe. It places no upper bound on $F_K$.
+
+The [moving line](paper.pdf#page=9) remains a paper argument. The new proof of the rate came after version 1 of the PDF.
 
 To build the PDF, run `SOURCE_DATE_EPOCH=1797375600 tectonic --untrusted paper.tex` in this directory. The figures and bibliography are in the source. Two runs in separate directories with the same Tectonic bundle gave identical bytes.
 
