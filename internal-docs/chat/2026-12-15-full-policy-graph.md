@@ -9,3 +9,11 @@
 **Study design.** Astra starts from FactGraph at `608dd90` and the questionnaire. It gets no earlier answers or party scores. The goal is thousands of meaningful claims and relationships. For each answer, trace what follows by deduction, what the data suggest by induction and which competing explanations survive scrutiny. Show the priors, the evidence that changes them and the value judgements behind the choice. Freeze the graph, explanations and answers together before any comparison.
 
 **Open question.** Where does the evidence narrow the choice to one response, and where could people agree on the evidence but still choose differently?
+
+## What did building the graph teach us?
+
+Nathan clarified that he wants to see what happens when we try the [full vision of FactGraph](2026-12-15-one-model-of-humanity.md). An incomplete first graph can still answer that question.
+
+The first replay at `9270613` used 2,197 of its 3,218 nodes for household prices. Many policy effects entered as judgement calls. I passed on the broader brief about human experience and the choice of criteria after that run. I saved a local copy of the first output. The file’s SHA-256 is `8f0a50ada493d2b430ea55f1075a6b2e24eb77d4aba6beba54a2522d46f53e77`.
+
+My suggestion is to trace a conclusion that changed and one that survived scrutiny. Did the graph reveal an overlooked effect or merely expose a judgement that someone had already made? Changes during this study could also come from new data or corrections.
