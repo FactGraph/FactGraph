@@ -82,3 +82,24 @@ $$
  =4k+b(n-6)-4n.
 $$
 At $b=9,n=11$ this is $4\cdot593+1$. For $b=n\to\infty$ the ratio tends to $4+1/5$. [Propagation](lean.md#how-far-does-one-example-go) turns this subsequence into a bound on the lower limit. This does not determine the first failure or the exact limit.
+
+## Why check the crossings too?
+
+Run `python3 -B recount.py` in this directory. It uses integer determinants and rational comparisons. It needs Python 3.9 or later and no packages.
+
+| Spacing within each half of a block | Hits at every vertex | Fewest on the chords | At the central crossing |
+| --- | ---: | ---: | ---: |
+| Geometric | 593 | 593 | 593 |
+| Even | 593 | 586 | 586 |
+
+For both runs we used the same lists of arcs and the same 705 vertices by index. Each arc means the open side through its two endpoints. For an isolating cut these are the two neighbours of the vertex. The script checks every vertex sign, including all zeros. Then it moves along each chord. It removes all departures at a crossing before adding any arrivals, since a point on a line misses both open sides. The hits at a vertex of a closed cell persist on the relative interior of that cell. This covers the polygon including its boundary. The check uses the actual cuts, so it needs no further subdivision by other diagonals.
+
+Here is the discrepancy by hand. Keep the two clusters in each block and change the first to $u_i=i/12$. The other is its reflection. The two open caps $N_0,N'_0$ miss their common crossing $(x,z)=(2,2)$. All other $N$ cuts miss too. The closed middle cap $P_i$ hits when
+
+$$
+(i/12)(4-i/12)\le2.
+$$
+
+Exactly the first seven hit. Neither end cap hits and there is no gap bonus at the centre. We lose seven hits. In the clustered construction even the first middle threshold is $39/16>2$. All the middle complements hit.
+
+This calculation checks one finite cover. The proof for every pair of parameters uses no crossing enumeration.
