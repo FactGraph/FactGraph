@@ -90,6 +90,8 @@ At [`c869a5f`](https://github.com/FactGraph/FactGraph/commit/c869a5fcc09bf46d4d2
 
 At [`3f4d801`](https://github.com/FactGraph/FactGraph/commit/3f4d801) we added the fixed-arc proof and the check of the printed tables. In a clean export on macOS, `proof-overlap` returned 0 on the original, 2 on the false equality and 0 with the error ignored. The previews of `proof-overlap` and `verify` stayed the same across those three runs.
 
+At [`5dce91b`](https://github.com/FactGraph/FactGraph/commit/5dce91b8b77d72ea33f846e36bec91bacbce8e3c) we added `proof-beyond-four` to `verify`. We repeated all three `proof-overlap` runs in a clean macOS export. They returned 0, 2 and 0. Both command previews were unchanged even when Make ignored the failure.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).

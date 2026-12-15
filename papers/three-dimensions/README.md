@@ -6,7 +6,7 @@
 
 Suppose you can make a target point by taking a weighted average. Even if I cross out any nine points, you can still make that target. You choose the weights after seeing what I remove. How many points do you need to keep **before** I choose?
 
-In three dimensions **40 always suffice and some examples need all 40**. For zero through nine deletions the answer is four times the number of deletions plus four. We do not know whether that rule always holds.
+In three dimensions **40 always suffice and some examples need all 40**. For zero through nine deletions the answer is four times the number of deletions plus four. We later found [a counterexample after 309 deletions](../beyond-four/). The first failure remains unknown.
 
 ## Two calculations to try first
 
@@ -45,7 +45,7 @@ python3 -B research/rounds/025/counts.py
 python3 -B research/rounds/025/anchors.py
 ```
 
-The first command builds the Lean files for all four papers in a temporary directory. The other two require only Python’s standard library. They check the [715 quadruples and twelve incompatible pairs](../../research/rounds/025/crossings.md) and the [two counts for nine deletions](../../research/rounds/025/nine.md). No Python output enters the proof. The second count reads the printable tables directly from the LaTeX source and compares them to the inputs in Lean. To include the rendered PDF, use Poppler’s `pdftotext`.
+The first command builds the Lean files through this fourth paper in a temporary directory. The other two require only Python’s standard library. They check the [715 quadruples and twelve incompatible pairs](../../research/rounds/025/crossings.md) and the [two counts for nine deletions](../../research/rounds/025/nine.md). No Python output enters the proof. The second count reads the printable tables directly from the LaTeX source and compares them to the inputs in Lean. To include the rendered PDF, use Poppler’s `pdftotext`.
 
 ```sh
 pdftotext -layout -f 9 -l 9 papers/three-dimensions/paper.pdf - | python3 -B research/rounds/025/anchors.py --page

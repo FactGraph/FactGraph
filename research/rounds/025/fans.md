@@ -4,6 +4,8 @@
 
 Our [paper](../../../papers/three-dimensions/paper.pdf#page=11) asks whether every convex $m$-gon admits nonnegative mass $m-4$ such that a half-plane containing $s\ge1$ vertices gets mass at most $s-1$. A positive answer would settle the three-dimensional problem for every deletion count.
 
+**Later result.** The [clustered polygon](../026/spacing.md) fails the unrestricted mass test. The argument below concerns the restriction to fans.
+
 Here’s a tempting shortcut. Pick a vertex and draw its **fan**, the segments from that vertex to all the others. Use only these segments to carry the mass. A fan cuts the problem down to one ordered list of crossings per segment. If one fan fails, how about two?
 
 **For each $r\ge2$ there is a convex polygon on $12r+2$ vertices that admits the mass but needs at least $r$ fans to carry it.** You can choose the starting vertices after seeing the polygon. You may divide the mass into arbitrarily small parts. We give the lower bound first. Then we show that the polygons really do admit the mass. The question for unrestricted polygons remains open.

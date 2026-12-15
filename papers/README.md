@@ -1,5 +1,11 @@
 # FactGraph papers
 
+## [Beyond the tetrahedron bound for cores in three dimensions](beyond-four/)
+
+15 December 2026 UTC · Preprint 1 · [PDF](beyond-four/paper.pdf) · [LaTeX](beyond-four/paper.tex) · [Lean](beyond-four/lean/) · [Integer points](beyond-four/points.csv) · [Prior work](beyond-four/prior-art.md)
+
+A set of 1,242 points keeps the origin in its convex hull after any 309 deletions. Drop even one point before the deletions and that guarantee disappears. This breaks the pattern in the paper below. [Pick a point to drop](https://factgraph.org/blog/beyond-four-rays/) and see which 309 deletions make it necessary.
+
 ## [Convex hulls after deletions in three dimensions](three-dimensions/)
 
 15 December 2026 UTC · Preprint 1 · [PDF](three-dimensions/paper.pdf) · [LaTeX](three-dimensions/paper.tex) · [Lean](three-dimensions/lean/) · [Prior work](three-dimensions/prior-art.md)

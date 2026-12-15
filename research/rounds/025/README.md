@@ -6,6 +6,8 @@
 
 **Update.** [Counting at crossings](crossings.md) gives the exact answer through eight deletions and an upper bound of order $k\log k$ in general. The last example shows why the same counting test cannot settle every case. [Fixing one arc](nine.md) gets us to **nine deletions**. Read the [paper and proof guide](../../../papers/three-dimensions/) or [try both counts](https://factgraph.org/blog/forty-points/).
 
+**Later result.** [Round 26](../026/spacing.md) found a counterexample. The polygon has 363 vertices. It gives a set in space needing at least 1,242 points after 309 deletions. The construction below explains what we tried first.
+
 ## A sufficient claim in the plane
 
 [Page 2 of the previous paper](../../../papers/two-deletions/paper.pdf#page=2) works with $k$ in place of three. Each point of a minimal list has a direction with exactly $k$ nonnegative products, including that point.

@@ -142,8 +142,11 @@ can be deleted. Different directions can force overlapping groups.
 \end{center}
 
 \noindent
-There are two jobs. The 363 directions certify that we cannot
-drop even one point. We must also show that \emph{every} direction
+These are two different sets. Adding points to the tetrahedron
+would leave the additions expendable. In the second set even
+keeping 1,241 fails. We do not know whether 1,242 always suffice.
+
+The 363 directions certify that we cannot drop even one point. We must also show that \emph{every} direction
 hits at least 310 points. Page~\pageref{wrong} shows how to keep
 all 363 counts and fail the second test.
 
@@ -151,7 +154,8 @@ all 363 counts and fail the second test.
 Use the 363 directions as vertices of a polygon. A half-plane
 stands for a point in space. We arrange the cuts so that parts
 of the polygon away from the vertices never lose a required hit.
-The next lemma explains why a polygon suffices.
+The next lemma allows extra points outside this construction.
+Page~\pageref{integer} checks that the 1,242 suffice alone.
 
 \clearpage
 \section{When a planar cover forces points in space}\label{transfer}
@@ -266,8 +270,8 @@ For a gap with parameters $p<q$ in the $t$ coordinate use the pair
  A>1-q+h(q)/2,\qquad B>p+h(p)/2.                 \tag{1}
 \]
 The $A$ cut goes through the far endpoint on each of $AB$ and
-$AC$ as viewed from $A$. Indeed reversing a side preserves the gap
-list. Count this cut just once. In total use $2bn$ cuts per corner
+$AC$ as viewed from $A$. Reversal swaps left and right and sends $j$ to $b-1-j$
+with $i$ unchanged. This is a bijection. Count this cut just once. In total use $2bn$ cuts per corner
 and $n$ copies of each of $A>0,B>0,C>0$.
 
 \begin{center}
@@ -294,7 +298,8 @@ since $q-p\ge\sigma 4^{-n}$ and $h\le\epsilon/4$.
 As $A+B\ge1$, each pair gives at least one hit. At a point
 other than a test, $A,B>0$. This gives $2bn+2n$ hits.
 Call a second hit in the same pair a \emph{bonus} for this gap.
-We will need to know exactly which gaps earn one.
+At $b=4$, $n=13$ the 104 cuts at $A$ pair once each with the 104
+at $B$. We would pair with $C$ instead if $B\le0$.
 
 \linehead{Inside the triangle.}
 For a fixed $i$ the $A$ thresholds come in two lists. Number the
@@ -516,27 +521,49 @@ chords defining $N_0$ and $N'_0$. Both chords join tests, so the
 crossing lies in the polygon.
 \begin{center}
 \begin{tikzpicture}[x=1.53cm,y=.99cm]
-\foreach \dx/\kind/\lab in {0/0/Clustered,5/1/Even}{
+\foreach \dx/\kind/\lab in {0/0/Clustered (13 hits),5/1/Even (5 hits)}{
 \begin{scope}[shift={(\dx,0)}]
 \node[ink,font=\sffamily\bfseries] at (2,4.55) {\lab};
 \draw[slate!50] (0,0)--(4,0);
 \draw[slate,thick,domain=0:4,samples=70] plot(\x,{\x*(4-\x)});
-\foreach \i in {1,...,13}{
-  \ifnum\kind=0 \pgfmathsetmacro{\u}{1-1/(4^min(\i,6))}\else
-                \pgfmathsetmacro{\u}{\i/14}\fi
-  \pgfmathsetmacro{\zz}{\u*(4-\u)}
-  \ifdim\zz pt<2pt \def\tint{rust}\else \def\tint{sea}\fi
-  \draw[\tint,thick] (\u,\zz)--({4-\u},\zz);
-}
+\ifnum\kind=0
+  \draw[sea,thick] (0.750000000,2.437500000)--(3.250000000,2.437500000);
+  \draw[sea,thick] (0.937500000,2.871093750)--(3.062500000,2.871093750);
+  \draw[sea,thick] (0.984375000,2.968505859)--(3.015625000,2.968505859);
+  \draw[sea,thick] (0.996093750,2.992172241)--(3.003906250,2.992172241);
+  \draw[sea,thick] (0.999023438,2.998045921)--(3.000976563,2.998045921);
+  \draw[sea,thick] (0.999755859,2.999511659)--(3.000244141,2.999511659);
+  \draw[sea,thick] (0.999938965,2.999877926)--(3.000061035,2.999877926);
+  \draw[sea,thick] (0.999984741,2.999969482)--(3.000015259,2.999969482);
+  \draw[sea,thick] (0.999996185,2.999992371)--(3.000003815,2.999992371);
+  \draw[sea,thick] (0.999999046,2.999998093)--(3.000000954,2.999998093);
+  \draw[sea,thick] (0.999999762,2.999999523)--(3.000000238,2.999999523);
+  \draw[sea,thick] (0.999999940,2.999999881)--(3.000000060,2.999999881);
+  \draw[sea,thick] (0.999999985,2.999999970)--(3.000000015,2.999999970);
+\else
+  \draw[rust,thick] (0.071428571,0.280612245)--(3.928571429,0.280612245);
+  \draw[rust,thick] (0.142857143,0.551020408)--(3.857142857,0.551020408);
+  \draw[rust,thick] (0.214285714,0.811224490)--(3.785714286,0.811224490);
+  \draw[rust,thick] (0.285714286,1.061224490)--(3.714285714,1.061224490);
+  \draw[rust,thick] (0.357142857,1.301020408)--(3.642857143,1.301020408);
+  \draw[rust,thick] (0.428571429,1.530612245)--(3.571428571,1.530612245);
+  \draw[rust,thick] (0.500000000,1.750000000)--(3.500000000,1.750000000);
+  \draw[rust,thick] (0.571428571,1.959183673)--(3.428571429,1.959183673);
+  \draw[sea,thick] (0.642857143,2.158163265)--(3.357142857,2.158163265);
+  \draw[sea,thick] (0.714285714,2.346938776)--(3.285714286,2.346938776);
+  \draw[sea,thick] (0.785714286,2.525510204)--(3.214285714,2.525510204);
+  \draw[sea,thick] (0.857142857,2.693877551)--(3.142857143,2.693877551);
+  \draw[sea,thick] (0.928571429,2.852040816)--(3.071428571,2.852040816);
+\fi
 \draw[ink,thick] (0,0)--(3,3) (1,3)--(4,0);
 \foreach \i in {0,1,3,4}{\fill[ink] (\i,{\i*(4-\i)}) circle (1.6pt);}
-\filldraw[fill=white,draw=ink,line width=1pt] (2,2) circle (2.9pt);
+\filldraw[fill=white,draw=ink,line width=.55pt] (2,2) circle (.66pt);
 \ifnum\kind=0 \node[anchor=north,font=\small] at (2,1.48) {\strut$(2,2)$};\fi
 \end{scope}}
 \end{tikzpicture}
 
-\small The horizontal chords bound $P_i$. Their complements hit the
-crossing only for chords above it. Clustered chords near height 3
+\small The horizontal chords bound $P_i$. Each chord above the crossing gives
+one hit there from the open complement. Clustered chords near height 3
 merge at this scale. Eight chords fall below the crossing on the right.
 \end{center}
 
@@ -557,8 +584,17 @@ Other blocks give their usual $n+2$ hits. The isolating cuts
 miss this crossing since the two diagonals have disjoint endpoint
 sets. The count here is exactly $302$.
 
-The program \cuts{recount.py}{recount.py} checks every vertex
-and every cut crossing in both versions. The minima are 310 and 302.
+We can bound the loss by hand. For $x\le2$ each $P_{8+i}$ hit
+implies $N_i$ for $1\le i\le5$. The margin is at least
+$(-8+26i-i^2)/196>0$. Reserve $N_0$ for $D$. Thus $F\le8$,
+and only one block can have $F>0$. Inside the positive triangle
+the two offsets on page~\pageref{pairs} are at most
+$1/18+i/63+1/90$ and $17/18-(i+1)/63+1/90$.
+A coordinate $v$ falls short of $2bv$ by less than 1 for
+$i\le6$ and less than $2/3$ thereafter. Summing and rounding
+up costs at most six hits relative to page~\pageref{pairs}.
+The minimum is 302. The program \cuts{recount.py}{recount.py}
+checks both spacings.
 
 \clearpage
 \section{An example made of integer triples}\label{integer}
@@ -593,11 +629,13 @@ positive. Every point occurs among the hits of at least one test.
 
 \linehead{Checking survival.}
 The least \emph{strict} count occurs on a great circle perpendicular
-to a point. From any direction with no zero products, move towards
-its opposite until the first zero. No new positive hit has appeared.
+to a point. From any direction with no zero products, follow a semicircle
+towards its opposite until the first zero. No new positive hit has appeared.
 Choose a basis $u,w$ of the plane of that circle. Sweep both $\pm(u+tw)$, also checking $\pm w$. Each product is
 affine in $t$. At a common root remove all departing hits before
-adding any arrivals. A term vanishing identically never hits.
+adding any arrivals. In the opposite sweep the roles interchange.
+Each hit at a root persists in both adjacent intervals. The points
+$\pm w$ handle the tails. A term vanishing identically never hits.
 
 We get 1,170 distinct rays with multiplicities. After checking
 cyclic symmetry, 390 circles suffice. The smallest strict count
