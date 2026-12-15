@@ -196,6 +196,27 @@ class History(unittest.TestCase):
                          {frozenset([groups, transfer, shuffles])})
         self.assertEqual(ways(p.check(interval, lost)), {frozenset([groups])})
 
+    def test_bound_and_display_have_different_dependencies(self):
+        examples = "The linked examples passed the check for all 1241 settings in the CSV"
+        display = "The linked controls passed the browser checks"
+        path = "The controls have a checked path to the counts in Table 23"
+        for name, expected in [
+                ("docs/blog/the-same-27/groups.js", {display, path}),
+                ("docs/blog/the-same-27/pairs.js", {examples, display, path}),
+                ("experiments/030-overlap/counts.csv", {examples, display, path}),
+                ("experiments/030-overlap/linked.test.js", {examples, path}),
+                ("experiments/030-overlap/check_linked.cjs", {display, path}),
+                ("experiments/030-overlap/study.py", {path}),
+                ("experiments/030-overlap/shuffle.py", set()),
+                ("proof/Headcounts.lean", set())]:
+            with self.subTest(edit=name):
+                missing = [group["premise"] for group in p.FILES.values() if name in group["files"]]
+                self.assertTrue(missing)
+                for claim in [examples, display, path]:
+                    self.assertEqual(p.check(claim, missing)["status"],
+                                     "open" if claim in expected else "supported")
+        self.assertEqual(p.check(path)["status"], "supported")
+
     def test_interest_does_not_establish_reuse(self):
         self.assertEqual(p.check(INTEREST, [STARS])["status"], "supported")
         self.assertEqual(p.check(SUGGESTION)["status"], "supported")

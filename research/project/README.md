@@ -112,6 +112,15 @@ The [formal bound](../../proof/Headcounts.lean) about a population of 73 stands 
 
 The [full check](../costs/#seventh-scored-run) ran on `0f0e8e2`. We compared the CSV with the supplementary PDF separately. After adding the imitation and one exception, we ran all 32 tests in [the experiment](../../experiments/030-overlap/) on `33699a6`. The proof, its inputs and its build command stayed the same between those revisions.
 
+The [linked controls](https://factgraph.org/blog/the-same-27/#try) use a [different argument](../../experiments/030-overlap/linked.md) once we choose an overlap. The [generator check](../../experiments/030-overlap/linked.test.js) reads a CSV for all 1,241 allowed combinations. The [browser check](../../experiments/030-overlap/check_linked.cjs) samples repeat counts at all 28 overlaps. We ran it locally in Chromium and WebKit on the files at `0a1698e`.
+
+```sh
+python3 -B research/project/check_project.py --edit docs/blog/the-same-27/groups.js
+python3 -B research/project/check_project.py --edit docs/blog/the-same-27/pairs.js
+```
+
+The first edit affects the display alone. The second affects the generator and the display. Neither touches the distributions under the two assignment rules. We had to change an earlier test which expected a change to the CSV to require repeating every check on it. The question about 65 needs only the checks on its own path through the graph.
+
 ## What changed because someone helped?
 
 ![The three stars visible at the snapshot predate our first research note. A suggestion in 2020 preceded a wiki edit. The lower chart shows five commits on 14 December.](history.svg)

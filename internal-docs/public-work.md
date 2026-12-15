@@ -31,6 +31,8 @@ A reader who works with spreadsheets can [check our recount](https://factgraph.o
 
 Someone with a table of their own can [try the overlap calculator](https://factgraph.org/overlap/). The fictional library register gives a reader a way to look for a counterexample before seeing the argument. A second invitation asks whether they can break a limit with public or fictional data. Leave personal records out of a public report.
 
+[Were they the same 27?](https://factgraph.org/blog/the-same-27/) gives a reader two groups from a published table. Try an example with no names in common. Can the number of people with repeated pairs drop below eight? The page offers all 73 fictional records for a check by hand or in a spreadsheet. A useful reply could be a counterexample or an account of which part of the question was hard to follow. No personal data are needed.
+
 ## What would count as progress?
 
 We [plotted the first public record](../research/project/#what-changed-because-someone-helped) and put two claims in FactGraph. A public suggestion appears to have changed the wiki in 2020. Whether anyone used a 2026 result to change a decision remains open. Our [first traffic snapshot](../research/project/#did-anyone-see-the-new-work) ends the day before Nathan linked the project on Hacker News. It gives us a baseline only.

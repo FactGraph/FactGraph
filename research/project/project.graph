@@ -105,6 +105,20 @@ support | The exact match question can imitate the headcount for the two control
 claim | The question about 26 works for a specified model with one transfer allowed
 support | The question about 26 works for a specified model with one transfer allowed | Table 23 extract and PDF reader ; The PDF check matched 48 labels and 384 counts ; The two signs refer to the same 73 people in all four categories ; Each column in the shuffle gets an independent uniform draw ; At most one hit moves within one column of an ordered assignment ; Code for the two controls and their comparison ; The check of 26 covered each possible count after one transfer
 
+# The linked sliders have their own bounds. The browser check samples
+# settings. A separate test reads each CSV that the generator can produce.
+observation | Group generator and checks of the five inequalities
+observation | Note, controls and linked browser check
+observation | Every individual pattern satisfied the five bounds
+observation | All 1241 allowed settings produced matching CSV examples
+observation | Two browsers matched the example records at all 28 overlaps
+claim | The linked examples passed the check for all 1241 settings in the CSV
+support | The linked examples passed the check for all 1241 settings in the CSV | Group generator and checks of the five inequalities ; Every individual pattern satisfied the five bounds ; All 1241 allowed settings produced matching CSV examples
+claim | The linked controls passed the browser checks
+support | The linked controls passed the browser checks | Note, controls and linked browser check ; Two browsers matched the example records at all 28 overlaps
+claim | The controls have a checked path to the counts in Table 23
+support | The controls have a checked path to the counts in Table 23 | The linked examples passed the check for all 1241 settings in the CSV ; The linked controls passed the browser checks ; Table 23 extract and PDF reader ; The PDF check matched 48 labels and 384 counts ; The two signs refer to the same 73 people in all four categories
+
 # Observations of individual overlap would require evidence outside the totals.
 claim | The two groups of 27 in the study were identical
 claim | Exactly six participants had repeated pairs

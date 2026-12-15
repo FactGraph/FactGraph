@@ -161,5 +161,27 @@
       "experiments/030-overlap/shuffle.py": "5ae53f14ace922bc6eadd764fdc367576051a89c75f35e2d0e10937f441e2546",
       "experiments/030-overlap/test_shuffle.py": "c06566a25512732767f558bdece7b317b2cdbbdf75fb67bbabe40e13923ed4ba"
     }
+  },
+  "groups": {
+    "revision": "0a1698e71d6e40b3e27f42b93cc2ece3db94baec",
+    "premise": "Group generator and checks of the five inequalities",
+    "files": {
+      "docs/blog/the-same-27/pairs.js": "d20b0dc93e0a258eccdec708db9155ad00d24a3e14ad036809260720d60cf671",
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb",
+      "experiments/030-overlap/linked.test.js": "13dea93b3be918482d8284d5ab42ba7cdd967419316ce504a52ab2ceaacad574"
+    }
+  },
+  "note": {
+    "revision": "0a1698e71d6e40b3e27f42b93cc2ece3db94baec",
+    "premise": "Note, controls and linked browser check",
+    "files": {
+      "docs/blog/the-same-27/groups.css": "3f7a06de0265980f5d9a11e0c86e5885cc7e8a5540db4257f9d393e4c603676a",
+      "docs/blog/the-same-27/groups.js": "fe53724f0600534e4210aef29bd9695c0924d6491423c0860d47916c9a13936f",
+      "docs/blog/the-same-27/groups.png": "5b73476607c7116344f84acfec4aacf92eae2912d204555920edad38aff28c13",
+      "docs/blog/the-same-27/index.html": "c9dae86322ed2ea3635ca1638606eaaac84008aa97a249025758dcffe89c0797",
+      "docs/blog/the-same-27/pairs.js": "d20b0dc93e0a258eccdec708db9155ad00d24a3e14ad036809260720d60cf671",
+      "experiments/030-overlap/check_linked.cjs": "1f9c11daa2a611e6b37edf14b9b298d99769d12807d2391241395db4ba3c0985",
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb"
+    }
   }
 }
