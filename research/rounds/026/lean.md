@@ -22,3 +22,27 @@ The bound concerns ordinary sets, even though we allow both lists to repeat entr
 * [complete and budget](lean/CoverBudget.lean) add $k$ copies of each backup. Distinct norms turn the whole list into a set. If a direction gets fewer than $k$ nonnegative hits from the originals, use precisely those hits as the lost indices. All copies of that backup now hit. At a test, every backup misses. Counting the hits in a successful subset gives $mk\le q+C$.
 
 The formal proof uses neither cyclic order nor a duality theorem for linear programs. The steps from polygons to maximal cuts, finite subdivision and fractional covering in [the note](README.md) are separate arguments on paper.
+
+## How far does one example go?
+
+Write $F_d(k)=f(d,k-1)$. The same test gives a propagation rule in every positive dimension. For integers $t,k\ge1$ and $r\ge0$,
+
+$$
+F_d(tk+r)\ge tF_d(k)+r.
+$$
+
+If the simplex example is optimal at $k$, apply the simplex lower bound at $tk+r$. Otherwise take the cover supplied by a minimum selection that needs $F_d(k)$ points. Repeat every side $t$ times. Add $r$ copies of $g$, which hits the entire hull and costs $m-1$. This raises the score by $r$. See [replicate and propagate](lean/RepeatCover.lean).
+
+Suppose the simplex answer fails after $b$ deletions. Put $k=b+1$. For $K=tk+r$ with $0\le r\le b$, the gain above $(d+1)K$ is at least $t-dr$. In particular the answer fails for every $K\ge(db+1)(b+1)$. This is [eventually_larger](lean/RepeatCover.lean). For $d=3$ and $b=10$ the cutoff is $K=341$, or 340 deletions. The premise for this example remains open.
+
+In fact $F_d(K)/K$ tends to the supremum of the ratios at fixed $d$, possibly infinite. Keep $k$ fixed and divide the propagation inequality by $K$. The remainder stays below $k$, so the lower limit is at least $F_d(k)/k$. This argument for the limit is on paper.
+
+## Verification
+
+We compiled the files in this order with Lean 4.25.2 and warnings as errors. Start with the [two-deletion build](../../../papers/two-deletions/) through SetCore.
+
+`SeparateMisses CoverBudget Inward ReturnTest RepeatCover ReturnAudit`
+
+The last file checks 15 axiom lists. For a negative control, we changed the price in CoverBudget from the number of hits less one to the number of hits less two in a scratch copy. Lean rejected the incidence inequality in budget. To see why that change matters, use $d=3$, $k=1$ and a regular pentagon. Take all five consecutive pairs. Their cuts cover the polygon, since the five open caps include its centre and each contains the full boundary edge between the two hits. With price zero they would give $5\le4$.
+
+Positive rescaling of any individual cover vector leaves both its cut and price unchanged. In the proof [separate_rays](lean/SeparateMisses.lean) uses this invariance to replace arbitrary multiplicities by distinct points.

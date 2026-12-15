@@ -1,4 +1,4 @@
-import ReturnTest
+import RepeatCover
 
 /-! Keep the logical dependencies of the two directions visible. -/
 
@@ -41,3 +41,23 @@ import ReturnTest
 /-- info: 'ReturnMap.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms ReturnMap.test_iff
+
+/-- info: 'ReturnMap.depth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ReturnMap.depth
+
+/-- info: 'ReturnMap.replicate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ReturnMap.replicate
+
+/-- info: 'ReturnMap.divide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ReturnMap.divide
+
+/-- info: 'ReturnMap.propagate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ReturnMap.propagate
+
+/-- info: 'ReturnMap.eventually_larger' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms ReturnMap.eventually_larger
