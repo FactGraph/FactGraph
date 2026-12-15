@@ -121,5 +121,12 @@
       "proof/Gaps.lean": "1aa80b078c29638c66f66e49e911686f348e1f2095cf9477dd9b6593053ffc42",
       "Makefile": "5c8f98215ce9f3eaf7a2fdbba093a00eeca2d7b31d06897d47c9c538baaa8de6"
     }
+  },
+  "transfer": {
+    "revision": "977e2ac16eba76a03719f0fa348bd9d269c3e9ea",
+    "premise": "Checker for the copied source range",
+    "files": {
+      "experiments/029-retractions/transfer.py": "b027cb359928236adb3a6215838f741a2f5dfbf73e2ed2a009f356b904ae4752"
+    }
   }
 }

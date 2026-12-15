@@ -28,8 +28,9 @@ BUILD = {
 # Elapsed milliseconds from the first runs, including process startup.
 JOBS = {
     "page": (1362 + 2519, "Two browsers matched the count for all 384 settings"),
-    "python": (2018, "Python matched the four published totals"),
-    "calc": (6186, "Calc displayed the four totals and the split of 218"),
+    "python": (2018, "Python matched the four totals and the split of 218"),
+    "calc": (6186 + 1020, "Calc displayed the four totals and the split of 218",
+             "All 74138 copied cells matched the pinned source"),
     "pdf": (176, "The PDF check matched 48 labels and 384 counts"),
     "calculator": (8354 + 8473, "Both browsers displayed the marked counts and the expected limits"),
 }
@@ -41,7 +42,7 @@ def routes(question, withheld):
         return {frozenset()}
     if report["status"] != "open":
         raise ValueError("Review conflicting or negative evidence before planning")
-    jobs = {leaf: job for job, (_, leaf) in JOBS.items()}
+    jobs = {leaf: job for job, (_, *evidence) in JOBS.items() for leaf in evidence}
     # Never sell an assumption, a file match or a missing historical check.
     return {frozenset(jobs[leaf] for leaf in option["observations"])
             for option in report["support"]["additions"]
@@ -65,7 +66,7 @@ def direct(withheld):
     # Ignore the missing-premise lists. Try every subset against each claim.
     for size in range(len(JOBS) + 1):
         for subset in combinations(JOBS, size):
-            missing = sorted(withheld - {JOBS[job][1] for job in subset})
+            missing = sorted(withheld - {leaf for job in subset for leaf in JOBS[job][1:]})
             status = [p.check(q, missing)["status"] for q in QUESTIONS]
             yield frozenset(subset), status
 
@@ -76,7 +77,7 @@ def main():
     files = {group["premise"] for group in p.FILES.values()}
     leaves = set(p.names(p.GRAPH, "observation", "assumption"))
     accepted = files | BUILD | ASSUMPTIONS
-    expected = accepted | {leaf for _, leaf in JOBS.values()}
+    expected = accepted | {leaf for _, *evidence in JOBS.values() for leaf in evidence}
     if expected - leaves:
         raise SystemExit(f"Unknown premises: {sorted(expected - leaves)}")
     withheld = leaves - accepted
@@ -87,7 +88,7 @@ def main():
                                 for s in sorted(options, key=rank)) or "no route")
 
     plans = minimal(frozenset().union(*parts) for parts in product(*answers))
-    # Check all 128 decisions, including the cheaper plans we rejected.
+    # Check all 32 subsets against each of the four claims.
     for subset, status in direct(withheld):
         predicted = [any(route <= subset for route in options) for options in answers]
         if predicted != [s == "supported" for s in status]:

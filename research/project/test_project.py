@@ -95,14 +95,18 @@ class History(unittest.TestCase):
 
     def test_each_recount_can_stand_without_the_comparison(self):
         readout = "Calc displayed the four totals and the split of 218"
-        python = "Python matched the four published totals"
+        python = "Python matched the four totals and the split of 218"
         cross = "The worksheet comparison matched the readout and all 16 calculated columns"
         self.assertEqual(p.check(MATCH)["status"], "supported")
-        for leaf in (premise("python"), premise("workbook"), readout, python, cross):
+        transfer = "All 74138 copied cells matched the pinned source"
+        for leaf in (premise("python"), premise("workbook"), premise("transfer"),
+                     transfer, readout, python, cross):
             self.assertEqual(p.check(SPLIT, [leaf])["status"], "supported")
             self.assertEqual(ways(p.check(MATCH, [leaf])), {frozenset([leaf])})
         self.assertEqual(ways(p.check(SPLIT, [readout, python, cross])),
                          {frozenset([readout]), frozenset([python])})
+        self.assertEqual(ways(p.check(SPLIT, [transfer, python])),
+                         {frozenset([transfer]), frozenset([python])})
         self.assertEqual(p.check(MATCH, [INPUTS])["status"], "supported")
 
     def test_which_part_of_the_65_claim_would_we_have_to_recheck(self):

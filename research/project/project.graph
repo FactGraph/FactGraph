@@ -6,11 +6,13 @@ observation | Direct enumerator and published rules
 observation | Browser controls and displayed scan
 observation | Python recount and expected figures
 observation | Distributed blank worksheet
+observation | Checker for the copied source range
+observation | All 74138 copied cells matched the pinned source
 
 observation | Lean accepted the page 91 output
 observation | Rust agreed with the direct count and checked the CSS
 observation | Two browsers matched the count for all 384 settings
-observation | Python matched the four published totals
+observation | Python matched the four totals and the split of 218
 observation | Calc displayed the four totals and the split of 218
 observation | The worksheet comparison matched the readout and all 16 calculated columns
 assumption | We accept the transcription of the VITALITY rule and the released inputs
@@ -25,9 +27,11 @@ claim | The page has a checked path from Lean to the browser
 support | The page has a checked path from Lean to the browser | Lean checked the answers produced by this code ; These CSS rules match the Rust answers ; This page passed the browser comparison
 
 claim | The current Python recount has a matching run
-support | The current Python recount has a matching run | Python recount and expected figures ; Python matched the four published totals
+support | The current Python recount has a matching run | Python recount and expected figures ; Python matched the four totals and the split of 218
+claim | We verified the copied inputs
+support | We verified the copied inputs | Checker for the copied source range ; All 74138 copied cells matched the pinned source
 claim | The current worksheet has a matching run
-support | The current worksheet has a matching run | Distributed blank worksheet ; Calc displayed the four totals and the split of 218
+support | The current worksheet has a matching run | Distributed blank worksheet ; We verified the copied inputs ; Calc displayed the four totals and the split of 218
 claim | We checked the current worksheet against the current Python recount
 support | We checked the current worksheet against the current Python recount | The current worksheet has a matching run ; The current Python recount has a matching run ; The worksheet comparison matched the readout and all 16 calculated columns
 claim | A checked route to the split of 218 remains
