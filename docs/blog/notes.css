@@ -316,6 +316,7 @@ footer nav { flex-wrap: wrap; padding-block: 1rem; }
 .topic {
   display: grid;
   grid-template-columns: 22% 1fr;
+  column-gap: 2rem;
   border-top: 1px solid #ffffff42;
   scroll-margin-top: 1.5rem;
 }
