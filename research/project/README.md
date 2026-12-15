@@ -84,6 +84,8 @@ At [`6f73574`](https://github.com/FactGraph/FactGraph/commit/6f7357461e6819d4cce
 
 At [`99d1ad4`](https://github.com/FactGraph/FactGraph/commit/99d1ad4a0fc2af52484ffbbec9db7b29fe4e3eb8) we added the sphere proof. In a clean export on Linux the overlap tests returned 0, 2 and 0 again. Both previews matched. The expanded `proof-pairs` target took 124 seconds. Make returned 2 when we inserted the false equality at the end of `PairsAudit.lean`. A separate test on a Mac replaced the proof of `Selected.retains` with an axiom. The audit caught that assumption in the final theorem. Renaming a helper in the original proof still passed.
 
+At [`3b075bf`](https://github.com/FactGraph/FactGraph/commit/3b075bf51ee973e8067d2584ea9dc8926d79d4d7) the full verification target includes `proof-two-deletions`. We repeated the overlap checks on a clean Linux export. The exit codes were 0, 2 and 0. Both previews matched. The new target took about 188 seconds including the earlier proofs. Adding a purported proof of `0 = 1` to the end of `TwoAudit.lean` stopped Make with exit code 2. We also [checked the transitive axioms](../rounds/024/checks.md) after removing one proof.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).

@@ -55,7 +55,7 @@
 \pdfbookmark[1]{Main result}{front}
 \noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
 \vspace{5mm}
-\noindent{\fontsize{22}{27}\selectfont\bfseries How many points suffice after two deletions?\par}
+\noindent{\fontsize{20}{25}\selectfont\bfseries How many points suffice after two deletions?\par}
 \smallskip
 \noindent{\large The Carath\'eodory number of the two-core in every positive dimension}\par
 \medskip
@@ -69,7 +69,7 @@ every dimension. The proof counts the orders left unused in
 Bollob\'as's set-pairs argument. When the short sides have size two,
 we can bound the loss using the degrees of their endpoints. This also
 gives the exact Helly number with two exceptions, even for proper
-closed half-spaces. We give a finite arithmetic check and a Lean proof.
+closed half-spaces. We give a finite arithmetic check on page~\pageref{sec:small} and a Lean proof.
 
 \linehead{The question.}
 For a finite $X\subset\RR^d$ define its $b$-core by
@@ -146,7 +146,7 @@ there by
 \[
                   v_i\cdot w<0\qquad(1\le i\le m)
 \]
-form a minimal obstruction. Every point violates at least three
+form a minimal obstruction. Each point of this plane violates at least three
 inequalities and deleting $i$ leaves just two violations at its witness.
 For $d\ge2$, Theorem~\ref{thm:helly} gives $m\le W_{d+2}$.
 For $d=1$ the plane is a point, giving $m\le3$.
@@ -219,7 +219,9 @@ fresh elements for the long side of $e$. This realizes the score.
 
 This reduction appears in Jobson, K\'ezdy and Lehel \cite[Lemma 1]{JKL}.
 Their truncated cover number is $r_e-2$ and their weight is $N-r_e$.
-They also use deletion of edges of weight zero.
+They also delete edges of weight zero. Their proof imposes further
+conditions from a problem on triples. We bound \eqref{eq:score}
+using just the graph and its supports.
 
 \begin{lemma}\label{lem:peak}
 Use $W_2=2$, $W_3=4$ and \eqref{eq:W} for $N\ge4$.
@@ -304,8 +306,8 @@ $w\in S_{uv}\setminus\{u,v\}$. A swap fails when $uw$ is absent.
 If $a=|\nb(u)|$ and $r=r_{uv}$, there are exactly $r-1-a$ failures
 in this orientation since $S_{uv}$ contains every neighbour of $u$.
 
-For each failure, choose a set $L$ and ask that its first three vertices
-be $u,w,v$ or $w,u,v$. We call this the event of the swap.
+For each failure, choose a set $L$. Ask that its first three vertices
+be $u,w,v$ or $w,u,v$. This is the event of the swap.
 For $\ell=|L|$ its probability is $2H(\ell)$, where
 \[
                   H(\ell)=1/[\ell(\ell-1)(\ell-2)] .
@@ -397,7 +399,7 @@ For an individual endpoint put
 \[
  h_a=\min\{H(N+a-2),2H(r+M)\}.
 \]
-The last page gives $c_{uv}\ge(r-1-a)h_a$. It thus suffices to check
+Page~\pageref{sec:credit} gives $c_{uv}\ge(r-1-a)h_a$. It thus suffices to check
 the following inequality at both ends and take the average.
 \begin{equation}\label{eq:side}
  N-r+\frac2a <
@@ -410,6 +412,7 @@ Here $W_N\ge N^3/15$. Indeed
  (N-p)\binom p2\ge (N-2)(2N)(2N-3)/54\ge N^3/15.
 \]
 For $r\le16$ we have $\binom r2\le120$, so $W_N/\binom r2\ge N$.
+This suffices since $r\ge3$ and $a\ge1$.
 For $17\le r<N$, we claim
 \[
                          W_N h_a\ge\frac1{a(r-1)}.
@@ -534,35 +537,58 @@ of $(2,-1,-4,-4)$. Write $B_{ij}$ for the point with $2$ in position
 $i$ and $-1$ in position $j$. Thus $T=\{i,j\}$.
 The target has all four coordinates $1/20$.
 
+Each row on the left gives the target. Multiply by the indicated
+weights and divide by 20. On the right we work out the first row.
+
 \begin{center}
-\begin{tabular}{@{}c@{\quad}rrrr@{\quad}r@{}}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}[t]{@{}cccc@{}}
+\toprule
+$\times9$ & $\times9$ & $\times1$ & $\times1$\\
+\midrule
+$A_3$ & $A_4$ & $B_{12}$ & $B_{21}$\\
+$A_2$ & $A_4$ & $B_{13}$ & $B_{31}$\\
+$A_2$ & $A_3$ & $B_{14}$ & $B_{41}$\\
+$A_1$ & $A_4$ & $B_{23}$ & $B_{32}$\\
+$A_1$ & $A_3$ & $B_{24}$ & $B_{42}$\\
+$A_1$ & $A_2$ & $B_{34}$ & $B_{43}$\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}[t]{@{}crrrr@{\quad}r@{}}
 \toprule
 Point & 1 & 2 & 3 & 4 & Weight\\
 \midrule
-$B_{12}$ & 2 & $-1$ & $-4$ & $-4$ & 1\\
-$B_{21}$ & $-1$ & 2 & $-4$ & $-4$ & 1\\
 $A_3$ & 0 & 0 & 1 & 0 & 9\\
 $A_4$ & 0 & 0 & 0 & 1 & 9\\
+$B_{12}$ & 2 & $-1$ & $-4$ & $-4$ & 1\\
+$B_{21}$ & $-1$ & 2 & $-4$ & $-4$ & 1\\
 \midrule
 Weighted sum & 1 & 1 & 1 & 1 & 20\\
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent If $A_1,A_2$ disappear, the table proves the claim. If
-$A_1,B_{12}$ disappear, switch to $T=\{1,3\}$. Swapping coordinate
-labels 2 and 3 in the table gives the four surviving points to use.
+\noindent Delete $A_1,A_2$ and only the first row survives.
+Delete $A_1,B_{12}$ instead and either the second or third row works.
 
 \linehead{Try to keep only fifteen.}
-Suppose we leave out $B_{12}$ in advance. Now let the two deletions
-take $A_1,A_2$. Look at the score
-\[
-                   2v_1+v_2 .
-\]
+Suppose we leave out $B_{12}$ in advance. Now delete $A_1,A_2$.
+All six rows fail. Could some \emph{other} average work?
+Score each point $v$ by $2v_1+v_2$.
 The omitted point scores three and the deleted points score two and
 one. All remaining points score at most zero. The target scores $3/20$.
 Convex averaging cannot increase the maximum score.
 Leaving out $A_1$ instead lets us delete $A_2,B_{12}$.
 Permuting the coordinates handles every possible omission.
+
+\linehead{Which triples break it?}
+The twelve triples $A_i,A_j,B_{ij}$ with $i\ne j$ fail as above.
+Any three $A$'s also fail. Sum the three corresponding coordinates.
+Every remaining point scores at most zero and the target scores $3/20$.
+These are the only failures among $\binom{16}3=560$ triples.
+Two $A$'s leave one row, which only the two matching $B$'s can spoil.
+One $A$ leaves three rows. Each $B$ spoils just one of the six.
 
 \linehead{The other term.}
 In any positive dimension take $e_1,\ldots,e_d,-\mathbf1$.
@@ -603,7 +629,7 @@ Use the five pairs of closed half-planes
  \draw[thick,teal] (-2.7,1.175)--(3.35,-.3375);
  \draw[thick,teal] (-2.7,-1.175)--(3.35,.3375);
  \draw[thick,ink,dashed] (1.5,-2.05)--(1.5,2.05);
- \node[anchor=west] at (1.6,1.65) {$Q_0$};
+ \node[anchor=east] at (1.44,1.36) {$Q_0$};
  \node[anchor=west,teal] at (-.95,1.15) {$T_1$};
  \node[anchor=west,teal] at (-.95,-1.15) {$T_4$};
  \foreach \x/\y/\i/\where in {2/0/0/above right,1/2/1/above,-2/1/2/above,-2/-1/3/below,1/-2/4/below}{
@@ -666,7 +692,7 @@ list and constructs examples of that size. For half-spaces in dimension
 at least three, Lean reuses the strict coverage proof from \cite{FG}.
 Here we use the average \eqref{eq:sum} instead. Lean requires nonzero
 normals. The observation that the half-spaces can be distinct is
-in the paper.
+in the paper. The count of failing triples on page~\pageref{sec:four} is also a hand calculation.
 
 \linehead{Independent calculations.}
 \gh{papers/two-deletions/arithmetic.py}{\texttt{arithmetic.py}} gives

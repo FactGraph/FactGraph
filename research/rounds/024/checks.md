@@ -28,7 +28,13 @@ python3 -B papers/two-deletions/graphs.py
 
 * [Integer and rational arithmetic](../../../papers/two-deletions/arithmetic.py). The original draft passed 37,819 endpoint checks and 1,098 leaf checks. Including the smaller cases above gives 37,820 and 1,100. All pass. The smallest positive margins are $1/861$ and $19/120$. Removing the credit for a tied neighbour gives the three predicted failures at $(8,5,4)$, $(9,6,4)$ and $(11,7,5)$. Dropping the feasibility test as well would admit impossible cases.
 * [Direct enumeration](../../../papers/two-deletions/graphs.py). Across all 28,263 labelled graphs on two through six vertices without isolates, the largest scores for $N=3,\ldots,9$ were $4,6,10,16,25,36,51$. For graphs labelled in nondecreasing degree order we also checked each permutation against the event definitions. Of 621,902 graph and order combinations, 98,390 were charged twice. None was charged beyond its allowance. For tied minimum supports this check picks the first in the program's order.
-* [Lean](../../../papers/two-deletions/lean/). We cleared denominators in the finite inequalities and checked them in the kernel. The arithmetic for $N\ge64$ uses a cubic upper estimate on the cost of a missing swap. Work on the graph proof is in progress.
+* [Lean](../../../papers/two-deletions/lean/). We cleared denominators in the finite inequalities and checked them in the kernel. The arithmetic for $N\ge64$ uses a cubic upper estimate on the cost of a missing swap. The [full proof](../../../papers/two-deletions/paper.pdf#page=13) includes the graph bound and the least sufficient number on finite point sets.
+
+## Does the check reach the conclusion?
+
+At [`3b075bf`](https://github.com/FactGraph/FactGraph/tree/3b075bf51ee973e8067d2584ea9dc8926d79d4d7) a clean Linux export passed `make proof-two-deletions`. A false equality appended to the final module failed. A [separate check of the Makefile](../../project/#does-the-build-still-check-the-proof) covers its error handling.
+
+For a harder test, take a copy of [TwoCore.lean](../../../papers/two-deletions/lean/TwoCore.lean). Replace the proof of `big_example` by an axiom with the same type. The file still builds. Now [TwoAudit.lean](../../../papers/two-deletions/lean/TwoAudit.lean) reports the new assumption in `exact_distinct`, `exact_indexed` and `two_deletions`. As a control, restore the proof and rename `big_example` everywhere in that file. Both files pass again.
 
 ## What changed after review
 
