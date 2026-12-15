@@ -153,6 +153,12 @@ The [review history replay](https://github.com/FactGraph/FactGraph/commit/2d2540
 
 The forecast of 374 seconds fell short of **388.097 seconds** by 14.097. The same rule gives **388 seconds** for the next comparable run. This run covered the two offline tables. The [comparison with the live source](../rounds/008/sources.md) was separate.
 
+## Twelfth scored run
+
+The [entrance calculation and proof](https://github.com/FactGraph/FactGraph/commit/823df025ff4ae2725bd3d4adba6cf644da595c2f) passed on 15 December. The log opened at 05:02:46.633 UTC. Pickup came in the same second. Fetching began at 05:02:56. Verification ran from 05:03:00 to 05:09:13. The last write was at 05:09:13.646. We counted 196 Rust, 375 Python and 48 JavaScript test invocations. The check used the saved elevator totals. We [compared them with the source](../../experiments/033-entrances/) separately.
+
+The forecast of 388 seconds exceeded the elapsed **387.013 seconds** by 0.987. The same rule gives **387 seconds** for the next comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
