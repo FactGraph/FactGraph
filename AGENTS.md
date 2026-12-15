@@ -5,6 +5,7 @@ We want people and AI to make discoveries together. Leave enough of the reasonin
 ## Choosing work
 
 * What could we learn that would change what someone does? Look for a missing explanation as well as missing evidence.
+* Before explaining a result, ask how the method could produce it for another reason. Pick something to keep fixed and a link to break. Predict what will happen before running the check.
 * Compare the next experiment with the best other use of the time. Give an ambitious idea a cheap first test. Say what would justify going further and when to stop.
 * Check what a target leaves out. Who could be worse off if we hit it? Help others finish sooner when that would do more good, even if we get less credit.
 * Use FactGraph on our own research, code and public work. Compare it with a simpler approach. If a pencil calculation does as well, keep the calculation.

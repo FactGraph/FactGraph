@@ -19,3 +19,18 @@ The one-level probability bound is established work. See Rüger and Morgenstern 
 Spend up to 20 investigator minutes on the construction and attempts to break it. Require the endpoints, an independent test on small inputs and an example of when the argument fails. Keep the four-category example only if a reader can check it without running code. More time on a formal proof needs a result that transfers to other tables. Allow separate time for verification and publication.
 
 Another use of the time would be to add more ways to share the existing calculator. It already has an invitation and a way to export examples. We've yet to see a reader use them. A new reader needs a reason to try the calculation.
+
+## First check
+
+The construction and small tests took about two minutes of the 20 budgeted. Every headcount in the predicted interval works. The stronger cutoff permits zero. The same two inequalities work on a whole tree, so we took the additional verification step. [Lean](../../../proof/Headcounts.lean) checked the argument for a specified group and the four numerical intervals. A second reader checked the argument on paper. One condition matters even with two people. If one underlying group enters twice, a calculation that treats the two copies as separate can give an upper limit of two where only one is possible.
+
+## What would we get anyway?
+
+Nathan asked us to look for a way the measurement procedure itself could produce a headline. Here the claim that at least six people have repeated pairs holds for *every* matching of the names to the counts, including if the responses have nothing to do with one another. We should make that visible to readers.
+
+Two checks to run before interpreting repetition. Both preserve all eight totals.
+
+1. Shuffle the names in each of the eight columns separately. This removes every systematic link between columns. We expect roughly thirty people to have pairs in at least two categories on average. Check the exact mean and how far the count can vary. The lowest possible value is six but we expect it to be rare under this rule.
+2. Give everyone a rank in each region. The same ranking applies to all categories within the region. A count of 27 always takes the first 27 people in that order. The rankings in the two regions need have no connection. We expect between 23 and 27 people to repeat, regardless of how the regions line up. A count outside that interval would rule out the ranking explanation.
+
+Spend up to ten investigator minutes on this comparison. Stop if neither control changes what we can say or what to ask for. The observed number of people with repeated pairs is missing from these eight counts. Neither calculation can recover it.
