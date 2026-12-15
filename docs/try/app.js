@@ -14,7 +14,16 @@ const status = ui("announce");
 const editor = ui("editor");
 const hint = ui("hint");
 
-const audit = new URLSearchParams(location.search).get("case") === "checks";
+const query = new URLSearchParams(location.search).get("case");
+// Only fetch a published example. Never treat a query parameter as a path.
+const example = ["checks", "five"].includes(query) ? query : "depot";
+const paper = {
+  depot: "ideas/design.md",
+  checks: "research/project/README.md",
+  five: "experiments/034-priority/five.md"
+};
+const target = "Five L beat H";
+let calculation;
 let starter = "";
 let current = "";
 let reading;
@@ -69,29 +78,41 @@ function linkGuard(text) {
     "$1 The guard identified the right van ;");
 }
 
-function heading(van, record) {
-  ui("depot").hidden = !van;
-  ui("checks").hidden = !record;
-  ui("custom").hidden = van || record;
-  ui("explain").hidden = !van;
-  ui("record").hidden = !record;
-  ui("inspect").hidden = audit;
+function heading(id) {
+  for (const name of ["depot", "checks", "five", "custom"]) ui(name).hidden = name !== id;
+  ui("explain").hidden = id !== "depot";
+  ui("record").hidden = id !== "checks";
+  ui("sums").hidden = id !== "five";
+  ui("another").hidden = id !== "depot";
+  ui("inspect").hidden = example === "checks";
+}
+
+function scenario(text) {
+  const key = model(text);
+  if (key === model(starter)) return example;
+  if (example === "depot" && key === model(linkGuard(starter))) return "depot";
+  return "custom";
 }
 
 function scene(text) {
-  const original = model(starter);
-  const isOriginal = model(text) === original;
-  const isCase = !audit && (isOriginal || model(text) === model(linkGuard(starter)));
-  heading(isCase, audit && isOriginal);
-  ui("challenge").hidden = !isCase || !isOriginal || !editor.hidden;
+  const id = scenario(text);
+  const isOriginal = model(text) === model(starter);
+  heading(id);
+  ui("challenge").hidden = id !== "depot" || !isOriginal || !editor.hidden;
   ui("reset").textContent = isOriginal ? "Reset" : "Original case";
-  if (audit && isOriginal) {
+  if (id === "five") {
+    hint.textContent = reading.snapshot.leaves.every(l => l.in)
+      ? "Try taking back E. Can you still make the case for five Ls?"
+      : "Turn a reply back on or try another claim with the arrows.";
+    return;
+  }
+  if (id === "checks") {
     const page = reading.snapshot.leaves.find(leaf => leaf.name === "The page and display test match the tested copies");
     hint.textContent = page?.in ? "Try setting aside the match for the page and display test."
       : "Compare the first two claims. A test of the engine alone can’t check the words on the screen.";
     return;
   }
-  if (!isCase) {
+  if (id === "custom") {
     hint.textContent = "Change a premise to test the argument.";
     return;
   }
@@ -157,7 +178,7 @@ function joinTerms(parent, names) {
 
 // Show the shared part of several supports just once. Each remaining
 // group is still a conjunction. Empty supports never prove a claim.
-function routes(title, supports, cls) {
+function routes(title, supports, cls, showSum = false) {
   const here = make("section", undefined, "route " + cls);
   const count = supports.length;
   here.append(make("h3", title));
@@ -179,6 +200,7 @@ function routes(title, supports, cls) {
   for (const set of supports.slice(0, 12)) {
     const item = make("li");
     joinTerms(item, set.filter(n => !shared.includes(n)));
+    if (showSum) item.append(calculation(set) || make("p", "Couldn’t verify this sum. Check the paper calculation."));
     list.append(item);
   }
   here.append(list);
@@ -220,7 +242,8 @@ function conclude() {
   const paths = ui("paths");
   paths.classList.toggle("single", !other);
   const pro = claim.kind === "task" ? "Reasons to close" : "For";
-  paths.replaceChildren(routes(pro, claim.support, "pro"));
+  const showSum = !ui("five").hidden && claim.name === target;
+  paths.replaceChildren(routes(pro, claim.support, "pro", showSum));
   if (other) {
     const against = routes("Against", other.support, "con");
     const link = make("button", other.name, "opposite");
@@ -273,9 +296,8 @@ function begin(text) {
 }
 
 function syncHelp() {
-  const key = model(draft.value);
-  const offer = !audit && key === model(starter);
-  heading(offer || (!audit && key === model(linkGuard(starter))), audit && key === model(starter));
+  const offer = example === "depot" && model(draft.value) === model(starter);
+  heading(scenario(draft.value));
   ui("shared").hidden = !offer;
   document.querySelector("#syntax h2").hidden = !offer;
   document.querySelector("#syntax p").hidden = !offer;
@@ -308,7 +330,10 @@ async function check(text, {changed, first = false} = {}) {
   status.textContent = "Checking…";
   try {
     const result = await request(text);
-    if (!changed) selected = 0;
+    if (!changed) {
+      selected = scenario(text) === "five" ? result.snapshot.claims.findIndex(c => c.name === target) : 0;
+      if (selected < 0) throw new Error("Couldn’t find the claim about five Ls in the example.");
+    }
     current = text;
     reading = result;
     showBoard(!changed);
@@ -400,15 +425,14 @@ ui("file").addEventListener("change", async () => {
 async function start() {
   const startup = ui("startup");
   startup.hidden = false;
-  heading(!audit, audit);
-  if (audit) {
-    document.title = "Which checks still count? · Try FactGraph";
-    ui("original").href = "./checks.graph";
-  }
+  heading(example);
+  ui("original").href = "./" + example + ".graph";
+  document.title = ui(example).querySelector("h1").textContent + " · Try FactGraph";
   try {
+    if (example === "five") ({calculation} = await import("./five.js?v=1"));
     const timer = new AbortController();
     const timeout = setTimeout(() => timer.abort(), 16000);
-    const source = await fetch(audit ? "./checks.graph?v=1" : "./depot.graph?v=1", {
+    const source = await fetch(ui("original").href + "?v=1", {
       credentials: "omit", signal: timer.signal
     });
     if (!source.ok) throw new Error("Missing example");
@@ -420,8 +444,7 @@ async function start() {
   } catch {
     startup.textContent = "The case didn’t load. Try reloading the page, or ";
     const link = make("a","read the argument on paper.");
-    link.href = audit ? "https://github.com/FactGraph/FactGraph/tree/main/research/project"
-      : "https://github.com/FactGraph/FactGraph/blob/main/ideas/design.md";
+    link.href = "https://github.com/FactGraph/FactGraph/blob/main/" + paper[example];
     startup.append(link);
   }
 }

@@ -11,7 +11,7 @@ Here is a record we made up to try the [short calculations](short.md). Four lett
 | E | LL | Y |
 | F | H | LL |
 
-Would this person choose five Ls over one H? What if they took back reply E?
+Would this person choose five Ls over one H? What if they took back reply E? [Try the six replies in your browser](https://factgraph.org/try/?case=five).
 
 ## A calculation you can do by hand
 
@@ -58,9 +58,9 @@ Every remaining reply still holds and L stays fixed. H can go above five Ls or a
 
 There are 64 possible subsets of the six replies. In 18 of them the ceiling is five. If you kept just the shortest sum, B + C + 2E, you could justify the ceiling in only eight. Any one of the other sums also covers eight. A table of the four sets is enough to recover all 18.
 
-Save [five.graph](five.graph) and [open the reader](https://factgraph.org/try/). Choose **Edit text**, then **Open file**. Load the file and choose **Check argument**. Use **Next claim** twice to reach “Five L beat H”. Take away one reply, or set aside the rule for adding while keeping all six replies. FactGraph also shows what those changes do to the claims about X and Y. The rule for adding is a separate premise. Without it, we still have the answers to E and F.
+[Open the argument at five](https://factgraph.org/try/?case=five). Expand **Add A + 4C + 2D** to see what cancels. Take away one reply or set aside the rule for adding while keeping all six replies. FactGraph also shows what those changes do to the claims about X and Y. The rule for adding is a separate premise. Without it, we still have the answers to E and F.
 
-The graph records which replies each argument needs. It doesn't record that C occurs four times in the first calculation. Using it only three times gives the same list of premises and the wrong sum. The [arithmetic check](five.py) catches that error. A second test removes one of the two final rules in the graph. The conclusion still stands on the full record. Two of the reasons disappear, which the [comparison](test_five.py) catches.
+The [graph](../../docs/try/five.graph) records which replies each argument needs. It doesn't record that C occurs four times in the first calculation. Using it only three times gives the same list of premises and the wrong sum. The [arithmetic check](five.py) catches that error. The [page](../../docs/try/five.js) also adds each sum from the original replies before showing it. Edit a rule and the page leaves the arithmetic to you. A second test removes one of the two final rules in the graph. The conclusion still stands on the full record. Two of the reasons disappear, which the [comparison](test_five.py) catches.
 
 Run from the repository root.
 
@@ -71,3 +71,10 @@ python3 -B -m unittest discover -s experiments/034-priority
 ```
 
 The first command uses only Python 3.10 or later. The comparison checks six claims under all 128 settings of the six replies and the rule for adding. Turning a reply off means setting it aside. Reversing the choice would give us a new record to check.
+
+To check the displayed terms and sums, [serve the site locally](../032-reader/#check-the-reader) and run [the browser check](browser.cjs) with Playwright installed.
+
+```sh
+node experiments/034-priority/browser.cjs
+BROWSER=webkit node experiments/034-priority/browser.cjs
+```

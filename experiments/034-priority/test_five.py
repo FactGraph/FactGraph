@@ -11,7 +11,7 @@ import five
 
 
 HERE = Path(__file__).resolve().parent
-GRAPH = HERE / "five.graph"
+GRAPH = HERE.parents[1] / "docs/try/five.graph"
 READER = Path(os.environ.get("FACTGRAPH_REHEARSAL_GRAPH",
                              HERE.parents[1] / "target/release/examples/rehearsal_graph"))
 FIVE = "Five L beat H"

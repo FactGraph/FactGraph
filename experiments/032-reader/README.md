@@ -12,6 +12,8 @@ The last step changes a rule. No switch in the original argument makes the log d
 
 This is a fictional case. We trust the quotations and the guard's memory of the order of events. We also take the clocks to be accurate. These choices are built into the rules. If you doubt one, give it a switch by adding an assumption.
 
+For a different question, [try six choices](https://factgraph.org/try/?case=five). Take back answer E. An argument for five Ls still works. Open the addition under it. The numbers tell you how often to use each answer in the sum. This [extra check](../034-priority/five.md) works on that example only.
+
 ## Write a graph
 
 Choose **Edit text**. Paste this example, then choose **Check argument**. Try turning off the assumption. Can you add a second reason to think the shop is open?

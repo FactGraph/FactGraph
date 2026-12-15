@@ -10,8 +10,8 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./reader.css?v=1">
-  <script src="./app.js?v=1" defer></script>
+  <link rel="stylesheet" href="./reader.css?v=2">
+  <script src="./app.js?v=2" defer></script>
   <meta property="og:title" content="Was the van early? · FactGraph">
   <meta property="og:description" content="Three papers agree. How many witnesses do we have? Read the evidence or try an argument of your own.">
   <meta property="og:type" content="website">
@@ -120,6 +120,10 @@
     <div><h1>Which checks <em>still count?</em></h1>
     <p>We checked <a href="./">the van example</a> three ways. Suppose we change the words on a switch. Which results can we still rely on?</p></div>
   </div>
+  <div class="width lead" id="five" hidden>
+    <div><h1>Would five Ls <em>beat one H?</em></h1>
+    <p>Imagine one person made all six choices below. Each letter stands for a benefit. XX gives X to two people. HL gives H to one person and L to another. What else can we infer from these choices?</p></div>
+  </div>
   <div class="width lead" id="custom" hidden>
     <div><h1>Check an <em>argument</em></h1>
     <p>Set a premise aside to find out which conclusions still have support.</p></div>
@@ -205,9 +209,11 @@ support | The shop is open | There’s a light ; The timer works</pre>
     </div>
     <div class="about">
       <h2>What does a check mean?</h2>
+      <p id="sums" hidden>We invented the replies and wrote down the arguments first. FactGraph tracks which answers each one needs. For the claim about five Ls you can also open each sum to see the arithmetic. Counting a reply twice in a sum still gives us just one observation. <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/034-priority/five.md">Check all four sums and see why four Ls leave the choice open</a>.</p>
       <p id="record" hidden>These are our records from 15 December 2026. Here we assume the files still match. The <a href="https://github.com/FactGraph/FactGraph/tree/main/research/project">project graph</a> can check the local files. See <a href="https://github.com/FactGraph/FactGraph/blob/main/research/rounds/007/results.md">what each test missed</a>.</p>
       <p id="explain">FactGraph follows the rules you give it. It can show a conflict or a missing reason. You decide whether the premises and rules deserve your trust. In this fictional case we take the quotations at face value. We also assume the guard is honest about the order of events and each clock is accurate in its own time zone.</p>
       <p>You can edit this example or open a small <code>.graph</code> file. Your text stays in this tab. Save a file to keep your edits when you leave the page. The browser accepts up to 12 observations and assumptions combined.</p>
+      <p id="another" hidden>Can one answer matter to four different arguments? <a href="./?case=five">Try six choices about benefits</a>.</p>
       <p id="inspect">Would you trust this page if we tested the engine alone? <a href="./?case=checks">Try FactGraph on our own checks</a>.</p>
       <p><a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/032-reader">How to run the same check in Rust</a> · <a id="original" href="./depot.graph" download>Original argument</a> · <a href="./notices.zip" download>Software credits</a></p>
     </div>

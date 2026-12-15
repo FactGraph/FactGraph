@@ -77,8 +77,8 @@ nav a:hover { color: var(--gold); }
 h1 { font: 400 clamp(2.6rem, 5.1vw, 4.5rem)/1 var(--text); letter-spacing: -.042em; }
 h1 em { color: var(--gold); }
 .lead p { font: 380 clamp(1.12rem, 1.55vw, 1.38rem)/1.37 var(--text); color: #e0e5e8; margin-top: .72rem; max-width: 26em; text-wrap: pretty; }
-#custom, #checks { grid-template-columns: 1fr; }
-#checks p { max-width: 38em; }
+#custom, #checks, #five { grid-template-columns: 1fr; }
+#checks p, #five p { max-width: 38em; }
 #custom p { max-width: 44em; }
 .time { width: 100%; display: block; overflow: visible; }
 .time .times { font: 520 19.5px var(--sans); fill: #fffaf4; font-variant-numeric: tabular-nums; }
@@ -173,6 +173,17 @@ legend { margin-bottom: .5rem; color: var(--muted); }
 .route .qual, .nothing, .note, .route p { color: var(--muted); font-size: 1rem; line-height: 1.4; }
 .route strong { display: block; margin: .24rem 0 .75rem; font: 500 1.08rem/1.2 var(--sans); }
 .and { color: var(--accent); font-weight: 570; }
+.addition { margin: .18rem 0 .43rem; max-width: 28rem; }
+.addition summary { cursor: pointer; color: var(--blue); font-weight: 510; padding: .34rem 0; }
+.addition summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.addition table { border-collapse: collapse; width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+.addition caption { margin: .25rem 0 .6rem; text-align: left; font-size: 1rem; line-height: 1.35; }
+.addition th, .addition td { padding: .24rem .45rem; }
+.addition th:first-child { text-align: left; }
+.addition th { font-weight: 530; }
+.addition thead { border-bottom: 1px solid var(--line); }
+.addition tbody tr:last-child { border-top: 1px solid var(--accent); color: var(--accent); font-weight: 530; }
+.addition p { margin: .4rem 0 1rem; }
 #clashes .route { margin-top: 1.45rem; }
 #challenge { padding: 1.8rem 0; border-top: 1px solid var(--line); gap: 2rem; justify-content: space-between; }
 #challenge p { font: 400 1.23rem/1.4 var(--text); margin-top: .54rem; max-width: 45rem; }

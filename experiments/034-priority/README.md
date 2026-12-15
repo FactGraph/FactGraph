@@ -41,7 +41,7 @@ Read the [proof](argument.md) or [check it in Lean](../../proof/Priority.lean) w
 
 ## Which replies would you have to reconsider?
 
-Ask for a [short calculation proving a particular ceiling](short.md). [Lean checks](../../proof/Certificate.lean) that one exists whenever the replies fit and there is a finite ceiling. A reader can also [check the values in whole numbers](lists.md). In [one example](five.md), six invented replies give us four ways to reach the same conclusion. A single answer matters to all four. You can try removing it in the [FactGraph reader](https://factgraph.org/try/).
+Ask for a [short calculation proving a particular ceiling](short.md). [Lean checks](../../proof/Certificate.lean) that one exists whenever the replies fit and there is a finite ceiling. A reader can also [check the values in whole numbers](lists.md). In [one example](five.md), six invented replies give us four ways to reach the same conclusion. A single answer matters to all four. [Try taking it back](https://factgraph.org/try/?case=five) and check the sum behind each remaining argument.
 
 ## Where the question came from
 
