@@ -19,6 +19,8 @@ MARKED = "The marked example uses the counts read from Table 23"
 BOUND = "The counts alone permit at most 65 people to need several marked regions"
 POPULATION = "The activation percentages refer to the same 73 participants"
 CALCULATOR = "The calculator passed the input and output comparison"
+EXACT = "Lean proves every extra count through 65 for the supplied numbers"
+GENERATED = "The generator passed the recount of all 66 examples"
 COUNTS = "The 17 marked rows in the CSV allow every extra count from 0 to 65"
 LINKED = "The displayed limit of 65 has a checked route to the study and proof"
 OBSERVED = "Exactly 65 participants needed several marked regions"
@@ -113,16 +115,31 @@ class History(unittest.TestCase):
                     repairs = set(absent) - {premise("records")}
                     self.assertEqual(ways(p.check(LINKED, absent)), {frozenset(repairs)})
 
-    def test_synthetic_records_can_survive_an_edit_to_the_interface(self):
-        for key, checked, displayed in [
-                ("docs/overlap/lab.js", "supported", "open"),
-                ("docs/overlap/examples.js", "open", "open"),
-                ("experiments/030-overlap/counts.csv", "open", "open"),
-                ("experiments/030-overlap/overlap.test.js", "open", "supported")]:
-            absent = [v["premise"] for v in p.FILES.values() if key in v["files"]]
-            self.assertEqual(p.check(COUNTS, absent)["status"], checked)
-            self.assertEqual(p.check(LINKED, absent)["status"], displayed)
-            self.assertEqual(p.check(OBSERVED, absent)["status"], "open")
+    def test_both_routes_to_every_interior_count(self):
+        for key, lost in [
+                ("docs/overlap/lab.js", {LINKED}),
+                ("docs/overlap/examples.js", {GENERATED, LINKED}),
+                ("experiments/030-overlap/overlap.test.js", {GENERATED}),
+                ("proof/Gaps.lean", {EXACT}),
+                ("proof/Overlap.lean", {EXACT, LINKED}),
+                ("experiments/030-overlap/counts.csv", {GENERATED, COUNTS, LINKED})]:
+            with self.subTest(key=key):
+                absent = [v["premise"] for v in p.FILES.values() if key in v["files"]]
+                for target in [EXACT, GENERATED, COUNTS, LINKED]:
+                    expected = "open" if target in lost else "supported"
+                    self.assertEqual(p.check(target, absent)["status"], expected, target)
+                self.assertEqual(p.check(OBSERVED, absent)["status"], "open")
+
+        # Dropping the population assumption does not change which synthetic
+        # records exist. Editing the CSV disables both routes to that claim.
+        self.assertEqual(p.check(COUNTS, [POPULATION])["status"], "supported")
+        for other in ("gaps", "marked", "overlap"):
+            lost = [premise("records"), premise(other)]
+            self.assertEqual(ways(p.check(COUNTS, lost)), {frozenset([x]) for x in lost})
+        all_lost = [premise(k) for k in ("records", "marked", "gaps")]
+        self.assertEqual(ways(p.check(COUNTS, all_lost)),
+                         {frozenset([premise("records")]),
+                          frozenset([premise("marked"), premise("gaps")])})
 
     def test_interest_does_not_establish_reuse(self):
         self.assertEqual(p.check(INTEREST, [STARS])["status"], "supported")

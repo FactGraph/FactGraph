@@ -68,7 +68,24 @@ The [first calculator check](https://github.com/FactGraph/FactGraph/blob/cea82ae
 
 A [separate test](../../experiments/030-overlap/overlap.test.js) takes every count from zero through 65. For each one it generates 73 fictional records, reads the CSV back and checks both the totals and the group each person belongs to. This gives us examples at every count even if we set aside the general argument about [gaps](../../experiments/030-overlap/gaps.md).
 
-Try `--edit docs/overlap/lab.js`. We lose support for the displayed answer. The examples still stand. Now try `--edit experiments/030-overlap/overlap.test.js` instead. This time the browser comparison stands and we have to check the examples again. Neither withdrawal changes the result of the endpoint proof.
+We now have [a second route](../../proof/Gaps.lean) to the same conclusion. Lean checks the general counting test and applies it to those 17 rows. A Python check reads the numerical inputs back from the proof and compares them with the CSV.
+
+| Simulate an edit to | Can the CSV support every count from 0 through 65? | What remains? |
+| --- | --- | --- |
+| `docs/overlap/lab.js` | Yes | Both routes. Check the display again. |
+| `docs/overlap/examples.js` | Yes | The proof and the comparison with the CSV. |
+| `proof/Gaps.lean` | Yes | The 66 examples. The endpoint proof also stands. |
+| Both the generator and the exchange proof | Open | Restoring either route would suffice. |
+| `experiments/030-overlap/counts.csv` | Open | Lean still proves the result about the numbers it was given. |
+
+Try the last two cases without changing any files.
+
+```sh
+python3 -B research/project/check_project.py --edit docs/overlap/examples.js --edit proof/Gaps.lean
+python3 -B research/project/check_project.py --edit experiments/030-overlap/counts.csv
+```
+
+We saw a different kind of failure during [the second reading of the paper](../rounds/003/follow-up.md#what-the-second-reader-changed). Every file could match and the reader could still have the wrong question in mind. The 17 rows use increases only. Accepting a decrease in the same region changes the answer. A file digest cannot tell us which question a reader means.
 
 ## What changed because someone helped?
 
