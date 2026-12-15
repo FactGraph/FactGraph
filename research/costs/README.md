@@ -165,6 +165,12 @@ The [two-minute delay](https://github.com/FactGraph/FactGraph/commit/7b6affcbc5d
 
 The forecast of 387 seconds exceeded **384.842 seconds** by 2.158. That gives **385 seconds** for the next comparable run.
 
+## Fourteenth scored run
+
+[The choice calculations and two Lean proofs](https://github.com/FactGraph/FactGraph/commit/49fb622f6928361891d86b82f46a9be92ca8a42d) passed on 15 December. The log opened at 06:02:12.810 UTC. Pickup came at 06:02:13 and fetching began at 06:02:24. Verification ran from 06:02:29 to 06:08:53. The last write was at 06:08:53.172. We counted 196 Rust, 384 Python and 51 JavaScript test invocations. The [random sample](../rounds/010/sample.py) and two browsers opening the comparison file were separate checks.
+
+The forecast of 385 seconds fell short of **400.363 seconds** by 15.363. Our next forecast is **400 seconds** for a comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
