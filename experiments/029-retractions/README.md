@@ -52,7 +52,15 @@ uv run --script replay.py "$work/vitality.xlsx" "$work/vitality.dta" --rows > "$
 
 We translated the Stata statements on p. 394 of the [supplement](https://pmc.ncbi.nlm.nih.gov/articles/PMC12015725/#supplementary-material1) into [Python](tallies.py). We didn't run Stata. The supplement PDF we read has SHA-256 `598d2c4b4ba74eff5361a2fad3c087a8a3ac968fb96227daa6a4cdf1950db9ed`. The full check compares the computed result to [checks.json](checks.json). Run `python3 -B -m unittest` here for offline tests with small examples.
 
-To compare the spreadsheet to the Python calculation, save your recalculated workbook as `filled.xlsx`. The comparison reads the saved values from Calc or Excel. It checks the two parts of 218 on `Readout` along with the totals and input diagnostics. For each analysis it checks the 11 fields used in the recount and all 16 results in columns T through AI. It cannot tell whether you recalculated the workbook after editing a formula.
+Save your recalculated workbook as `filled.xlsx`. To verify the copy independently of the recount, run the following command.
+
+```sh
+uv run --script transfer.py "$work/vitality.xlsx" filled.xlsx
+```
+
+It checks the original file hash and compares all 74,138 entries of `A2:S3903` in order. It requires the same values and types as read by openpyxl. An innocuous format conversion can require inspection. This check doesn't evaluate formulas.
+
+To compare the results with Python, use the command below. The comparison reads the saved values from Calc or Excel. It checks the two parts of 218 on `Readout` along with the totals and input diagnostics. For each analysis it checks the 11 fields used in the recount and all 16 results in columns T through AI. It cannot tell whether you recalculated the workbook after editing a formula.
 
 ```sh
 uv run --script replay.py "$work/vitality.xlsx" "$work/vitality.dta" --worksheet filled.xlsx
