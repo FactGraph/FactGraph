@@ -26,3 +26,5 @@ Allow 15 investigator minutes for the comparison. Reuse the [project graph](../.
 If the answer matches the pencil calculation and choosing jointly saves nothing, keep the small calculation. Don't build a scheduler for this example. A different recommendation has to earn its keep in saved work, a missed dependency or a better account of what a test established.
 
 The alternative is to spend this time improving how someone finds and shares a result. We don't yet know whether a new reader can confirm that result with the instructions we give them. This check comes first.
+
+[What happened](results.md). The plan took 22.9 seconds of machine time. We also found three ways to make a copy of the worksheet give a wrong answer and pass our checks.

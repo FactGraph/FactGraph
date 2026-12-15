@@ -11,7 +11,8 @@ observation | Lean accepted the page 91 output
 observation | Rust agreed with the direct count and checked the CSS
 observation | Two browsers matched the count for all 384 settings
 observation | Python matched the four published totals
-observation | Calc matched the per-row flags
+observation | Calc displayed the four totals and the split of 218
+observation | The worksheet comparison matched the readout and all 16 calculated columns
 assumption | We accept the transcription of the VITALITY rule and the released inputs
 
 claim | Lean checked the answers produced by this code
@@ -26,7 +27,9 @@ support | The page has a checked path from Lean to the browser | Lean checked th
 claim | The current Python recount has a matching run
 support | The current Python recount has a matching run | Python recount and expected figures ; Python matched the four published totals
 claim | The current worksheet has a matching run
-support | The current worksheet has a matching run | Distributed blank worksheet ; Calc matched the per-row flags
+support | The current worksheet has a matching run | Distributed blank worksheet ; Calc displayed the four totals and the split of 218
+claim | We checked the current worksheet against the current Python recount
+support | We checked the current worksheet against the current Python recount | The current worksheet has a matching run ; The current Python recount has a matching run ; The worksheet comparison matched the readout and all 16 calculated columns
 claim | A checked route to the split of 218 remains
 support | A checked route to the split of 218 remains | The current Python recount has a matching run ; We accept the transcription of the VITALITY rule and the released inputs
 support | A checked route to the split of 218 remains | The current worksheet has a matching run ; We accept the transcription of the VITALITY rule and the released inputs

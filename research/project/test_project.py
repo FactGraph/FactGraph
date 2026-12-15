@@ -13,6 +13,7 @@ PAGE = "The page has a checked path from Lean to the browser"
 BROWSER = "This page passed the browser comparison"
 CSS = "These CSS rules match the Rust answers"
 SPLIT = "A checked route to the split of 218 remains"
+MATCH = "We checked the current worksheet against the current Python recount"
 INPUTS = "We accept the transcription of the VITALITY rule and the released inputs"
 FORMAL = "Lean checked 65 as the maximum for the supplied numbers"
 MARKED = "The marked example uses the counts read from Table 23"
@@ -91,6 +92,18 @@ class History(unittest.TestCase):
         self.assertEqual(ways(p.check(SPLIT, [INPUTS])), {frozenset([INPUTS])})
         both = p.check(SPLIT, [a, b, INPUTS])
         self.assertEqual(ways(both), {frozenset([a, INPUTS]), frozenset([b, INPUTS])})
+
+    def test_each_recount_can_stand_without_the_comparison(self):
+        readout = "Calc displayed the four totals and the split of 218"
+        python = "Python matched the four published totals"
+        cross = "The worksheet comparison matched the readout and all 16 calculated columns"
+        self.assertEqual(p.check(MATCH)["status"], "supported")
+        for leaf in (premise("python"), premise("workbook"), readout, python, cross):
+            self.assertEqual(p.check(SPLIT, [leaf])["status"], "supported")
+            self.assertEqual(ways(p.check(MATCH, [leaf])), {frozenset([leaf])})
+        self.assertEqual(ways(p.check(SPLIT, [readout, python, cross])),
+                         {frozenset([readout]), frozenset([python])})
+        self.assertEqual(p.check(MATCH, [INPUTS])["status"], "supported")
 
     def test_which_part_of_the_65_claim_would_we_have_to_recheck(self):
         # Compare simulated edits to an intact snapshot. An unrelated stale

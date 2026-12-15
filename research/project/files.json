@@ -46,16 +46,16 @@
     }
   },
   "python": {
-    "revision": "3c8fe3fcf92496ca0a97e4dfedc5ac9aaf33298c",
+    "revision": "54f7f1bd43b61e1587fee2904d7d6f6d8805d24a",
     "premise": "Python recount and expected figures",
     "files": {
-      "experiments/029-retractions/replay.py": "57f73ac2b49ee4a55ec816055c282a8a44c80210f5d721fd9059e596a51b5306",
+      "experiments/029-retractions/replay.py": "9150078611ae0f67501c5548aec510f5afaeb7fb9d92757b9320371ae1574073",
       "experiments/029-retractions/tallies.py": "f04e7cefcd5233a501439182da93b58656c1a39186187da498ce32ae59317e8e",
       "experiments/029-retractions/checks.json": "8845a54fe2fa45ac757d994116086d33665393c7adacf2110d694c7b3dddffcf"
     }
   },
   "workbook": {
-    "revision": "3c8fe3fcf92496ca0a97e4dfedc5ac9aaf33298c",
+    "revision": "54f7f1bd43b61e1587fee2904d7d6f6d8805d24a",
     "premise": "Distributed blank worksheet",
     "files": {
       "docs/blog/when-no-studies-remain/worksheet.xlsx": "8c74d2020b318a6ecd46a63d8dc8ab8b705fc0106b8b80fd6cfffe3735658c26"
