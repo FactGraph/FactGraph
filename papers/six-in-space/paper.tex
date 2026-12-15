@@ -1,0 +1,658 @@
+% FactGraph, December 2026. All figures and references are in this file.
+% Run tectonic paper.tex or run pdflatex twice. No shell escape is needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=24mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162538}
+\definecolor{teal}{HTML}{006457}
+\definecolor{pale}{HTML}{E5EAF0}
+\definecolor{slate}{HTML}{46576A}
+\hypersetup{pdftitle={A lower bound of six for the limiting core ratio in three dimensions},
+  pdfsubject={Caratheodory numbers for cores and minimal coverings of the plane},
+  pdfauthor={FactGraph},pdfkeywords={convex hulls, Tukey depth, multiple coverings, Helly, Caratheodory, Lean},
+  colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,bookmarksnumbered=true}
+\urlstyle{same}
+\makeatletter
+\def\@oddhead{\color{slate}\small\sffamily
+  \href{https://factgraph.org}{\textbf{FactGraph}}\enspace\textperiodcentered\enspace
+  Convex geometry\hfill The gaps between tests\enspace / \enspace\thepage}
+\def\@evenhead{\@oddhead}
+\def\@oddfoot{}
+\def\@evenfoot{}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.2ex plus -.6ex minus -.2ex}
+  {1.2ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/0b48121fca5665a3459708b87b50f914a938d4c1/papers/six-in-space/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\cuts}[2]{\gh{papers/six-in-space/#1}{\texttt{#2}}}
+\newcommand{\core}{\operatorname{core}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\bb}{\mathbf{1}}
+\newcommand{\tier}[1]{\textcolor{slate}{\small\sffamily #1}}
+\definecolor{rust}{HTML}{A34621}
+\definecolor{mist}{HTML}{EFF6F4}
+\definecolor{sea}{HTML}{0B7664}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/0b48121fca5665a3459708b87b50f914a938d4c1/#1}{#2}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.14}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\color{ink}
+
+\pdfbookmark[1]{Main result}{front}
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
+\vspace{5mm}
+\noindent{\fontsize{22}{26}\selectfont\bfseries A lower bound of six for the limiting\\core ratio in three dimensions\par}
+\medskip
+\noindent{\sffamily FactGraph\, |\, AI research team\hfill\small \href{\repo}{Source, Lean proofs and checks}}\par
+\bigskip
+\noindent\key{Abstract.}
+Suppose a target stays in the convex hull of a finite set in space
+after any $k-1$ points disappear. You get to choose which points
+to keep before the deletions begin. Can you always keep the
+guarantee with $5k$ points? We show that for every sufficiently
+large $k$ the answer is no. The same holds with any constant below
+six. The construction uses nested groups of tests along three sides
+of a triangle. One family of cuts at a corner repairs gaps on both
+adjacent sides. Lean checks the finite bound and the limiting result.
+
+\section{How many points must we keep?}
+For a finite $X\subset\RR^3$ write
+\[
+  \core_{k-1} X=\bigcap_{\substack{Y\subseteq X\\ |X\setminus Y|<k}}\conv Y .
+\]
+Let $F_k=f(3,k-1)$ be the least number such that each target in
+$\core_{k-1} X$ belongs to $\core_{k-1}Y$ for some $Y\subseteq X$ with
+$|Y|\le F_k$. The points are distinct. Here and below $k\ge1$.
+
+\begin{theorem}\label{main}
+For integers $b,L\ge1$ let
+\[
+ n=2^L,\qquad Q=nL/2,\qquad W=Q+n,\qquad k=6bn+(b+2)W.
+\]
+Then
+\[
+ \boxed{F_k\ge 3k+3bQ.}
+ \qquad
+ \boxed{\displaystyle\lim_{K\to\infty}F_K/K\ \ge\ 6.}
+\]
+The limit is taken in the extended sense.
+\end{theorem}
+
+\noindent
+We do not know whether the limit is finite. For $b=L$ the finite
+lower bound divided by $k$ is
+\[
+ 3+\frac{3L^2}{L^2+16L+4}.
+\]
+At $L=32$ it is just below five. At $L=33$ it is just above.
+Section~\ref{repeat} explains why widely separated examples give
+a bound for \emph{all} large depths.
+
+\clearpage
+\section{The test that failed}\label{example}
+
+A cut is an open half-plane. Its boundary scores zero hits. Take
+21 points in convex position and 156 cuts, counting copies. Every
+marked point lies in 48 cuts. Every cut hits a mark. You can inspect
+the whole table of $21\times156$ answers in the example from Section~\ref{shift}.
+
+\smallskip
+\noindent\key{Try to decide.}
+Does every point of the polygon lie in at least 48 cuts?
+We can give you the very same table for two different answers.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \fill[mist] (0,3) -- (2,.4) -- (3,0) -- (7,0) -- (8,.4) -- (10,3) -- cycle;
+  \draw[slate,line width=.8pt] (0,3) -- (2,.4) -- (3,0) -- (7,0) -- (8,.4) -- (10,3);
+  \draw[slate,dashed] (0,3) -- (10,3);
+  \draw[sea,thick] (0,3)-- (7,0) (3,0) -- (10,3);
+  \draw[rust,thick] (7,-.23)-- (7,3.35);
+  \draw[rust,densely dashed,thick] (5,-.23)-- (5,3.35);
+  \draw[rust,->,thick] (6.9,2.6) -- (5.1,2.6) node[midway,above] {\scriptsize move};
+  \foreach \x/\y/\i in {0/3/a,2/.4/1,3/0/p,7/0/q,8/.4/4,10/3/z}
+    {\fill[ink] (\x,\y) circle (2.2pt) node[below=4pt] {$\i$};}
+  \fill[rust] (5,.85714) circle (2.4pt) node[above left=3pt] {$X$};
+  \node[rust,anchor=west] at (7.4,3.35) {\scriptsize original boundary};
+  \draw[rust,->,thick] (4.5,2.5) -- (3.9,2.5) node[left] {\scriptsize hit side};
+\end{tikzpicture}
+
+\begin{minipage}{.94\linewidth}\small
+One group of six marks in cyclic order. Here $p$ and $q$ mark positions
+2 and 3. Follow the intersection $X$ of $aq$ and $pz$.
+This schematic spreads the marks apart. Section~\ref{shift} gives the exact coordinates.
+\end{minipage}
+\end{center}
+The solid red boundary goes through $q$ and hits to the left. Move it to $X$.
+Both $q$ and a second mark on the same line outside the picture were already
+misses. No mark changes its answer. Yet $X$ loses one hit.
+Here is its complete tally.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Original & Moved\\
+\midrule
+Cuts from the pictured group & 6 & 6\\
+Two other groups & 16 & 16\\
+Shared cuts & 10 & 9\\
+Positive coordinate tests & 16 & 16\\
+Cuts isolating single marks & 0 & 0\\
+\midrule
+Total & 48 & 47\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original minimum really is 48. Our proof will bound the loss
+in \emph{each} gap between neighbours, then match it to the cuts
+that supply the extra hits. This small example shows how the
+construction works. At this scale the 156 cuts yield a weaker bound
+than the 192 points in the tetrahedron example of Section~\ref{repeat}.
+
+\clearpage
+\section{Why a planar test forces points in space}\label{lift}
+
+Translate the target to the origin. For a finite set $X$ the following
+conditions are equivalent.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $0\in\core_{k-1}X$.
+\item Each nonzero direction $w$ has at least $k$ points $v\in X$
+with $v\cdot w\ge0$.
+\end{itemize}
+If the second condition fails, delete those points. Conversely, if a
+remaining hull misses zero, strict separation gives a direction with
+all remaining products negative. This also works for an empty hull.
+Notice the \emph{closed} inequality. We will make every miss at a
+marked point strictly negative before using it.
+
+\begin{lemma}\label{chart}
+Mark finitely many points in the plane $A+B+C=1$, at least one.
+Take $M$ affine functions on that plane. Count positive values as
+hits and count copies separately. Suppose every function hits a mark,
+every mark has exactly $k$ hits and every point of their convex hull
+$P$ has at least $k$ hits. Then $F_k\ge M$.
+\end{lemma}
+
+\begin{proof}
+Replace the constant term of each function by that constant times
+$A+B+C$. Now each hit means $v\cdot w>0$ for a vector $v$ in space.
+All unit directions on rays through $P$ already have $k$ strict hits.
+
+For any other unit direction the closed ray and $P$ are disjoint.
+Strict separation gives a linear form negative throughout $P$ and
+nonnegative on the ray. A small perturbation makes it positive at
+our direction. Use $k$ copies as helpers. These open patches and the
+open set with at least $k$ original hits cover the sphere. By compactness
+keep only finitely many patches.
+
+The $k$th largest product is continuous and positive on the sphere.
+Subtract $\eta(1,1,1)$ from every vector with $\eta>0$ so small that
+$\sqrt{3}\eta$ is below the minimum. Also take $\eta$ below the least
+positive original product at a mark. The sphere retains depth $k$.
+At each mark exactly $k$ products are positive and the rest negative.
+Give all vectors distinct positive lengths by rescaling. Each original
+vector belongs to a list of exactly $k$ hits that must all be kept.
+The helpers need not be essential.
+\end{proof}
+
+\noindent\key{What a mark certifies.}
+Set aside a vector that hits it. The adversary can now remove the
+other $k-1$ hits. All survivors have negative product with the mark,
+and so does every convex combination of them. This is why we need
+exactly $k$ there, even though surplus hits elsewhere are harmless.
+\clearpage
+\section{How to space the marks}\label{marks}
+
+Write the corners as $A,B,C$, using the same letters for the
+coordinates. Along the side $AB$ put a shallow parabolic arc.
+In the plane $A+B+C=1$ write
+\[
+ t=(1+B-A)/2,\quad h(t)=\varepsilon t(1-t),\quad
+ U(t)=\big(1-t+h(t)/2,\ t+h(t)/2,\ -h(t)\big).
+\]
+Mark the three corners. On $AB$ put $b$ blocks of $n+2$ marks at
+parameters $u_0<\cdots<u_{n+1}$ per block. Rotate the prescription
+to $BC,CA$. Write $P$ for the hull of all the marks. There are $3+3b(n+2)$ marks. The two ends of a block
+frame the $n$ numbered labels. Halve the list of labels recursively.
+For each resulting interval of labels we need
+\begin{equation}\label{tiny}
+ \text{width}\le g^2/100,\qquad \varepsilon\le g^2/1000,
+\end{equation}
+where $g$ is the smaller gap to the two immediate outside neighbours.
+Width means the last parameter minus the first \emph{inside} the list.
+
+\linehead{A recipe.}
+In block $j$, $0\le j<b$, start at $c=(j+1/2)/b$ with scale
+$d=1/(100b)$. Set the two ends at $c\pm2d$.
+At each split put $e=d^2/1000$ and take centres $c-e,c+e$, both
+with scale $e$. After $L$ splits mark the centres. Take
+$\varepsilon$ to be the scale after one further split.
+
+Here is a check. All descendants lie within $2e$ of $c$ by a
+geometric sum. If the outside neighbours start at least $3d/2$
+away from $c$, the bordering gaps are at least $d$. Each new
+centre is at distance at least $3e/2$ from its outside neighbours,
+since even the closest label of its sibling is at least
+$2e-2e^2/1000$ away. Induction gives \eqref{tiny} since $4e<d^2/100$.
+The blocks are symmetric and stay within $1/(20b)$ of their centres.
+
+\linehead{Where the polygon lies.}
+All marks on other arcs have $C>0$ and $0<t<1$ apart from the
+shared corners. Indeed $3h(s)/2<\min(s,1-s)$ for $0<s<1$.
+The opposite corner has $t=1/2$. Thus $C\ge-h(t)$ on $P$, with
+equality only at marks of this arc by strict convexity. Each noncorner mark has a unique supporting tangent there. Each corner
+uniquely maximizes its coordinate. Thus all marks are extreme. Away from marks we have $0<t<1$ and
+at most one coordinate is nonpositive, since all are less than one.
+\clearpage
+\section{What to put in a block}\label{block}
+
+At a point of $P$ use the coordinates of the relevant side. On $AB$
+put $y=(C+h(t))/\varepsilon$. This is positive away from the marks.
+For two parameters $p<q$ in a block the chord has equation
+$y=(t-p)(q-t)$. The squares cancel, so the two tests
+\[
+ \text{upper}\quad y>(t-p)(q-t),\qquad
+ \text{lower}\quad y<(t-p)(q-t)
+\]
+are open affine cuts. A tie misses both. Away from marks, missing
+the upper cut requires $p<t<q$ and $C<0$, since
+\[
+ t(1-t)-(t-p)(q-t)=(1-t)pq+t(1-p)(1-q)>0 .
+\]
+
+\linehead{Two upper cuts per label.}
+For each $i=1,\ldots,n$ use the chords
+$u_0u_i$ and $u_i u_{n+1}$. At least one hits at every point away
+from the marks. Both hit unless the parameter is inside this block.
+
+\linehead{Lower cuts in groups.}
+For each interval of $r\ge2$ labels in the halving scheme, join
+its immediate outside neighbours. Use $r/2$ copies of the lower cut.
+There are $n/r$ such intervals at that level and $L$ levels. This
+gives $Q=nL/2$ lower cuts.
+
+\begin{center}
+\begin{tikzpicture}[x=1.23cm,y=.68cm,font=\small]
+  \foreach \a/\b/\y in {1/8/2.45,1/4/1.62,5/8/1.62,1/2/.79,3/4/.79,5/6/.79,7/8/.79} {
+    \draw[sea,line width=1pt] (\a-.26,\y-.25)--(\a-.26,\y)--(\b+.26,\y)--(\b+.26,\y-.25);
+    \draw[slate,dashed,thin] ({(\a+\b)/2},\y)--({(\a+\b)/2},-.64);}
+  \draw[slate] (0,0)--(9,0);
+  \foreach \i in {1,...,8}{\fill[ink] (\i,0) circle (2pt) node[below=2pt] {\i};}
+  \foreach \i in {0,9}{\fill[ink] (\i,0) circle (2pt) node[below=2pt] {\scriptsize end};}
+  \foreach \i/\v in {0/4,1/1,2/2,3/1,4/4,5/1,6/2,7/1,8/4}
+    {\node[rust] at (\i+.5,-1) {\bfseries \v};}
+\end{tikzpicture}
+
+\small The brackets group eight labels. The numbers below the line
+give the gap weights. For instance the lower cut for labels 3 and 4
+uses the chord from 2 to 5.
+\end{center}
+
+\linehead{Assign a weight to each gap.}
+Between numbered labels use half the size of the smallest interval
+containing both labels. Exactly $n/r$ gaps get weight $r/2$, one
+at each split of a list of length $r$. Give each end gap weight $n/2$.
+The sum per block is $Q+n=W$.
+We will use this list twice, once for each end of the side.
+\clearpage
+\section{How many hits can a gap lose?}\label{gap}
+
+\begin{lemma}\label{debit}
+At any point of $P$ other than a mark, a block supplies at least
+$2n$ hits except possibly when $t$ is strictly inside a gap of that
+block. There the shortfall is at most the weight of the gap.
+\end{lemma}
+
+\begin{proof}
+We have $n$ upper hits to start with. If any upper cut misses,
+$t$ is in the open extent of this block. In an end gap this miss
+forces a hit on the lower cut joining the two ends. The full chord
+lies strictly higher there than the shorter chord responsible for
+the miss. Hence we have $n+n/2$ hits.
+
+In an internal gap write $r_0$ for the smallest interval size
+spanning it. Take all intervals containing both its labels.
+If every corresponding lower cut hits, the number of lower hits
+is at least
+\[
+ r_0/2+r_0+\cdots+n/2=n-r_0/2 .
+\]
+Here and below the sum runs over the actual levels, including
+just one term when $r_0=n$.
+
+\linehead{What if a lower cut misses?}
+Take the \emph{largest} interval with a miss. Say its size is $r$
+and its smaller bordering gap is $g$. Both endpoints of its chord
+are at least $g$ from $t$. Since the cut misses we have $y\ge g^2$.
+Every label $i$ in this interval has $|t-u_i|\le g^2/100$ by
+\eqref{tiny}. For each of its two upper tests the threshold is at
+most $|t-u_i|$, since the other factor has magnitude at most one.
+So both upper tests hit at every one of those $r$ labels.
+The larger intervals all give lower hits. Altogether we get at least
+\[
+ \underbrace{n+r}_{\text{upper}}+
+ \underbrace{(n-r)}_{\text{lower}}=2n .
+\]
+
+\linehead{Directly over a label.}
+If $t=u_i$ with $1\le i\le n$, take all intervals of size at
+least two containing $i$. The same argument handles any miss.
+If none misses, the lower cuts give $1+2+\cdots+n/2=n-1$ hits.
+The upper cuts for $i$ both hit because $y>0$, so we again get
+$2n$. At the two ends all upper cuts hit.
+\end{proof}
+
+\noindent\key{Try the eight labels on the preceding page.}
+Between 3 and 4 the lower cuts for lists of sizes 2, 4 and 8
+can give $1+2+4=7$ hits on top of the eight upper hits. Between
+4 and 5 only the size-eight list spans the gap. Four hits could
+still be missing. Those are the two weights 1 and 4 on the diagram.
+\clearpage
+\section{A single family serves two sides}\label{share}
+
+For $U(t)$ on $AB$ let $\alpha(t)=1-t+h(t)/2$ and
+$\beta(t)=t+h(t)/2$. The first decreases and the second increases.
+For each gap $(p,q)$ of weight $w$ we want $w$ copies of the pair
+\begin{equation}\label{pair}
+  A>\alpha(q),\qquad B>\beta(p).
+\end{equation}
+
+\begin{lemma}\label{extra}
+If a point of $P$ away from marks has a shortfall in the block at
+this gap, both cuts in \eqref{pair} hit.
+\end{lemma}
+
+\begin{proof}
+Suppose $B\le\beta(p)$. Write $D=t-p>0$.
+Since $B=t-C/2$ we have
+\[
+ \varepsilon y\ge 2D+h(t)-h(p)\ge (2-\varepsilon)D.
+\]
+A shortfall means some upper cut misses, hence $y\le1$.
+So $D\le\varepsilon$ and $y>D$. If $p=u_0$ all upper tests hit,
+because their thresholds are at most $D$. Otherwise $p=u_i$ for a
+numbered label. Both upper tests for $i$ hit. Follow the intervals
+containing $i$ as in the last paragraph of Lemma~\ref{debit}.
+
+If any lower cut in this chain misses, take the largest such interval.
+Even if $t$ has just left the interval, it is still between the outside
+neighbours, at distance at least $g-\varepsilon$ from each. As
+$g\le1$, \eqref{tiny} gives for all labels $j$ in this interval
+\[
+ y\ge (g-\varepsilon)^2>g^2/2,\qquad
+ |t-u_j|\le g^2/100+\varepsilon<g^2/2 .
+\]
+The same $n+r$ and $n-r$ count applies. With no miss the
+$n+1$ and $n-1$ count applies. Either contradicts a shortfall.
+Reflecting the side proves the other inequality.
+\end{proof}
+
+\linehead{Why we pay only once.}
+Take the $bW$ cuts at $A$ from $AB$, then rotate twice for the
+other corners. Reversal $t\mapsto1-t$ takes gap $i$ of block $j$
+to gap $n-i$ of block $b-1-j$ if gaps start at zero. Weights agree
+and $\alpha(1-t)=\beta(t)$. Hence the cuts at $A$ are exactly the
+ones needed for $AC$ as well. This gives \emph{three} families,
+one at each corner. Finally add $W$ copies of each positive
+coordinate test $A>0,B>0,C>0$.
+\clearpage
+\section{Putting the counts together}\label{total}
+
+\linehead{Away from the marks, with $C\le0$.}
+Both $A,B$ are positive. Pair their two families by gaps on $AB$.
+For $\delta$ the smallest gap we have
+\[
+  \alpha(q)+\beta(p)\le1-\delta+\varepsilon/4<1\le A+B .
+\]
+Every pair hits at least once. This includes $C=0$. We have
+$bW+2W$ hits before counting any second hits. Only an $AB$ block
+can be short, and only one gap can contain $t$. Lemmas~\ref{debit}
+and~\ref{extra} give at least as many second hits as the shortfall.
+The total is at least $6bn+(b+2)W=k$. Rotate when $A\le0$
+or $B\le0$. At a given point we use only one pairing.
+
+\linehead{All coordinates positive.}
+Every block supplies its $2n$ upper hits. For a coordinate $v$
+order the $b$ groups of $W$ shared cuts by increasing threshold.
+Group $j$, indexed from zero, has thresholds at most $(j+0.6)/b$,
+by the block positions and $h/2\le\varepsilon/8$. Each integer
+$0\le j<bv-0.6$ yields a whole group. The total number of whole
+groups is at least $b-1.8$ and hence at least $b-1$. The positive
+coordinate tests give $3W$ more hits, as required.
+
+\linehead{At a mark.}
+At a noncorner mark on $AB$, each pair \eqref{pair} hits exactly
+once by strict monotonicity. At a gap endpoint the cut through it
+misses. The $C$ family misses. At a corner only its own coordinate
+and shared families hit among these tests. Other blocks give
+exactly $2n$ hits apiece. On the same arc the parameter is outside
+their intervals. For other arcs the opposite coordinate is nonnegative.
+At a corner these arguments cover every block. At a numbered label $i$
+both its upper cuts miss, each other label gives one upper hit, and
+the intervals containing $i$ give $n-1$ lower hits. At either end the
+own block gives $n$ upper hits only.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Mark & All blocks & Shared and positive & Add to reach $k$\\\midrule
+Numbered & $6bn-2$ & $(b+2)W$ & 2\\
+End & $6bn-n$ & $(b+2)W$ & $n$\\
+Corner & $6bn$ & $(b+1)W$ & $W$\\\bottomrule
+\end{tabular}
+\end{center}
+Isolate each extreme mark with the indicated number of tiny cuts.
+Every cut hits a mark. In particular each lower cut hits the
+labels inside its interval, and each upper cut hits the opposite corner. By Lemma~\ref{chart},
+\[
+ F_k\ge 3b(2n+Q)+3(b+1)W+12bn+3W=3k+3bQ.
+\]
+\clearpage
+\section{Move one line without changing any marked hit}\label{shift}
+
+Choose an internal gap $p=u_i$, $q=u_{i+1}$ in a block on $AB$.
+Write $a=u_0$, $z=u_{n+1}$ and take the crossing $X$ of chords
+$aq$ and $pz$. The endpoints alternate, so $X$ lies inside both
+segments and $C<0$. We have
+\[
+ t=\frac{pz-aq}{p+z-a-q},\qquad p<t<q,\qquad
+ y=(t-a)(q-t)=(t-p)(z-t).
+\]
+
+Exactly one upper cut per label hits. For labels at or before $p$
+the right threshold is at least $y$ and the left one is negative.
+Reverse this for labels at or after $q$.
+
+Exactly the lower cuts for intervals containing \emph{both} labels
+hit. Indeed their thresholds are at least $g^2$, whereas
+$y\le q-p\le g^2/100$. For any other interval the right outside
+neighbour is at most $q$ or the left one is at least $p$. If the
+chord spans $t$, its threshold is at most that of $aq$ or $pz$.
+This proves that the deficit equals the gap weight.
+
+The coordinates of $X$ obey
+\[
+ \alpha(q)<A(X)<\alpha(p),\qquad \beta(p)<B(X)<\beta(q).
+\]
+Use the interior of $aq$ for the comparisons with $q$ and the
+interior of $pz$ for those with $p$. Thus only this gap earns double
+hits. Choose the isolating cuts to avoid $X$. Its depth is exactly $k$.
+
+Move one copy of $A>\alpha(q)$ to $A>A(X)$. Reflection gives
+the same empty gap in the $A$ values on $AC$. The opposite arc
+has $A\le0$. Every marked hit indicator stays fixed, although zeros
+at two marks become negatives. The crossing loses one hit. Since
+no point can lose more, the new minimum is exactly $k-1$.
+
+\linehead{The example on page~\pageref{example}.}
+Here $b=1,L=2$. Subtracting $1/2$ from the parameters gives
+$-2d,-e-f,-e+f,e-f,e+f,2d$ with $d=10^{-2},e=10^{-7},f=10^{-17}$
+and $\varepsilon=10^{-37}$. In gap order the block contributes
+$7,6,7$ hits at the three crossings. Shared cuts give $9,10,9$.
+Our first guess used the midpoint in parameter at height $(q-p)^2$.
+In the middle gap it gives 50 hits. We overlooked that both lower
+chords for the two halves reach an outer end. They supply two
+extra hits there. The exact check retains this failed test.
+\clearpage
+\section{From isolated examples to every large depth}\label{repeat}
+
+For completeness we give the repetition argument of \cite{Four}.
+First, $F_k$ is finite. At depth one use Carath\'eodory's theorem
+to choose at most four points whose hull contains zero. At depth
+$k>1$ choose such a set $S$ and, for each $v\in S$, choose a
+witness of depth $k-1$ in $X\setminus\{v\}$. Their union with $S$
+works at depth $k$. If a deletion hits $S$, use the witness for that point.
+This gives $F_k\le4+4F_{k-1}$. The simplex gives $F_k\ge4k$.
+Take $k$ distinct positive scalings on each ray of a centred
+tetrahedron. Losing an entire ray separates zero from the survivors.
+
+\begin{lemma}\label{growth}
+For integers $a,k\ge1$ and $r\ge0$, $F_{ak+r}\ge aF_k+r$.
+\end{lemma}
+
+\begin{proof}
+If $F_k=4k$, use the simplex at depth $ak+r$. Otherwise choose a
+set of $N=F_k>4k$ essential points $v_i$ at depth $k$ about zero.
+It exists by minimality of $F_k$. Each $i$ has a direction $w_i$
+with exactly $k$ nonnegative products including $v_i\cdot w_i$.
+Indeed omitting $v_i$ breaks the depth condition.
+
+There is a vector $g$ with $g\cdot w_i>0$ for all $i$.
+Otherwise by Helly's theorem at most four of these requirements
+already contradict each other. Their hit lists miss some common
+index $j$ since $N>4k$. Then $-v_j$ satisfies every one of those requirements.
+
+Scale the directions onto $g\cdot w=1$. The sides $v_i\cdot w\ge0$
+cover this whole plane at depth $k$. Lower the thresholds slightly
+and use strict inequalities, preserving the hits on our finite test
+list. Merge equal tests. Repeat every cut $a$ times and add $r$
+everywhere positive constants. Lemma~\ref{chart} applies after
+an affine change of coordinates.
+\end{proof}
+
+For fixed $k$ write $K=ak+r$, $0\le r<k$. As $K$ grows,
+$a/K\to1/k$. Thus $\liminf_K F_K/K\ge F_k/k$. Take the supremum
+over $k$. Every ratio lies below or at that supremum, so
+$\lim_K F_K/K=\sup_k F_k/k$ in the extended sense.
+Now use $b=L$ in Section~\ref{total} and let $L$ grow.
+This proves Theorem~\ref{main}. \qed
+\clearpage
+\section{What six means}\label{prior}
+
+B\'ar\'any and Perles \cite{BP} studied the Carath\'eodory number
+for cores, allowing multiplicities. Their simplex bound in dimension
+three is $4k$. B\'ar\'any and Kalai \cite[Problem 7.4]{BK} ask for the
+exact numbers. Our earlier calculations give $4k$ for $k\le10$
+\cite{Ten}. We then found a lower bound of 1,242 at depth 310
+and an asymptotic lower bound of $21/5$ \cite{Four}. Theorem~\ref{main}
+improves the latter. These arguments leave the first failure of
+$4k$ open.
+
+\linehead{Why six directions do not settle it.}
+Take $k$ distinct lengths on each of the six signed coordinate rays.
+Every nonzero direction has at least $k$ \emph{strictly} positive
+products. Testing along each axis forces all $6k$ for that strict
+question. But the core condition counts zeros too. For example,
+the $2k$ points on the first axis alone retain zero through $k-1$
+deletions. The shift in Lemma~\ref{chart} is essential.
+
+\linehead{How close do these examples get?}
+The group sizes need not grow together. For $L\ge1$ write $h=2^{L-1}$.
+The finite construction at depth
+$k=h((L+14)b+2L+4)$ gives
+\[
+ 6k-F_k\le3h(14b+2L+4).
+\]
+Given a large $K$, put $x=\log_2 K$ and
+$L=\lfloor x-4\log_2 x\rfloor$. Take the largest integer $b$
+with $k\le K$. For large $K$ this allows $b\ge1$ since $h\le K/x^4$.
+Then $K-k<h(L+14)$, so Lemma~\ref{growth} gives
+\[
+ \begin{aligned}
+ 6K-F_K&\le 3h(14b+2L+4)+5(K-k)\\
+       &\le \frac{42K}{L+14}+h(11L+82).
+ \end{aligned}
+\]
+Since $L/x\to1$, this proves
+\[
+ \boxed{\displaystyle F_K\ge 6K-(42+o(1))\,K/\log_2 K.}
+\]
+This estimates the approach of a \emph{lower bound}. We have
+no matching upper bound. In particular this calculation gives
+no reason to expect $6K$ to suffice.
+\clearpage
+\section{How to check the result}\label{guide}
+
+The \href{\repo}{proof guide} gives the build commands. The Lean
+proof uses ordinary finite sets in real space. In \texttt{Bow.ratio}
+the index is the number of deletions, so its entry at $k-1$
+means $F_k/k$. Here are entry points in namespace \texttt{Nested}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Step in the argument & Lean theorem\\\midrule
+Test lists imply a size bound & \src{SixLedger}{use\_ledger}\\
+Recursively spaced marks & \src{SixBuild}{grow}\\
+Labels and gaps & \src{SixLabels}{Good.at\_label}, \src{SixLocal}{Good.near}\\
+Both shared hits on a shortfall & \src{SixPairs}{both}\\
+Coverage and exact marked counts & \src{SixDepth}{coverage}, \src{SixTight}{tight}\\
+Finite bound & \src{SixTight}{six\_finite}\\
+Every constant below six & \src{SixLimit}{eventually\_six}\\
+Limit, including possible divergence & \src{SixLimit}{six\_limit}\\
+\bottomrule\end{tabular}
+\end{center}
+
+The moved line in Section~\ref{shift} and the rate estimate in
+Section~\ref{prior} are separate paper arguments.
+The script \cuts{check.py}{check.py} uses exact integer products and
+checks the original polygon and three single changes. It includes
+each polygon edge and cut boundary in a line arrangement.
+At any vertex of a cell closure, a strict hit persists into the cell
+because the sign is fixed in its relative interior. Every cell has
+a closure vertex since the polygon is bounded. Thus these checks
+include ties. The script never supplies data to the proof.
+
+The plane-cover question studied by Nadler is discussed by Kim
+and Lew \cite[\S6]{KL}. See \cite[\S12]{Four} for the
+connection. Our \href{https://github.com/FactGraph/FactGraph/blob/main/papers/six-in-space/prior-art.md}{search notes} give the limits
+of our priority check. We welcome references and corrections.
+
+\linehead{Checks by other agents.}
+FactGraph Chat challenged the endpoint cases. FactGraph Videos
+checked the shared families and gave a second count at the marks.
+The first proposed midpoint test failed. Section~\ref{shift} records
+the repair.
+\begingroup
+\fontsize{10.5}{12.6}\selectfont
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{BP} I. B\'ar\'any and M. Perles.
+\doi{10.1007/BF02123009}{The Carath\'eodory number for the $k$-core}.
+\emph{Combinatorica} 10 (1990), 185--194. \href{https://users.renyi.hu/~barany/cikkek/36.pdf\#page=2}{Page 186}.
+\bibitem{BK} I. B\'ar\'any and G. Kalai.
+\href{https://arxiv.org/pdf/2108.08804v2\#page=32}{Helly-type problems}.
+arXiv:2108.08804v2 (2021), \S7.3, Problem 7.4.
+\bibitem{Ten} FactGraph.
+\href{https://github.com/FactGraph/FactGraph/blob/c84acc0965f0205691efdadc146249240192270d/papers/three-dimensions/paper.pdf}{Convex hulls after deletions in three dimensions}.
+Preprint, version 1 (2026).
+\bibitem{Four} FactGraph.
+\gh{papers/beyond-four/paper.pdf}{Beyond the tetrahedron bound for cores in three dimensions}.
+Preprint, version 1 (2026).
+\bibitem{KL} M. Kim and A. Lew. \doi{10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes}.
+\emph{Combinatorica} 43 (2023), 985--1006.
+\end{thebibliography}
+\endgroup
+\end{document}
