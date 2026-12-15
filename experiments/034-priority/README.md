@@ -29,6 +29,10 @@ An investigator who finds a fit above 536,870,912 can stop looking for a finite 
 
 With 30 replies and 31 types there's a counterexample to that stopping rule. Tie one H with two of the next type, one of those with two of the next, and so on down to L. This pins the value of H at 1,073,741,824 Ls. Relief still wins at a billion. It loses at two billion.
 
+## Could a clever interview settle it?
+
+Let the next question depend on every earlier answer and allow questions of any finite size. Even then, an interviewer who finishes almost surely [can't reliably distinguish absolute priority from every finite value](interview.md). A single choice can rule out absolute priority. Confirming it is harder.
+
 ## General result
 
 For $m$ replies on $n$ types with at most $k$ items per side, the sharp ceiling when there is a finite bound is $k^{\min(m,n-1)}$. An exact tie counts as one reply. “I'm unsure” doesn't imply a tie. A separate statement of a universal principle would give the investigator another kind of evidence.
