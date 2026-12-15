@@ -85,6 +85,6 @@ Run `make research` for the checks in 010 through 024, the offline part of 026, 
 | One rule for every starting probability | `make proof-odds` |
 | How many changes can move a row across a threshold | `make proof-influence` |
 | Why the order of rock ages survives a change of scale | `make proof-ages` |
-| How many people need more than one region | `make proof-overlap` |
+| Which overlap counts are possible between the bounds | `make proof-overlap` |
 
 The [page 91 experiment](https://factgraph.org/check/) runs from the same [files](../docs/check/) online and offline. The Rust test compares the published rules with a new export.

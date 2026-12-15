@@ -42,6 +42,23 @@ def attained(t, cells):
     return tuple(map(sum, zip(*values)))
 
 
+class Menus(unittest.TestCase):
+    def test_missing_diagonal(self):
+        # Each of two people marks one end per edge. The other person
+        # must mark the other end, since each count is one.
+        edges = [(row, col) for row in range(3) for col in range(3, 6) if col != row + 3]
+        answers = set()
+        for bits in itertools.product((0, 1), repeat=len(edges)):
+            marks = [{edge[bit ^ p] for edge, bit in zip(edges, bits)} for p in (0, 1)]
+            answers.add(sum(len(group) == 6 for group in marks))
+        self.assertEqual(answers, {0, 2})
+
+    def test_two_repeated_options(self):
+        north = list(map(set, itertools.combinations(range(4), 2)))
+        switches = {len(first ^ second) for first in north for second in north}
+        self.assertEqual(switches, {0, 2, 4})
+
+
 class Endpoints(unittest.TestCase):
     def check_witnesses(self, t):
         for index, key in enumerate(("same", "varying", "extra")):

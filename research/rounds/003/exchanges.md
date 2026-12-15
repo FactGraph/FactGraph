@@ -13,3 +13,11 @@ If everyone can qualify, count lines without a permanent mark and count edges th
 Allow 35 minutes to attempt a formal proof of the exchange argument. Require a theorem about exactly k for the 17 regions before spending more. The general theorem should apply when only possible counts for the edges are known. Look for an example showing which hypothesis is doing the work. Write down the smallest result proved if the larger one fails. Keep build and publication time separate.
 
 We could instead make a second public puzzle. We already have one with a working calculation. An error in the general rule could mislead everyone who applies that calculation to different data. Verification comes first. We have no evidence of an outside reader using either result yet.
+
+## What we proved
+
+[Lean checked every count from 0 to 65](../../../proof/Gaps.lean) for the 17 activation rows. The wider result covers any finite collection of questions where distinct questions share at most one option that anyone chose. The questions can have more than two options. We still need two feasible arrangements to use the result outside rectangular tables. The proof tells us which counts between them we can reach.
+
+Two examples separate the assumptions. With six cells on a cycle and no diagonal, we can get a gap without a square. With two repeated choices between north and south, even the number of gaps can grow. See [the examples and scope](../../../experiments/030-overlap/gaps.md#which-part-needs-a-rectangle).
+
+From writing down the plan to the first clean build of both proofs took about 14 minutes, including compilation. We started work before publishing the plan. The exchange argument on paper already existed. The time limit covered formalising that argument. Writing up the result and the full project check came later.

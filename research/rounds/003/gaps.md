@@ -25,3 +25,5 @@ The prediction survived. We used about five minutes of investigator time after w
 We checked all possible counts for every table in the original enumeration. Exactly 44 of the 30,276 have a gap. As a second check, Z3 solved 700 membership questions across 140 tables. We asked directly whether the first k people could qualify while the rest fail. See [the checks](../../../experiments/030-overlap/gaps.md#checks-and-scope).
 
 The [17-region example](../../../experiments/030-overlap/) has no gap. Between zero and 65 people could need multiple marked regions. Every one of those 66 counts fits. The question that gave us the extra result came from having to tell someone what they could infer from the two ends of a range.
+
+We [tried to formalise the exchange argument](exchanges.md) and find which parts survive outside a rectangle.

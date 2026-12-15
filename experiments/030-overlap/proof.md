@@ -129,9 +129,11 @@ The code in [overlap.py](overlap.py) uses all three constructions. The [checks](
 * `margins_iff` gives the test using the sums. `same_margins` proves that any two valid tables with the same row and column sums admit the same upper bounds on the extra count.
 * `outside_iff` gives the corresponding criterion for $k$ people outside that group. Use the complement to get the minimum.
 * `endpoints` checks the 17 marked rows. It proves that 65 can meet the extra rule, 66 cannot, and all 73 can be outside.
-* `at_least_five` and `five_attained` compare those regions with the occipital pole. At least five people who respond to all four categories in the pole have no one marked region covering them all. Exactly five is possible.
+* `at_least_five` and `five_attained` compare those regions with the occipital pole. At least five people with activations for all four categories in the pole have no one marked region with activations for all four. Exactly five is possible. The [choice of signs and regions](README.md#a-result-that-depends-on-the-choice-of-regions) matters.
 * `varying_covers_all` constructs a case where all the people with four pole responses have coverage if the region can change. The 65 construction leaves eight people out. Make four miss faces in the pole and the other four miss objects there.
 
 The proof uses [Hall's marriage theorem in Mathlib](https://github.com/leanprover-community/mathlib4/blob/v4.25.2/Mathlib/Combinatorics/Hall/Finite.lean). Give each requirement $k$ copies. A cell offers the first tickets to row copies and the last to column copies. The union contains all $k$ tickets whenever both requirements apply. The same cut inequalities prove Hall's condition. For colouring, the proof completes the graph to a regular bipartite multigraph and removes one perfect matching at a time. Python uses augmenting paths and colour exchanges instead.
+
+[Gaps.lean](../../proof/Gaps.lean) imports this result. It checks the [exact counts](gaps.md#checks-and-scope), including every number from zero through 65 for the 17 activation rows.
 
 Run `make proof-overlap` from the root. The target checks the Lean input definitions against the extracted counts. Lean checks the theorems on those numbers using the standard axioms it prints. A [separate test](test_study.py) checks the synthetic assignments. The interpretation of the paper, the PDF extraction and the Python implementations remain outside the formal proof.
