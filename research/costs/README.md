@@ -209,6 +209,12 @@ The run took **458.455 seconds**. Our forecast of 438 was low by 20.455. The Mak
 
 We forecast 458 seconds. The run took **451.131 seconds**, a miss of 6.869 seconds. The next forecast is **451 seconds** for a comparable run.
 
+## Twentieth scored run
+
+[The growth and tolerance proofs](https://github.com/FactGraph/FactGraph/commit/2e798c04787c033f4a59bfd4d0f727d3f366084f) passed on 15 December. The log opened at 11:36:46.250 UTC. Pickup came at 11:37:00 and fetching began at 11:37:12. Verification ran from 11:37:16 to 11:44:48. The last write was at 11:44:48.990. We counted 196 Rust, 453 Python and 51 JavaScript test invocations.
+
+The forecast of 451 seconds was low by 31.740 seconds. The run took **482.740 seconds**. Pickup alone took about 14 seconds. The next forecast for a comparable run is **483 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

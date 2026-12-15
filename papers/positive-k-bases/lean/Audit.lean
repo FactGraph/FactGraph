@@ -1,4 +1,4 @@
-import Affine
+import Packing
 
 /-!
 Fail the build if a main theorem acquires another axiom.
@@ -56,3 +56,15 @@ The pinned Lean compiler reports each transitive list in this order.
 /-- info: 'Tolerance.growth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Tolerance.growth
+
+/-- info: 'Packing.core_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Packing.core_bound
+
+/-- info: 'Packing.overlap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Packing.overlap
+
+/-- info: 'Packing.many' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Packing.many
