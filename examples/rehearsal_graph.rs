@@ -1,7 +1,7 @@
 //! Runs a small text description of a support graph against the engine.
 //! Written for the handoff rehearsal. It changes nothing in the engine.
 //!
-//!     cargo run -q --example rehearsal_graph -- FILE [--without "leaf name"]... [--json]
+//!     cargo run -q --example rehearsal_graph -- FILE [--without "leaf name"]... [--reading-json]
 //!     cargo run -q --example rehearsal_graph -- FILE [--without "leaf name"]... --missing TARGET [--allow "leaf name"]... [--json]
 //!
 //!     cargo run -q --example rehearsal_graph -- FILE --compare NEXT TARGET [--grant NAME]... [--vary NAME]... [--json]
@@ -26,7 +26,7 @@
 //! what changed between the two.
 //!
 //! The starting view already includes every `without` in the file.
-//! With `--json` alone, print the resulting reading, including opposites.
+//! With `--reading-json`, print only the final reading, including opposites.
 //! With `--missing TARGET`, it applies every `--without` first and then runs
 //! read-only `Graph::missing` on TARGET with the listed `--allow` leaves
 //! (preserving order). Pass `--json` to emit the serialized `Missing` struct.
@@ -114,7 +114,7 @@ fn load(file: &str) -> Result<Document, String> {
 fn main() -> Result<(), String> {
     let mut args = std::env::args().skip(1);
     let file = args.next().ok_or(
-        "usage: rehearsal_graph FILE [--without NAME]... [--missing TARGET [--allow NAME]...] [--json]\n       rehearsal_graph FILE --compare NEXT TARGET [--grant NAME]... [--vary NAME]... [--json]",
+        "usage: rehearsal_graph FILE [--without NAME]... [--reading-json | --missing TARGET [--allow NAME]... [--json]]\n       rehearsal_graph FILE --compare NEXT TARGET [--grant NAME]... [--vary NAME]... [--json]",
     )?;
     let mut args = args.peekable();
     if args.next_if(|flag| flag == "--compare").is_some() {
@@ -123,6 +123,7 @@ fn main() -> Result<(), String> {
     let mut without = vec![];
     let mut missing_target: Option<String> = None;
     let mut allowed = vec![];
+    let mut reading_json = false;
     let mut as_json = false;
     while let Some(flag) = args.next() {
         match flag.as_str() {
@@ -138,6 +139,7 @@ fn main() -> Result<(), String> {
             "--allow" => {
                 allowed.push(args.next().ok_or("--allow needs a leaf name")?);
             }
+            "--reading-json" => reading_json = true,
             "--json" => {
                 as_json = true;
             }
@@ -147,11 +149,19 @@ fn main() -> Result<(), String> {
     if missing_target.is_none() && !allowed.is_empty() {
         return Err("--allow requires --missing".into());
     }
+    if as_json && missing_target.is_none() {
+        return Err(
+            "--json requires --missing here. For the full reading use --reading-json".into(),
+        );
+    }
+    if reading_json && missing_target.is_some() {
+        return Err("choose either --reading-json or --missing".into());
+    }
     let mut doc = load(&file)?;
-    if !as_json && missing_target.is_none() && !doc.withdrawals().is_empty() {
+    if !reading_json && missing_target.is_none() && !doc.withdrawals().is_empty() {
         println!("Set aside in the file: {}", doc.withdrawals().join("; "));
     }
-    let before = if missing_target.is_none() && !as_json && !without.is_empty() {
+    let before = if missing_target.is_none() && !reading_json && !without.is_empty() {
         Some(doc.reading()?.snapshot)
     } else {
         None
@@ -174,7 +184,7 @@ fn main() -> Result<(), String> {
         return Ok(());
     }
     let reading = doc.reading()?;
-    if as_json {
+    if reading_json {
         println!(
             "{}",
             serde_json::to_string_pretty(&reading).map_err(|e| e.to_string())?

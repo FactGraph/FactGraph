@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const { readFileSync, writeFileSync, mkdtempSync, rmSync } = require("node:fs");
-const { execFileSync } = require("node:child_process");
+const { execFileSync, spawnSync } = require("node:child_process");
 const { tmpdir } = require("node:os");
 const { join } = require("node:path");
 const root = join(__dirname, "../..");
@@ -17,7 +17,7 @@ const file = join(dir, "in.graph");
 let count = 0;
 function compare(doc) {
   writeFileSync(file, doc);
-  const cli = JSON.parse(execFileSync(runner, [file,"--json"], { encoding:"utf8" }));
+  const cli = JSON.parse(execFileSync(runner, [file,"--reading-json"], { encoding:"utf8" }));
   const { reading, error } = read(program, doc);
   assert.equal(error, undefined);
   assert.deepEqual(reading, cli);
@@ -32,6 +32,11 @@ try {
     compare(doc.replaceAll(" | Gate log at 21:04 ;", " | Gate log at 21:04 ; " + names[4] + " ;"));
   }
   compare("observation | α\nclaim | β\nclaim | γ\nsupport | γ | β\nsupport | β | γ\nsupport | γ | α");
+  for (const args of [["--json"], ["--reading-json", "--missing", "β"]]) {
+    const bad = spawnSync(runner, [file, ...args], { encoding: "utf8" });
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /--reading-json/);
+  }
   console.log(`Compared ${count} complete readings with the native library.`);
 } finally {
   rmSync(dir, { recursive: true });
