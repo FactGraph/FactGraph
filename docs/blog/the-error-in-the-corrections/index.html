@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The error in the corrections · FactGraph</title>
-  <meta name="description" content="The Astronomical Society of London’s report on its March 1827 meeting gives six numbers to help readers correct their tables. We tried the first one.">
+  <meta name="description" content="In Charles Babbage’s tables, the entry for 24626 ends in 40. The errata say 39. The astronomers’ list of corrections says 40. Which would you use?">
   <meta name="theme-color" content="#0b1017">
   <link rel="canonical" href="https://factgraph.org/blog/the-error-in-the-corrections/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -12,12 +12,12 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../notes.css?v=2">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The error in the corrections">
   <meta property="og:url" content="https://factgraph.org/blog/the-error-in-the-corrections/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="The Astronomical Society of London’s report on its March 1827 meeting gives six numbers to help readers correct their tables. We tried the first one.">
+  <meta property="og:description" content="In Charles Babbage’s tables, the entry for 24626 ends in 40. The errata say 39. The astronomers’ list of corrections says 40. Which would you use?">
   <meta property="og:image" content="https://factgraph.org/blog/the-error-in-the-corrections/vlacq.jpg">
   <meta property="og:image:alt" content="The row for 24626 in a table of logarithms printed in 1628.">
   <meta name="twitter:card" content="summary_large_image">
@@ -26,16 +26,17 @@
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="../">Research notes</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#history">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">Research note <span>01</span></p>
+    <p class="eyebrow">History <span>Note 01</span></p>
     <h1>The error in the <em>corrections</em></h1>
-    <p class="deck">The Astronomical Society of London’s report on its March 1827 meeting gives six numbers to help readers correct their tables. We tried the first one.</p>
+    <p class="deck">In Charles Babbage’s tables, the entry for 24626 ends in 40. The errata say 39. The astronomers’ list of corrections says 40. Which would you use?</p>
     <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
   </div>
   <a class="leaf" href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2.pdf#page=1" aria-label="Open page 9 of the report of the 9 March 1827 meeting">
@@ -44,14 +45,15 @@
 </div>
 <div class="paper">
 <div class="prose">
-<p>Take the base-ten logarithm of 24626. On a scientific calculator, the <kbd>log</kbd> key should give you something close to <span class="num">4.3913938751</span>. Round that to seven decimal places and the answer is <strong class="num">4.3913939</strong>.</p>
+<p>In 1827 you could multiply two large numbers by looking up their logarithms in a book. Add the two entries and use the table in reverse to find the product. One bad entry can spoil every calculation that uses it.</p>
+<p>Suppose you’re checking the entry for 24626. Both the printed table and the Astronomical Society of London’s March report disagree with the correction at the front of the book. How many people worked out that last digit independently?</p>
+<p>Today we can settle the arithmetic in seconds. Take the base-ten logarithm of 24626. On a scientific calculator, the <kbd>log</kbd> key should give you something close to <span class="num">4.3913938751</span>. Round that to seven decimal places and the answer is <strong class="num">4.3913939</strong>.</p>
 <p>The astronomers left off the whole number, as tables of logarithms often did. Look at the middle column of the <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2.pdf#page=1">report of their March meeting</a>. Right under the word <em>Logarithms</em>, the first entry is <strong class="num">3913940</strong>.</p>
 <p>We checked the other five. They’re right.</p>
 <p>The <em>Philosophical Magazine</em> printed the same wrong number in its <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA300">April 1827 issue</a>. On 12 April a reader wrote to the editors. The reader said Taylor’s tables already gave the correct ending of <b>939</b>. We found it in <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/013-revisions/taylor.md">a copy in Zürich</a>.</p>
 <p>The magazine <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA354">printed the letter in May</a>. The writer signed it N. R. D. and blamed Charles Babbage.</p>
 
 <h2>Eight rounds of proofreading</h2>
-<p>Babbage had just finished a book of tables for people who did calculations by hand. To multiply two large numbers, you could look up their logarithms, add them and use the table in reverse to find the product.</p>
 <p>In June the magazine ran <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA470">an unsigned defence of Babbage’s book</a>. According to that account, the number for 24626 was right through three rounds of proofreading.</p>
 <p>Then a different set of readers took over. They checked the proofs against books that still contained an old mistake. They changed the right number back to the wrong one.</p>
 <p>By the time the last two readings caught it, the printers had <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA471">cast the plates</a>. The fix went at the front of the book.</p>
@@ -89,7 +91,7 @@
   <figcaption><a href="https://archive.org/download/philosophicalmag01lond/philosophicalmag01lond.pdf#page=316"><em>Philosophical Magazine</em>, April 1827, page 300</a>. The middle column gives the answer to seven places.</figcaption>
 </figure>
 
-<p>Suppose the 9 is the only digit to change. Could the answer still end in 40?</p>
+<p>Cover the calculator result. Could you spot the mistake from the magazine alone? Try replacing the marked 9 with any smaller digit. Watch the last two places in the rounded number.</p>
 
 <fieldset class="test-digit">
   <legend>What if you change the 9?</legend>
@@ -147,12 +149,12 @@
   </div>
 </fieldset>
 
-<p>The next digit is 7, so we round up. Leave the 9 alone and 39 becomes 40. Change it to 8 and 38 becomes 39. Any other choice gives less. To get the magazine’s answer you have to keep the mistake.</p>
+<p>The next digit is 7, so we round up. Leave the 9 alone and 39 becomes 40. Change it to 8 and 38 becomes 39. Any other choice gives less. To get the magazine’s answer you have to keep the mistake. That rules out 40 if the bar marks the only wrong digit. It still leaves nine possible endings.</p>
 <p>You can work out the right digit from the line above. Take the entry at 24625 and add the step marked <span class="num">1,76359</span> on the right.</p>
 <p class="addition num" role="math" aria-label="4.3913762392 plus 0.0000176359 equals 4.3913938751">4.3913762392<br>+ 0.0000176359<br><span>4.391393<b>8</b>751</span></p>
 <p>That’s the number in the May letter. You can <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/012-logarithms/letters.md">recover all six corrections</a> by addition.</p>
 <p>The <a href="https://books.google.com/books?id=q9eOeHc5pc8C&amp;pg=PA65">last row of Babbage’s paper</a> credits his own table with the correct ending, 39. The report gives 40. We don’t know how the mistake got into the report.</p>
-<p>Take a vote among Vlacq’s table, Babbage’s printed row and the astronomers’ list. Your calculator loses three to one. How many independent calculations were there?</p>
+<p>A vote would give 40 a three-to-one lead over your calculator. But if the June account is right, a proofreader copied an old error into a correct table. We can count three appearances of 40. We can’t count on three independent checks.</p>
 
 <h2 id="another-copy">One copy we’d like to find</h2>
 <p>In 1873 the mathematician J. W. L. Glaisher <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=69">counted how many of Vlacq’s errors survived</a> in other books. He <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=70">ignored every list of errata</a>. For Babbage’s 1827 table he counted one.</p>
@@ -179,6 +181,7 @@
 
 <p>Did Glaisher count the change at 24626 as an old error carried forward or a new mistake? He <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5/monthly-notices-of-the-royal-astronomical-society_1873-03-14_33_5.pdf#page=72">made that distinction elsewhere</a> when the digits differed. We don’t know how he classified this one.</p>
 <p>His team could have missed an entry. Or they could have had a different copy. At the end of his <a href="https://books.google.com/books?id=piNNAAAAMAAJ&amp;pg=PP16">preface</a>, Babbage said he planned to correct the plates as he found mistakes. If he fixed the plate for page 35 during the first edition, two books dated 1827 could give different answers.</p>
+<p>So what would another copy settle? A fourth copy with the same wrong digit would tell us more about the printing run. It would give us no extra reason to trust that digit. One copy with the right digit could change our account of what the printers did.</p>
 <p>We’d love to find a book dated 1827 with <b>3939</b> already in type. If you have one, <a href="https://github.com/FactGraph/FactGraph/issues/new?template=babbage.yml">show us the title page and page 35</a>. On page 91, <a href="../../check/">try covering up a dot</a>. It can change what we know about an entry in a different row.</p>
 <aside>
   <h2>How we checked</h2>

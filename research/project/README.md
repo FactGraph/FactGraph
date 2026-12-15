@@ -46,6 +46,21 @@ The [hashes](files.json) refer to specific commits. We chose which files count. 
 
 Run `make proof-tables` and `cargo test --locked --release --test page91` to repeat the page checks. If Node can load Playwright and both browsers are installed, run `node research/project/browser.cjs` locally or `node research/project/browser.cjs https://factgraph.org/check/` against the public page. The [worksheet instructions](../../experiments/029-retractions/#run-the-recount) include the two source downloads.
 
+### After separating the two indexes
+
+On 16 December 2026 the [revised pages](https://github.com/FactGraph/FactGraph/commit/728c900004fdc74bb171883f2fd0f733e45aa1cf) left three page checks open. The previous records covered the calculator at `5eaf8fb`, the two groups of 27 at `0a1698e` and the van at `b4994f9`. Only the three HTML files changed among the inputs to those checks. We repeated the browser checks on those files before updating the records. To repeat the run, serve `docs/` on a local port and make Playwright available to Node. Set `base` to the address of your server.
+
+```sh
+base=http://127.0.0.1:18463
+node experiments/030-overlap/browser.cjs "$base/overlap/"
+node experiments/030-overlap/check_linked.cjs "$base/blog/the-same-27/"
+for engine in chromium webkit; do
+    BROWSER=$engine node experiments/032-reader/browser.cjs "$base/try/"
+done
+```
+
+Chromium and WebKit passed the calculator and linked controls at seven widths. The linked check sampled repeat counts at all 28 overlaps and checked two CSV downloads. Both browsers checked the van’s verdicts and explanations at widths of 360 and 1,280 pixels. Both rejected five damaged displays. These checks concern the pages. They tell us nothing about whether the new openings help readers understand the results.
+
 ## Two reasons to doubt an interview
 
 A researcher offers [three promises](../rounds/011/common.md) about telling a very large value from absolute priority. Two deductions show why the promises conflict. One uses whole numbers. The other uses real weights. Both start from the same account of what counts as a verdict.

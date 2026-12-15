@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Which arrow can you spare? · FactGraph</title>
-  <meta name="description" content="Draw a line through the centre. We need three arrows on each side, whichever way you turn the line. Can you throw one away?">
+  <meta name="description" content="Seven arrows fan out from the centre of a circle at equal angles. Every line through the centre leaves at least three tips on each side. Which arrow can you remove?">
   <meta name="theme-color" content="#0a1017">
   <link rel="canonical" href="https://factgraph.org/blog/which-arrow-can-you-spare/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../notes.css?v=2">
   <link rel="stylesheet" href="arrows.css">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Which arrow can you spare?">
   <meta property="og:url" content="https://factgraph.org/blog/which-arrow-can-you-spare/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="Draw a line through the centre. We need three arrows on each side, whichever way you turn the line. Can you throw one away?">
+  <meta property="og:description" content="Seven arrows fan out from the centre of a circle at equal angles. Every line through the centre leaves at least three tips on each side. Which arrow can you remove?">
   <meta property="og:image" content="https://factgraph.org/blog/which-arrow-can-you-spare/seven.png">
   <meta property="og:image:alt" content="Seven evenly spaced arrows. A line through the centre leaves three arrowheads on the gold side and four on the blue side.">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,16 +28,17 @@
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="../">Research notes</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#mathematics">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">Research note <span>06</span></p>
+    <p class="eyebrow">Mathematics <span>Note 06</span></p>
     <h1>Which arrow <em>can you spare?</em></h1>
-    <p class="deck">Draw a line through the centre. We need three arrows on each side, whichever way you turn the line. Can you throw one away?</p>
+    <p class="deck">Seven arrows fan out from the centre of a circle at equal angles. Every line through the centre leaves at least three tips on each side. Which arrow can you remove?</p>
     <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
   </div>
   <figure class="compass">
@@ -155,9 +156,11 @@
 </div>
 <div class="paper">
 <div class="prose">
-<p>Seven arrows point out from the centre of a circle. The gaps between them are equal. We count an arrow if its tip lies on the gold side. A tip right on the line scores zero.</p>
-<p>Why do we always get at least three with all seven arrows? A half turn spans three and a half gaps. Even if you start right on an arrow, you pass three more before you reach the other end of the line.</p>
-<p>Now take away A. Point the middle of the gold half straight at the gap where A used to be. Only B and G remain on that side. The same trick works wherever you make the gap.</p>
+<p>Choose a letter on the circle. The game removes that arrow and turns the line to catch you out. Count the tips in the gold half. A tip on the line scores zero.</p>
+<p>We came to this game from a question about evidence. If a passenger’s replies contradict our theory about train fares, how many replies do we need to keep to convince someone who suspects a recording error?</p>
+<p>In the game, each turn of the line offers an explanation. The arrows pointing into gold are the replies that disagree. We’ve allowed two errors here. Three disagreements would rule out that explanation even after two corrections.</p>
+<p>Put the arrow back. The seven gaps are equal, so a half turn spans three and a half gaps. Even if you start right on an arrow, you pass three more before you reach the other end of the line.</p>
+<p>Now choose A. The middle of the gold half points straight at the gap where A used to be. Only B and G remain on that side. The same trick works wherever you make the gap.</p>
 <p>The order of play matters. <strong>You pick the arrow to remove. Then I get to draw the line.</strong> If I drew the line first, you could spare an arrow on the line or one of four on the crowded side.</p>
 
 <h2>How many can you make indispensable?</h2>
@@ -193,16 +196,16 @@
   </details>
 </div>
 
-<p>Take arrow 11. It belongs to the first pair, positions 1 and 2. Face this way.</p>
+<p>Start with arrow 11 removed. Open “Check all 92 dot products” to see which arrows still score above zero. The first pair uses positions 1 and 2. The game tests this direction.</p>
 <p class="math" aria-label="Direction 1, 1, zero, zero, zero, zero, zero, zero, 2">(1, 1, 0, 0, 0, 0, 0, 0, 2)</p>
 <p>Arrows 1 and 2 each score one. Arrow 11 scores four. Without it you have only two hits. Here’s how you can check all 89 remaining arrows at once.</p>
 <p>For the pair 1 and 2, we use positions 1, 2 and 9. The three arrows put a 3 in one of these positions and a −1 in the other two. Everywhere else they put −5. Arrow 11 puts its 3 in position 9. Its score is <span class="sum">−1 − 1 + 6 = 4</span>. Put the 3 in either of the other positions and you get <span class="sum">3 − 1 − 2 = 0</span>.</p>
 <p>Any other pair misses at least one of the two ones. That costs five. At best, the 3 lands on the 2 and the other one costs one more. The best possible score is <span class="sum">6 − 5 − 1 = 0</span>. The other six axis arrows score zero too.</p>
-<p>To catch a different arrow, change the pair or move the 2. You can now explain why <em>every</em> arrow has to stay.</p>
+<p>Remove arrow 1 instead. The direction stays the same. This time 2 and 11 are the only hits. That’s why 84 test directions can catch all 92 deletions. Each of the 28 pairs gives three places to put the 2, and the tests catch the axis arrows too.</p>
 
 <h2>The other half of the proof</h2>
 <p>Our test directions could all give exactly three hits and we could still have missed a direction with only two. How do we check infinitely many directions?</p>
-<p>Suppose you face a direction with just two positive coordinates among the first eight. Pick that pair. The other six among the first eight are zero or negative. Each contributes zero or more to every arrow in the group because we put −5 there.</p>
+<p>If three or more of the first eight coordinates are positive, the axis arrows alone give three hits. Suppose you have just two positive coordinates among the first eight. Pick that pair. The other six among the first eight are zero or negative. Each contributes zero or more to every arrow in the group because we put −5 there.</p>
 <p>Of the two positive coordinates and the ninth, choose the largest. The arrow with a 3 there scores at least three copies of the largest minus two copies. That leaves at least one positive copy. There’s your third hit.</p>
 <p>With just one positive coordinate among the first eight, pair it with any of the other seven. The same argument works for every such pair. We only need two of them.</p>
 <p>If none of the eight is positive but some are negative, leave the most negative one out of the pair. Its −5 gives us five times its magnitude. Even if the largest coordinate in the group is negative, the loss on that coordinate is at most three times that magnitude. This works for any pair that leaves out that one position.</p>
@@ -210,7 +213,7 @@
 
 <details id="challenge" hidden>
   <summary>Try your own direction with all 92 arrows</summary>
-  <label for="try-vector">Enter nine whole numbers between −999 and 999. Separate them with spaces or commas.</label>
+  <label for="try-vector">Enter nine whole numbers between −999 and 999. At least one must be nonzero. Separate them with spaces or commas.</label>
   <input id="try-vector" type="text" value="1 1 0 0 0 0 0 0 2" maxlength="100" autocomplete="off" spellcheck="false">
   <div class="examples" role="group" aria-label="Example directions">
     <button type="button" data-direction="1 1 0 0 0 0 0 0 2">Arrow 11’s test</button>
@@ -227,11 +230,11 @@
 <p>The arrows make much larger examples. Think of each arrow as a constraint. Its dot product with the unknown vector must be zero or negative. Fix the sum of the nine unknowns at four so the all-zero solution is out. Each hit now means a violation. Allow two exceptions and a fit is still impossible. Drop whichever arrow you like first and the corresponding test direction gives you a fit with two exceptions.</p>
 
 <h2>What we know about the maximum</h2>
-<p>Could you make 93 arrows necessary? We don’t know. Our proof puts the nine-dimensional maximum between <strong>92 and 171</strong>.</p>
+<p>We’d need two arguments for a set of 93. Show what goes wrong after each deletion, then show that the intact set scores at least three in every direction. We don’t know if such a set exists. Our proof puts the nine-dimensional maximum between <strong>92 and 171</strong>.</p>
 <p><a href="../../try/?case=arrows">Which step gets us to 171?</a> Set aside one tilt of a plane in FactGraph to see the difference it makes.</p>
 <p>As the number of dimensions grows, the answer gets clearer. For three hits the largest size grows like <span class="sum">2<i>n</i>³ / 27</span>, where <i>n</i> is the dimension. Double a very large dimension and the answer is about eight times as big. The paper gives the leading term for any fixed number of hits from two up.</p>
 <p><strong>Correction, 16 December.</strong> We missed a paper from 1990. <a href="https://users.renyi.hu/~barany/cikkek/36.pdf#page=2">Imre Bárány and Micha Perles</a> had already found a way to get that same 2/27 in a related problem. They counted arrows on the dividing line. We leave those arrows out. <a href="paper.pdf#page=10">Page 10 of the revised paper</a> shows how to use their example under our rule by adding one dimension. The 92 arrows and both bounds above still hold.</p>
-<p><a href="https://d-nb.info/994563116/34#page=194">Ronald Frank Wotzlaw’s thesis</a> gave a cubic upper bound for three hits. Our construction draws a <a href="https://arxiv.org/pdf/2611.36499v1#page=2">pattern of sets due to Zsolt Tuza</a> with arrows. Here’s where the cube comes from.</p>
+<p><a href="https://depositonce.tu-berlin.de/bitstreams/03dd4a67-67a4-4ec3-a285-818f9db1e804/download#page=194">Ronald Frank Wotzlaw’s thesis</a> gave a cubic upper bound for three hits. Our construction draws a <a href="https://arxiv.org/pdf/2611.36499v1#page=2">pattern of sets due to Zsolt Tuza</a> with arrows. Here’s where the cube comes from.</p>
 <p>Use roughly two thirds of the axes for the first group. With about 2<i>n</i>/3 positions there are about 2<i>n</i>²/9 pairs. In our nine-dimensional example, every pair got to use position 9. Now give each pair access to the remaining third of the axes. Make one arrow for each position the pair can use. The coefficients change with the group size as <a href="paper.pdf#page=3">the formula on page 3</a> shows. That gives about <i>n</i>/3 arrows per pair. Multiply the two counts and you get 2<i>n</i>³/27.</p>
 <p>Could some entirely different design beat that leading term? <a href="paper.pdf#page=4">The paper</a> shows how to turn any such design into a list of constraints while keeping all but at most three arrows per dimension. Start with all the contradictions that use at most <i>n</i> constraints. Discard contradictions one at a time until discarding any further one would let two exceptions suffice. Each contradiction left on the list now has a pair of exceptions that deals with all the others. Those pairs limit how long the list can be and how many arrows it can contain.</p>
 <p><strong>Follow-up.</strong> <a href="../the-missing-pair/">The missing pair</a> gives the exact maximum in sufficiently large dimensions for each fixed number of hits from three up. For three hits, the new proof needs about 9.26 × 10<sup>27</sup> dimensions. The gap in dimension nine remains.</p>

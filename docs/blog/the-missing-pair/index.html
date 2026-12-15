@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The missing pair · FactGraph</title>
-  <meta name="description" content="Six teams of four. Some people play on three teams. Can you pick two people to sit out so that every team is short a player?">
+  <meta name="description" content="You need one team to play even if two people call in sick. Six teams are on standby. Can you cancel one before you know who’s ill?">
   <meta name="theme-color" content="#0a1017">
   <link rel="canonical" href="https://factgraph.org/blog/the-missing-pair/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../notes.css?v=2">
   <link rel="stylesheet" href="pairs.css">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The missing pair">
   <meta property="og:url" content="https://factgraph.org/blog/the-missing-pair/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="Six teams of four. Some people play on three teams. Can you pick two people to sit out so that every team is short a player?">
+  <meta property="og:description" content="You need one team to play even if two people call in sick. Six teams are on standby. Can you cancel one before you know who’s ill?">
   <meta property="og:image" content="https://factgraph.org/blog/the-missing-pair/teams.png">
   <meta property="og:image:alt" content="Six team lists share four regular players. With A and B out, team 1 still has all four players.">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,16 +28,17 @@
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="../">Research notes</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#mathematics">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">Research note <span>07</span></p>
+    <p class="eyebrow">Mathematics <span>Note 07</span></p>
     <h1>The missing <em>pair</em></h1>
-    <p class="deck">Six teams of four. Some people play on three teams. Can you pick two people to sit out so that every team is short a player?</p>
+    <p class="deck">You need one team to play even if two people call in sick. Six teams are on standby. Can you cancel one before you know who’s ill?</p>
     <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
   </div>
   <figure class="board" id="teams">
@@ -79,15 +80,16 @@
 </div>
 <div class="paper">
 <div class="prose">
-<p>Try A and B. Three teams lose A. Three lose B. That sounds like six until you notice team 6 has lost <em>both</em>. Team 1 can still play.</p>
+<p>A has already called in sick. All three teams that need A are out. Can you find one more player who can knock out the other three?</p>
+<p>Choose B next. A and B each play on three teams. That sounds like six until you notice team 6 has lost <em>both</em>. Team 1 can still play.</p>
 <p>Every pair of regulars plays together once. Picking someone who only plays once does even less damage. So two people can never put all six teams out of action.</p>
-<p>Now scratch team 1 from the schedule. A and B can stop every team left. Scratch team 2 instead and A and C can do it. Each team has a pair of regulars who can stop <em>all the others</em>.</p>
+<p>Now imagine you’d cancelled team 1 yesterday. A and B can stop every team left. Scratch team 2 instead and A and C can do it. Each team has a pair of regulars who can stop <em>all the others</em>.</p>
 
 <h2>How many people can we fit in?</h2>
 <p>There are sixteen names on the sheet. Four regulars, then two new people on each of six teams. Could a different schedule use more names?</p>
 <p>Here are the rules. You can change the number of teams. Each team has room for four people. Any two absences must leave a full team. And every team must be necessary, so if you cancel it, two absences can stop all the others.</p>
 <p>That last rule matters. Without it you could keep adding teams of strangers forever. It also gives each team a pair of people who can stop all the others. Neither can be on the team they spare. If one were, those two absences could stop everyone.</p>
-<p>We studied what happens when you increase the team size. We found an exact answer for all sufficiently large teams. The trick was to count something nobody uses.</p>
+<p>Each name is someone you might have to keep on standby. To put a ceiling on that number we counted the orders in which people could call in sick. The useful orders turned out to be the ones where nobody wins.</p>
 
 <h2>Who wins the shuffle?</h2>
 <p>Put A, B, C and D in a random order. Give each team the pair of regulars who can stop the other five. Team 1 gets AB. Team 2 gets AC.</p>
@@ -103,12 +105,12 @@
   </div>
   <p class="key">The small number names the winning team. A dash means nobody wins.</p>
 </figure>
-<p>All 24 orders have a winner. Take away team 1 and four orders go unused. They start with AB or BA. The remaining two letters can go either way.</p>
+<p>The display starts with team 1 missing. Choose Restore all and every one of the 24 orders has a winner. Leave out team 1 again and four orders go unused. They start with AB or BA. The remaining two letters can go either way.</p>
 
 <h2>One order, two ways to count it</h2>
 <p>For a different schedule, pick one stopping pair per team. Call everyone in at least one such pair a regular. Shuffle just those names. When you check one team, you can skip anyone outside its pair and its roster. Two teams still can’t win the same shuffle. Each pair contains a player on the other team. For both teams to win, each pair would have to finish first.</p>
 <p>This counting argument goes back to <a href="https://doi.org/10.1007/BF01904851">Béla Bollobás</a>. We wanted to know what a missing pair costs when teams can skip different letters.</p>
-<p>In the table of 24 orders, leave out team 1. Find <strong class="letters">A B C D</strong>. Team 2 has AC and needs C to come before B. Team 4 has BC and needs C to come before A. Both pairs finish at C. Both lose.</p>
+<p>With team 1 still out, find <strong class="letters">A B C D</strong>. Team 2 has AC and needs C to come before B. Team 4 has BC and needs C to come before A. Both pairs finish at C. Both lose.</p>
 <p>Could someone else win? The pair AB is missing, so no pair finishes before C. A winner would have to finish strictly before <em>every</em> other pair.</p>
 <figure class="double">
   <table>
@@ -130,8 +132,8 @@
 <h2>A list with four trillion names</h2>
 <p>For teams of 40,000, take 26,668 regulars. Make one team for every pair of them. Put all the <em>other</em> regulars on it and fill the last 13,334 places with people who only play once.</p>
 <p>Pick two regulars to sit out. Exactly one team omits them both. Pick one regular and one newcomer and you have thousands of teams left. Two newcomers can only stop two teams. And if you cancel just one team, its omitted pair can stop every other team.</p>
-<p>The maximum is <strong class="total">4,741,274,118,520</strong> distinct people. In fact, up to renaming, this is the only schedule that reaches it. That’s a statement about sets. Nobody has to print the team sheets.</p>
-<p><a href="https://doi.org/10.1016/0095-8956(85)90043-7">Zsolt Tuza</a> had the construction. <a href="https://arxiv.org/pdf/2611.36499v1#page=2">Iarovikova, Kupavskii, Liu, Lobatskii and Shubin</a> proved an asymptotic formula that also works when the number of absences grows. Our <a href="paper.pdf#page=1">exact result</a> fixes the number of absences at two or more. For two, the proof works from team size 40,000. That proof leaves the four-person puzzle’s maximum open.</p>
+<p>Count the 26,668 regulars once. Add 13,334 newcomers for each of the 355,577,778 pairs. That gives <strong class="total">4,741,274,118,520</strong> distinct people. The proof shows no schedule can use more. Every schedule that reaches this number has the same teams up to renaming.</p>
+<p><a href="https://doi.org/10.1016/0095-8956(85)90043-7">Zsolt Tuza</a> had the construction. <a href="https://arxiv.org/pdf/2611.36499v1#page=2">Iarovikova, Kupavskii, Liu, Lobatskii and Shubin</a> proved an asymptotic formula that also works when the number of absences grows. Our <a href="paper.pdf#page=1">exact result</a> fixes the number of absences at two or more. For two, the proof works from team size 40,000. That proof couldn’t tell us whether the original six teams already use as many people as possible.</p>
 <p><strong>Update.</strong> The answer for teams of four is <strong>sixteen</strong>. In <a href="../take-away-any-two/">Take away any two</a> the same team sheet gives six ways to make a point in four dimensions. The new proof works for every team size of at least two.</p>
 
 <h2>From a team sheet to a point in space</h2>

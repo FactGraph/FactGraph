@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Were they the same 27? · FactGraph</title>
-  <meta name="description" content="In one brain region, 27 people showed a drop in activity for faces. The researchers counted 27 for invented symbols too.">
+  <meta name="description" content="In one brain region, 27 people showed a drop in activity when they saw faces. For made-up letters the count was 27 again. Could the groups be completely different?">
   <meta name="theme-color" content="#0b1017">
   <link rel="canonical" href="https://factgraph.org/blog/the-same-27/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../notes.css?v=2">
   <link rel="stylesheet" href="./groups.css">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Were they the same 27?">
   <meta property="og:url" content="https://factgraph.org/blog/the-same-27/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="In one brain region, 27 people showed a drop in activity for faces. The researchers counted 27 for invented symbols too.">
+  <meta property="og:description" content="In one brain region, 27 people showed a drop in activity when they saw faces. For made-up letters the count was 27 again. Could the groups be completely different?">
   <meta property="og:image" content="https://factgraph.org/blog/the-same-27/groups.png">
   <meta property="og:image:alt" content="Two rings show a fictional example with ten people in both groups of 27.">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,16 +29,17 @@
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="../">Research notes</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#evidence">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">Research note <span>03</span></p>
+    <p class="eyebrow">Evidence <span>Note 03</span></p>
     <h1>Were they <em>the same 27?</em></h1>
-    <p class="deck">In one brain region, 27 people showed a drop in activity for faces. The researchers counted 27 for invented symbols too.</p>
+    <p class="deck">In one brain region, 27 people showed a drop in activity when they saw faces. For made-up letters the count was 27 again. Could the groups be completely different?</p>
     <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
   </div>
   <figure class="wheel" id="wheel" hidden>
@@ -59,17 +60,18 @@
       <input type="range" min="0" max="27" value="10" id="overlap" aria-label="Number in both groups of 27">
       <button type="button" data-overlap="27" aria-label="All 27 in both groups">All 27</button>
     </div>
-    <figcaption>Each position represents one of 73 people. Faces form the inner ring. Move the slider to change the overlap.</figcaption>
+    <figcaption>Each position stands for one of 73 people. Faces are on the inner ring. Try None and All 27. Watch the two totals.</figcaption>
   </figure>
   <noscript><img class="still" src="groups.png" width="1200" height="800" alt="An example with ten people in both groups of 27."></noscript>
 </div>
 <div class="paper">
 <div class="prose">
+<p>Suppose you want to study people who respond the same way to faces and unfamiliar symbols. How many could you invite back on the strength of these figures?</p>
 <p>Look for <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf#page=111">G_front_sup in Table 23</a>. It’s the row for the superior frontal gyrus. Under deactivation, the first and last entries are both 36.99%. That’s 27 of the 73 people in this part of the study.</p>
 
 <p>The first entry is for faces. The last is for symbols that look like letters, which the researchers call false fonts. The two lists could have exactly the same names. They could also have nobody in common.</p>
 
-<p>With eight numbers from the table we can prove that some people <em>must</em> turn up more than once.</p>
+<p>Now stay with faces and move to another row. In a second region, 69 of the 73 people showed an <em>increase</em>. Try to put all 27 decreases among the four people who missed that increase.</p>
 
 <h2>Who showed both responses more than once?</h2>
 
@@ -89,7 +91,7 @@
   <tfoot><tr><th scope="row">Total</th><td>274</td><td>107</td><td>89</td></tr></tfoot>
 </table>
 
-<p>We added the last column. Take faces. Just four people lack the increase. Even if all four showed the decrease, that leaves at least 23 who had both.</p>
+<p>We added the last column. Even if all four showed the decrease, that leaves at least 23 with both responses to faces. We can make the same deduction for each kind of image.</p>
 
 <p>Together the four rows require at least 89 pairs. Could just five people have a pair more than once?</p>
 
@@ -111,7 +113,7 @@
 
 <figure id="try" hidden>
   <h3>Build a group of 73</h3>
-  <p>These people are fictional. Both sliders keep the eight study counts fixed.</p>
+  <p>These people are fictional. Choose Same 27, then switch between Fewest and Most. How many people can have repeated pairs while the same names stay on both lists?</p>
   <div class="choice">
     <label for="shared">People in both groups of 27</label>
     <output for="shared" id="shared-value">10</output>
@@ -149,7 +151,7 @@
   <figcaption>The second slider keeps both lists of 27 fixed. If you change the overlap, the repeat count moves only if it falls outside the new range.</figcaption>
 </figure>
 
-<p>Every whole number from 19 to 50 works with the same two lists. Would it still be worth asking whether they match?</p>
+<p>Every whole number from 19 to 50 works with the same two lists. A perfect match would give us 27 candidates to invite back. It would still leave a choice of 32 answers to the question about repeated pairs.</p>
 
 <h2>What could a yes tell us?</h2>
 

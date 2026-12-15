@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Take away any two · FactGraph</title>
-  <meta name="description" content="Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?">
+  <meta name="description" content="Tell me which two cards to lose and I can make the target with four others. Make me choose what to keep first and I need all sixteen.">
   <meta name="theme-color" content="#0a1017">
   <link rel="canonical" href="https://factgraph.org/blog/take-away-any-two/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../notes.css?v=2">
   <link rel="stylesheet" href="cards.css">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Take away any two">
   <meta property="og:url" content="https://factgraph.org/blog/take-away-any-two/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?">
+  <meta property="og:description" content="Tell me which two cards to lose and I can make the target with four others. Make me choose what to keep first and I need all sixteen.">
   <meta property="og:image" content="https://factgraph.org/blog/take-away-any-two/sixteen.png">
   <meta property="og:image:alt" content="Four of sixteen cards are highlighted. Two have weight nine and two have weight one.">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,16 +28,17 @@
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="../">Research notes</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#mathematics">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">Research note <span>08</span></p>
+    <p class="eyebrow">Mathematics <span>Note 08</span></p>
     <h1>Take away <em>any two</em></h1>
-    <p class="deck">Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?</p>
+    <p class="deck">Tell me which two cards to lose and I can make the target with four others. Make me choose what to keep first and I need all sixteen.</p>
     <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
   </div>
 
@@ -83,6 +84,8 @@
 </div>
 <div class="paper">
 <div class="prose">
+  <p>Think of the cards as rows of data. You want to send someone enough rows to reproduce a weighted average of 1/20 in each column. They’ll reject two rows they don’t trust. How small a file can you send?</p>
+  <p>A₁ is already out. Cross out B₁₂ as well. Two combinations still work. Try Next four to see the other one. Now cross out A₂ too. Can a different choice of weights save you?</p>
   <section id="check" aria-labelledby="check-title">
     <h2 id="check-title">Check the four columns</h2>
     <div id="survival">
@@ -107,7 +110,7 @@
     <p class="back" data-interactive hidden><a href="#board">Try another choice <span aria-hidden="true">↑</span></a></p>
   </section>
 
-<p>Why bother with a third card? Imagine I want to save space. I put away one card for good. <em>Then</em> you get to cross out two. Can I get away with keeping fifteen?</p>
+<p>Why try three deletions if the reader only gets two? The first is mine. If I leave one row out of the file, the reader can still reject two more. To make me send all sixteen, you need a reply to <em>every</em> first choice I could make.</p>
 <p>You can test every card with a pencil. The four A cards have a 1 in the position printed beside the A and zeros elsewhere. To make B₁₂, put a 2 in position 1 and a −1 in position 2. Fill both remaining places with −4. Use the same rule for every other B.</p>
 <h2>Six ways to make the target</h2>
 <p>Here are all six rows I use. Cross out a card everywhere you see it. Try A₁ and B₁₂ first.</p>
@@ -123,7 +126,7 @@
   </tbody>
 </table>
 <p>Rows two and three still work. One A takes out three rows and one B takes out just one. Two B cards can spoil at most two rows. Two A cards leave exactly one row, the one with the other two A cards. That covers all <strong>120 pairs</strong>.</p>
-<p>Now put away B₁₂ for good. Cross out A₁ and A₂. Read down the table. <strong>Every row fails.</strong></p>
+<p>Keep A₁ and B₁₂ crossed out and add A₂. Read down the table. <strong>Every row fails.</strong></p>
 <p>I could still try using all thirteen cards that remain. I could give one of them a weight of a millionth and another a weight of half. I can use any nonnegative weights that add up to one. How could you rule out every possibility?</p>
 <h2>A score that no average can beat</h2>
 <p>Double the first number and add the second. On B₁₂ the score is twice 2 minus 1, which gives 3. A₁ scores 2 and A₂ scores 1. Those are the three cards we lost.</p>
@@ -134,7 +137,7 @@
 <p>Let someone else write the numbers on the cards. Give them as many cards as they like. They can even pick a different target, as long as it survives any two deletions.</p>
 <p><strong>Sixteen always suffice for four columns.</strong> That’s the harder half of the proof. A way in comes from <a href="../the-missing-pair/">our last puzzle about six teams</a>. The table above is the same team sheet. The A cards play on three teams each. Every B plays on just one.</p>
 <p>Here’s how teams turn up even when you know nothing about the cards. Keep throwing away cards you can spare. For each indispensable card, two more deletions now defeat you. There’s a score that puts the target above all the survivors. The three lost cards must all score at least as high as the target, or two deletions would have done the job.</p>
-<p>If a handful of those triples covers the cards, we’re done. <a href="paper.pdf#page=2">Page 2</a> makes “a handful” precise. Either five triples cover everything, or we can put the scores on a common scale. In the second case we can find teams of at most four cards that block every attempt to beat them all at once.</p>
+<p>If five triples cover the cards, we have at most fifteen cards. Otherwise <a href="paper.pdf#page=2">page 2</a> shows how to put the scores on a common scale. From those scores we can find teams of at most four cards that block every attempt to beat them all at once.</p>
 <p>Keep just enough teams that any two absences still leave a full team. Every card has to appear, since otherwise we could have thrown it away. For each team there’s a pair of absences that stops every other team and leaves that team intact. Draw an edge joining the two absent players.</p>
 <p><a href="paper.pdf#page=6">Now shuffle the players.</a> Which edge gets both its players first? If two finish together, nobody wins. Those ties help bound how many different players there can be. Counting them twice would spoil the proof. The trick on <a href="paper.pdf#page=7">page 7</a> is to work backwards from the person who just arrived.</p>
 <h2>How many cards for any number of columns?</h2>
