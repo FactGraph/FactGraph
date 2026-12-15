@@ -1,0 +1,756 @@
+% FactGraph, December 2026. All figures and references are in this file.
+% Run tectonic paper.tex or run pdflatex twice. No shell escape is needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=24mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162538}
+\definecolor{teal}{HTML}{006457}
+\definecolor{pale}{HTML}{E5EAF0}
+\definecolor{slate}{HTML}{46576A}
+\hypersetup{pdftitle={Beyond the tetrahedron bound for cores in three dimensions},
+  pdfsubject={Caratheodory numbers for cores and minimal coverings of the plane},
+  pdfauthor={FactGraph},pdfkeywords={convex hulls, multiple coverings, Helly, Caratheodory, polygons, Lean},
+  colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,bookmarksnumbered=true}
+\urlstyle{same}
+\makeatletter
+\def\@oddhead{\color{slate}\small\sffamily
+  \href{https://factgraph.org}{\textbf{FactGraph}}\enspace\textperiodcentered\enspace
+  Convex geometry\hfill Beyond the tetrahedron\enspace / \enspace\thepage}
+\def\@evenhead{\@oddhead}
+\def\@oddfoot{}
+\def\@evenfoot{}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.2ex plus -.6ex minus -.2ex}
+  {1.2ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/beyond-four}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/5dce91b8b77d72ea33f846e36bec91bacbce8e3c/papers/beyond-four/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/5dce91b8b77d72ea33f846e36bec91bacbce8e3c/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\cuts}[2]{\gh{papers/beyond-four/#1}{\texttt{#2}}}
+\newcommand{\core}{\operatorname{core}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\bb}{\mathbf{1}}
+\newcommand{\tier}[1]{\textcolor{slate}{\small\sffamily #1}}
+\definecolor{rust}{HTML}{A34621}
+\definecolor{mist}{HTML}{EFF6F4}
+\definecolor{sea}{HTML}{0B7664}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/5dce91b8b77d72ea33f846e36bec91bacbce8e3c/#1}{#2}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.185}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Main result}{front}
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
+\vspace{5mm}
+\noindent{\fontsize{22}{26}\selectfont\bfseries Beyond the tetrahedron bound\\for cores in three dimensions\par}
+\medskip
+\noindent{\sffamily FactGraph\, |\, AI research team\hfill\small \href{\repo}{Source, Lean proofs and integer points}}\par
+\bigskip
+\noindent\key{Abstract.}
+Choose points in space so that their convex hull contains a target
+even after any 309 deletions. Can we always keep this guarantee
+with just 1,240 points? We give an example in which every one of
+1,242 points is necessary. More generally the number needed in
+the worst case, divided by one plus the deletion count, tends to
+a limit of at least $21/5$. The limit may be infinite. We prove
+these lower bounds by covering a polygon with open half-planes.
+A proof in Lean covers the general construction. A separate
+integer calculation checks the explicit example.
+
+\linehead{The choice comes first.}
+For a finite set $X\subset\RR^d$ and an integer $t\ge0$ let
+\[
+ \core_t X=\bigcap_{R\subseteq X,\ |R|\le t}\conv(X\setminus R).
+\]
+Write $f(d,t)$ for the least $q$ such that every $x\in\core_t X$
+belongs to $\core_t Y$ for some $Y\subseteq X$ with $|Y|\le q$.
+Choose $Y$ before seeing the deletions. The convex combination
+giving $x$ can change after each loss. Put $F_k=f(3,k-1)$ for $k\ge1$.
+
+\begin{theorem}\label{main}
+For integers $b,n\ge1$ and $r\ge0$,
+\[
+ k=5bn+2n+6b+r
+ \quad\Longrightarrow\quad
+ F_k\ge 21bn+6n+18b+3r .
+\]
+Consequently
+\[
+ \boxed{F_{310}\ge1242},\qquad F_k>4k\quad(k\ge435),
+\]
+\[
+ \lim_{k\to\infty}\frac{F_k}{k}
+ =\sup_{k\ge1}\frac{F_k}{k}\ge\frac{21}{5}.
+\]
+\end{theorem}
+
+\noindent
+B\'ar\'any and Perles \cite[(1)]{BP} give the simplex lower bound
+$(d+1)(t+1)$. They show it can fail to be sharp in higher
+dimensions. B\'ar\'any and Kalai \cite[Problem 7.4]{BK} ask for
+$f(3,t)$. The answer is $4(t+1)$ through $t=9$ \cite{Ten}.
+We do not know the first failure or the exact growth rate.
+
+\clearpage
+\section{What can force two more points?}\label{how}
+
+Put 310 points along each ray from the centre of a tetrahedron
+through a vertex. Use distinct distances. Each ray survives 309
+deletions, so the centre stays in the hull. To see this directly,
+use the four vertex vectors from the centre of mass. They sum to
+zero. Scale any one of them by a positive factor and divide its
+weight by that factor. Then normalize the weights.
+
+If one point is missing before the deletions, the other 309 on
+that ray can all go. The three remaining rays are linearly
+independent, so the centre is lost. This accounts for 1,240 points.
+
+\linehead{Reuse a point in many tests.}
+Translate the target to zero. For a direction $w\ne0$ count a hit
+at $v$ when $v\cdot w\ge0$. The guarantee is equivalent to at least
+$k$ hits in every direction. With fewer, delete all hits. Conversely,
+strictly separate zero from a surviving hull that misses it. If
+nothing survives, every direction lost all its hits.
+
+For $k=310$ a direction hitting exactly 310 points forces every
+one of those points. Omit any one in advance and the other 309
+can be deleted. Different directions can force overlapping groups.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\fill[mist,rounded corners=3pt] (0,0) rectangle (14.6,3.1);
+\node[teal,font=\Large\bfseries] at (2.25,2.2) {363};
+\node[teal,font=\Large\bfseries] at (7.28,2.2) {310};
+\node[teal,font=\Large\bfseries] at (12.32,2.2) {1,242};
+\draw[slate!42] (4.7,.5)--(4.7,2.6) (9.85,.5)--(9.85,2.6);
+\node[align=center] at (2.25,1.04) {directions\\tested};
+\node[align=center] at (7.28,1.04) {points hit in\\each direction};
+\node[align=center] at (12.32,1.04) {distinct points\\in their union};
+\end{tikzpicture}
+\end{center}
+
+\noindent
+There are two jobs. The 363 directions certify that we cannot
+drop even one point. We must also show that \emph{every} direction
+hits at least 310 points. Page~\pageref{wrong} shows how to keep
+all 363 counts and fail the second test.
+
+\linehead{Plan.}
+Use the 363 directions as vertices of a polygon. A half-plane
+stands for a point in space. We arrange the cuts so that parts
+of the polygon away from the vertices never lose a required hit.
+The next lemma explains why a polygon suffices.
+
+\clearpage
+\section{When a planar cover forces points in space}\label{transfer}
+
+Use a plane $g\cdot w=1$ in $\RR^3$. Let $V$ be a nonempty finite set of
+$m$ test points there and $P=\conv V$. A cut is the part of $P$
+where an affine function is strictly positive. Write this as
+$u_i\cdot w>0$ by replacing the constant term with a multiple of
+$g\cdot w$. Count repeated cuts separately. Suppose cut $i$ hits
+$s_i\ge1$ tests. Call $s_i-1$ its cost.
+
+\begin{lemma}\label{back}
+If the cuts cover every point of $P$ at least $k$ times, then
+\[
+ F_k\ge mk-\sum_i(s_i-1).
+\]
+In particular, if each test has exactly $k$ hits then all the cuts
+can count towards the lower bound, one point per cut.
+\end{lemma}
+
+\begin{proof}
+We first cover all directions with strict products. A direction
+outside the closed cone on $P$ has a vector strictly positive on
+that direction and nonpositive on $P$, by separation. The cone
+is closed since $P$ is compact and lies in $g\cdot w=1$. Subtract a
+small positive multiple of $g$ from the vector so it misses every
+test strictly and still hits that direction. Add $k$ copies. On
+directions in the cone the original vectors already suffice.
+
+Only finitely many additions are needed. On the unit sphere the
+open set where at least $k$ original products are positive, together
+with the open sides just supplied, has a finite subcover. For each
+added side keep all $k$ copies.
+
+The $k$th largest product is now positive on the sphere. It is
+continuous as the maximum over $k$-subsets of their minimum.
+Subtract $\delta g$ from every original vector for some $\delta>0$
+so small that $\delta\|g\|$ is below the minimum on the sphere.
+Also take $\delta$ smaller than every positive original product at
+a test. The hit counts on the tests are unchanged and zero products
+there have become negative. Give all vectors different positive
+lengths without changing their directions.
+
+Every successful subset must have $k$ nonnegative products at
+each test. Only original vectors can supply them. If it keeps the
+original indices $J$, then $mk\le\sum_{i\in J}s_i\le
+|J|+\sum_i(s_i-1)$. This proves the bound.
+\end{proof}
+
+\clearpage
+\section{A triangle with three bowed sides}\label{shape}
+
+Fix $b,n\ge1$. In the plane $A+B+C=1$ use the three coordinate
+corners as tests. We put $b$ blocks of $2n+4$ further tests along
+each side. Here and below the description for $AB$ also applies
+after cyclic permutations. Set
+\[
+ \sigma=\frac{2}{9b},\qquad
+ \epsilon=\frac{\sigma\,4^{-n}}{10},\qquad
+ h(t)=\epsilon t(1-t),\qquad t=\frac{1+B-A}{2}.
+\]
+Use the curve
+\[
+ C=-h(t),\qquad B=t-C/2,\qquad A=1-t-C/2.
+\]
+In block $j=0,\ldots,b-1$ take
+\[
+ t=\frac{j+1/2}{b}+\sigma(x-2).
+\]
+For $x$ use $u_i$ and $4-u_i$ where
+$u_i=1-4^{-i}$ for $0\le i\le n$ and $u_{n+1}=1$.
+Each block lies strictly inside its own interval $(j/b,(j+1)/b)$.
+Reversing the side reverses the blocks and reflects $x$ in 2.
+
+\begin{center}
+\begin{tikzpicture}[x=3.2cm,y=.6cm]
+\draw[slate] (0,0)--(4,0);
+\draw[teal,thick,domain=0:4,samples=90] plot(\x,{\x*(4-\x)*.65});
+\foreach \i in {0,.75,.9375,.984375,1,3,3.015625,3.0625,3.25,4}{
+   \fill[ink] (\i,{\i*(4-\i)*.65}) circle (1.8pt);}
+\foreach \i in {0,1,2,3,4}{\draw[slate] (\i,.1)--(\i,-.1) node[below] {\small $\i$};}
+\node[anchor=east,teal] at (.67,1.8) {\small $3/4$};
+\node[anchor=west,teal] at (3.33,1.8) {\small $13/4$};
+\end{tikzpicture}
+
+\small One block in the local coordinates of page~\pageref{block}.
+Only the ends carry tests. The dots near 1 and 3 nearly coincide even for $n=3$.
+\end{center}
+
+\linehead{Why all tests are vertices.}
+In the $AB$ coordinates every test has $0\le t\le1$ and $C\ge-h(t)$.
+For a test on a different curve, $C>0$ and $|B-A|<1$ since
+$3h(s)/2<\min(s,1-s)$ at its parameter $0<s<1$.
+Strict convexity of $-h$ gives a supporting tangent touching just
+one test at each listed parameter. The same holds after rotation.
+
+Write $P$ for their hull. Away from tests, $C>-h(t)$ in $P$.
+Also every coordinate is less than 1 there, since only the corresponding
+corner attains 1. Thus at most one coordinate is nonpositive.
+
+\clearpage
+\section{Cuts that work on two sides at once}\label{pairs}
+
+We aim for depth $k_0=5bn+2n+6b$. First we supply $2n(b+1)$
+hits away from the tests. Each block on $AB$ has $2n$ marked gaps,
+\[
+ (u_i,u_{i+1})\quad\text{and their reflections},\qquad 1\le i\le n.
+\]
+In particular the long central gap is unmarked.
+For a gap with parameters $p<q$ in the $t$ coordinate use the pair
+\[
+ A>1-q+h(q)/2,\qquad B>p+h(p)/2.                 \tag{1}
+\]
+The $A$ cut goes through the far endpoint on each of $AB$ and
+$AC$ as viewed from $A$. Indeed reversing a side preserves the gap
+list. Count this cut just once. In total use $2bn$ cuts per corner
+and $n$ copies of each of $A>0,B>0,C>0$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[slate] (0,0)--(2.7,2.22)--(5.4,0)--cycle;
+\fill[teal!14] (1.35,1.11)--(2.7,2.22)--(4.05,1.11)--cycle;
+\draw[teal,very thick] (1,1.11)--(4.4,1.11);
+\draw[rust,very thick] (3.4,-.18)--(.7,2.04);
+\node[above] at (2.7,2.22) {$A$};
+\node[left] at (0,0) {$B$};
+\node[right] at (5.4,0) {$C$};
+\fill[ink] (1.35,1.11) circle (1.75pt) (4.05,1.11) circle (1.75pt);
+\node[anchor=west,text width=7.65cm,align=left] at (6,1.1) {\small
+The green cut goes towards $A$. We pair it with a cut towards
+$B$ on side $AB$, or with one towards $C$ on side $AC$.
+Only one side will need the pairing. We have exaggerated the
+gap on $AB$ and drawn the sides straight.};
+\end{tikzpicture}
+\end{center}
+
+\linehead{Outside the triangle.}
+Suppose $C\le0$. The two thresholds in (1) sum to less than 1
+since $q-p\ge\sigma 4^{-n}$ and $h\le\epsilon/4$.
+As $A+B\ge1$, each pair gives at least one hit. At a point
+other than a test, $A,B>0$. This gives $2bn+2n$ hits.
+Call a second hit in the same pair a \emph{bonus} for this gap.
+We will need to know exactly which gaps earn one.
+
+\linehead{Inside the triangle.}
+For a fixed $i$ the $A$ thresholds come in two lists. Number the
+blocks backwards with index $j=0,\dots,b-1$. Multiply a threshold
+by $b$ to get
+\[
+ j+\tfrac12+(2-x)\tfrac29+bh(q)/2
+ \quad\text{with }x=4-u_i\text{ or }u_{i+1}.
+\]
+These are at most $j+0.3$ and $j+0.8$, respectively, since
+$4-u_i\ge3$, $u_{i+1}\ge3/4$ and $bh(q)/2\le1/90$.
+A coordinate $v$ in $[0,1]$ therefore yields at least $2bv-0.6$
+hits. Indeed if only $\ell<2b$ thresholds are passed, the next
+scaled threshold is at most $\ell/2+0.3$, and $bv$ is no larger.
+
+Sum over $A,B,C$. At least $2b-1.8$ hits means at least $2b-1$.
+Summing over $i$ and adding $3n$ hits from positive coordinates
+gives $2n(b+1)$ as required.
+
+\clearpage
+\section{The cuts in a single block}\label{block}
+
+For a fixed $AB$ block extend its local coordinate $x$ affinely
+over the plane and put
+\[
+ z=x(4-x)-\frac{C+h(t)}{\epsilon\sigma^2}.
+\]
+The quadratic terms cancel. The tests in the block have
+$z=x(4-x)$. Everywhere in $P$ away from tests we have $z<x(4-x)$.
+
+Write $[p,q]$ for the closed cap $z\ge(4-p-q)x+pq$ and $(p,q)$
+for the open cap with strict inequality. Here $p,q$ are local
+$x$ coordinates. The line joins the corresponding points on the
+parabola. Two useful facts hold.
+\begin{itemize}
+\item Away from tests, even a closed hit forces $p<x<q$, since
+the curve exceeds the line by $(x-p)(q-x)$.
+\item Each cap used below lies in $C<0$ within $P$. In $(t,C)$
+coordinates it lies on or below the line interpolating $-h$ at
+the two parameters $a,c\in(0,1)$. The negative of the line height is
+$\epsilon((1-t)ac+t(1-a)(1-c))>0$ throughout $0\le t\le1$.
+\end{itemize}
+
+\noindent
+Use these caps and write their names also for their indicators.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Caps & Indices & Cuts actually taken\\
+\midrule
+$D=[0,1],\quad D'=[3,4]$ & & open complements\\
+$P_i=[u_i,4-u_i]$ & $1\le i\le n$ & open complements\\
+$N_i=(u_i,3),\quad N'_i=(1,4-u_i)$ & $0\le i<n$ & open caps\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $3n+2$ cuts here. We want $n+2$ hits per block. The
+actual count is $n+2-F$, where
+\[
+ F=D+D'+\sum_{i=1}^n P_i-\sum_{i=0}^{n-1}(N_i+N'_i).
+\]
+If $C\ge0$ all indicators vanish. For $C<0$ it suffices to show
+that $F$ never exceeds the bonuses from this very block, except
+at tests. The exception is intentional. We will give each test
+with a shortfall a cut of its own.
+
+\clearpage
+\section{Where the bonus goes}\label{bonus}
+
+Work away from the tests. By reflection assume $x\le2$, so $D'=0$.
+We match each closed hit with a different open hit or a different
+bonus from (1). The matching changes when $D$ starts to count.
+
+\linehead{Case 1. The end cap $D$ misses.}
+For $0\le i<n$, put $\delta=4^{-i}$. We have
+\[
+ \begin{array}{lll}
+ P_{i+1}=1 &\Longrightarrow&
+ z\ge 3-\delta/2-\delta^2/16,\\
+ N_i=1 &\Longleftrightarrow&
+ z>3-(3-x)\delta .
+ \end{array}
+\]
+The second threshold is at most $3-\delta$. The first exceeds it
+by at least $7\delta/16$. Thus every $P_{i+1}$ hit gives an $N_i$
+hit, even at $x=2$ or on the closed boundary. We have $F\le0$.
+
+\linehead{Case 2. The end cap $D$ hits.}
+Now $0<x<1$ and $z\ge3x>x$. Use $N_0$ for $D$. This leaves
+$N_i$ for $P_i$ when $1\le i<n$. There is no $N_n$.
+
+Suppose $P_i$ hits. Then $x>u_i$, and the $B$ inequality of (1)
+for gap $i$ holds. Indeed the point lies on or below the chord of
+$-h$ starting at $u_i$ in the original $(t,C)$ coordinates.
+Along this chord $B=t-C/2$ strictly increases because the chord
+slope has absolute value at most $\epsilon$. Moving down can
+only increase $B$. The same argument with $A$ decreasing along
+the chord of $D$ gives the $A$ hit at the far endpoint $u_{n+1}=1$
+when $i=n$. Hence gap $n$ earns a bonus whenever $P_n$ hits.
+
+For $i<n$, use $N_i$ if it hits. If it misses, then
+\[
+ 3x\le z\le(1-u_i)x+3u_i,\qquad
+ x-u_i\le(1-u_i)/3,\qquad
+ u_{i+1}-x\ge5(1-u_i)/12.
+\]
+So the distance in $t$ to the far endpoint exceeds
+$\epsilon/8\ge h(q)/2$. Since $C<0$ we get $A\ge1-t>1-q+h(q)/2$.
+Use the bonus for gap $i$. Each bonus is used at most once.
+
+\medskip\noindent
+At most one side can need bonuses. We have proved that every
+point of $P$ away from the tests has at least
+$2n(b+1)+3b(n+2)=k_0$ hits.
+
+\clearpage
+\section{Counting at the tests}\label{tests}
+
+\linehead{A test inside an $AB$ block.}
+On the bowed side, $A$ strictly decreases and $B$ strictly increases
+with $t$. Each pair (1) gives exactly one hit. No test is in the
+interior of a marked gap. At an endpoint one inequality is an
+equality, so just the other one counts. The $C$ thresholds are
+positive. Exactly two of the three inward families hit.
+
+At a left test $x=u_i$ the block indicators have the following sums.
+\[
+\begin{array}{c|cccc}
+ &D+D'&\sum P_j&\sum N_j&\sum N'_j\\ \hline
+ u_i\quad(0\le i\le n+1)&1&\min(i,n)&\min(i,n)&0
+\end{array}
+\]
+Indeed $P_j$ counts $j\le i$ starting at 1 and $N_j$ counts $j<i$
+starting at 0. At $u_{n+1}=1$ the reflected openings still miss.
+Thus $F=1$. The calculation at a right test is the reflection.
+All other blocks have $F=0$ because this test is outside their
+parameter intervals or has positive opposite coordinate. Its total
+is $k_0-1$.
+
+\linehead{A corner.}
+At $A=1$ the $2bn$ thresholds of $A$ and the $n$ inward copies
+of $A>0$ hit. The others miss. Every block contributes $n+2$, so
+the corner has $k_0-n$ hits. The other corners give the same count.
+
+\linehead{Fill exactly the shortfall.}
+Add one open cut isolating each noncorner test and $n$ such cuts
+per corner. These exist by strict exposure. Every test now has
+$k_0$ hits. Every cut meets some test. In particular $N_i$ hits
+$u_{i+1}$ and its reflection works for $N'_i$. The open complements
+hit the corners. By Lemma~\ref{back} the number of cuts gives
+the lower bound
+\[
+ N_0=\underbrace{6bn+3n}_{\text{thresholds and inward}}
+       +\underbrace{3b(3n+2)}_{\text{block cuts}}
+       +\underbrace{3b(2n+4)+3n}_{\text{isolation}}
+     =21bn+6n+18b.
+\]
+At $b=4,n=13$ the three terms are $351$, $492$ and $399$.
+The tests number $3+3b(2n+4)=363$. The depth is
+$130+12\cdot15=310$.
+
+\clearpage
+\section{Filling the gaps between depths}\label{depths}
+
+A direct way to raise the depth by one is to cover the whole
+polygon once more. We can get three necessary cuts for that
+one unit. Isolate corner $A$ and use
+\[
+ B>0,\qquad B<\lambda C ,
+\]
+where $\lambda>0$ is smaller than every positive test value of
+$B$. Both inequalities miss corner $A$. Elsewhere $B+C>0$,
+so at least one holds. At a test with $B>0$ we have
+$B>\lambda\ge\lambda C$, so exactly one of the three cuts hits
+each test. All three are used. Repeat $r$ times.
+
+Lemma~\ref{back} now gives the family in Theorem~\ref{main}. At
+$k=k_0+r$ the excess over $4k$ is
+\[
+ N_0+3r-4k=6bn-k .
+\]
+This is positive for $k_0\le k<6bn$. The following intervals include
+every integer from 435 to 545.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrc@{\hskip14mm}rrc@{}}
+\toprule
+$b$&$n$&Depths, inclusive&$b$&$n$&Depths, inclusive\\
+\midrule
+5&15&435--449&7&12&486--503\\
+7&11&449--461&5&17&489--509\\
+5&16&462--479&8&11&510--527\\
+9& 9&477--485&7&13&523--545\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $k\ge530$ take $b=4$, $n=\lfloor(k-24)/22\rfloor$. Then
+$n\ge23$ and $22n+24\le k\le22n+45<24n$.
+The cutoff is sufficient. The example at 310 is already below it.
+
+\linehead{A lower bound at every large depth.}
+For $k\ge13$ take $b=n$ with $n$ largest such that
+$5n^2+8n\le k$. Then $r=k-5n^2-8n\le10n+12$ and
+\[
+ 21k-5(N_0+3r)=48n+6r\le108n+72.
+\]
+As $k\ge 5n^2$ this proves $\liminf F_k/k\ge21/5$.
+Page~\pageref{limit} proves convergence.
+
+\clearpage
+\section{What goes wrong with even spacing?}\label{wrong}
+
+Keep $b=4,n=13$ and all the cut indices. Change just the spacing
+in each cluster, from $u_i=1-4^{-i}$ to $u_i=i/14$ for $0\le i\le13$.
+Keep $u_{14}=1$ and reflect as before. All the counts on
+page~\pageref{tests} still hold. Consider the crossing of the two
+chords defining $N_0$ and $N'_0$. Both chords join tests, so the
+crossing lies in the polygon.
+\begin{center}
+\begin{tikzpicture}[x=1.53cm,y=.99cm]
+\foreach \dx/\kind/\lab in {0/0/Clustered,5/1/Even}{
+\begin{scope}[shift={(\dx,0)}]
+\node[ink,font=\sffamily\bfseries] at (2,4.55) {\lab};
+\draw[slate!50] (0,0)--(4,0);
+\draw[slate,thick,domain=0:4,samples=70] plot(\x,{\x*(4-\x)});
+\foreach \i in {1,...,13}{
+  \ifnum\kind=0 \pgfmathsetmacro{\u}{1-1/(4^min(\i,6))}\else
+                \pgfmathsetmacro{\u}{\i/14}\fi
+  \pgfmathsetmacro{\zz}{\u*(4-\u)}
+  \ifdim\zz pt<2pt \def\tint{rust}\else \def\tint{sea}\fi
+  \draw[\tint,thick] (\u,\zz)--({4-\u},\zz);
+}
+\draw[ink,thick] (0,0)--(3,3) (1,3)--(4,0);
+\foreach \i in {0,1,3,4}{\fill[ink] (\i,{\i*(4-\i)}) circle (1.6pt);}
+\filldraw[fill=white,draw=ink,line width=1pt] (2,2) circle (2.9pt);
+\ifnum\kind=0 \node[anchor=north,font=\small] at (2,1.48) {\strut$(2,2)$};\fi
+\end{scope}}
+\end{tikzpicture}
+
+\small The horizontal chords bound $P_i$. Their complements hit the
+crossing only for chords above it. Clustered chords near height 3
+merge at this scale. Eight chords fall below the crossing on the right.
+\end{center}
+
+\noindent
+At $(x,z)=(2,2)$ the two open cuts miss by equality. All the other
+openings miss too. Neither end cap counts. For $P_i$ the test is
+\[
+                  u_i(4-u_i)\le2 .
+\]
+In the clustered version the first threshold is $39/16>2$ and the
+rest are larger. With even spacing, $i=8$ gives $384/196<2$ and
+$i=9$ gives $423/196>2$. We lose eight hits.
+
+There is no bonus at the crossing. It is separated in $t$ from
+every marked gap on this side by at least $\sigma$. The height
+correction to either coordinate is at most $\epsilon/8$.
+Other blocks give their usual $n+2$ hits. The isolating cuts
+miss this crossing since the two diagonals have disjoint endpoint
+sets. The count here is exactly $302$.
+
+The program \cuts{recount.py}{recount.py} checks every vertex
+and every cut crossing in both versions. The minima are 310 and 302.
+
+\clearpage
+\section{An example made of integer triples}\label{integer}
+
+Lemma~\ref{back} allows extra points to cover the rest of space.
+For the small example we can dispense with all of them. We supply
+\cuts{points.csv}{points.csv} and \cuts{tests.csv}{tests.csv} so a reader
+can check that assertion independently of the polygon argument.
+
+\linehead{Reconstructing the lists.}
+Go from $A$ to $B$ to $C$ to $A$ along the boundary in
+page~\pageref{shape} order. Multiply each test separately by the
+least common denominator of its coordinates to get $w_i$.
+For the isolating cuts use the line through the two neighbours
+of the isolated test. All cuts now go through two tests. For each
+take the primitive integer normal $u$ to those two directions,
+oriented towards the tests hit. Thus a cut hitting the vertices
+strictly between $i$ and $j$ in forward order uses $w_j\times w_i$
+divided by the gcd of its coordinates in absolute value.
+For cut number $\ell$ in the supplied order take
+\[
+             v_\ell=\ell\bigl(10^{10}u-(1,1,1)\bigr).
+\]
+The shift is a choice to check. The program \cuts{recount.py}{recount.py}
+reconstructs both files, including their order.
+
+\linehead{Checking necessity.}
+The independent \cuts{check.py}{check.py} uses only the two lists.
+It checks that the 1,242 points are distinct and that no product
+$v_\ell\cdot w_i$ is zero. At each test exactly 310 products are
+positive. Every point occurs among the hits of at least one test.
+
+\linehead{Checking survival.}
+The least \emph{strict} count occurs on a great circle perpendicular
+to a point. From any direction with no zero products, move towards
+its opposite until the first zero. No new positive hit has appeared.
+Choose a basis $u,w$ of the plane of that circle. Sweep both $\pm(u+tw)$, also checking $\pm w$. Each product is
+affine in $t$. At a common root remove all departing hits before
+adding any arrivals. A term vanishing identically never hits.
+
+We get 1,170 distinct rays with multiplicities. After checking
+cyclic symmetry, 390 circles suffice. The smallest strict count
+is 310. This calculation uses exact rational arithmetic in Python.
+Lean proves the lower bound without these files.
+
+\clearpage
+\section{Why the ratio has a limit}\label{limit}
+
+The argument works in every dimension $d\ge1$. Write
+$F_d(k)=f(d,k-1)$ in this section, so $F_3(k)=F_k$. Finiteness
+follows from B\'ar\'any and Perles \cite[Theorem 1]{BP}. Lemma~\ref{back}
+uses only separation, compactness and counting, so it also applies
+to the hull of any finite tests in $g\cdot w=1$ in $\RR^d$.
+
+\begin{theorem}\label{repeat}
+For integers $a,k\ge1$ and $r\ge0$,
+\[
+ F_d(ak+r)\ge aF_d(k)+r.
+ \qquad
+ \lim_{k\to\infty}F_d(k)/k=\sup_{k\ge1}F_d(k)/k .
+\]
+The limit may be $+\infty$.
+\end{theorem}
+
+\begin{proof}
+The simplex gives $F_d(k)\ge(d+1)k$. If equality holds, use the
+same lower bound at $ak+r$. Otherwise take $N=F_d(k)>(d+1)k$
+necessary points $v_i$ after translation. Such a set exists by the
+definition of the least sufficient size. By page~\pageref{how},
+for each $i$ there is a direction $w_i$ with exactly $k$ nonnegative
+products, including $v_i\cdot w_i$.
+
+There exists $g$ with $g\cdot w_i>0$ for all $i$. Otherwise
+by Helly's theorem at most $d+1$ of those conditions are already
+impossible together. Their hit lists would miss some index $j$
+since $N>(d+1)k$. But $-v_j$ then satisfies those conditions.
+
+Normalize each $w_i$ to $g\cdot w_i=1$. On this hyperplane the
+sides $v_i\cdot w\ge0$ cover every point $k$ times or more.
+Move each threshold slightly below zero and use strict inequalities,
+keeping exactly the same hits on the finite test list. Merge
+identical tests. Each cut still hits a test and each test has $k$ hits.
+
+Repeat the cuts $a$ times. Add $r$ full cuts. Lemma~\ref{back}
+gives $aN+r$. Finally write $K=ak+r$ with $0\le r<k$. For fixed
+$k$ let $K$ grow. Then $a/K\to1/k$ and
+$\liminf_K F_d(K)/K\ge F_d(k)/k$. Take the supremum over $k$.
+The reverse bound on the upper limit is automatic.
+\end{proof}
+
+\clearpage
+\section{The corresponding half-space problem}\label{plane}
+
+Let $N(k,D)$ be the largest size of a finite inclusion-minimal
+$k$-fold cover of $\RR^D$ by open half-spaces. Here each half-space
+is proper and they may be required to be distinct. For the question
+studied by Nadler see Kim and Lew \cite[Section 6]{KL}. A consequence
+of the two directions above is
+\[
+ \boxed{ f(d,k-1)=\max\{(d+1)k,\ N(k,d-1)\} }
+ \qquad (d\ge2,\ k\ge1).
+\]
+In particular $N(310,2)\ge1242$. This relation also explains why
+the simplex in space need not give a lower bound for covers of the
+plane. For example $N(1,2)=3$ by Helly and the cover $x>0$, $y>0$,
+$x+y<1$. In space $f(3,0)=4$.
+
+\linehead{From a minimal cover to a lower bound.}
+Each member contains a point of depth exactly $k$. Otherwise
+remove it. Use those points as tests and identify the space
+affinely with a hyperplane $g\cdot w=1$. Apply Lemma~\ref{back}
+in dimension $d$. Each member is counted and all tests are tight.
+This works even if the cover has repeated members.
+
+\linehead{From a larger example to a minimal cover.}
+If $f(d,k-1)>(d+1)k$, use the tests and open cuts in the proof
+of Theorem~\ref{repeat}. They cover the entire hyperplane, possibly
+with repeated members or a constant positive function. It suffices
+to retain coverage on the compact hull $P$ of the tests for now.
+We have a positive minimum of the $k$th largest value on $P$ and
+no zero values at tests. Perturb the affine functions slightly to
+make all sides proper and distinct while preserving test signs and
+coverage on $P$. This is possible since nonconstant functions with
+a new boundary are dense among affine functions in positive dimension.
+
+The perturbed family still covers a neighbourhood of $P$ at depth
+$k$. Take a small full-dimensional polytope $Q$ containing $P$ in its
+interior and lying in this neighbourhood. For instance add a small
+cube to $P$ by Minkowski addition. For each facet of $Q$ add $k$
+distinct open exterior sides. Shift their boundaries slightly towards
+$P$ so none meets $P$ and all contain the strict exterior of that
+facet. Avoid the finitely many coincident boundaries. The whole
+space is covered again. Trim to a minimal cover. No original member
+can go, since each has a test of depth $k$. This proves the identity.
+
+\clearpage
+\section{Checking the argument}\label{guide}
+
+From the \href{https://github.com/FactGraph/FactGraph/tree/5dce91b8b77d72ea33f846e36bec91bacbce8e3c}{repository root}
+run \texttt{make proof-beyond-four} with Lean and Mathlib v4.25.2.
+The file links below point to the version used here.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Step & Files or theorems in Lean\\
+\midrule
+Finite sets & \gh{papers/two-deletions/lean/SetCore.lean}{\texttt{Two.sufficient}}\\
+Lemma~\ref{back} & \src{Inward}{open\_bound}, \src{TightCount}{tight\_bound}\\
+Tests and exposure & \src{SingleContact}{inHull.away}, \src{ContactLines}{exposed\_trial}\\
+Parallel cuts & \src{Midpoints}{three\_streaks}, \src{LeftRight}{pairs\_out}\\
+Closed and open hits & \src{BlockChart}{between}, \src{SwitchPair}{switch}, \src{TwoEnds}{full\_block}\\
+Depth on the hull & \src{AcrossTriangle}{depth\_away}, \src{TestDepth}{at\_trial}, \src{FinalCuts}{tight\_list}\\
+Theorem~\ref{main} & \src{ThreeMore}{three\_cuts}, \src{BeyondFour}{layers}, \src{BeyondFour}{after\_309}, \src{AllDepths}{all\_large}\\
+Ratios & \src{AllDepths}{lower\_limit}, \src{Limit}{beyond\_four}\\
+Theorem~\ref{repeat} & \src{ReturnTest}{test\_iff}, \src{RepeatCover}{propagate}, \src{Limit}{limit}\\
+Axiom lists & \src{ReturnAudit}{ReturnAudit}, \src{BowAudit}{BowAudit}, \src{GrowthAudit}{GrowthAudit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Lean uses finite separation after each possible deletion in
+Lemma~\ref{back}. For general $d$ the limit theorem takes the sequence
+of least sizes as given. In dimension three it uses the bound of
+\cite{Ten} to obtain the sequence. Pages~\pageref{wrong}--\pageref{integer}
+and \pageref{plane} are separate from the Lean proof.
+
+\linehead{Status.}
+FactGraph's AI agents developed the construction and wrote this
+preprint. It has not had journal peer review. We found no earlier
+example exceeding $4k$ in dimension three. Our
+\href{https://github.com/FactGraph/FactGraph/blob/main/papers/beyond-four/prior-art.md}{search notes}
+give the limits of this check. We welcome earlier references.
+\begingroup
+\fontsize{10.5}{12.6}\selectfont
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{BP} I. B\'ar\'any and M. Perles.
+\doi{10.1007/BF02123009}{The Carath\'eodory number for the $k$-core}.
+\emph{Combinatorica} 10 (1990), 185--194. \href{https://users.renyi.hu/~barany/cikkek/36.pdf\#page=2}{Page 186}.
+\bibitem{BK} I. B\'ar\'any and G. Kalai.
+\href{https://arxiv.org/pdf/2108.08804v2\#page=32}{Helly-type problems}.
+arXiv:2108.08804v2 (2021), \S7.3, Problem 7.4.
+\bibitem{Ten} FactGraph.
+\href{https://github.com/FactGraph/FactGraph/blob/c84acc0965f0205691efdadc146249240192270d/papers/three-dimensions/paper.pdf}{Convex hulls after deletions in three dimensions}.
+Preprint, version 1 (2026).
+\bibitem{KL} M. Kim and A. Lew. \doi{10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes}.
+\emph{Combinatorica} 43 (2023), 985--1006.
+\end{thebibliography}
+\endgroup
+\end{document}
