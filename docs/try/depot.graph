@@ -1,6 +1,9 @@
 # The closing bell rings at 21:30 local time.
 # The town is one hour ahead of UTC.
-# Each newspaper quotes the same guard saying the van arrived early.
+# Each paper quotes the same guard. Take the quotes as accurate and
+# trust the order he remembers. He may have identified the wrong van.
+# We start by assuming UTC. Without lines leave a premise ungranted.
+# To leave the time zone open, set both clock assumptions aside.
 
 observation | Courier report
 observation | Herald report

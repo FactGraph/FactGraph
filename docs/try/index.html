@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Three papers quote one guard. Test what his story establishes, change a premise, then write and check an argument of your own in FactGraph.">
+  <meta name="theme-color" content="#0a1017">
+  <title>Was the van early? · Try FactGraph</title>
+  <link rel="canonical" href="https://factgraph.org/try/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./reader.css?v=1">
+  <script src="./app.js?v=1" defer></script>
+  <meta property="og:title" content="Was the van early? · FactGraph">
+  <meta property="og:description" content="Three papers agree. How many witnesses do we have? Read the evidence or try an argument of your own.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://factgraph.org/eclipse.jpg">
+  <meta property="og:url" content="https://factgraph.org/try/">
+</head>
+<body>
+<header>
+  <nav class="width" aria-label="Main">
+    <a class="home" href="../"><img src="../mark.svg" width="37" height="37" alt="">FactGraph</a>
+    <a href="../blog/">Research notes</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/032-reader">Source</a>
+  </nav>
+  <div class="width lead" id="depot">
+    <div>
+      <h1>Was the van <em>early?</em></h1>
+      <p>Three papers say a van arrived before the 21:30 bell. All three quote one guard. The gate log reads 21:04. The town is one hour ahead of UTC.</p>
+    </div>
+    <svg class="time" viewBox="0 0 560 208" role="img" aria-labelledby="dialtitle dialdesc">
+  <title id="dialtitle">The two readings of the log</title>
+  <desc id="dialdesc">In local time the entry could mean 21:04 or 22:04. The bell rings at 21:30 between them.</desc>
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e4766" stop-opacity="0"/>
+      <stop offset=".65" stop-color="#46607a" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#eaad79"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".16" stop-color="white"/>
+      <stop offset=".86" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glint">
+      <stop stop-color="#fcce90" stop-opacity=".56"/>
+      <stop offset="1" stop-color="#fcce90" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="fade"><path fill="url(#edge)" d="M0 0h560v138H0z"/></mask>
+    <pattern id="ticks" width="7.5" height="12" x="55" patternUnits="userSpaceOnUse">
+      <path stroke="#c8d5db" d="M.5 0v10"/>
+    </pattern>
+    <pattern id="windows" width="11" height="13" patternUnits="userSpaceOnUse">
+      <path fill="#ffe3ab" d="M1 2h7v7H1z"/>
+      <path stroke="#604539" stroke-width=".6" d="M4 2v7M1 5h7"/>
+    </pattern>
+    <path id="tree" d="M0 0v-35l-4 14h2l-5 10h3l-5 8H-1v3H1v-3h8l-5-8h3L2-21h2L0-35Z"/>
+    <g id="van">
+      <path fill="#111c2b" stroke="currentColor" stroke-width="1.45" d="M-30-7v-19q0-3 3-3H6q3 0 3 3v3h10l8 10 5 2v9h-62Z"/>
+      <path fill="currentColor" d="M-28-26H6v16h-34Z M12-21h6l6 8H12Z M28-10h4v3h-4Z"/>
+      <g fill="#0c1724" stroke="currentColor" stroke-width="1.8">
+        <circle cx="-18" cy="-2" r="4.5"/><circle cx="20" cy="-2" r="4.5"/>
+      </g>
+    </g>
+  </defs>
+  <g mask="url(#fade)">
+    <path fill="url(#dusk)" d="M0 0h560v132H0Z"/>
+    <g fill="#fff3ce">
+      <circle cx="108" cy="54" r=".8"/><circle cx="126" cy="33" r=".7"/>
+      <circle cx="172" cy="14" r="1"/><circle cx="196" cy="58" r=".8"/>
+      <circle cx="187" cy="43" r=".6"/><circle cx="239" cy="18" r=".6"/>
+      <circle cx="319" cy="29" r=".9"/><circle cx="299" cy="53" r=".5"/>
+      <circle cx="286" cy="19" r=".7"/><circle cx="387" cy="17" r=".7"/>
+      <circle cx="453" cy="36" r="1"/><circle cx="333" cy="12" r=".7"/>
+      <circle cx="429" cy="72" r=".5"/><circle cx="491" cy="59" r=".6"/>
+      <path d="M369 28a16 16 0 1 0 21 21 17 17 0 0 1-21-21"/>
+    </g>
+    <path fill="#435569" d="M0 95L86 80l34 5 46-13 19 5 28-3 46 13 42 6 50-17 34 1 24-8 56 15 62-18 40 13v55H0Z"/>
+    <path fill="#263b4e" d="M0 116l38-12 36 3 78-13 16-5 45 15 138-8 42-7 21 2 30-4 32 8 66-4 30 10v38H0Z"/>
+    <g fill="#1b2b3b">
+      <use href="#tree" transform="translate(91 119) scale(1.5)"/>
+      <use href="#tree" transform="translate(108 124) scale(1)"/>
+      <use href="#tree" transform="translate(388 119) scale(1.2)"/>
+      <use href="#tree" transform="translate(425 122) scale(1.6)"/>
+      <use href="#tree" transform="translate(450 115) scale(.85)"/>
+      <use href="#tree" transform="translate(460 115) scale(1.3)"/>
+    </g>
+    <path fill="#152434" d="M0 112l112 4 67-8 122 7 53-7 94 2 111-5v34H0Z"/>
+    <path fill="#101c28" d="M127 133V92l29-17 31 17h29V82l34-20 45 20v10h18l20-12 43 23v30Z"/>
+    <path stroke="#9a8976" fill="none" stroke-width="1" d="M121 94l35-20 31 17h29m-6-6 40-24 47 21M286 92h27l20-13 46 25"/>
+    <path fill="url(#windows)" opacity=".86" d="M133 93h31v10h-31Z M276 93h21v10h-21Z M320 93h22v10h-22Z"/>
+    <path fill="#071018" d="M136 111h38v19h-38Z M182 102h25v28h-25Z M315 109h46v21h-46Z"/>
+    <path fill="#0b1620" d="M233 130V57l17-33 17 33v73Z"/>
+    <path stroke="#938674" fill="none" d="m230 59 20-36 20 36M229 59h42m-21-35V13M233 89h34"/>
+    <g fill="url(#glint)"><circle cx="250" cy="71" r="20"/><circle cx="168" cy="108" r="15"/></g>
+    <circle cx="250" cy="71" r="10.5" fill="#ffe0a4" stroke="#c69653"/>
+    <path stroke="#132032" stroke-width="1.8" stroke-linecap="round" d="M243.5 69.2 250 71v8"/>
+    <path fill="#ffd29b" d="M165 105h6v2h-6zM240 107h9v20h-9z"/>
+    <path fill="none" stroke="#1e2f3d" d="M392 134V74m-8 3h16m-15 2q-75 19-118-12M395 80q73 28 161 11"/>
+    <path fill="#0a1017" d="M0 131h560v7H0z"/>
+  </g>
+  <g class="night">
+    <path stroke="#aabbc7" opacity=".76" d="M25 133h510"/>
+    <path fill="url(#ticks)" d="M55 134h451v5H55Z" opacity=".68"/>
+    <path fill="none" stroke="#9eafbe" d="M55 133v10m195-10v10m255-10v10"/>
+    <circle cx="250" cy="133" r="3.3" fill="#ffda98"/>
+    <g class="local reading"><use href="#van" x="55" y="128"/><circle cx="55" cy="133" r="3"/></g>
+    <g class="utc reading"><use href="#van" x="505" y="128"/><circle cx="505" cy="133" r="3"/></g>
+    <g text-anchor="middle">
+      <g class="times"><text x="55" y="166">21:04</text><text x="250" y="166">21:30</text><text x="505" y="166">22:04</text></g>
+      <g class="zones"><text x="55" y="191">If local</text><text x="250" y="191">Closing bell</text><text x="505" y="191">If UTC</text></g>
+    </g>
+  </g>
+</svg>
+  </div>
+  <div class="width lead" id="custom" hidden>
+    <div><h1>Check an <em>argument</em></h1>
+    <p>Set a premise aside to find out which conclusions still have support.</p></div>
+  </div>
+</header>
+
+<main>
+  <div class="width">
+    <p id="announce" class="sr" role="status"></p>
+    <noscript><p class="message">This page needs JavaScript and WebAssembly. You can also <a href="https://github.com/FactGraph/FactGraph/blob/main/ideas/design.md">follow the case on paper</a>.</p></noscript>
+    <div id="startup" role="status" class="message" hidden>Opening the argument…</div>
+    <div id="working" hidden>
+      <div class="bar">
+        <p id="hint">We start by assuming UTC. Try setting aside the guard’s identification.</p>
+        <div class="tools">
+          <button type="button" id="reset">Reset</button>
+          <button type="button" id="save">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 14v3h14v-3"/></svg>
+            Save file
+          </button>
+          <button type="button" id="edit">
+            <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m3 17 4-1L17 6l-3-3L4 13Zm9-12 3 3"/></svg>
+            Edit text
+          </button>
+        </div>
+      </div>
+      <section id="editor" hidden aria-label="Edit text">
+        <div>
+          <label for="source">Argument</label>
+          <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" rows="16" aria-describedby="syntax" aria-errormessage="problem"></textarea>
+          <div id="problem" role="alert" hidden></div>
+          <div class="actions">
+            <button type="button" class="primary" id="apply">Check argument</button>
+            <button type="button" id="cancel">Cancel</button>
+            <button type="button" id="open">Open file</button>
+            <input hidden type="file" id="file" accept=".graph,.txt,text/plain">
+          </div>
+        </div>
+        <aside id="syntax">
+          <h2>Try another explanation</h2>
+          <p>What if the clerk relied on the guard to identify the van in the log? Add that requirement to both rules that use the log.</p>
+          <button type="button" id="shared">Make the log depend on the guard</button>
+          <h3>Write your own</h3>
+          <p>Give each statement a unique name. Write the name before using it in another line. Every observation and assumption starts on. The two premises below must both hold.</p>
+          <pre>observation | There’s a light
+assumption | The timer works
+claim | The shop is open
+support | The shop is open | There’s a light ; The timer works</pre>
+          <p>Each extra support line gives another way to reach the same claim. A <code>without</code> line sets a premise aside. That alone proves nothing about its opposite.</p>
+          <p><a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/032-reader#write-a-graph">The eight kinds of statement</a></p>
+        </aside>
+      </section>
+      <div id="board" hidden>
+        <section class="premises" aria-labelledby="sources">
+          <a class="peek" href="#conclusion">
+            <span id="compact"></span>
+            <span>See why ↓</span>
+          </a>
+          <h2 id="sources">What you accept</h2>
+          <div id="switches"></div>
+        </section>
+        <section class="reason" aria-labelledby="conclusion">
+          <div class="title">
+            <h2 id="conclusion" tabindex="-1">What follows</h2>
+            <div class="pager">
+              <button type="button" id="back" aria-label="Previous claim"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M16 10H4m5-5-5 5 5 5"/></svg></button>
+              <span id="position"></span>
+              <button type="button" id="next" aria-label="Next claim"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
+            </div>
+          </div>
+          <div id="judgement"></div>
+          <div id="paths"></div>
+          <div id="clashes"></div>
+        </section>
+      </div>
+      <div id="challenge" hidden>
+        <div>
+          <h2>Who identified the van for the log?</h2>
+          <p>Suppose the clerk asked the same guard. If he picked the wrong van, the papers and the log could all be wrong together. Try changing the argument.</p>
+        </div>
+        <button type="button" class="primary" id="change">Try this edit</button>
+      </div>
+    </div>
+    <div class="about">
+      <h2>What does a check mean?</h2>
+      <p>FactGraph follows the rules you give it. It can show a conflict or a missing reason. You decide whether the premises and rules deserve your trust. In this fictional case we take the quotations at face value. We also assume the guard is honest about the order of events and each clock is accurate in its own time zone.</p>
+      <p>You can edit this example or open a small <code>.graph</code> file. Your text stays in this tab. Save a file to keep your edits when you leave the page. The browser accepts up to 12 observations and assumptions combined.</p>
+      <p><a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/032-reader">How to run the same check in Rust</a> · <a href="./depot.graph" download>Original argument</a> · <a href="./notices.zip" download>Software credits</a></p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

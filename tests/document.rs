@@ -48,7 +48,7 @@ fn the_log_might_share_the_source() {
 fn withdrawals_can_set_aside_an_observation_or_an_assumption() {
     for name in ["Courier report", IDENTITY] {
         let mut doc = Document::parse(&format!("{CASE}\nwithout | {name}")).unwrap();
-        assert!(doc.has_withdrawals());
+        assert!(doc.withdrawals().iter().any(|n| n == name));
         doc.withdraw(name).unwrap();
         assert!(
             !doc.reading()
@@ -79,4 +79,27 @@ fn errors_point_to_the_offending_line() {
                 .starts_with("4: ")
         );
     }
+}
+
+#[test]
+fn a_comparison_respects_the_saved_view() {
+    let mut doc = Document::parse(CASE).unwrap();
+    assert!(doc.check_comparison(&[CLOCK.into()]).is_ok());
+    assert!(
+        doc.check_comparison(&["The log uses local time".into()])
+            .is_err()
+    );
+    doc.withdraw("Courier report").unwrap();
+    assert!(doc.check_comparison(&[]).is_err());
+}
+
+#[test]
+fn display_contradictory_clocks_but_do_not_seek_more_premises_in_that_view() {
+    let doc = Document::parse(&CASE.replace("without | The log uses local time", "")).unwrap();
+    assert_eq!(doc.reading().unwrap().snapshot.conflicts.len(), 2);
+    let error = doc
+        .graph()
+        .missing(&doc.view(), "The van arrived before the bell", &[])
+        .unwrap_err();
+    assert!(error.contains("view contradicts itself"));
 }

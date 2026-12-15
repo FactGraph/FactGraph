@@ -13,7 +13,7 @@ pub struct Document {
     leaves: BTreeMap<String, Kind>,
     assumptions: Vec<String>,
     opposites: BTreeMap<String, String>,
-    withdrawals: bool,
+    withdrawals: Vec<String>,
 }
 
 /// Opposites remain named even when neither side currently has support.
@@ -34,7 +34,7 @@ impl Document {
             leaves: BTreeMap::new(),
             assumptions: vec![],
             opposites: BTreeMap::new(),
-            withdrawals: false,
+            withdrawals: vec![],
         };
         for (n, line) in text.lines().enumerate() {
             let line = line.trim();
@@ -76,12 +76,35 @@ impl Document {
             Some(_) => self.graph.retract(name)?,
             None => return Err(format!("no observation or assumption named: {name}")),
         }
-        self.withdrawals = true;
+        if !self.withdrawals.iter().any(|n| n == name) {
+            self.withdrawals.push(name.to_owned());
+        }
         Ok(())
     }
 
-    pub fn has_withdrawals(&self) -> bool {
-        self.withdrawals
+    pub fn withdrawals(&self) -> &[String] {
+        &self.withdrawals
+    }
+
+    /// A withdrawal comparison starts with all observations and only
+    /// the granted assumptions. Reject a contradictory starting point.
+    pub fn check_comparison(&self, grants: &[String]) -> Result<(), String> {
+        for name in self.withdrawals() {
+            match self.leaves[name] {
+                Kind::Observation => {
+                    return Err(format!(
+                        "comparison needs the observation set aside in the file: {name}"
+                    ));
+                }
+                _ if grants.contains(name) => {
+                    return Err(format!(
+                        "cannot grant an assumption set aside in the file: {name}"
+                    ));
+                }
+                _ => (),
+            }
+        }
+        Ok(())
     }
 
     pub fn graph(&self) -> &Graph {

@@ -25,6 +25,7 @@
 //! declines one assumption. The program then prints the second reading and
 //! what changed between the two.
 //!
+//! The starting view already includes every `without` in the file.
 //! With `--json` alone, print the resulting reading, including opposites.
 //! With `--missing TARGET`, it applies every `--without` first and then runs
 //! read-only `Graph::missing` on TARGET with the listed `--allow` leaves
@@ -57,9 +58,8 @@ fn compare_files(old: &str, mut args: impl Iterator<Item = String>) -> Result<()
 
     let before = load(old)?;
     let after = load(&next)?;
-    if before.has_withdrawals() || after.has_withdrawals() {
-        return Err("--compare starts with all observations. Remove without lines first.".into());
-    }
+    before.check_comparison(&granted)?;
+    after.check_comparison(&granted)?;
     let result = before.graph().withdrawal_diff(
         after.graph(),
         &granted.iter().map(String::as_str).collect::<Vec<_>>(),
@@ -148,12 +148,18 @@ fn main() -> Result<(), String> {
         return Err("--allow requires --missing".into());
     }
     let mut doc = load(&file)?;
+    if !as_json && missing_target.is_none() && !doc.withdrawals().is_empty() {
+        println!("Set aside in the file: {}", doc.withdrawals().join("; "));
+    }
     let before = if missing_target.is_none() && !as_json && !without.is_empty() {
         Some(doc.reading()?.snapshot)
     } else {
         None
     };
     for name in &without {
+        if doc.withdrawals().contains(name) {
+            eprintln!("Already set aside: {name}");
+        }
         doc.withdraw(name)?;
     }
     if let Some(target) = missing_target {

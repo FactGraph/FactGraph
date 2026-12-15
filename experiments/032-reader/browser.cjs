@@ -1,0 +1,208 @@
+// Optional end-to-end check. Use a static copy of docs/ served over HTTP.
+"use strict";
+
+const assert = require("node:assert/strict");
+const { readFileSync, mkdtempSync, rmSync } = require("node:fs");
+const { join } = require("node:path");
+const { tmpdir } = require("node:os");
+const engine = process.env.BROWSER || "chromium";
+const launch = require(process.env.PLAYWRIGHT_PACKAGE || "playwright")[engine];
+const url = new URL(process.argv[2] || "http://127.0.0.1:8000/try/");
+const scratch = mkdtempSync(join(tmpdir(), "reader-"));
+
+async function ready(page) {
+  await page.waitForSelector("#board:visible");
+  await page.waitForFunction(() => !document.querySelector("#working").inert);
+  assert.equal(await page.isVisible("#problem"), false);
+}
+
+async function fits(page) {
+  const good = await page.evaluate(() => {
+    const width = document.documentElement.clientWidth;
+    return document.documentElement.scrollWidth <= width &&
+      Array.from(document.querySelectorAll("button, #switches label, #source")).every(el => {
+        const r = el.getBoundingClientRect();
+        return r.left >= -1 && r.right <= width + 1;
+      });
+  });
+  assert(good, "a control extends beyond the viewport");
+}
+
+async function verdict(page, value) {
+  await ready(page);
+  assert.equal(await page.textContent("#judgement .badge"), value);
+  assert.equal(await page.textContent("#compact .badge"), value);
+}
+
+// Walk a Gray code starting from the published settings. Each step
+// flips one checkbox. Predict the result directly from those boxes.
+async function allSettings(page) {
+  await page.evaluate(async () => {
+    const byId = id => document.getElementById(id);
+    const ids = ["o1","o2","o3","o4","a1","a2","a3"];
+    let prev = 63;
+    for (let i = 0; i < 128; i++) {
+      const mask = 63 ^ i ^ (i >> 1);
+      if (prev !== mask) {
+        byId("premise-" + ids[Math.log2(prev ^ mask)]).click();
+        while (byId("working").inert) await new Promise(resolve => requestAnimationFrame(resolve));
+      }
+      prev = mask;
+      const bits = ids.map((id,j) => {
+        const box = byId("premise-" + id);
+        if (box.checked !== Boolean(mask & (1 << j))) throw Error("Wrong switch " + id);
+        return box.checked;
+      });
+      const [a,b,c,log,guard,utc,local] = bits;
+      const early = ((a || b || c) && guard) || (log && local);
+      const late = log && utc;
+      const expected = early ? (late ? "Contested" : "Supported") : (late ? "Refuted" : "Open");
+      if (byId("board").hidden || byId("judgement").querySelector(".badge").textContent !== expected ||
+          byId("compact").querySelector(".badge").textContent !== expected ||
+          byId("clashes").textContent.includes("Two clock settings") !== (utc && local)) {
+        throw Error("Wrong conclusion at setting " + mask);
+      }
+    }
+  });
+  await page.click("#reset");
+  await verdict(page, "Contested");
+}
+
+async function exercise(page) {
+  await page.goto(url.href);
+  await verdict(page, "Contested");
+  await fits(page);
+  assert.match(await page.textContent("#hint"), /assuming UTC/);
+  assert.equal(await page.locator("#paths .pro li").count(), 3);
+  await allSettings(page);
+
+  await page.click("#premise-a1");
+  await verdict(page, "Refuted");
+  await page.click(".opposite");
+  await verdict(page, "Supported");
+  await page.click("#next");
+  assert.match(await page.textContent("#judgement h3"), /guard said/);
+  await page.click("#next");
+  await page.click("#premise-a2");
+  await verdict(page, "Open");
+  assert.match(await page.textContent("#hint"), /Neither/);
+  await page.click("#premise-a2");
+  await verdict(page, "Refuted");
+  await page.click("#change");
+  assert(!await page.isVisible("#board"));
+  await fits(page);
+  const edited = await page.inputValue("#source");
+  assert.equal(edited.match(/Gate log at 21:04 ; The guard/g).length, 2);
+  await page.click("#apply");
+  await verdict(page, "Open");
+  await fits(page);
+  const download = page.waitForEvent("download");
+  await page.click("#save");
+  const copy = await download;
+  assert.equal(copy.suggestedFilename(), "argument.graph");
+  const path = join(scratch, copy.suggestedFilename());
+  await copy.saveAs(path);
+  assert.equal(readFileSync(path, "utf8"), edited);
+  assert.match(edited, /without \| The guard identified/);
+  page.once("dialog", dialog => dialog.accept());
+  await page.click("#reset");
+  await verdict(page, "Contested");
+
+  await page.click("#edit");
+  const action = page.waitForEvent("filechooser");
+  await page.click("#open");
+  await (await action).setFiles(path);
+  await page.waitForFunction(text => document.getElementById("source").value === text, edited);
+  await page.click("#apply");
+  await verdict(page, "Open");
+  assert(!await page.isChecked("#premise-a1"));
+  await page.click("#edit");
+  await page.fill("#source", "claim | 道\n# comment\nsupport | 道 | missing");
+  await page.click("#apply");
+  await page.waitForSelector("#problem:visible");
+  assert(!await page.isVisible("#board"));
+  assert.match(await page.textContent("#problem"), /Line 3 .*missing/);
+  assert.equal(await page.locator("#source").evaluate(t =>
+    t.value.slice(t.selectionStart, t.selectionEnd)), "support | 道 | missing");
+  await page.fill("#source", "猫".repeat(6000));
+  await page.click("#apply");
+  await page.waitForSelector("#problem:visible");
+  assert.match(await page.textContent("#problem"), /16 KiB/);
+  await page.click("#cancel");
+  await verdict(page, "Open");
+  await page.click("#edit");
+  const custom = [
+    "observation | <b>店</b>", "claim | " + "路".repeat(180),
+    "task | Visit", "support | Visit | <b>店</b>"
+  ].join("\n");
+  await page.fill("#source", custom);
+  await page.press("#source", "Control+Enter");
+  await verdict(page, "Open");
+  assert(!await page.isVisible("#depot"));
+  assert.equal(await page.textContent("#switches label"), "<b>店</b>");
+  await fits(page);
+  await page.click("#back");
+  await verdict(page, "Closed");
+  await page.click("#premise-o1");
+  await verdict(page, "Open");
+  if (await page.isVisible(".peek")) {
+    await page.click(".peek");
+    await page.waitForSelector("#conclusion:focus");
+  }
+}
+
+// Delay the second request inside the worker. The page should stop the
+// worker, show the pending text and allow another check in a new worker.
+async function timeout(page) {
+  let first = true;
+  await page.route("**/reader.js?*", route => {
+    if (!first) return route.continue();
+    first = false;
+    const js = readFileSync(join(__dirname, "../../docs/try/reader.js"), "utf8");
+    return route.fulfill({ contentType: "text/javascript", body: js +
+      "\nconst answer = self.onmessage; let called = false;\n" +
+      "self.onmessage = e => { if (called) postMessage({started:true});" +
+      "else { called = true; answer(e); } };"
+    });
+  });
+  await page.goto(url.href);
+  await verdict(page, "Contested");
+  await page.click("#premise-a1");
+  await page.waitForSelector("#problem:visible");
+  assert.match(await page.textContent("#problem"), /took too long/);
+  assert(!await page.isVisible("#board"));
+  await page.click("#apply");
+  await verdict(page, "Refuted");
+}
+
+async function run() {
+  const browser = await launch.launch();
+  try {
+    for (const width of [1280, 360]) {
+      const page = await browser.newPage({ viewport:{width, height:810} });
+      page.setDefaultTimeout(10000);
+      const errors = [];
+      page.on("pageerror", e => errors.push(e.message));
+      page.on("request", r => {
+        if (r.url().startsWith("blob:")) return;
+        const location = new URL(r.url());
+        if (location.origin !== url.origin || r.method() !== "GET" ||
+            (location.search && !/^\?v=\d+$/.test(location.search))) errors.push(r.url());
+      });
+      await exercise(page);
+      assert.deepEqual(errors, []);
+      console.log(engine, width, "128 settings, edits, errors, saved file and reload passed");
+      await page.close();
+    }
+    const page = await browser.newPage();
+    page.setDefaultTimeout(10000);
+    await timeout(page);
+    console.log(engine, "worker timeout and retry passed");
+  } finally {
+    await browser.close();
+  }
+}
+run().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+}).finally(() => rmSync(scratch, { recursive:true }));

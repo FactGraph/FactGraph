@@ -29,6 +29,8 @@ check:
 	node --check web/app.js
 	node --check web/map.js
 	node --check docs/try/reader.js
+	node --check docs/try/app.js
+	node --check experiments/032-reader/browser.cjs
 	node --test experiments/*/*.test.js
 	$(MAKE) research
 	$(MAKE) check-calibration
