@@ -289,6 +289,12 @@ The [Lean proof of the limiting lower bound of six](https://github.com/FactGraph
 
 The run took **1,058.200 seconds**. The forecast of 1,181 was high by 122.800. Make traced 1,035.659 seconds. Geometry took 510.899 seconds despite the 19 extra files. Variation in the work before geometry accounts for most of the drop. Copying this time gives **1,058 seconds** for the next comparable run.
 
+## Thirty-second run
+
+The [sixth paper and both activities](https://github.com/FactGraph/FactGraph/commit/7e40758afd57a827b64921a71271e7df89fe0d10) passed the full Linux check. The log ran from 23:24:09.410 to 23:44:49.043 UTC on 15 December. Fetching began at 23:24:31. Verification ran from 23:24:35 to 23:44:48. We counted 196 Rust, 453 Python and 78 JavaScript test invocations. The browser and line arrangement checks ran separately.
+
+The run took **1,239.634 seconds**. The forecast of 1,058 was low by 181.634. Make traced 1,213.277 seconds. Geometry took 588.001 seconds. The first 601.256 seconds before geometry were also slower than on the previous run. The four extra JavaScript tests alone cannot explain the change in geometry time. Copying this time gives **1,240 seconds** for the next comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

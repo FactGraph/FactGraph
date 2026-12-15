@@ -43,9 +43,9 @@ $$
 
 We can do better if we keep track of the intermediate hits too. Among the $T$ pairs, let $R$ count those where **all** $h$ intermediate vertices are hit. Their $D(H)$ is at least $2(h-(h-1))-1=1$. We had charged them $-1$. Thus
 
-$
+$$
 N\le A+T/2-R.
-$
+$$
 
 ## How close does the example come?
 
@@ -69,11 +69,11 @@ The improved count is **exact for every block size in the construction**. Each n
 
 Therefore $T=3b(4n+2W)$ and $R=3bn$. Inserting these numbers gives
 
-$
+$$
 A+T/2-R=3k+3b(W-n)=3k+3bQ=N.
-$
+$$
 
-For the [integer example](../../../papers/six-in-space/check.py), use zero-based indices $0,1,6,7,8,13,14,15,20$ in the list returned by `example()`. Directly counting the signs gives $A=120$, $T=96$, $R=12$. All nine crossings have depth 48. Keeping only the frame gives the loose estimate 240. The refined count gives $120+48-12=156$. That is an upper bound for covers with these recorded incidences. It does not show that 156 points suffice for every set with 47 deletions.
+For the [integer example](../../../papers/six-in-space/check.py), use zero-based indices $0,1,6,7,8,13,14,15,20$ in the list returned by `example()`. Directly counting the signs gives $A=120$, $T=96$, $R=12$. All nine crossings have depth 48. Using only the count $A$ gives the loose estimate 240. The refined count gives $120+48-12=156$. That is an upper bound for covers with these recorded incidences. It does not show that 156 points suffice for every set with 47 deletions.
 
 ## A frame can cost too much
 
@@ -95,7 +95,7 @@ $$
 
 In the control we can keep the original frame. A new pair for a vertex outside it costs just two on the right. The single-vertex cut misses the frame and its partner misses only one vertex. A pair at a frame vertex costs at most four. This proves the six bound for the modified example as well.
 
-For a frame of three vertices every cut hitting just one or two costs at most twice its number of frame hits. A cut hitting all three has the same property if it misses at most five vertices. Hence **to need more than $6k$ cuts, every triple of vertices must be hit together by some cut that omits at least six other vertices**. This necessary condition is on the chosen list of cuts. It does not say such a cut forces the list to be large.
+For a frame of three vertices every cut hitting just one or two costs at most twice its number of frame hits. A cut hitting all three has the same property if it misses at most five vertices. The three vertices receive $3k$ hits altogether. Hence **if $N>6k$, then for each triple of vertices some cut contains all three and omits at least six other vertices**. This necessary condition is on the chosen list of cuts. It does not say such a cut forces the list to be large.
 
 ## Can we always choose a better frame?
 
@@ -105,6 +105,6 @@ Replace each vertex by a cluster of 702 extreme vertices in the polygon with tho
 
 One could keep just one vertex per cluster. More generally we can always discard vertices while retaining a hit for every cut. Tightness and coverage continue to hold on the smaller hull. Can we then always get the desired estimate?
 
-**Still no.** Take $R=100{,}000$ copies of the clustered cover. At each of its $m=21\cdot702=14{,}742$ vertices add one pair as above. The singleton cut now forces that vertex to stay in any thinning. The new depth is $K=117R+m$. In the estimate using $B$ and the omissions, the previous two alternatives cost at least $703R$ and $708R$, respectively. Even $703R>6K$ since $R>6m$. The new total $354R+2m$ still satisfies the desired bound by a wide margin. Here removing the extra pairs as complete layers would expose the simpler example. A proof by frames would need some further move of this kind.
+**Still no.** Take $r=100{,}000$ copies of the clustered cover. At each of its $m=21\cdot702=14{,}742$ vertices add one pair as above. The singleton cut now forces that vertex to stay in any thinning. The new depth is $K=117r+m$. In the estimate using $B$ and the omissions, the previous two alternatives cost at least $703r$ and $708r$, respectively. Even $703r>6K$ since $r>6m$. The new total $354r+2m$ still satisfies the desired bound by a wide margin. Here removing the extra pairs as complete layers would expose the simpler example. A proof by frames would need some further move of this kind.
 
 This calculation is on paper. The Lean proof in the sixth paper concerns the lower bound.
