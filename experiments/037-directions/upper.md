@@ -3,7 +3,7 @@
 Fix $n,k\ge2$. Set $b=k-1$ and $P_k(N)=\max_{0\le s\le N}s\binom{N-s}{b}$. We will show
 
 $$
-H(n,k)\le P_k(n+2b),\qquad M(n,k)\le H(n,k)+2kn.
+H(n,k)\le P_k(n+2b),\qquad M(n,k)\le H(n,k)+kn.
 $$
 
 Here $H$ counts members of a minimal $k$-fold cover of affine $(n-1)$-space by open half-spaces. $M$ counts vectors in a minimal positive $k$-spanning set in $n$-space. We work with finite indexed families. Two equal half-spaces can contribute two hits if they have different indices. The [lower bound](vectors.md) uses distinct half-spaces and distinct rays.
@@ -57,11 +57,11 @@ Choose a linear basis of $r$ of them. The negative of the sum of this basis is a
 
 The chosen at most $2r$ witnesses generate all of $L$ as a cone, since we can express the negative of each basis vector by adding the other basis vectors to the negative sum. This is the usual $2r$ positive spanning bound. Every $v$ with $w_v\in L$ must be positive at one of these chosen directions. Each has exactly $k$ positives. This proves the count, including $r=0$.
 
-**A single affine section keeps the remaining witnesses.** If none remain we are done. Otherwise project the outside witnesses onto $L^\perp$. Their convex hull excludes zero. A convex combination projecting to zero would lie in $L$ and use an outside generator with positive weight, which we just ruled out.
+**Keep at least half of those witnesses as well.** First project the outside witnesses onto $L^\perp$. Their convex hull excludes zero. A convex combination projecting to zero would lie in $L$ and use an outside generator with positive weight, which we just ruled out. Take $g$ to be the point nearest the origin in that convex hull. Its dot product with every point of the hull is at least its own squared norm. To see this, take the first step towards that point. When there are no outside witnesses take $g=0$.
 
-There is a vector $g$ strictly positive on all outside witnesses. For instance take the point nearest the origin in the projected convex hull. Its dot product with every point of that hull is at least its own squared norm, by considering the first step towards that point. Since the list is finite we can perturb $g$ slightly to avoid being parallel to any original vector and keep all those products positive. This uses $n\ge2$. No original vector is zero since every vector has a witness.
+Now $g$ is strictly positive on all outside witnesses and zero on the others. Choose $h$ perpendicular to none of the witnesses. For small enough $\varepsilon>0$ both $g+\varepsilon h$ and $g-\varepsilon h$ keep every strict sign. Each of the tied indices gets a positive sign for exactly one of the two choices. Use the better choice $f$. At most $kr$ indices now have $f\cdot w_v\le0$. Perturb $f$ slightly to avoid being parallel to any original vector while preserving all signs. Both choices are possible because $n\ge2$ and a finite union of proper subspaces has empty interior.
 
-On the plane $g\cdot w=1$, **all** the original inequalities give a $k$-fold cover by proper open half-spaces. Retain both indices when two coincide. Each outside witness can be scaled onto the plane by a positive factor, so its $k$ hits remain exactly the same. Every one of the corresponding $k$ indices is compulsory in any $k$-fold subcover. In particular a minimal subcover includes the index of every vector with an outside witness. We may therefore count at most $H(n,k)$ such vectors. Adding the first count gives $M(n,k)\le H(n,k)+2kr$.
+On $f\cdot w=1$, **all** the original inequalities give a $k$-fold cover by proper open half-spaces. Retain both indices when two coincide. Whenever $f\cdot w_v>0$, scale $w_v$ onto the plane by a positive factor. Its $k$ hits stay the same, so any $k$-fold subcover must keep $v$. A minimal subcover therefore contains all but at most $kr$ indices. Hence $M(n,k)\le H(n,k)+kr\le H(n,k)+kn$.
 
 ## The direct proof used in Lean
 
@@ -73,7 +73,7 @@ Take a basis $B$ for the span of the exceptional witnesses from among them. Writ
 
 If a vector fails these tests and the tests from $B$, it has $t\cdot x\ge0$ and all terms are nonpositive. It therefore vanishes on the span of $B$. This accounts for all vectors positive on any exceptional witness using at most $2n$ tests of $k$ hits each.
 
-On $g\cdot x<0$ the same Helly argument keeps the edge size at most $n$. The first two sections now count the remaining vectors.
+[`Hemisphere.split_ties`](../../papers/positive-k-bases/lean/Hemisphere.lean#L189) takes the better of two tilts. Lean rescales $g$ by a large factor before adding or subtracting $h$. This is equivalent to a small tilt. On $f\cdot x<0$ the same Helly argument keeps the edge size at most $n$. The first two sections count the vectors kept after the tilt.
 
 ## Relation to earlier bounds
 

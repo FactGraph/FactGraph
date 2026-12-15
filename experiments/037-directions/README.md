@@ -31,14 +31,14 @@ over integer $s$. Our finite bounds, for $k\ge2$ and $n\ge k^2$, are
 $$
 \begin{aligned}
 p+P_k(n+k-1) &\le H(n,k)\le P_k(n+2k-2),\\
-p+P_k(n+k-1) &\le M(n,k)\le H(n,k)+2kn,\\
+p+P_k(n+k-1) &\le M(n,k)\le H(n,k)+kn,\\
 s&=\lceil n/k\rceil,\qquad p=n+k-1-s.
 \end{aligned}
 $$
 
 Both lower bounds come from the **same vectors**. The sufficient condition $n\ge k^2$ simply makes this choice of parameters valid. The construction also works in many smaller dimensions. Both upper bounds hold for all $n\ge2$.
 
-To check the asymptotic, the ratio of consecutive nonzero terms in $P_k(N)$ is $(s+1)(N-s-k+1)/(s(N-s))$. It is at least one just when $ks\le N-k+1$. Thus $s=\lfloor N/k\rfloor$ maximizes the expression. At $N=n+k-1$ this is $\lceil n/k\rceil$. In both bounds $s=n/k+O_k(1)$. Expand the $k-1$ factors of the binomial coefficient to get the displayed leading term. The additional $2kn$ fits in the error even for $k=2$.
+To check the asymptotic, the ratio of consecutive nonzero terms in $P_k(N)$ is $(s+1)(N-s-k+1)/(s(N-s))$. It is at least one just when $ks\le N-k+1$. Thus $s=\lfloor N/k\rfloor$ maximizes the expression. At $N=n+k-1$ this is $\lceil n/k\rceil$. In both bounds $s=n/k+O_k(1)$. Expand the $k-1$ factors of the binomial coefficient to get the displayed leading term. The additional $kn$ fits in the error even for $k=2$.
 
 ## What was known
 
@@ -50,9 +50,9 @@ We haven't established priority. A reference with a matching bound or an earlier
 
 ## Reproduce the checks
 
-At the repository root, `make proof-directions` checks the [Lean proofs](../../papers/positive-k-bases/lean/). `Blocks.construction` gives the second family for all admissible parameters. `Blocks.failure_on_slice` puts each deletion witness on the same plane. For nine dimensions `Blocks.ninety_two` and `Hemisphere.nine` give $92\le M(9,3)\le198$.
+At the repository root, `make proof-directions` checks the [Lean proofs](../../papers/positive-k-bases/lean/). `Blocks.construction` gives the second family for all admissible parameters. `Blocks.failure_on_slice` puts each deletion witness on the same plane. For nine dimensions `Blocks.ninety_two` and `Hemisphere.nine` give $92\le M(9,3)\le171$.
 
-[Growth.growth](../../papers/positive-k-bases/lean/Growth.lean) proves the estimate for $M$ with integer inequalities. `Growth.floor_max` checks the choice of block size. [Tolerance.growth](../../papers/positive-k-bases/lean/Affine.lean) proves the estimate for $H$ and for the maximum size of an obstruction to Helly's theorem with $k-1$ exceptions. [Audit.lean](../../papers/positive-k-bases/lean/Audit.lean) checks the axioms behind these results. Lean bounds $M$ directly by $P_k(n+2k-2)+2kn$. The intermediate comparison $M\le H+2kn$ has a [paper proof](upper.md).
+[Growth.growth](../../papers/positive-k-bases/lean/Growth.lean) proves the estimate for $M$ with integer inequalities. `Growth.floor_max` checks the choice of block size. [Tolerance.growth](../../papers/positive-k-bases/lean/Affine.lean) proves the estimate for $H$ and for the maximum size of an obstruction to Helly's theorem with $k-1$ exceptions. [Audit.lean](../../papers/positive-k-bases/lean/Audit.lean) checks the axioms behind these results. Lean bounds $M$ directly by $P_k(n+2k-2)+kn$. The intermediate comparison $M\le H+kn$ has a [paper proof](upper.md).
 
 To inspect the vectors or try an independent solver, run these commands from this directory.
 
@@ -77,7 +77,7 @@ BROWSER=chromium node experiments/037-directions/browser.cjs http://127.0.0.1:80
 BROWSER=webkit node experiments/037-directions/browser.cjs http://127.0.0.1:8000/blog/which-arrow-can-you-spare/ --faults
 ```
 
-If Node can't find Playwright, set `PLAYWRIGHT_PACKAGE` to the installed package directory. At widths of 320 and 1,280 pixels [the test](browser.cjs) removes each arrow in turn. It takes the displayed direction and multiplies it by all 92 rows from Python. It checks the seven-arrow diagram separately. The four deliberate errors turn the dividing line, hide a direction, change a score and report three hits after a deletion. Both browsers rejected each error. As with the 84 hand checks, this tests specific directions. See page 3 for the argument covering every direction.
+If Node can't find Playwright, set `PLAYWRIGHT_PACKAGE` to the installed package directory. At widths of 320 and 1,280 pixels [the test](browser.cjs) removes each arrow in turn. It takes the displayed direction and multiplies it by all 92 rows from Python. It checks the seven-arrow diagram separately. We deliberately turned the dividing line and hid a direction in separate tests. Three more tests changed a score, reported three hits after a deletion and brought back the old upper bound of 198. Both browsers rejected each error. As with the 84 hand checks, this tests specific directions. See page 3 for the argument covering every direction.
 
 ## How we got here
 

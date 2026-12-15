@@ -72,3 +72,19 @@ test("a reader can try either side, exact ties and the zero-vector exception", (
     assert.ok(tryDirection(rows, input).error, input);
   }
 });
+
+test("the article, the finite table and the two Lean statements give the same bounds", () => {
+  const source = name => readFileSync(join(__dirname, "../../papers/positive-k-bases", name), "utf8");
+  const n = 9, k = 3, p = 8;
+  const pairs = m => m * (m-1) / 2;
+  const low = p + (n - p + 2) * pairs(p);
+  const N = n + 2*(k-1);
+  const affine = Math.max(...Array.from({length:N+1}, (_, x) => x * pairs(N-x)));
+  const high = affine + n*k;
+  assert.equal(low, rows.length);
+  assert.ok(article.includes("<strong>" + low + " and " + high + "</strong>"));
+  assert.ok(source("paper.tex").includes("9 & 3 & 3 & 8 & $" + low + "$ to $" + affine +
+    "$ & $" + low + "$ to $" + high + "$"));
+  assert.ok(source("lean/Blocks.lean").includes("(Fin 9 → ℝ), D.card = " + low + " ∧ minimal 3 D"));
+  assert.ok(source("lean/Hemisphere.lean").includes("(h : minimal 3 D) : D.card ≤ " + high + " := by"));
+});

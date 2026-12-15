@@ -32,7 +32,7 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/positive-k-bases}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/63619588736a290a2b26eea1101ed33c84792f83/papers/positive-k-bases/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/a44e7662d452d847a6df71b570106f6b3062d852/papers/positive-k-bases/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -42,7 +42,7 @@
 \begin{document}
 \color{ink}
 \pdfbookmark[1]{Main result}{front}
-\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 2}\par
 \vspace{5mm}
 \noindent{\fontsize{23}{27}\selectfont\bfseries How large can a positive $k$-basis be?\par}
 \smallskip
@@ -56,7 +56,7 @@ contain at least $k$ of our vectors. How many can all be necessary? For fixed $k
 term in dimension $n$. The same answer holds for finite minimal $k$-fold
 covers of $\RR^{n-1}$ by open half-spaces, even if the covering sets may
 be complements of arbitrary convex sets. We construct integer vectors whose constraints contain Tuza's
-set system among their minimal obstructions. For the upper bound we put all but at most $2kn$
+set system among their minimal obstructions. For the upper bound we put all but at most $kn$
 deletion witnesses on one side of a hyperplane and count small
 obstructions by the set-pairs inequality. Lean checks the three asymptotic
 estimates. In dimension nine, 92 vectors can all be necessary for three hits.
@@ -85,7 +85,7 @@ More precisely, put $b=k-1$, $s=\lceil n/k\rceil$, $p=n+b-s$ and
 $P_k(N)=\max_{0\le x\le N}x\binom{N-x}{b}$ over integers. For $n\ge k^2$,
 \begin{align}
  p+P_k(n+b)&\le H(n,k)\le C(n,k)\le P_k(n+2b),\label{eq:aff}\\
- p+P_k(n+b)&\le M(n,k)\le H(n,k)+2kn.\label{eq:sphere}
+ p+P_k(n+b)&\le M(n,k)\le H(n,k)+kn.\label{eq:sphere}
 \end{align}
 The upper bounds hold for all $n\ge2$.
 \end{theorem}
@@ -329,8 +329,8 @@ open hemisphere, one affine section would preserve them. Opposite
 witnesses can prevent this. We bound the cost of the exceptions.
 
 \begin{lemma}\label{lem:orient}
-There is a vector $g$ such that at most $2kn$ indices $v\in D$ have
-$g\cdot w_v\ge0$.
+There is a nonzero $f$ for which at most $kn$ indices $v\in D$
+satisfy $f\cdot w_v\ge0$.
 \end{lemma}
 \begin{proof}
 Consider the cone $Q=\{x:w_v\cdot x\le0\text{ for every }v\in D\}$.
@@ -353,21 +353,33 @@ nonpositive, the sum over $B$ is also nonnegative. Each term vanishes.
 Thus $x$ is orthogonal to every exceptional witness. In particular,
 if $w_v$ is exceptional, $v$ must hit at least one selected witness,
 since $v\cdot w_v>0$. Each selected witness gets exactly $k$ hits.
+This accounts for at most $2kn$ exceptional indices.
+
+Choose $h$ perpendicular to none of the witnesses. For small
+$\varepsilon>0$, both $g+\varepsilon h$ and $g-\varepsilon h$ keep
+the strict negative signs. Each exceptional index gives a negative sign
+for exactly one of these two choices. Use the better choice for $f$.
+At most $kn$ indices remain outside the open hemisphere.
 \end{proof}
 
 \linehead{Rescaling.}
-If no nonexceptional witnesses remain, we already have $|D|\le 2kn$.
-Otherwise perturb $g$ slightly so it is parallel to no vector of $D$.
-This is possible for $n\ge2$ since a finite union of lines has empty
-interior, and the finitely many strict signs persist. None of the
-vectors of $D$ is zero.
+Perturb $f$ slightly so it is parallel to no vector of $D$, retaining
+all strict signs. Both this choice and the choice of $h$ above are
+possible since a finite union of proper subspaces has empty interior.
+Here $n\ge2$ and every vector in $D$ has a hit at its own witness.
 
-On $g\cdot z=-1$ all forms $v\cdot z>0$ define proper open half-spaces.
-They cover this plane at least $k$ times. Scale every nonexceptional
-$w_v$ by the positive factor $-1/(g\cdot w_v)$. Its $k$ hits do not
+On $f\cdot z=-1$ all forms $v\cdot z>0$ define proper open half-spaces.
+They cover this plane at least $k$ times. For $f\cdot w_v<0$,
+scale $w_v$ by $-1/(f\cdot w_v)>0$. Its $k$ hits do not
 change, so any $k$-fold subcover must keep $v$. A minimal subcover
-therefore counts all but at most $2kn$ vectors. This proves
-$M(n,k)\le H(n,k)+2kn$.
+therefore keeps all but at most $kn$ vectors. This proves
+$M(n,k)\le H(n,k)+kn$.
+
+\linehead{The loss can be necessary.}
+In dimension two the signed axes give $4k$ vectors. On a line a
+finite $k$-fold cover needs at least $k$ rays of each orientation.
+Keeping the $k$ largest rays of each orientation suffices, since they
+are nested in each class. Hence $H(2,k)=2k$ and $M(2,k)=4k$.
 
 \clearpage
 \section{Optimizing the block size}\label{sec:asym}
@@ -393,23 +405,23 @@ is $(1-1/k)n+O_k(1)$. Consequently
    \frac{\bigl((1-1/k)n\bigr)^b+O_k(n^{b-1})}{b!}
   =\frac{(1-1/k)^{k-1}}{k!}n^k+O_k(n^{k-1}).
 \]
-Both linear terms, $p$ and $2kn$, fit in the error because $k\ge2$.
+Both linear terms, $p$ and $kn$, fit in the error because $k\ge2$.
 This completes the proof of Theorem~\ref{th:main}.
 
 \linehead{Finite values.}
 We include the signed-axis example whenever it improves the lower bound.
 For $(9,3)$ the lower count is $8+3\binom{8}{2}=92$. The affine upper
-bound is $4\binom{9}{2}=144$ and allowing 54 exceptions gives 198.
+bound is $4\binom{9}{2}=144$ and allowing 27 exceptions gives 171.
 \begin{center}
 \renewcommand{\arraystretch}{1.14}
 \begin{tabular}{rrrrrr}
 \toprule
 $n$ & $k$ & $s$ & $p$ & $H,C$ & $M$\\
 \midrule
-4 & 2 & 2 & 3 & 9 & $16$ to $25$\\
-9 & 3 & 3 & 8 & $92$ to $144$ & $92$ to $198$\\
-16 & 4 & 4 & 15 & $1{,}835$ to $3{,}400$ & $1{,}835$ to $3{,}528$\\
-60 & 3 & 20 & 42 & $17{,}262$ to $18{,}963$ & $17{,}262$ to $19{,}323$\\
+4 & 2 & 2 & 3 & 9 & $16$ to $17$\\
+9 & 3 & 3 & 8 & $92$ to $144$ & $92$ to $171$\\
+16 & 4 & 4 & 15 & $1{,}835$ to $3{,}400$ & $1{,}835$ to $3{,}464$\\
+60 & 3 & 20 & 42 & $17{,}262$ to $18{,}963$ & $17{,}262$ to $19{,}143$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -549,7 +561,7 @@ Strict hits and minimality & \src{Directions}{Directions.minimal}\\
 Integer construction & \src{Blocks}{Blocks.construction}, \src{Blocks}{Blocks.failure\_on\_slice}\\
 Nine-dimensional bounds & \src{Blocks}{Blocks.ninety\_two}, \src{Hemisphere}{Hemisphere.nine}\\
 Set pairs and thinning & \src{SmallCovers}{SmallCovers.ground}, \src{SmallCovers}{SmallCovers.compress}\\
-Orienting the witnesses & \src{Hemisphere}{Hemisphere.orient}, \src{Hemisphere}{Hemisphere.upper}\\
+Orienting the witnesses & \src{Hemisphere}{Hemisphere.orient}, \src{Hemisphere}{split\_ties}, \src{Hemisphere}{upper}\\
 Integer optimum and growth of $M$ & \src{Growth}{Growth.floor\_max}, \src{Growth}{Growth.growth}\\
 Tolerant Helly and growth of $H,C$ & \src{Affine}{Tolerance.extract}, \src{Affine}{Tolerance.growth}\\
 Overlap and list length & \src{Packing}{Packing.overlap}, \src{Packing}{Packing.many}\\
@@ -561,7 +573,7 @@ Transitive axiom checks & \src{Audit}{Audit.lean}\\
 difference between $D_k X(n,k)$ and $(k-1)^{k-1}n^k$ by a constant
 depending only on $k$ times $n^{k-1}$. For $M$ it bounds the
 nonexceptional part directly by $P_k(n+2b)$. The intermediate
-comparison with $H$, the list attaining the lower bound in
+comparison with $H$, the planar case, the list attaining the lower bound in
 Section~\ref{sec:pairs} and the positive hull equivalence in
 Section~\ref{sec:prior} are paper proofs.
 

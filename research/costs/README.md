@@ -221,6 +221,12 @@ The forecast of 451 seconds was low by 31.740 seconds. The run took **482.740 se
 
 The run took **470.372 seconds**. Our forecast of 483 was high by 12.628. The Make trace took 452.109 seconds. The next forecast for a comparable run is **470 seconds**.
 
+## Twenty-second scored run
+
+[The first build with the interactive article](https://github.com/FactGraph/FactGraph/commit/4c0ba6a72cb625ac0f7bb3c7d2a6098b7fe2df97) passed on 15 December. The log opened at 12:08:40.225 UTC. Pickup came in the same second. Fetching began at 12:08:54. Verification ran from 12:08:57 to 12:16:30. The last write was at 12:16:30.860. We counted 196 Rust, 453 Python and 56 JavaScript test invocations.
+
+The run took **470.635 seconds**. Our forecast of 470 was low by 0.635. The Make trace took 452.903 seconds. The next forecast for a comparable run is **471 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
