@@ -88,6 +88,8 @@ We repeated the van checks at [`69e2423`](https://github.com/FactGraph/FactGraph
 
 We repeated the van display checks in Chromium and WebKit at [`1b8bed9`](https://github.com/FactGraph/FactGraph/commit/1b8bed9). We also tried the [new example](https://factgraph.org/try/?case=recovery) at all 64 settings in both browsers. The page record here still refers to the van. A change to [the recovery graph](../../docs/try/recovery.graph) alone would leave that check intact.
 
+Adding the [arrow example](https://factgraph.org/try/?case=arrows) at [`b4994f9`](https://github.com/FactGraph/FactGraph/commit/b4994f9137699da28e33cb0b2cf2efb333964534) changed three shared files. The graph kept the van verdict check and set aside the displayed reasons. We ran the van checks again in Chromium and WebKit before updating the page record. Both browsers also passed [the separate test of the arrows](../../experiments/037-directions/#what-depends-on-the-tilt). The graph for the van makes no claim about those results.
+
 ## A wrong input that gave the right answer
 
 While making the [overlap calculator](https://factgraph.org/overlap/), we copied a row incorrectly. An early draft gave 61 for a maximum that Lean put at 65. We traced this to the list of brain regions in the browser preset. We fixed the list before publication and added [a comparison with the CSV](../../experiments/030-overlap/overlap.test.js).
