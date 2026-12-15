@@ -1,4 +1,4 @@
-.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-interview proof-hidden proof-directions proof-pairs prepare-announcements research
+.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-interview proof-hidden proof-directions proof-pairs proof-two-deletions prepare-announcements research
 
 # Rebuild the browser module on a machine with wasm32-unknown-unknown.
 reader:
@@ -191,23 +191,29 @@ proof-priority: proof-interview
 	  lean -DwarningAsError=true -R ../../proof -o "$$out/Priority.olean" ../../proof/Priority.lean; \
 	  LEAN_PATH="$$out:$$LEAN_PATH" lean -DwarningAsError=true -R ../../proof ../../proof/Certificate.lean'
 
-proof-directions proof-pairs:
+proof-directions proof-pairs proof-two-deletions:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Analysis.Convex.Radon Mathlib.Data.Fintype.Perm Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.Sum Mathlib.Data.Real.Basic Mathlib.LinearAlgebra.Dimension.Finrank Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
-	@if test "$@" = proof-pairs; then cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.Convex.Topology Mathlib.Analysis.LocallyConvex.Separation Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.Data.Nat.Choose.Bounds Mathlib.Tactic.LinearCombination; fi
+	@if test "$@" != proof-directions; then cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.Convex.Topology Mathlib.Analysis.LocallyConvex.Separation Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.Data.Nat.Choose.Bounds Mathlib.Tactic.LinearCombination Mathlib.Data.Fin.VecNotation Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity; fi
 	cd experiments/004-cyrus && lake env sh -ec '\
 	  src=../../papers/positive-k-bases/lean; out=$$(mktemp -d); \
 	  cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; export LEAN_PATH="$$out:$$LEAN_PATH"; \
 	  for name in Directions Blocks SmallCovers Hemisphere Growth Affine Packing Audit; do \
 	    lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	  done; \
-	  if test "$@" = proof-pairs; then \
+	  if test "$@" != proof-directions; then \
 	    src=../../papers/set-pairs/lean; \
 	    for name in Exchange Reserve Star Charge Ground Parameters Shape Tuza Critical Keys Core Ledger Anchor Supply Subspaces Equator Selection Omission Retention Threshold Sphere PairsAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
+	  fi; \
+	  if test "$@" = proof-two-deletions; then \
+	    src=../../papers/two-deletions/lean; \
+	    for name in Arithmetic Sizes Prices PricesLarge PairsGraph Cut Minimal Leaf Payments Restrictions Finish Orders OrderCount Account Every Threefold Simplex SetCore TwoCore HalfCertificate Pentagon TwoAudit; do \
+	      lean -DwarningAsError=true -R "$src" -o "$out/$name.olean" "$src/$name.lean"; \
+	    done; \
 	  fi'
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-hidden proof-pairs check-galaxy check-recheck
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-hidden proof-two-deletions check-galaxy check-recheck
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py

@@ -1,4 +1,5 @@
 import TwoCore
+import Pentagon
 
 /-! Check the transitive axioms of the main steps and conclusions. -/
 
@@ -53,3 +54,19 @@ import TwoCore
 /-- info: 'Two.two_deletions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Two.two_deletions
+
+/-- info: 'Two.Cert.six' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.Cert.six
+
+/-- info: 'Two.Cert.ten' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.Cert.ten
+
+/-- info: 'Two.exact_helly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.exact_helly
+
+/-- info: 'Two.exact_edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.exact_edges
