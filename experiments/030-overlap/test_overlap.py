@@ -5,6 +5,7 @@ import random
 import unittest
 from collections import defaultdict
 
+from gaps import gap, possible
 from overlap import Table
 
 
@@ -52,11 +53,17 @@ class Endpoints(unittest.TestCase):
         for n, r, c in [(6, 2, 2), (3, 2, 3), (3, 3, 2), (2, 3, 3)]:
             results = enumerate_tables(n, r, c)
             self.assertEqual(len(results), (n + 1) ** (r * c))
-            for counts, possible in results.items():
+            for counts, outcomes in results.items():
                 t = Table(n, [counts[i:i + c] for i in range(0, r * c, c)])
                 expected = {k: (min(vals), max(vals)) for k, vals in
-                            zip(("same", "varying", "extra"), possible)}
+                            zip(("same", "varying", "extra"), outcomes)}
                 self.assertEqual(t.bounds(), expected, t)
+                for key, actual in zip(("same", "varying", "extra"), outcomes):
+                    lo, hi = expected[key]
+                    predicted = set(range(lo, hi + 1))
+                    if key == "extra":
+                        predicted.discard(gap(t))
+                    self.assertEqual(predicted, actual, (t, key))
                 # Exercise the joint construction on every table.
                 for high in (False, True):
                     cells = t.witness("extra", high)
@@ -65,6 +72,22 @@ class Endpoints(unittest.TestCase):
     def test_not_every_count_between_endpoints_is_possible(self):
         outcomes = enumerate_tables(2, 2, 2)[1, 1, 1, 1]
         self.assertEqual(outcomes[2], {0, 2})
+
+    def test_square_and_its_border(self):
+        # The last column is protected in both examples, but the 2 in
+        # the second row lets a person miss there. Deleting it loses that.
+        for rows, expected in [
+                ([[1, 2, 3], [2, 1, 3]], {0, 1, 3}),
+                ([[1, 2, 3], [2, 1, 2]], {0, 1, 2, 3})]:
+            t = Table(3, rows)
+            self.assertEqual({k for k in range(-1, 5) if possible(t, "extra", k)}, expected)
+        t = Table(0, [[0]])
+        self.assertIsNone(gap(t))
+        self.assertTrue(possible(t, "extra", 0))
+        with self.assertRaises(ValueError):
+            possible(t, "extra", True)
+        with self.assertRaises(ValueError):
+            possible(t, "missing", 0)
 
     def test_dependence_tightens_the_separate_bounds(self):
         t = Table(6, [(1, 1), (3, 3)])

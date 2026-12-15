@@ -32,7 +32,7 @@ $$
 \max\left(0,\ N-\sum_i\min_j a_{ij}-\sum_j\min_i(N-a_{ij})\right).
 $$
 
-Both endpoints are attainable. Gaps between them are possible. If two people have one hit between them in every cell of a two-by-two table, they have complementary patterns. A person qualifies as extra exactly when their two hits occupy opposite corners. Either both qualify or neither does.
+Both endpoints are attainable. [Only one number can be missing in between](gaps.md). If two people have one hit between them in every cell of a two-by-two table, they have complementary patterns. A person qualifies as extra exactly when their two hits occupy opposite corners. Either both qualify or neither does.
 
 ## A shortcut when a table loses its entries
 

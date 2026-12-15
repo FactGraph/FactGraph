@@ -28,3 +28,5 @@ All 30,276 small tables matched direct enumeration. The separate bounds suffice 
 One test expectation was wrong. For the two rows in the example we initially wrote seven for the maximum under the same-region rule. The row minima are one and ten, which can cover eleven distinct people. Seven is the ceiling on those who pass **only** the varying rule.
 
 [The Lean check](../../../experiments/030-overlap/proof.md#what-lean-checks) took about eleven more minutes to develop through the first clean run. It covers both general endpoints and the examples about 65 and five. It uses a different matching argument from the program. A second human or agent hasn't reviewed the argument or the mapping from the paper yet.
+
+When we published a calculator, we had to warn readers about missing numbers inside a range. [We tried to predict exactly which ones](gaps.md).

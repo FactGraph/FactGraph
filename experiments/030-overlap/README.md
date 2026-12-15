@@ -55,7 +55,13 @@ We checked all 136 pairs of *d* regions. For 10 pairs, subtracting the smallest 
 
 As many as 11 people can pass the varying rule. In another arrangement, nobody passes the same rule. But anyone in the extra group needs a hit in the first row. There are only **seven** hits there. Give each to a different person. Give those people the other three categories in the second row. Everyone else can take the unused hits. That reaches seven.
 
-[The proof](proof.md) gives sharp lower and upper bounds for any rectangular table on a common population. We found [a shortcut](proof.md#a-shortcut-when-a-table-loses-its-entries) while making the calculator. The row and column sums alone determine the maximum extra count. The minimum can depend on the entries. Some counts between the endpoints can be impossible. We give no probabilities to the arrangements.
+[The proof](proof.md) gives sharp lower and upper bounds for any rectangular table on a common population. We found [a shortcut](proof.md#a-shortcut-when-a-table-loses-its-entries) while making the calculator. The row and column sums alone determine the maximum extra count. The minimum can depend on the entries.
+
+## Which numbers in between work?
+
+For each entry in the results table above, every whole number between the two limits works. Take the 17 regions marked *d*. There is an arrangement in which exactly 37 people need multiple regions. The same goes for any choice from zero through 65. Pick one result at a time. The three counts in a row must add up correctly if you want all three at once. We give no probabilities to the arrangements.
+
+For other tables there is [one possible gap](gaps.md). It can occur only under the extra rule, when everyone could qualify but exactly one person can’t be left out. You can spot the pattern by looking for two rows and two columns.
 
 ## What would settle this?
 
