@@ -1,6 +1,6 @@
-# Counting at crossings settles the first eight deletions in dimension three
+# Rotating the crossings settles the first eight deletions
 
-15 December 2026 UTC · [Question](README.md) · [Integer check](counts.py)
+15 December 2026 UTC · [Question](README.md) · [Integer check](counts.py) · [How the ninth case fell](nine.md)
 
 Put $k=b+1$. We get $f(3,b)=4k$ for $0\le b\le8$ and an upper bound of order $k\log k$ for all $b$. This argument does not require the polygon conjecture. [Lean](../../../papers/three-dimensions/lean/ThreeDimensions.lean) checks both finite bounds from the definition of the core. A short Python check verifies the integer tables separately.
 

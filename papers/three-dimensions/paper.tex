@@ -32,10 +32,10 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/three-dimensions}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02/papers/three-dimensions/lean/#1.lean}{\texttt{#2}}}
-\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/0a6d106c9003e22d3ef49846823d1e3fef71894d/papers/three-dimensions/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/0a6d106c9003e22d3ef49846823d1e3fef71894d/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\hits}{\mathcal H}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/0a6d106c9003e22d3ef49846823d1e3fef71894d/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -56,10 +56,10 @@
 \bigskip
 \noindent\key{Abstract.}
 A point stays in the convex hull of a finite set in $\RR^3$ after
-any eight deletions. We show that some subset of at most 36 points
-already gives this guarantee. Nine points along each of four rays from
-the centre of a tetrahedron show that 36 can be necessary. We obtain the
-exact number for zero through eight deletions and an upper bound
+any nine deletions. We show that a subset of at most 40 points
+already gives this guarantee. Ten points along each of four rays from
+the centre of a tetrahedron show that 40 can be necessary. We obtain the
+exact number for zero through nine deletions and an upper bound
 of order $b\log b$ for larger deletion budgets $b$. The main step
 counts the half-planes that can contain a crossing of two diagonals.
 We include a proof in Lean.
@@ -82,7 +82,7 @@ For each integer $b\ge0$ write $k=b+1$. Then
 \]
 An empty sum is zero. A separate count gives
 \[
- \boxed{f(3,b)=4(b+1)\quad\mathrm{for}\ 0\le b\le8.}
+ \boxed{f(3,b)=4(b+1)\quad\mathrm{for}\ 0\le b\le9.}
 \]
 Both statements also hold for finite lists with repeated entries.
 \end{theorem}
@@ -90,8 +90,9 @@ Both statements also hold for finite lists with repeated entries.
 \noindent
 B\'ar\'any and Kalai \cite[Problem 7.4]{BK} ask for $f(d,2)$ and
 $f(3,b)$. Our previous paper \cite{Two} treats the first question.
-Here we give a partial answer to the second. The first case left
-open by this proof is $b=9$, where the bounds are 40 and 49.
+Here we give a partial answer to the second. Rotating a short list
+of tests suffices through eight deletions. At nine we choose
+where to start counting.
 
 \clearpage
 \section{From points to a polygon}\label{chart}
@@ -208,10 +209,10 @@ will use the fact that every original vertex had a private side.
 
 \clearpage
 \section{Twenty-four crossings}\label{twelve}
-At the intersection of diagonals $ac$ and $bd$, each side through
-the crossing has to hit $a$ or $c$ and also $b$ or $d$. Call such a side
-\emph{eligible}. At least $k$ sides are eligible. For the four corners
-in cyclic order, eligibility means hitting two consecutive corners.
+Call a side \emph{eligible} for $(a,b,c,d)$ if it hits $a$ or $c$ and also
+$b$ or $d$. This means hitting two consecutive corners. Every side
+containing the crossing of $ac$ and $bd$ passes this test by convexity
+of its complement. At least $k$ sides pass. Others may pass too.
 
 \begin{center}
 \begin{tikzpicture}[scale=1]
@@ -308,7 +309,7 @@ arcs could have more than one vertex. The crossing test needs
 $65\cdot 9=585$ hits but permits only $7(117-37)+24=584$.
 
 \clearpage
-\section{The last three tables}\label{tables}
+\section{Through eight deletions}\label{tables}
 A superscript denotes multiplicity. Each parenthesis gives gaps.
 Use all $m$ shifts of each copy.
 
@@ -352,11 +353,190 @@ over $i$. The result is at most $(m-5)s+2(s-2)$, so take
 $d=m-3$, $h=m-7$, $E=m(m-5)$. The coefficient of $k$ in
 \eqref{profit} is $16-2m$. At $k=9$ the margin is
 $m^2-25m+148$, positive and increasing from 4 at $m=16$.
-This completes the proof of Theorem~\ref{main}.\hfill\qedsymbol
+This proves the exact bound for $k\le9$.
 
-\linehead{Why stop at eight deletions?}
-With $k=10$ the margins at $m=13,15$ become $-1,-7$.
-A failed bound leaves the question open.
+\linehead{What changes at ten hits?}
+At $k=10$ the first three margins are $-1,-2,-7$. The last
+formula gives $m^2-27m+164$, positive for $m\ge18$. We still
+need to handle $m=13,14,15,16,17$.
+
+\clearpage
+\section{The arc we need at ten hits}\label{force}
+Suppose $k=10$ and $N\ge41$. We try the rotation argument
+again, with five new lists. In the last three lists we let certain
+arc sizes exceed their allowance. This will tell
+us that an arc of one of those sizes occurs.
+
+\begingroup\small
+\begin{align*}
+13\quad & (1,1,3,8),\ (1,1,4,7)^3,\ (1,1,5,6)^2,\ (1,2,5,5),\\
+        & (1,2,8,2)^2,\ (1,3,6,3),\ (2,3,5,3)\\
+14\quad & (1,1,5,7)^5,\ (1,1,6,6)^3,\ (1,2,7,4)^2,\ (1,2,8,3)^6,\ (3,3,4,4)\\
+15\quad & (1,1,4,9)^5,\ (1,1,5,8)^8,\ (1,1,6,7)^9,\ (1,2,8,4)^2,\\
+        & (1,2,9,3)^8,\ (1,2,10,2),\ (2,3,7,3),\ (3,3,4,5)\\
+16\quad & (1,1,7,7)^4,\ (1,2,10,3)^4,\ (4,4,4,4)\\
+17\quad & (1,1,i,15-i)^2\ \ (3\le i\le7),\quad (1,2,12,2).
+\end{align*}
+\endgroup
+\noindent
+Here are the differences between the allowance~\eqref{cost} and
+the count~\eqref{rot}, in order of increasing size $s=1,\ldots,m$.
+The margin uses~\eqref{profit} at $k=10$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$m$ & $E$ & $d$ & $h$ & Margin & Differences\\
+\midrule
+13&143&16&0&6&0,0,0,0,0,0,0,0,2,7,17,33,49\\
+14&238&24&0&4&0,0,0,0,2,1,0,0,0,2,10,26,50,74\\
+15&525&46&9&2&0,0,0,0,0,0,0,0,0,$-4$,0,12,36,82,128\\
+16&144&12&0&12&0,0,0,0,0,0,0,$-8$,$-4$,0,0,0,4,12,24,36\\
+17&187&13&8&1&0,0,0,0,0,0,0,0,0,0,0,0,$-1$,0,3,16,29\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Since every margin is positive, a negative entry must occur
+at the size of some arc in our family. This excludes $m=13,14$.
+Choose one such arc and number the vertices so that it starts at 0.
+Call its set of allowed sizes $S$. We have just three cases left.
+\[
+\begin{array}{c|ccc}
+m&15&16&17\\ \hline
+S&\{10\}&\{8,9\}&\{13\}
+\end{array}
+\]
+
+\linehead{Why the start matters.}
+With sixteen vertices we now know that one side covers the first
+eight vertices and misses the last seven. A list using all shifts
+would give up this information. Instead we will count some
+crossings many times and skip others altogether.
+
+\clearpage
+\section{One hit short}\label{fixed}
+The list on page~\pageref{lists} gives the four \emph{positions} in each test.
+Write $E$ for the total number of copies. Let $y_i\ge0$ be the extra
+allowance for vertex $i$ and $z$ the surcharge for the chosen arc. For an
+arc $I$ starting at $r$ with size $s$, let $C(I)$ be the number of
+copies for which it is eligible. The following is the entire check
+we need from that page.
+\begin{equation}\label{marked}
+ C(I)+z\,{\bf 1}_{r=0,\ s\in S}
+   \ \le\ D(s-1)+{\bf 1}_{s>1}\sum_{i\in I} y_i .
+\end{equation}
+\begin{center}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$m$&$E$&$D$&$z$&$Y=\sum_i y_i$&$10E$&$D(10m-41)+9Y-z$\\
+\midrule
+15&79&6&9&16&790&789\\
+16&358&19&32&150&3580&3579\\
+17&484&22&51&228&4840&4839\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\linehead{Why the last two columns settle the question.}
+Sum \eqref{marked} over the $N$ sides. Each crossing must have
+at least ten eligible sides. The chosen arc pays at least one
+surcharge $z$. Each vertex belongs to ten arcs but at least one is
+a singleton. So each $y_i$ occurs at most nine times. Hence
+\[
+ 10E\le\sum_I C(I)\le D(10m-N)+9Y-z .
+\]
+For $N\ge41$ this is impossible in every row. This completes the
+proof of Theorem~\ref{main}.\hfill\qedsymbol
+
+\linehead{Example.}
+For $m=15$ take $I=\{0,\ldots,9\}$. It is eligible for 59 of the
+79 copies. Its ten vertices contribute 14. We have equality in
+\eqref{marked} since $59+9=6\cdot9+14$. Even without the
+surcharge, the sum would permit only 798 hits. Knowing that this
+arc occurs saves the nine hits that make the difference.
+The other starts show why we fixed the numbering first.
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}l*{15}{r}@{}}
+\toprule
+Start $r$&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14\\
+\midrule
+$C(I)$&59&65&66&64&64&63&64&64&64&64&63&64&64&66&65\\
+$54+\sum_{i\in I} y_i$&68&66&66&64&64&63&64&64&64&64&63&64&64&66&66\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\linehead{How to check all three lists.}
+For each $r=0,\ldots,m-1$ and $s=1,\ldots,m$, mark vertex $i$
+if the remainder of $i-r$ modulo $m$ lies below $s$. Add a
+quadruple's multiplicity if the marks include at least one vertex
+from each diagonal. Subtract this total and the
+surcharge from the right of \eqref{marked}. The minimum over
+$s$ is zero for every start in all three lists. There are
+$15^2+16^2+17^2=770$ checks. We used optimization to find the
+lists. Checking them takes only integer arithmetic.
+
+\clearpage
+\section{The three fixed lists}\label{lists}
+Read the first line of each block as $m$ followed by the allowances
+$y_0,\ldots,y_{m-1}$. Each further number on the left gives a
+multiplicity for the quadruples that follow, including any
+continuation lines. Use \texttt{A},\ldots,\texttt{G} for vertices
+10 through 16. For example \texttt{014C} means $(0,1,4,12)$.
+No shifts are implicit.
+
+\begingroup
+\fontsize{10.5}{12.2}\selectfont
+\begin{verbatim}
+15    y   2 1 2 1 1 1 1 2 1 2 0 1 0 1 0
+      1  0127 0128 014C 014D 017E 0237 0346 0456 048B 0567 0ABC 1237 123B 125D
+         159D 1789 1ABC 2349 234B 235D 235E 2457 2678 2679 26AE 2789 289A 2BDE
+         3459 345B 345C 3569 37AE 3BCD 456C 456D 467A 467B 478B 4CDE 567D 589B
+         589C 5ABC 678D 6BCD 7ABD 8CDE 9CDE
+      2  0129 019E 02AE 0678 0789 089A 0ACD 1239 1347 2568 79AE 9BCE
+      3  0ADE 9ABE
+
+16    y   17 13 9 9 9 9 13 15 7 7 1 7 9 11 14 0
+      1  013C 025C 036A 0BCD 125E 1456 1BCD 1BEF 1CEF 2347 234C 234D 2457 2CDE
+         345C 345D 367A 456D 589A 59AB 79AE 7ABC 7ACF 8ABE
+      2  0129 017E 0359 1239 157B 19AB 1ABC 2679 3679 678E 689B 79AC 8CDE 8DEF
+      3  0346 1236 124E 147D 1567 3458
+      4  0128 013D 016E 0345 089A 1238 123E 1346 1457 2348 5BCD 69AC 6BCD 7BCD
+         8ABF
+      5  0235 0ABC 0BEF 1237 1678 2567 578C 6DEF 79AD 7ABD
+      6  0126 0456 09CD 6ABC 6CDE
+      7  0127 234E 345E 567E 7DEF 89AF 8BCE
+      8  456E
+     10  0567 0678 7CDE
+     11  09DE
+     12  09EF
+     19  018F 789F
+
+17    y   19 14 17 16 17 13 16 13 17 16 17 14 19 0 10 10 0
+      1  0125 0127 03DG 1789 345B 345F 5ABC 789E 7ABC 9CDG
+      2  013F 015F 015G 017F 0236 038C 049C 123B 1678 19AB 247F 2567 2678 29DG
+         3ADG 456A 456B 4DEF 567A 567E 567F 58AE 5BCE 69AC 7BCD 7BCE 8EFG 9BCE
+      3  012B 012C 0ABC 1237 1239 124E 1346 1ABC 2457 2458 3458 3569 3679 369E
+         369F 39AB 4789 478A 578A 59AB 689B 8ABF
+      4  013C 01AG 09BC 1238 189A 234A 234B 289A 2BCD 2DEF 345E 456E 49AB 678F
+         789F AEFG
+      5  0126 012A 03BF 123A 19CE 29AB 2ABC 3568 456F 4679 678E 6ABC
+      6  0128 014G 2348 2789 345A 489A 4ABC 8BCD
+      7  0567 2EFG 567C ADEF
+      8  02DG 0678 1DEF 456C ACDG BEFG
+      9  01CG 09AB 0BCD 123C
+     10  0789 345C
+     11  0DFG CDEG
+     13  089A 234C
+\end{verbatim}
+\endgroup
 
 \clearpage
 \section{A limit of the crossing test}\label{limit}
@@ -481,7 +661,7 @@ dimensions. We use their bound in dimension three as our benchmark.
 Our earlier paper \cite{Two} gives $f(3,2)=12$.
 
 \linehead{One more small case from published work.}
-In fact $k=2,3,4$ follow from Proposition~1 of Jobson, K\'ezdy and
+In fact $k=2,3,4$ follow from Proposition~2.2 of Jobson, K\'ezdy and
 Lehel \cite{JKL} and the reduction on page~\pageref{chart}.
 In the plane alternative suppose $N>4k$. Make a hypergraph on
 the $N$ indices. A triple is an edge if the three open complements
@@ -504,7 +684,7 @@ Helly's theorem with exceptions. The tetrahedron lower bound is
 for the original problem in three dimensions.
 
 \linehead{What we found.}
-The cases $b=4$ through $8$ and the all-$b$ upper bound in
+The cases $b=4$ through $9$ and the all-$b$ upper bound in
 Theorem~\ref{main} are the results for which we did not find earlier
 proofs. Our \href{https://github.com/FactGraph/FactGraph/blob/main/papers/three-dimensions/prior-art.md}{search notes}
 give the limits of that check. We welcome corrections or earlier
@@ -512,7 +692,7 @@ references.
 
 \clearpage
 \section{Checking the argument}\label{check}
-From the \href{https://github.com/FactGraph/FactGraph/tree/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02}{repository root}
+From the \href{https://github.com/FactGraph/FactGraph/tree/0a6d106c9003e22d3ef49846823d1e3fef71894d}{repository root}
 run \texttt{make proof-three-dimensions}. This uses Lean and Mathlib
 v4.25.2. Each link below opens a source file.
 \begin{center}
@@ -528,8 +708,10 @@ Order and intersections & \src{Spokes}{axis}, \src{Diagonals}{pivot}, \src{Diago
 Cyclic arcs and replacements & \src{Cycle}{arc}, \src{Neighbours}{others}, \src{Neighbours}{cheap}\\
 Loss on deleting vertices & \src{Peel}{lost}, \src{Peel}{peel}\\
 Eligibility and summation & \src{Rotations}{Template.cost}, \src{Accounting}{certificate}\\
-Integer tables & \src{ShortTable}{ShortTable}, \src{TallTable}{TallTable}\\
-Theorem~\ref{main} & \src{ThreeDimensions}{upper}, \src{ThreeDimensions}{tetrahedron}, \src{ThreeDimensions}{eight}\\
+Rotations & \src{ShortTable}{ShortTable}, \src{TallTable}{TallTable}, \src{LastSizes}{LastSizes}\\
+Chosen start & \src{FixedArc}{anchor}, \src{ArcTables}{ArcTables}\\
+Theorem~\ref{main} & \src{ThreeDimensions}{upper}, \src{ThreeDimensions}{tetrahedron}, \src{ThreeDimensions}{through\_nine}\\
+Indexed lists & \src{ThreeDimensions}{indexed\_upper}, \src{ThreeDimensions}{indexed\_eight}, \src{ThreeDimensions}{indexed\_nine}\\
 Axiom checks & \src{ThreeAudit}{ThreeAudit}\\
 \bottomrule
 \end{tabular}
@@ -537,14 +719,12 @@ Axiom checks & \src{ThreeAudit}{ThreeAudit}\\
 
 \noindent
 The proof uses positive combinations of rays before projection.
-Lean counts the shifts directly for $5\le m\le19$. This suffices
-since $k\le9$ implies $m\le19$. For arbitrary $k$ it uses the
-tables up to twelve and the exact sum of floors. The hand shortcuts
-on pages~\pageref{twelve}--\pageref{tables}, the asymptotic estimate
-and the discussion on pages~\pageref{limit}--\pageref{earlier}
-are outside the formal proof. A separate
-\href{https://github.com/FactGraph/FactGraph/blob/13dc6e0/research/rounds/025/counts.py}{Python check}
-includes all 715 quadruples in the example.
+Lean counts shifts directly through $m=21$ and checks all three
+fixed lists. For the general bound it checks the sum of floors.
+The hand shortcuts, the asymptotic estimate and
+pages~\pageref{limit}--\pageref{earlier} are outside the formal proof.
+The \href{https://github.com/FactGraph/FactGraph/tree/main/research/rounds/025}{Python checks} include all 715 quadruples in
+the example and read the fixed lists from the \LaTeX{} source.
 
 \linehead{Authorship.}
 FactGraph's AI agents developed the argument and wrote this
@@ -564,8 +744,9 @@ arXiv:2108.08804v2 (2021), \S7.3, Problem 7.4.
 \href{https://github.com/FactGraph/FactGraph/blob/5e61a6435d807a4ea168e414911a61f2047c16d4/papers/two-deletions/paper.pdf}{How many points suffice after two deletions?}
 Preprint, version 1 (2026).
 \bibitem{JKL} A. S. Jobson, A. E. K\'ezdy and J. Lehel.
-\href{https://arxiv.org/pdf/2010.01228\#page=2}{The Szemer\'edi--Petruska conjecture for a few small values}.
-arXiv:2010.01228 (2020), pp.~2--4.
+\doi{10.1007/s40879-021-00466-9}{The Szemer\'edi--Petruska conjecture for a few small values}.
+\emph{Eur. J. Math.} 7 (2021), 1791--1798.
+\href{https://arxiv.org/pdf/2010.01228\#page=2}{Preprint, Prop.~1}.
 \bibitem{KL} M. Kim and A. Lew. \doi{10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes}.
 \emph{Combinatorica} 43 (2023), 985--1006.
 \end{thebibliography}

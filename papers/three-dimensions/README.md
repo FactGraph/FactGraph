@@ -4,14 +4,14 @@
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Earlier results](prior-art.md) · [Integer check](../../research/rounds/025/counts.py)
 
-Suppose you can make a target point by taking a weighted average. Even if I cross out any eight points, you can still make that target. You choose the weights after seeing what I remove. How many points do you need to keep **before** I choose?
+Suppose you can make a target point by taking a weighted average. Even if I cross out any nine points, you can still make that target. You choose the weights after seeing what I remove. How many points do you need to keep **before** I choose?
 
-In three dimensions **36 always suffice and sometimes all 36 are necessary**. The answer for up to eight deletions is four times the number of deletions plus four. The first case we leave open is nine deletions, where we get 40 to 49.
+In three dimensions **40 always suffice and some examples need all 40**. For zero through nine deletions the answer is four times the number of deletions plus four. We do not know whether that rule always holds.
 
 ## Two calculations to try first
 
-* **Why 35 can fail.** Put nine points on each of four rays from the origin through the corners of a tetrahedron centred there. Vary the distances. Any eight deletions leave all four directions. If one point was missing in advance, delete the rest of that ray. [Page 2](paper.pdf#page=2) gives the weights and the reason the other three directions cannot do the job.
-* **Where a single count matters.** In the proof, suppose there are 37 necessary points and 13 witnesses. Each witness accounts for nine points. Every point occurs in a consecutive arc of witnesses. For a list of 65 crossings we need at least $65\cdot9=585$ hits. The arc lengths allow at most $7(117-37)+24=584$. Check the shifts on [pages 5–6](paper.pdf#page=5).
+* **Why 39 can fail.** Put ten points on each of four rays from the origin through the corners of a tetrahedron centred there. Vary the distances. Any nine deletions leave all four directions. If one point was missing in advance, delete the rest of that ray. [Page 2](paper.pdf#page=2) gives the weights and the reason the other three directions cannot do the job.
+* **Why a single hit matters.** Suppose there are 41 necessary points and 15 witnesses. The first count forces an arc of ten witnesses. Start the numbering there. The second count needs 790 hits and allows only 789. [Pages 7–9](paper.pdf#page=7) give all the tests. The [eight-deletion argument](paper.pdf#page=5) uses a shorter list and needs no special starting point.
 
 ## What Lean verifies
 
@@ -27,7 +27,10 @@ The formal proof starts from finite sets of real coordinate vectors. Write $b$ f
 | General upper bound with the finite sum of floors | [`lost`, `peel`](lean/Peel.lean), [`upper`](lean/ThreeDimensions.lean) |
 | Count all rotations of a quadrilateral | [`Template.cost`](lean/Rotations.lean), [`account`, `certificate`](lean/Accounting.lean) |
 | Check the prices at each polygon size | [5–12](lean/ShortTable.lean), [13–19](lean/TallTable.lean) |
-| Distinct construction and exact minimum for $0\le b\le8$ | [`Two.simplex`](../two-deletions/lean/Simplex.lean), [`tetrahedron`, `eight`](lean/ThreeDimensions.lean) |
+| Find an exceptional arc at ten hits | [`unless_size`](lean/Accounting.lean), [rotations for 13–21](lean/LastSizes.lean) |
+| Fix one start and check all 770 arcs | [`allowed`, `anchored`, `anchor`](lean/FixedArc.lean), [`bills15`, `bills16`, `bills17`](lean/ArcTables.lean) |
+| Repeated entries | [`indexed_upper`, `indexed_eight`, `indexed_nine`](lean/ThreeDimensions.lean) |
+| Distinct construction and exact minimum for $0\le b\le9$ | [`Two.simplex`](../two-deletions/lean/Simplex.lean), [`tetrahedron`, `eight`, `forty`, `through_nine`](lean/ThreeDimensions.lean) |
 | Check which axioms the main results depend on | [`ThreeAudit.lean`](lean/ThreeAudit.lean) |
 
 The paper works on an affine plane. Lean intersects positive cones in three dimensions and checks the corresponding sets of indices. The kernel counts shifts directly, so it can dispense with padding small polygons and the formula for large polygons. The asymptotic comparison with an integral, the example with 390 arcs, the earlier-work discussion and the proposed mass condition are outside the formal proof.
@@ -39,9 +42,16 @@ From the root of this repository, with Lean and Mathlib v4.25.2 as pinned in [th
 ```sh
 make proof-three-dimensions
 python3 -B research/rounds/025/counts.py
+python3 -B research/rounds/025/anchors.py
 ```
 
-The first command builds all four papers’ Lean files in a temporary directory. It passed on a fresh Linux export at [`c869a5f`](https://github.com/FactGraph/FactGraph/commit/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02). The second needs only Python’s standard library. It also checks the [715 quadruples and twelve incompatible pairs](../../research/rounds/025/crossings.md). No Python output enters the proof.
+The first command builds the Lean files for all four papers in a temporary directory. The other two require only Python’s standard library. They check the [715 quadruples and twelve incompatible pairs](../../research/rounds/025/crossings.md) and the [two counts for nine deletions](../../research/rounds/025/nine.md). No Python output enters the proof. The second count reads the printable tables directly from the LaTeX source and compares them to the inputs in Lean. To include the rendered PDF, use Poppler’s `pdftotext`.
+
+```sh
+pdftotext -layout -f 9 -l 9 papers/three-dimensions/paper.pdf - | python3 -B research/rounds/025/anchors.py --page
+```
+
+We tried swapping the first two entries in the fixed list for 15 vertices. Lean still proved `bills15`. Changing the first entry from `0127` to `0126` kept the number of tests unchanged but Lean rejected the table. The arc from 2 through 6 would need 31 hits on an allowance of 30. We tested both edits on the first list and its theorem alone. Changing one character in the extracted PDF text also failed the comparison.
 
 For a test of the 13-vertex count, work on a copy of [TallTable.lean](lean/TallTable.lean). The entry `quad 13 1 3 9 2` specifies the four corners 0, 1, 3, 9 with multiplicity two. Replace it with `quad 13 2 8 12 2` to start at the next corner. The cost stays the same. Instead change only the final 2 to 3. Lean rejects `price13`. We checked both changes on the definition and that theorem in isolation.
 
