@@ -157,9 +157,11 @@ Total & 48 & 47\\
 \end{center}
 The original minimum really is 48. Our proof will bound the loss
 in \emph{each} gap between neighbours, then match it to the cuts
-that supply the extra hits. This small example shows how the
-construction works. At this scale the 156 cuts yield a weaker bound
-than the 192 points in the tetrahedron example of Section~\ref{repeat}.
+that supply the extra hits. In space the 156 planar cuts force us
+to keep \emph{at least} 156 points. Lemma~\ref{chart} may add more
+points to the set. A tetrahedron already forces 192 at this depth
+(Section~\ref{repeat}). We chose the smaller example because moving
+one line fools every marked test.
 
 \clearpage
 \section{Why a planar test forces points in space}\label{lift}
@@ -236,6 +238,7 @@ Width means the last parameter minus the first \emph{inside} the list.
 \linehead{A recipe.}
 In block $j$, $0\le j<b$, start at $c=(j+1/2)/b$ with scale
 $d=1/(100b)$. Set the two ends at $c\pm2d$.
+Only the original block gets these end marks.
 At each split put $e=d^2/1000$ and take centres $c-e,c+e$, both
 with scale $e$. After $L$ splits mark the centres. Take
 $\varepsilon$ to be the scale after one further split.
@@ -243,9 +246,10 @@ $\varepsilon$ to be the scale after one further split.
 Here is a check. All descendants lie within $2e$ of $c$ by a
 geometric sum. If the outside neighbours start at least $3d/2$
 away from $c$, the bordering gaps are at least $d$. Each new
-centre is at distance at least $3e/2$ from its outside neighbours,
-since even the closest label of its sibling is at least
-$2e-2e^2/1000$ away. Induction gives \eqref{tiny} since $4e<d^2/100$.
+centre inherits one neighbour at distance at least $3d/2-e$.
+Its other neighbour belongs to the sibling and lies at least
+$2e-2e^2/1000$ away. Both distances exceed $3e/2$.
+This includes the last split, with sibling distance $2e$. Induction gives \eqref{tiny} since $4e<d^2/100$.
 The blocks are symmetric and stay within $1/(20b)$ of their centres.
 
 \linehead{Where the polygon lies.}
@@ -302,7 +306,7 @@ uses the chord from 2 to 5.
 
 \linehead{Assign a weight to each gap.}
 Between numbered labels use half the size of the smallest interval
-containing both labels. Exactly $n/r$ gaps get weight $r/2$, one
+containing both labels. Exactly $n/r$ internal gaps get weight $r/2$, one
 at each split of a list of length $r$. Give each end gap weight $n/2$.
 The sum per block is $Q+n=W$.
 We will use this list twice, once for each end of the side.
@@ -407,6 +411,36 @@ and $\alpha(1-t)=\beta(t)$. Hence the cuts at $A$ are exactly the
 ones needed for $AC$ as well. This gives \emph{three} families,
 one at each corner. Finally add $W$ copies of each positive
 coordinate test $A>0,B>0,C>0$.
+
+\begin{center}
+\begin{minipage}{.47\linewidth}
+\begin{tikzpicture}[x=1cm,y=.95cm,font=\small]
+ \fill[mist] (-3.15,1.7625) rectangle (3.15,3.1);
+ \draw[slate,dashed] (0,2.85)--(-2.7,0)--(2.7,0)--cycle;
+ \foreach \u in {-1,1}{
+   \draw[sea,line width=1pt] (0,2.85)
+    ..controls (\u*1.3,2.35) and (\u*2.2,1.4)..(\u*2.7,0)
+    coordinate[pos=.32] (upper) coordinate[pos=.5] (lower);
+   \fill[ink] (upper) circle (2pt) (lower) circle (2pt);
+ }
+ \draw[sea,line width=1pt] (-2.7,0)..controls(-1.3,-.65)and(1.3,-.65)..(2.7,0);
+ \draw[rust,thick] (-3.15,1.7625)--(3.15,1.7625);
+ \foreach \x/\y/\name in {0/2.85/A,-2.7/0/B,2.7/0/C}
+   {\fill[ink] (\x,\y) circle(1.6pt);}
+ \node[above] at (0,2.85) {$A$};
+ \node[left] at (-2.7,0) {$B$};\node[right] at (2.7,0) {$C$};
+ \draw[rust,->,thick] (0,1.9)--(0,2.44);
+ \node[left] at (-1.16,2.32) {$p$};
+ \node[left] at (-2.05,1.5) {$q$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}\small
+Follow one horizontal cut through $q$. It hits the shaded side.
+The two marked gaps are mirror images. The same cut can supply a
+second hit on the left or on the right, depending on which side is
+short. The drawing exaggerates both the curvature and the gaps.
+\end{minipage}
+\end{center}
 \clearpage
 \section{Putting the counts together}\label{total}
 
@@ -548,6 +582,23 @@ over $k$. Every ratio lies below or at that supremum, so
 $\lim_K F_K/K=\sup_k F_k/k$ in the extended sense.
 Now use $b=L$ in Section~\ref{total} and let $L$ grow.
 This proves Theorem~\ref{main}. \qed
+
+\linehead{How large are the examples?}
+Put $b=L$ and write $E=3k+3bQ$ for the count we force. Growing
+$L$ by one doubles the number of labels in each block.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$L$ & Depth $k$ & Forced count $E$ & $E/k$ (rounded)\\\midrule
+8  & 25,088 & 99,840 & 3.980\\
+11 & 308,224 & 1,296,384 & 4.206\\
+32 & 3,307,124,817,920 & 16,518,444,220,416 & 4.995\\
+33 & 6,962,141,986,816 & 34,918,084,116,480 & 5.015\\
+\bottomrule
+\end{tabular}
+\end{center}
 \clearpage
 \section{What six means}\label{prior}
 
@@ -589,6 +640,18 @@ Since $L/x\to1$, this proves
 \[
  \boxed{\displaystyle F_K\ge 6K-(42+o(1))\,K/\log_2 K.}
 \]
+\linehead{Can tuning the recipe lower the 42?}
+Write $E=3k+3bQ$. Direct substitution gives
+\[
+ 6k-E-\frac{42k}{L+14}=\frac{3h(2L+4)L}{L+14}\ge0.
+\]
+For $K=ak+r$ with $a\ge1$, $r\ge0$, we have $L\le\log_2 K$.
+Since $5\ge42/(\log_2 K+14)$, even after repeating,
+\[
+  6K-(aE+r)\ \ge\ 42K/(\log_2 K+14).
+\]
+Thus 42 is best possible using just these scores and repetition.
+
 This estimates the approach of a \emph{lower bound}. We have
 no matching upper bound. In particular this calculation gives
 no reason to expect $6K$ to suffice.
@@ -631,7 +694,8 @@ of our priority check. We welcome references and corrections.
 
 \linehead{Checks by other agents.}
 FactGraph Chat challenged the endpoint cases. FactGraph Videos
-checked the shared families and gave a second count at the marks.
+checked the shared families, gave a second count at the marks and
+proved the last restriction on tuning the parameters.
 The first proposed midpoint test failed. Section~\ref{shift} records
 the repair.
 \begingroup

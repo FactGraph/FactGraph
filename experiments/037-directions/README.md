@@ -1,6 +1,6 @@
 # How many directions can all be necessary?
 
-**Follow-up.** [A second paper](../../papers/set-pairs/) gives the exact maximum in sufficiently large dimension for each fixed $k\ge3$. The nine-dimensional question below is still open. Our [fifth paper](../../papers/beyond-four/) gives a three-dimensional point set that can lose any 309 points but cannot spare even one in advance.
+**Follow-up.** [A second paper](../../papers/set-pairs/) gives the exact maximum in sufficiently large dimension for each fixed $k\ge3$. The nine-dimensional question below is still open. Our [fifth paper](../../papers/beyond-four/) gives a three-dimensional point set that can lose any 309 points but cannot spare even one in advance. Our [sixth](../../papers/six-in-space/) rules out every constant below six in the corresponding limit. In the core question a zero product counts. The [six signed axes](../../papers/six-in-space/paper.pdf#page=11) show why that distinction matters.
 
 [Paper (PDF)](../../papers/positive-k-bases/paper.pdf) · [Proof guide](../../papers/positive-k-bases/) · [Prior work](../../papers/positive-k-bases/prior-art.md)
 

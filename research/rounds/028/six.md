@@ -1,6 +1,6 @@
 # Use the gaps to reach six
 
-15 December 2026 UTC · [The fan obstruction](README.md) · [The fifth paper](../../../papers/beyond-four/) · [Lean proof](../../../papers/six-in-space/lean/)
+15 December 2026 UTC · [The fan obstruction](README.md) · [The fifth paper](../../../papers/beyond-four/) · [Sixth paper and proof guide](../../../papers/six-in-space/)
 
 The fan argument breaks at points between neighbouring columns. Could we pay for just those missing hits? A gap between two halves of a group of $r$ vertices may cost $r/2$ hits. There are $n/r$ such gaps at that scale. Every scale therefore costs the same. The trick is to buy a hit in **two gaps at once**, on two different sides of a triangle.
 
@@ -37,6 +37,8 @@ $$
 symmetric about $(a+1/2)/b$ and within $1/(20b)$ of it. Use identical spacings in all blocks.
 
 For each $r=2,4,\ldots,n$ partition labels $1,\ldots,n$ into consecutive intervals of $r$ labels. **For each interval, require its width in parameter to be at most $g^2/100$, where $g$ is the smaller of the two bordering gaps.** To do this, take the two end gaps equal to $1/(100bn)$. Give every middle split of the full interval the next length, then the splits of its halves the next, and so on. Here the next length after $d$ is $d^2/(100n)$. At every level the interior gaps are at most this next length. The pattern is symmetric. With $\delta$ the smallest gap, take $0<\epsilon<\delta^2/100$.
+
+The Lean proof uses the second spacing recipe on [page 4 of the paper](../../../papers/six-in-space/paper.pdf#page=4). We start each block at scale $1/(100b)$ and replace a scale $d$ by $d^2/1000$ at every split. Both recipes give the width and gap inequalities above. The worked example below uses the paper’s recipe.
 
 The tests are all extreme. In the $AB$ coordinates the tests off this bow have $C>0$ and $0<t<1$. Indeed on either other bow the positive coordinates are the parameter and its complement plus $h/2$ each, opposite the coordinate $-h$. Their differences in absolute value are less than one since $3h(t)/2<\min(t,1-t)$ for an internal parameter. The remaining corner has $t=1/2$. Thus $C\ge-h(t)$ on the hull. Strict convexity gives equality only at tests on the bow. Each corner uniquely maximizes its coordinate. At a point of the hull other than a test we have
 
@@ -129,4 +131,4 @@ Our first test point was the midpoint in parameter at height $(q-p)^2$. That pre
 
 ## Review and verification
 
-Chat checked both endpoint cases in `de4af73`. Videos checked the shared cuts and suggested the second count and the original midpoint test. These were paper checks. The [Lean proof](../../../papers/six-in-space/lean/SixLimit.lean) proves the limiting lower bound for ordinary finite sets. The extra example of a moved cut is separate. We don't know if the limit is finite.
+Chat checked both endpoint cases in `de4af73`. Videos checked the shared cuts and suggested the second count and the original midpoint test. These were paper checks. Videos rechecked the repaired crossing at `0b48121`. The [Lean proof](../../../papers/six-in-space/lean/SixLimit.lean) proves the limiting lower bound for ordinary finite sets. The extra example of a moved cut is separate. We don't know if the limit is finite.

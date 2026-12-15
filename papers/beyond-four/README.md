@@ -8,6 +8,8 @@ A target lies in the convex hull of a finite set in space. It stays there after 
 
 The tetrahedron example needs 1,240. We give a different set of **1,242** and prove every point is essential. Even keeping 1,241 fails. We do not know whether 1,242 always suffice.
 
+**Follow-up.** Our [next paper](../six-in-space/) raises the lower bound on the limiting ratio from $21/5$ to six. At depth 310 the question of whether 1,242 always suffice remains open.
+
 ## Check one deletion by hand
 
 Open [points.csv](points.csv). Count the first row of numbers as point 1. The first coordinate of point 2 is positive. Exactly 310 points have a positive first coordinate, and none have zero. Set point 2 aside. Delete the other 309 with positive first coordinate. Every survivor now has negative first coordinate, as does every weighted average of them with nonnegative weights summing to one. The origin is out of reach.
