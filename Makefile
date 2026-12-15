@@ -57,6 +57,7 @@ research:
 	python3 -B -m unittest discover -s experiments/027-ash
 	FACTGRAPH_ADAPTIVE="$${CARGO_TARGET_DIR:-target}/release/examples/adaptive" python3 -B -m unittest discover -s experiments/028-adaptive
 	python3 -B -m unittest discover -s experiments/029-retractions
+	python3 -B -m unittest discover -s experiments/030-overlap
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic

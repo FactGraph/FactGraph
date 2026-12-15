@@ -1,0 +1,113 @@
+"""Cross-check every marginal table of several small sizes by enumeration."""
+
+import itertools
+import random
+import unittest
+from collections import defaultdict
+
+from overlap import Table
+
+
+def person(bits, r, c):
+    rows = [bits[i:i + c] for i in range(0, r * c, c)]
+    same = any(all(row) for row in rows)
+    varying = all(any(column) for column in zip(*rows))
+    return same, varying, varying and not same
+
+
+def enumerate_tables(n, r, c):
+    # People can be permuted without changing a single count. Enumerate
+    # multisets of individual binary matrices, retaining all possible answers.
+    patterns = {b: person(b, r, c) for b in itertools.product((0, 1), repeat=r * c)}
+    answers = defaultdict(lambda: (set(), set(), set()))
+    for sample in itertools.combinations_with_replacement(patterns, n):
+        counts = tuple(map(sum, zip(*sample)))
+        totals = map(sum, zip(*(patterns[b] for b in sample)))
+        for group, total in zip(answers[counts], totals):
+            group.add(total)
+    return answers
+
+
+def attained(t, cells):
+    # Recompute from each artificial person's binary matrix.
+    r, c = len(t.rows), len(t.rows[0])
+    counts = [[len(cell) for cell in row] for row in cells]
+    if counts != list(map(list, t.rows)):
+        raise AssertionError("wrong marginals")
+    values = []
+    for p in range(t.n):
+        flags = [p in cell for row in cells for cell in row]
+        values.append(person(flags, r, c))
+    return tuple(map(sum, zip(*values)))
+
+
+class Endpoints(unittest.TestCase):
+    def check_witnesses(self, t):
+        for index, key in enumerate(("same", "varying", "extra")):
+            for high in (False, True):
+                cells = t.witness(key, high)
+                self.assertEqual(attained(t, cells)[index], t.bounds()[key][high])
+
+    def test_all_tables(self):
+        for n, r, c in [(6, 2, 2), (3, 2, 3), (3, 3, 2), (2, 3, 3)]:
+            results = enumerate_tables(n, r, c)
+            self.assertEqual(len(results), (n + 1) ** (r * c))
+            for counts, possible in results.items():
+                t = Table(n, [counts[i:i + c] for i in range(0, r * c, c)])
+                expected = {k: (min(vals), max(vals)) for k, vals in
+                            zip(("same", "varying", "extra"), possible)}
+                self.assertEqual(t.bounds(), expected, t)
+                # Exercise the joint construction on every table.
+                for high in (False, True):
+                    cells = t.witness("extra", high)
+                    self.assertEqual(attained(t, cells)[2], expected["extra"][high])
+
+    def test_not_every_count_between_endpoints_is_possible(self):
+        outcomes = enumerate_tables(2, 2, 2)[1, 1, 1, 1]
+        self.assertEqual(outcomes[2], {0, 2})
+
+    def test_dependence_tightens_the_separate_bounds(self):
+        t = Table(6, [(1, 1), (3, 3)])
+        self.assertEqual(t.bounds(), {"same": (0, 4), "varying": (0, 4), "extra": (0, 2)})
+        self.check_witnesses(t)
+
+    def test_witnesses_and_duality(self):
+        rng = random.Random(508)
+        for i in range(120):
+            n, r, c = rng.randint(1, 25), rng.randint(1, 8), rng.randint(1, 8)
+            t = Table(n, [[rng.randint(0, n) for _ in range(c)] for _ in range(r)])
+            self.check_witnesses(t)
+            dual = Table(n, [[n - x for x in col] for col in zip(*t.rows)])
+            self.assertEqual(dual.bounds()["extra"], t.bounds()["extra"])
+            self.assertEqual(dual.bounds()["same"],
+                             tuple(n - x for x in reversed(t.bounds()["varying"])))
+
+    def test_empty_population_and_single_dimension(self):
+        empty = Table(0, [[0, 0]])
+        for rule, limits in empty.bounds().items():
+            self.assertEqual(limits, (0, 0))
+            for high in (False, True):
+                self.assertEqual(empty.witness(rule, high), [[set(), set()]])
+        for t in (Table(3, [[1, 3, 2]]), Table(4, [[2], [3]])):
+            self.assertEqual(t.bounds()["extra"], (0, 0))
+            self.check_witnesses(t)
+
+    def test_invalid_input(self):
+        for bad in [[], [[]], [[0], [0, 1]], [[False]], [[3.0]], [[-1]], [[4]]]:
+            with self.assertRaises(ValueError):
+                Table(3, bad)
+        for n in (-1, False, 1.5):
+            with self.assertRaises(ValueError):
+                Table(n, [[0]])
+        t = Table(2, [[1]])
+        for bad in ([[{2}]], [[{}]], [[{0, 1}]], []):
+            with self.assertRaises(ValueError):
+                t.evaluate(bad)
+        with self.assertRaises(ValueError):
+            t.witness("combined", True)
+        with self.assertRaises(ValueError):
+            t.witness("extra", 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

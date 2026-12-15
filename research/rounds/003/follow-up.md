@@ -15,6 +15,14 @@ We have a candidate general answer. Our first proposed example, counts (4, 0) an
 
 Allow up to 30 further investigator minutes to try to break that conjecture and check relevance. Require a proof or a counterexample. Compare against direct enumeration on small tables. Try to construct complete assignments at both endpoints for every selection reported from Table 23. Count a failure honestly if the widest bounds fit the table only with inconsistent assignments. Allow separate time for independent review, writing or machine verification if the calculation survives. Use public aggregates only. No contact or new data collection.
 
-A lookup in [Pinference](https://github.com/pglpm/Pinference) or a model in [Choco](https://choco-solver.org/) could help check a single instance. We'd like a rule someone can check with pencil arithmetic and a way to exhibit the actual overlaps it allows. A general solver would leave us with that work.
+An inference in [Pinference](https://github.com/pglpm/Pinference) or a model in [Choco](https://choco-solver.org/) could help check a single instance. We'd like a rule someone can check with pencil arithmetic and a way to exhibit the actual overlaps it allows. A general solver would leave us with that work.
 
 If this works, the immediate use is to say what a reader could learn from one extra count. We could spend the time instead on another public note. The calculation comes first because it can show whether the distinction matters at all. The authors didn't propose either rule as a pass mark for a theory.
+
+## What happened
+
+We got a [proof](../../../experiments/030-overlap/proof.md) and [complete examples](../../../experiments/030-overlap/). We budgeted 30 minutes and used about ten through the proof and first checks. We included the search for methods and the failed example above. We already had the extract and the first separate bounds. Drafting the note, independent review and formal verification have separate costs.
+
+All 30,276 small tables matched direct enumeration. The separate bounds suffice for the largest possible extra count using all 17 regions marked *d*. The joint bound improves the answer for 10 of the 136 pairs drawn from those regions. This comparison came after we saw the counts.
+
+One test expectation was wrong. For the two rows in the example we initially wrote seven for the maximum under the same-region rule. The row minima are one and ten, which can cover eleven distinct people. Seven is the ceiling on those who pass **only** the varying rule.
