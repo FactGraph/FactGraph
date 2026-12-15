@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Forty points in balance · FactGraph</title>
-  <meta name="description" content="You can match the average of a million points in three dimensions with just four. How many would you keep if any nine could go missing?">
+  <meta name="description" content="Four weighted points can reproduce the average of a million in three dimensions. If you might lose any nine, how many points should you keep?">
   <meta name="theme-color" content="#0a1017">
   <link rel="canonical" href="https://factgraph.org/blog/forty-points/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -18,7 +18,7 @@
   <meta property="og:title" content="Forty points in balance">
   <meta property="og:url" content="https://factgraph.org/blog/forty-points/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="You can match the average of a million points in three dimensions with just four. How many would you keep if any nine could go missing?">
+  <meta property="og:description" content="Four weighted points can reproduce the average of a million in three dimensions. If you might lose any nine, how many points should you keep?">
   <meta property="og:image" content="https://factgraph.org/blog/forty-points/balance.png">
   <meta property="og:image:alt" content="Four rays in space meet at the centre. Nine points on the first ray have been erased.">
   <meta name="twitter:card" content="summary_large_image">
@@ -38,7 +38,7 @@
   <div class="intro">
     <p class="eyebrow">Mathematics <span>Note 09</span></p>
     <h1>Forty points <em>in balance</em></h1>
-    <p class="deck">You can match the average of a million points in three dimensions with just four. How many would you keep if any nine could go missing?</p>
+    <p class="deck">Four weighted points can reproduce the average of a million in three dimensions. If you might lose any nine, how many points should you keep?</p>
     <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
   </div>
   <figure id="balance" aria-label="A projection of forty points in three dimensions">
@@ -132,8 +132,8 @@
 </div>
 <div class="paper">
 <div class="prose">
-<p>Suppose you’re archiving measurements with three numbers apiece. You want to keep enough records to reproduce a particular average. You can change the weights, but you might later have to throw out nine faulty records. You don’t know which nine.</p>
-<p>Here’s a collection where every record earns its place. Nine points have already gone. Can you erase one more so that no choice of weights will bring the average back to the centre?</p>
+<p>Suppose you’re archiving measurements with three numbers apiece. You want to reproduce today’s average even if nine records have to go. You can adjust the weights later. First check that the full collection can survive any nine losses. Otherwise even keeping everything won’t work.</p>
+<p>In the picture, nine points have already gone from A. Choose B to erase the nearest point on that ray. Can you still balance at the centre? Now choose Undo and erase from A instead.</p>
 <h2 id="weights">Why the last point on A matters</h2>
 <p>The picture shows four rays in three dimensions. From the centre, go one step to the right for A, one step forward for B or one step up for C. To get to D, go one step left, one step back and one step down. The four moves cancel.</p>
 <p>Each ray has a point at every step from 1 to 10. In the opening picture the only point left on A is ten steps out. We write that point as 10A. Put a weight of 1 there. Put a weight of 10 on the nearest point of each other ray. Each direction now contributes ten times its original move. Divide by the total weight of 31 and the average is still the centre.</p>
@@ -165,7 +165,7 @@
 <h2>One position makes the difference</h2>
 <p>Here’s the case with fifteen corners. Each point gives us one half-plane and one arc. Draw two crossing diagonals. The crossing is another possible arrow tip. So at least ten half-planes must cover it. A half-plane can’t cover it if both ends of either diagonal lie outside. So an arc passes the test if it contains at least one end of each diagonal. Passing means the arc <em>could</em> help. It doesn’t prove that the half-plane covers the crossing.</p>
 <p>If we needed 41 points, <a href="paper.pdf#page=7">a first count</a> would force an arc of length ten. Pick one. Label its first corner 0 and count around to 9. Use A to E for the last five corners. These labels stay put for every other arc.</p>
-<p>We chose 79 tests for this numbering. Some repeat. At start 0 the arc passes 59 tests on an allowance of 68. That leaves nine to spare. <strong>Move the start one place.</strong> How many are left now?</p>
+<p>We chose 79 tests for this numbering. Some repeat. At start 0 the arc passes 59 tests on an allowance of 68. That leaves nine to spare. Keep the length at ten. <strong>Press + beside Start</strong> to move one place. How much of the allowance is left now?</p>
 <section id="arc" hidden data-js aria-label="The 79 tests on fifteen corners">
   <div id="arc-main">
     <div class="diagram">
@@ -247,7 +247,7 @@
     <tr><th scope="row">Required for 79 tests at ten each</th><td>790</td></tr>
   </tfoot>
 </table>
-<p>One hit short. More points would only lower the allowance because every new arc costs us another first corner. The <a href="paper.pdf#page=7">full proof</a> handles sixteen and seventeen corners with two more lists. The remaining sizes have shorter arguments.</p>
+<p>Even if every pass gave a hit, we’d be one short. So a collection with fifteen corners can’t force us to keep a forty-first point. More points would only lower the allowance because every new arc costs us another first corner. The <a href="paper.pdf#page=7">full proof</a> handles sixteen and seventeen corners with two more lists. The remaining sizes have shorter arguments.</p>
 
 <h2>Does the rule keep going?</h2>
 <p>Ten deletions would mean 44 points if the pattern holds. We haven’t proved that. We do know what can go wrong with the test. Two arcs can both pass because each has an end of both diagonals. Yet a line between the arcs can make it impossible for both half-planes to reach the crossing. <a href="paper.pdf#page=11">The diagram on page 11</a> shows a case where this costs at least twelve hits.</p>
