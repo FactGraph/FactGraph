@@ -1,9 +1,10 @@
 """All possible answer sheets, using only integer arithmetic. See method.md."""
 
 from dataclasses import dataclass
-from functools import cache
+from functools import cache, reduce
 from itertools import combinations
 from math import gcd
+from operator import and_
 
 
 def det(a, b, c):
@@ -29,7 +30,12 @@ def corners(rows):
 @cache
 def answering_left(n):
     """Bit p of result[j] means sheet p chooses the first route at question j."""
-    return tuple(sum(1 << p for p in range(1 << n) if p & (1 << j)) for j in range(n))
+    if not 0 <= n <= 19:
+        raise ValueError("Expected at most nineteen questions")
+    # Column j alternates runs of b zeroes and b ones, starting with zeroes
+    # at the least significant end. The pair of runs repeats 2**n / (2*b) times.
+    full = (1 << (1 << n)) - 1
+    return tuple((full // ((1 << b) + 1)) << b for b in (1 << j for j in range(n)))
 
 
 def sheets(rows):
@@ -37,12 +43,18 @@ def sheets(rows):
     n = len(rows)
     if n > 9 or any(len(row) != 4 or not all(type(x) is int for x in row) for row in rows):
         raise ValueError("Expected up to nine comparisons of four integer differences")
+    return ray_sheets(rows, corners(rows), 4)
+
+
+def ray_sheets(rows, rays, dimensions):
+    """Collect weak and strict fits from all corners in a given dimension."""
+    n = len(rows)
     left = answering_left(n)
     all_sheets = (1 << (1 << n)) - 1
-    positive = [0] * 4
+    positive = [0] * dimensions
     strict = [0] * n
-    for v in corners(rows):
-        values = [sum(a*b for a, b in zip(row, v)) for row in rows]
+    for v in rays:
+        values = [sum(a*b for a, b in zip(row, v, strict=True)) for row in rows]
         compatible = all_sheets
         for column, value in zip(left, values, strict=True):
             if value > 0:
@@ -57,7 +69,7 @@ def sheets(rows):
         for j, value in enumerate(values):
             if value:
                 strict[j] |= compatible
-    weak = positive[0] & positive[1] & positive[2] & positive[3]
+    weak = reduce(and_, positive)
     return weak, tuple(strict)
 
 
