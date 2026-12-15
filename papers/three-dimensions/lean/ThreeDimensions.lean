@@ -2,6 +2,7 @@ import TightList
 import Peel
 import ShortTable
 import TallTable
+import LastSizes
 
 /-!
 The three-dimensional problem for finite point sets. The upper bounds
@@ -85,5 +86,41 @@ theorem tetrahedron (b : ℕ) : distinctCore 3 b (4*(b+1)) := by
 theorem eight (cap : b ≤ 8) :
     IsLeast {q | sufficient 3 b q} (4*(b+1)) :=
   least ⟨tetrahedron b,fun _ h => indexed_eight cap (indexed h)⟩
+
+/-- The ten-hit table needs the fixed-start tests at three polygon sizes. -/
+theorem ten {A : Fin m → Row n} (hm : 5 ≤ m) (good : Good 10 A)
+    (priv : Private A) : (active A).card ≤ 40 := by
+  by_cases small : m ≤ 12
+  · exact twelve 10 small good
+  letI : NeZero m := ⟨by omega⟩
+  have := size_cap (by omega) good priv
+  have cases : m = 13 ∨ m = 14 ∨ m = 15 ∨ m = 16 ∨ m = 17 ∨ m = 18 ∨
+      m = 19 ∨ m = 20 ∨ m = 21 := by omega
+  rcases cases with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · exact depth10_13 good priv
+  · exact depth10_14 good priv
+  · exact depth10_15 good priv
+  · exact depth10_16 good priv
+  · exact depth10_17 good priv
+  · exact depth10_18 good priv
+  · exact depth10_19 good priv
+  · exact depth10_20 good priv
+  · exact depth10_21 good priv
+
+theorem indexed_nine (family : Depth.coreSize 3 9 n) : n ≤ 40 := by
+  rcases polygon family with small | ⟨m,A,hm,good,priv,full⟩
+  · exact small
+  have bound := ten hm good priv
+  rwa [full,card_univ,Fintype.card_fin] at bound
+
+/-- Nine deletions. The statement concerns ordinary finite sets of points. -/
+theorem forty : IsLeast {q | sufficient 3 9 q} 40 :=
+  least ⟨tetrahedron 9,fun _ h => indexed_nine (indexed h)⟩
+
+theorem through_nine (cap : b ≤ 9) :
+    IsLeast {q | sufficient 3 b q} (4*(b+1)) := by
+  rcases cap.eq_or_lt with rfl|lt
+  · exact forty
+  exact eight (by omega)
 
 end ThreeD

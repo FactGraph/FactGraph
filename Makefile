@@ -215,7 +215,7 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions:
 	  fi; \
 	  if test "$@" = proof-three-dimensions; then \
 	    src=../../papers/three-dimensions/lean; \
-	    for name in Spokes Diagonals Chart TightList Cycle Neighbours Peel Rotations Accounting ShortTable TallTable ThreeDimensions ThreeAudit; do \
+	    for name in Spokes Diagonals Chart TightList Cycle Neighbours Peel Rotations Accounting ShortTable TallTable FixedArc ArcTables LastSizes ThreeDimensions ThreeAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'
