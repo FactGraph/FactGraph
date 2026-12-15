@@ -109,3 +109,11 @@ If we want to know how many people repeated, ask for that count directly. Nobody
 The first two controls and the comparison took about three minutes. We spent another five on the simulation and its limits. The paper review ran separately. It covered the two original models and the choice among 28 overlaps. The simulation and the change to 26 came later.
 
 [Run the calculations](../../../experiments/030-overlap/shuffle.py) with `python3 -B experiments/030-overlap/shuffle.py`.
+
+## A question from the display
+
+We want a reader to be able to try more than a match of all 27. If they ask for 12 common names, which numbers should the control for repeated pairs offer? Keep the two groups of 27 fixed when building examples. Moving a hit within any other single column changes the number of people with repeated pairs by at most one. If we can build both endpoints, a path of such moves should reach every intermediate answer.
+
+Here is our prediction before building the controls. Let $t$ be the number of people the two groups have in common, from 0 to 27. We expect the lowest possible count of people with repeated pairs to be $\max(6, 8-\lfloor t/2\rfloor,t-8)$. We expect the highest to be $\min(53,77-t)$. The new term at the lower end arises because only people with both deactivations can supply four pairs. At the upper end a person outside the two groups must have a pair for letters to qualify.
+
+Give this extension twelve investigator minutes before committing to an interface. Require actual arrangements for every predicted combination, an independent check of the bounds and a way for a reader to count by hand. Fall back to a single control for the repeated count if we can't verify the link. This is a follow-up to the two models. The individual assignments still have no known probability.
