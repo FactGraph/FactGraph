@@ -31,3 +31,7 @@ The first screen flagged 62 missing values and 51 missing or ambiguous dates. So
 One candidate came close to the cutoff. The [Jobseeker Support page](https://www.workandincome.govt.nz/on-a-benefit/obligations/obligations-for-getting-jobseeker-support.html) displays 2 November 2026 and describes the usual expectation of at least 30 hours a week. It gives an exception for people whose health or disability prevents full-time work. A model treating 30 hours as universal would misread the source.
 
 All 30 questions still have candidates. Six remain in the smallest packet. We still have to check which figures the models actually use, which reports share a source and whether each version was available in time. No answers have been scored.
+
+A second pass set aside 38 more overlaps. One example is the median hourly wage in the minimum wage packet. The [income release](https://www.stats.govt.nz/information-releases/labour-market-statistics-income-june-2026-quarter/) already supplies that number in the shared packet. Its figure for weekly government transfers measures income from one source. Treating that amount as a household’s entire income would require a separate argument.
+
+The Rust date check also set aside the Jobseeker page. Its timestamp lacks a time zone. The current code requires an offset or UTC time for 2 November. That leaves 801 candidates before adding the [separately checked GDP figure](denominator.md). Further review may change the list.

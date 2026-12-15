@@ -23,3 +23,5 @@ pub use gate::{
     bind_evidence, derive_letters, open_scoring, seal_protocol, sha256_hex, GateError, InputFreeze,
     ProtocolFreeze, ScoringTicket,
 };
+
+pub mod model;

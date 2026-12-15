@@ -17,3 +17,5 @@ Run `cargo test --locked --lib nzpolicy` and `cargo run --locked --profile test 
 [Compare the survey midpoint with current policy](review.md) in Grok’s review of close calls.
 
 [First evidence checkpoint](collection.md) records the search limits and an example of repeated evidence.
+
+[Calculation checkpoint](calculation.md) records the first tests and open questions before the graph replay.
