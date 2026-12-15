@@ -55,15 +55,17 @@ $$
 \lambda=\frac{\epsilon^2(t_i-t_a)(t_b-t_i)}{(v-u_a)(v-u_b)}.
 $$
 
-This follows by evaluating the affine function $y-(u_a+u_b)x+u_a u_b$ at the two endpoints. The ratio of any two denominators is at most $(10020/9980)^2<16/15$. Every minus hit therefore has a distinct plus hit even at the last point of its closed cap. The signed count on the segment is nonnegative. Integrating contradicts the required $-1$.
+This follows by evaluating the affine function $y-(u_a+u_b)x+u_a u_b$ at the two endpoints. The ratio of any two denominators is at most $(10020/9980)^2<16/15$. Every minus hit therefore has a distinct plus hit even at the last point of its closed cap. The signed count is nonnegative except possibly at the block endpoint, which has mass zero. This qualification matters. At vertex 1 the signed count is $-1$. Integrating over a placement supported on these fans contradicts the required $-1$ for the total.
 
 We must choose a starting vertex inside this block. Disjoint blocks require different starting vertices.
+
+**In fact at least half a unit must stay off all the outside fans.** Away from vertices the signed count is always at least $-2$. To see this, work in the unscaled block. A closed hit on 04 implies an open hit on 05. Similarly 59 implies 49. For a hit on 36 with $x\le10$, line 15 lies strictly above line 36 since their height difference is $35-3x$. Use 48 by reflection for $x\ge10$. These payments are distinct. Only 18 and 27 remain. To get a total at most $-1$ we therefore need mass at least $1/2$ off the union. If the mass lies on diagonals, that much needs diagonals internal to the block.
 
 ## Why the polygons admit the mass
 
 Call a placement **strict** if it has $m-4$ unit markers in the interior, misses every diagonal and gives exactly $d-2$ markers below every diagonal of span $d$. A side between consecutive parameters has zero markers below. The closing side has them all. The open-cap test shows that a strict placement works.
 
-We’ll replace individual vertices by short chains. In each replacement the old markers stay put. They miss every old chord line, so their counts for chords to the new chain agree with the old counts for sufficiently small scales. Here and below there are only finitely many strict inequalities to preserve at each step.
+We’ll replace individual vertices by short chains. In each replacement the old markers stay put. They miss every old chord line, so their counts for chords to the new chain agree with the old counts for sufficiently small scales. The lines through two points in the new chain tend to the tangent at the old vertex. Every old interior marker lies strictly above that tangent. Each step has only finitely many strict inequalities to preserve.
 
 ### Splitting one vertex in two
 
@@ -113,12 +115,26 @@ $$
 They stand above every chord within the block when $\epsilon$ is small. Check the same limit tests as before.
 
 * For any farther old vertex, $D>100(A+B)$. Both expressions $x\pm h/D$ stay inside the respective first or last gap. For example $h/D<0.39u$ for the first marker. The seven low markers stay in their own gaps as well. So a chord from the left to corner $i$ gains $i$ markers, and one from the right gains $9-i$.
-* From the immediate left the values of $x+h/A$ for the two high markers are $19.5$ and a number above 20. The seven low markers have limiting values in the seven middle gaps. The count below the chord to $i$ is therefore $\max(0,i-1)$. From the immediate right the values of $x-h/B$ are below zero and $0.5$. The count is $\max(0,8-i)$. These chords used to be sides. The new counts are exactly right for their spans.
+* From the immediate left the values of $x+h/A$ for the two high markers are $19.5$ and $20+19B/A$. The seven low markers have limiting values in the seven middle gaps. The count below the chord to $i$ is therefore $\max(0,i-1)$. From the immediate right the values of $x-h/B$ are $-19A/B$ and $0.5$. The count is $\max(0,8-i)$. These chords used to be sides. The new counts are exactly right for their spans.
 * Chords between unchanged vertices gain all nine markers when their parameters straddle $c$ and none otherwise. This also checks the closing side. Each internal chord of the block gets only the low markers counted in the table.
 
 Do this in turn for the $r$ middle vertices. Choose the scales small enough to preserve earlier strict tests and separations. We now have $3r+2+9r=12r+2$ vertices. The markers give the required mass. The signed test forces at least one fan per block.
 
 ## Checks and limits
+
+Chat checked the signed test and found the half-unit bound. Videos checked the two high markers and suggested a way to verify the seven low ones by hand. For each $i$ in order from 0 to 6, write the first $j$ at which each marker lies below chord $ij$. Use a dash if it never does. For each marker with $x>t_i$, compare $t_j$ to $x+h/(x-t_i)$.
+
+```text
+0   3549678
+1   5-49678
+2   --59678
+3   --7-689
+4   ----789
+5   -----89
+6   ------9
+```
+
+Each row has the numbers $i+3$ through 9 exactly once. That gives the required count for every chord.
 
 Run `python3 -B research/rounds/025/fans.py` for both local tables and the full placements with 26 and 38 vertices. The script uses rational arithmetic and checks each diagonal directly. SciPy helped find the tables. The proof uses only their entries. Reversing the marker list leaves the counts alone. Changing 416 to 433 in the first block moves the marker above chord 36 and breaks the check.
 

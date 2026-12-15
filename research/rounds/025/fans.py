@@ -33,6 +33,11 @@ def tables():
         print(i, high, low)
     for i,(x,h) in enumerate(LOW, start=1):
         assert 8*T[i] < x < 8*T[i+1] and h > 0
+    for i,row in enumerate(("3549678", "5-49678", "--59678", "--7-689",
+                            "----789", "-----89", "------9")):
+        first = "".join(next((str(j) for j in range(i+1,10)
+                              if (x-8*T[i])*(8*T[j]-x)>h), "-") for x,h in LOW)
+        assert first == row, (i,first)
     for i,j in combinations(range(len(T)), 2):
         diffs = [(x-8*T[i])*(8*T[j]-x)-h for x,h in LOW]
         assert 0 not in diffs
