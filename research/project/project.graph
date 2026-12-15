@@ -31,6 +31,32 @@ claim | A checked route to the split of 218 remains
 support | A checked route to the split of 218 remains | The current Python recount has a matching run ; We accept the transcription of the VITALITY rule and the released inputs
 support | A checked route to the split of 218 remains | The current worksheet has a matching run ; We accept the transcription of the VITALITY rule and the released inputs
 
+# Table 23. A run on numbers, a reading of a source, and a user interface
+# can each fail independently.
+observation | Overlap proof and Lean inputs
+observation | Table 23 extract and PDF reader
+observation | Check of the marked rows in Lean
+observation | Calculator page and browser check
+observation | Lean accepted the theorem about 65
+observation | The PDF check matched 48 labels and 384 counts
+observation | The marked Lean inputs matched the CSV
+observation | Both browsers displayed the marked counts and the expected limits
+assumption | The activation percentages refer to the same 73 participants
+
+claim | Lean checked 65 as the maximum for the supplied numbers
+support | Lean checked 65 as the maximum for the supplied numbers | Overlap proof and Lean inputs ; Lean accepted the theorem about 65
+claim | The marked example uses the counts read from Table 23
+support | The marked example uses the counts read from Table 23 | Table 23 extract and PDF reader ; The PDF check matched 48 labels and 384 counts ; Check of the marked rows in Lean ; The marked Lean inputs matched the CSV
+claim | The counts alone permit at most 65 people to need several marked regions
+support | The counts alone permit at most 65 people to need several marked regions | Lean checked 65 as the maximum for the supplied numbers ; The marked example uses the counts read from Table 23 ; The activation percentages refer to the same 73 participants
+claim | The calculator passed the input and output comparison
+support | The calculator passed the input and output comparison | Calculator page and browser check ; Both browsers displayed the marked counts and the expected limits
+claim | The displayed limit of 65 has a checked route to the study and proof
+support | The displayed limit of 65 has a checked route to the study and proof | The counts alone permit at most 65 people to need several marked regions ; The calculator passed the input and output comparison
+
+# No witness about the actual scans follows from an endpoint construction.
+claim | Exactly 65 participants needed several marked regions
+
 # Distinguish recorded activity from its interpretation.
 observation | Three retained stars at the December snapshot
 observation | Issue 2 mentioned four projects

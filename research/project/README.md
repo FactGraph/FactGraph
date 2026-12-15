@@ -14,10 +14,11 @@ From the repository root, build the existing [graph reader](../../examples/rehea
 cargo build --locked --release --example rehearsal_graph
 python3 -B research/project/check_project.py
 python3 -B research/project/check_project.py --edit docs/check/rules.css
+python3 -B research/project/check_project.py --edit docs/overlap/limits.js
 python3 -B research/project/check_project.py --without 'We accept the transcription of the VITALITY rule and the released inputs'
 ```
 
-The [reader](check_project.py) compares the files on disk with [six lists of SHA-256 hashes](files.json). A missing or changed file withdraws every match that depended on it. `--edit` simulates the same thing without writing a file. `--without` sets aside a named observation or assumption. Repeat either option to combine changes. Use `--json` to see the supports. If you set `CARGO_TARGET_DIR`, set `FACTGRAPH_REHEARSAL_GRAPH` to the path of the built example.
+The [reader](check_project.py) compares the files on disk with [ten lists of SHA-256 hashes](files.json). A missing or changed file withdraws every match that depended on it. `--edit` simulates the same thing without writing a file. `--without` sets aside a named observation or assumption. Repeat either option to combine changes. Use `--json` to see the supports. If you set `CARGO_TARGET_DIR`, set `FACTGRAPH_REHEARSAL_GRAPH` to the path of the built example.
 
 An open result means we lack support in this record. “Would suffice” lists a way to restore support among the premises we just set aside. The graph file alone assumes all the recorded matches. Run the reader to check them.
 
@@ -38,6 +39,28 @@ The [hashes](files.json) refer to specific commits. We chose which files count. 
 [Git diff](https://git-scm.com/docs/git-diff) is enough to see the edits. [DVC](https://dvc.org/doc/command-reference/status) can track changed dependencies in a pipeline. Here we wanted to ask which reasons still stand when someone doubts an interpretation even though no file has changed.
 
 Run `make proof-tables` and `cargo test --locked --release --test page91` to repeat the page checks. If Node can load Playwright and both browsers are installed, run `node research/project/browser.cjs` locally or `node research/project/browser.cjs https://factgraph.org/check/` against the public page. The [worksheet instructions](../../experiments/029-retractions/#run-the-recount) include the two source downloads.
+
+## A wrong input that gave the right answer
+
+While making the [overlap calculator](https://factgraph.org/overlap/), we copied a row incorrectly. An early draft gave 61 for a maximum that Lean put at 65. We traced this to the list of brain regions in the browser preset. We fixed the list before publication and added [a comparison with the CSV](../../experiments/030-overlap/overlap.test.js).
+
+Would checking the six displayed limits catch any wrong entry? We changed the first count of the 17-region example from 4 to 5 in a disposable copy. All six limits stayed the same. The faces column already had far more hits than the maximum number of people. Another hit there changed none of the limits. Both browsers passed the [first display check](https://github.com/FactGraph/FactGraph/blob/69618380ab79f57d0139d8f1f57ffe719ae48424/experiments/030-overlap/browser.cjs). Both failed the [revised check](../../experiments/030-overlap/browser.cjs), which also reads back the numbers from the form. They passed on the unaltered files.
+
+To repeat that test, make a local copy of `docs/`. Change the first row from `[4, 2, 3, 4]` to `[5, 2, 3, 4]` in the copy's `overlap/limits.js`. Pass the full `file://` URL of the copied `overlap/index.html` to each version of the browser check. Keep the check alongside the original CSV. The [experiment](../../experiments/030-overlap/#check-it) lists the dependencies.
+
+The graph distinguishes three questions.
+
+* Did Lean check that 65 people can need several marked regions and 66 cannot, given those numbers? We checked the [formal result](../../experiments/030-overlap/proof.md#what-lean-checks) and separately matched the inputs to the CSV.
+* Did the calculator show the extracted counts and the right limits? We checked them against that same CSV in Chromium and WebKit. An edit to the page can leave the proof intact.
+* Did exactly 65 people in the study need several regions? The counts alone also allow zero. Neither run identifies the actual overlap.
+
+We compared the CSV with [Supplementary Table 23](https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf#page=110). Treating the percentages as observations on the same 73 participants is a separate assumption. Try setting it aside.
+
+```sh
+python3 -B research/project/check_project.py --without 'The activation percentages refer to the same 73 participants'
+```
+
+Both the formal result and the browser comparison keep their support. We lose the argument that connects them to the people in the table. A second check of a shared input can matter more than a third implementation of the formula.
 
 ## What changed because someone helped?
 

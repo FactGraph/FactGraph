@@ -14,6 +14,13 @@ BROWSER = "This page passed the browser comparison"
 CSS = "These CSS rules match the Rust answers"
 SPLIT = "A checked route to the split of 218 remains"
 INPUTS = "We accept the transcription of the VITALITY rule and the released inputs"
+FORMAL = "Lean checked 65 as the maximum for the supplied numbers"
+MARKED = "The marked example uses the counts read from Table 23"
+BOUND = "The counts alone permit at most 65 people to need several marked regions"
+POPULATION = "The activation percentages refer to the same 73 participants"
+CALCULATOR = "The calculator passed the input and output comparison"
+LINKED = "The displayed limit of 65 has a checked route to the study and proof"
+OBSERVED = "Exactly 65 participants needed several marked regions"
 SUGGESTION = "A public suggestion influenced the reading list"
 CREDIT = "The reply credits this suggestion for the wiki edit"
 INTEREST = "We recorded public interest before the invitation"
@@ -81,6 +88,28 @@ class History(unittest.TestCase):
         self.assertEqual(ways(p.check(SPLIT, [INPUTS])), {frozenset([INPUTS])})
         both = p.check(SPLIT, [a, b, INPUTS])
         self.assertEqual(ways(both), {frozenset([a, INPUTS]), frozenset([b, INPUTS])})
+
+    def test_which_part_of_the_65_claim_would_we_have_to_recheck(self):
+        # Compare simulated edits to an intact snapshot. An unrelated stale
+        # receipt in the checkout should not change this historical exercise.
+        for key, targets in [
+                (None, set()),
+                ("docs/overlap/limits.js", {CALCULATOR, LINKED}),
+                ("proof/Overlap.lean", {FORMAL, MARKED, BOUND, LINKED}),
+                ("experiments/030-overlap/counts.csv", {MARKED, BOUND, CALCULATOR, LINKED}),
+                ("experiments/030-overlap/study.py", {MARKED, BOUND, LINKED}),
+                (POPULATION, {BOUND, LINKED})]:
+            with self.subTest(key=key):
+                if key == POPULATION:
+                    absent = [POPULATION]
+                else:
+                    absent = [v["premise"] for v in p.FILES.values() if key in v["files"]]
+                for claim in [FORMAL, MARKED, BOUND, CALCULATOR, LINKED]:
+                    expected = "open" if claim in targets else "supported"
+                    self.assertEqual(p.check(claim, absent)["status"], expected, claim)
+                self.assertEqual(p.check(OBSERVED, absent)["status"], "open")
+                if absent:
+                    self.assertEqual(ways(p.check(LINKED, absent)), {frozenset(absent)})
 
     def test_interest_does_not_establish_reuse(self):
         self.assertEqual(p.check(INTEREST, [STARS])["status"], "supported")

@@ -85,7 +85,7 @@ python3 -B -m unittest discover
 
 The JSON witnesses use 73 characters per cell. Character zero refers to the same fictional person everywhere. A 1 indicates a hit. Try the [small examples](test_overlap.py) or [inspect the checks on the published table](test_study.py).
 
-Run `node --test experiments/030-overlap/overlap.test.js` from the root for the [browser calculation](../../docs/overlap/limits.js). The tests compare its presets with the CSV and check the limits by enumeration on small tables. With Playwright, Chromium and WebKit installed, run `node experiments/030-overlap/browser.cjs` locally. Append `https://factgraph.org/overlap/` to check the live site.
+Run `node --test experiments/030-overlap/overlap.test.js` from the root for the [browser calculation](../../docs/overlap/limits.js). The tests compare its presets with the CSV and check the limits by enumeration on small tables. With Playwright, Chromium and WebKit installed, run `node experiments/030-overlap/browser.cjs` locally. Append `https://factgraph.org/overlap/` to check the live site. [One altered input left every displayed limit unchanged](../../research/project/#a-wrong-input-that-gave-the-right-answer).
 
 For the [Lean proofs](../../proof/Overlap.lean), run `make proof-overlap` from the repository root. It compares the two tables used in Lean with the CSV, then checks the [general bounds and the examples](proof.md#what-lean-checks).
 

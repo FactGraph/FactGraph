@@ -60,5 +60,47 @@
     "files": {
       "docs/blog/when-no-studies-remain/worksheet.xlsx": "8c74d2020b318a6ecd46a63d8dc8ab8b705fc0106b8b80fd6cfffe3735658c26"
     }
+  },
+  "overlap": {
+    "revision": "f9ce22f8d9bd1ad35b3fae6ddbbb283b276e5919",
+    "premise": "Overlap proof and Lean inputs",
+    "files": {
+      "proof/Overlap.lean": "f50c7ee24fa66417a1b91f240d37cf3f4077400e2b8569fa4acc86ddb023fa9d",
+      "experiments/004-cyrus/lake-manifest.json": "556b8e9f22c2f30b67eb19c9daa5ae5d70d6c772f53fa4751bdcf64e8c8a2a94",
+      "experiments/004-cyrus/lakefile.toml": "65115e34ad4802e92def509ceb58bbc0b31a6835039f76f2f61949a6ea5313ec",
+      "experiments/004-cyrus/lean-toolchain": "5317c8854953eedca0a84a65376b6d17b5e875e6fc51f3086b1631d86d29b29c"
+    }
+  },
+  "source": {
+    "revision": "f9ce22f8d9bd1ad35b3fae6ddbbb283b276e5919",
+    "premise": "Table 23 extract and PDF reader",
+    "files": {
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb",
+      "experiments/030-overlap/study.py": "d16c79f70aed399311a6b3fd4419954764641648e6da7ab280b3d5498d2a257c",
+      "experiments/030-overlap/overlap.py": "67641006e40ddb8531847d0222dc80d4b5c04019c94026f25223c98f321d2582"
+    }
+  },
+  "marked": {
+    "revision": "f9ce22f8d9bd1ad35b3fae6ddbbb283b276e5919",
+    "premise": "Check of the marked rows in Lean",
+    "files": {
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb",
+      "experiments/030-overlap/study.py": "d16c79f70aed399311a6b3fd4419954764641648e6da7ab280b3d5498d2a257c",
+      "experiments/030-overlap/overlap.py": "67641006e40ddb8531847d0222dc80d4b5c04019c94026f25223c98f321d2582",
+      "proof/Overlap.lean": "f50c7ee24fa66417a1b91f240d37cf3f4077400e2b8569fa4acc86ddb023fa9d",
+      "experiments/030-overlap/test_study.py": "70b41654728e0b3f0e245173016f4de7851c5669c3783ec43c36734f7c9b0ba7"
+    }
+  },
+  "calculator": {
+    "revision": "f9ce22f8d9bd1ad35b3fae6ddbbb283b276e5919",
+    "premise": "Calculator page and browser check",
+    "files": {
+      "docs/overlap/index.html": "e873f6e9a8f61bc8d5cf361a53ae5905cbf8b178e7b7e8a27027f33983c9b746",
+      "docs/overlap/lab.js": "fa8996915012aa3558afe9e66e75cc145ca3d53a7528c3e9725c8d809d61f61c",
+      "docs/overlap/limits.js": "d7fa1a58d27be84c6c66ec44a80fd09a0428b1fe0fc0fb5dcadb3fd163d70330",
+      "docs/overlap/overlap.css": "51351dc234c54de1a7900e3e714e7979de80a55d76bfc74947601a71f908fb28",
+      "experiments/030-overlap/browser.cjs": "618544ee5b058b59d5029d35b1df859be3cf1bab23c50e85fb04da582856f878",
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb"
+    }
   }
 }
