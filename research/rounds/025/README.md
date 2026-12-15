@@ -4,6 +4,8 @@
 
 [Bárány and Kalai’s Problem 7.4](https://arxiv.org/pdf/2108.08804v2#page=32) also asks for $f(3,b)$. Put $k=b+1$. On each ray of a centred tetrahedron put $k$ points at distinct distances. This gives $f(3,k-1)\ge4k$. I want to know whether the lower bound is always sharp.
 
+**Update.** [Counting at crossings](crossings.md) gives the exact answer through eight deletions and an upper bound of order $k\log k$ in general. The last example shows why the same counting test cannot settle every case.
+
 ## A sufficient claim in the plane
 
 [Page 2 of the previous paper](../../../papers/two-deletions/paper.pdf#page=2) works with $k$ in place of three. Each point of a minimal list has a direction with exactly $k$ nonnegative products, including that point.
