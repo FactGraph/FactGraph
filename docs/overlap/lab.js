@@ -155,7 +155,156 @@
     });
   };
 
+  // Keep the example independent of the arithmetic. The bounds are
+  // available even if a table is too large to display one card per person.
+  const builder = byId("builder");
+  const range = byId("target");
+  const choices = [...builder.querySelectorAll("fieldset label")];
+  const hand = byId("cards");
+  const download = byId("download");
+  const pageSize = 6;
+  let limits, allowed, arrangement, startCard = 0, currentRule;
+  let csvURL;
+
+  function clearCards() {
+    if (csvURL) URL.revokeObjectURL(csvURL);
+    csvURL = arrangement = undefined;
+    hand.replaceChildren();
+    download.removeAttribute("href");
+    download.hidden = byId("pager").hidden = true;
+    byId("example-voice").textContent = byId("build-error").textContent = "";
+    for (const choice of choices) choice.querySelector("strong").textContent = "";
+  }
+
+  function diagram(person) {
+    const { r, c } = arrangement;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const description = [];
+    svg.setAttribute("viewBox", "0 0 " + c * 10 + " " + r * 10);
+    svg.setAttribute("role", "img");
+    const size = Math.min(18, 160 / r);
+    svg.style.width = size * c + "px";
+    for (let i = 0; i < r; i++) {
+      const hits = [];
+      for (let j = 0; j < c; j++) {
+        const circle = document.createElementNS(svg.namespaceURI, "circle");
+        const filled = person.bits[i * c + j];
+        if (filled) hits.push(j + 1);
+        circle.setAttribute("cx", 5 + 10 * j);
+        circle.setAttribute("cy", 5 + 10 * i);
+        circle.setAttribute("r", "3.25");
+        circle.setAttribute("fill", filled ? "currentColor" : "none");
+        circle.setAttribute("stroke", "currentColor");
+        circle.setAttribute("stroke-width", filled ? "1" : ".65");
+        svg.append(circle);
+      }
+      description.push("Row " + (i + 1) + ". " + (hits.length ? "Hits in " + hits.join(", ") : "No hits"));
+    }
+    svg.setAttribute("aria-label", description.join(". "));
+    return svg;
+  }
+
+  function showCards() {
+    const { records, totals } = arrangement;
+    const end = Math.min(startCard + pageSize, records.length);
+    hand.replaceChildren();
+    for (let i = startCard; i < end; i++) {
+      const person = records[i];
+      const tile = document.createElement("li");
+      const number = document.createElement("span");
+      number.textContent = String(i + 1).padStart(2, "0");
+      const kind = document.createElement("strong");
+      kind.textContent = person.same ? "One row" : person.extra ? "Several" : "Missed";
+      tile.className = person.same ? "same" : person.extra ? "extra" : "missed";
+      tile.append(number, diagram(person), kind);
+      hand.append(tile);
+    }
+    const where = "People " + (startCard + 1) + " to " + end + " of " + records.length;
+    byId("which").textContent = where;
+    byId("pager").hidden = records.length <= pageSize;
+    byId("previous").disabled = startCard === 0;
+    byId("next").disabled = end === records.length;
+    byId("example-voice").textContent = where + ". " + choices.map((label, i) =>
+      label.querySelector("span").textContent + ". " + totals[i] + ".").join(" ");
+  }
+
+  function buildCards() {
+    clearCards();
+    const k = allowed[Number(range.value)];
+    range.setAttribute("aria-valuetext", String(k));
+    byId("quantity").textContent = k;
+    try {
+      arrangement = Examples.make(Overlap, people.value, counts.value, currentRule, k);
+    } catch {
+      byId("build-error").textContent = "We couldn’t verify this arrangement. Please report the problem below.";
+      return;
+    }
+    choices.forEach((choice, i) => {
+      choice.querySelector("strong").textContent = arrangement.totals[i];
+    });
+    startCard = 0;
+    showCards();
+    csvURL = URL.createObjectURL(new Blob([Examples.csv(arrangement)], { type: "text/csv" }));
+    download.href = csvURL;
+    download.hidden = false;
+  }
+
+  function chooseRule() {
+    currentRule = builder.querySelector("input:checked").value;
+    const [lo, hi] = limits[currentRule].map(Number);
+    const omit = currentRule === "extra" ? limits.gap?.count : undefined;
+    allowed = [];
+    for (let i = lo; i <= hi; i++) if (BigInt(i) !== omit) allowed.push(i);
+    range.max = allowed.length - 1;
+    range.value = range.max;
+    range.disabled = lo === hi;
+    byId("possibilities").textContent = lo === hi ? "Only " + lo + " works." :
+      "Try " + lo + " to " + hi + (omit !== undefined ? ". The slider skips " + omit : "") + ".";
+    buildCards();
+  }
+
+  builder.addEventListener("toggle", () => {
+    if (builder.open && !builder.hidden && !arrangement) chooseRule();
+  });
+  for (const choice of choices) choice.querySelector("input").addEventListener("change", chooseRule);
+  range.addEventListener("input", buildCards);
+  for (const [id, delta] of [["previous", -1], ["next", 1]]) {
+    byId(id).addEventListener("click", () => {
+      startCard += delta * pageSize;
+      showCards();
+    });
+  }
+
+  function examplesFor(result) {
+    const { gap, trace } = result;
+    const note = byId("range-note");
+    note.textContent = gap ? "Every whole number in each range works except " + gap.count +
+      " in the last row." : "Every whole number in each range works.";
+    byId("exception").hidden = !gap;
+    if (gap) {
+      byId("exception").querySelector("span").textContent = "Look at rows " + gap.rows.join(" and ") +
+        " and columns " + gap.cols.join(" and ") + " in your counts. If " + gap.count +
+        (gap.count === 1n ? " person has hits" : " people each have hits") +
+        " in just two opposite corners of this square, the last person must too.";
+    }
+    const ready = typeof Examples !== "undefined";
+    const fits = ready && Examples.fits(Overlap.parse(people.value, counts.value));
+    byId("size-limit").hidden = !ready || fits || trace.n === 0n;
+    byId("missing-examples").hidden = ready || trace.n === 0n;
+    builder.hidden = !fits;
+    if (fits) {
+      limits = result;
+      choices.forEach((choice, i) => {
+        choice.querySelector("span").textContent = byId("results").tBodies[0].rows[i].cells[0].textContent;
+      });
+      if (builder.open) chooseRule();
+    }
+    return note.textContent;
+  }
+
   function invalidate() {
+    clearCards();
+    builder.hidden = byId("size-limit").hidden = byId("missing-examples").hidden = true;
     byId("computed").hidden = true;
     byId("err").textContent = "";
     byId("pending").hidden = false;
@@ -195,6 +344,7 @@
         t.smallest + " − " + t.forced + " = " + (t.smallest - t.forced) + "."
     ];
     parts.forEach((text, i) => { byId("calculation").children[i].textContent = text; });
+    readout.push(examplesFor(result));
     byId("computed").hidden = false;
     byId("pending").hidden = true;
     byId("announced").textContent = readout.join(" ");

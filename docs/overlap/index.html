@@ -15,9 +15,10 @@
   <link rel="icon" href="../favicon.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/jost.woff2">
-  <link rel="stylesheet" href="overlap.css">
-  <script defer src="limits.js"></script>
-  <script defer src="lab.js"></script>
+  <link rel="stylesheet" href="overlap.css?v=2">
+  <script defer src="limits.js?v=2"></script>
+  <script defer src="examples.js"></script>
+  <script defer src="lab.js?v=2"></script>
 </head>
 <body>
   <nav class="page" aria-label="Main">
@@ -123,7 +124,8 @@
                   <tr><th scope="row">Every column has a hit, but it takes several rows</th><td></td><td></td></tr>
                 </tbody>
               </table>
-              <p class="caveat">Each minimum and maximum is possible on its own. Some numbers in between may be impossible.</p>
+              <p class="caveat"><span id="range-note"></span> Take each result separately.</p>
+              <p id="exception" hidden><span></span> <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/030-overlap/gaps.md">Why does this rule out one count?</a></p>
               <details>
                 <summary>Check the last maximum</summary>
                 <ol id="calculation"><li></li><li></li><li></li></ol>
@@ -133,6 +135,38 @@
           </section>
           <p id="announced" class="sr" role="status" aria-atomic="true"></p>
         </div>
+        <p id="missing-examples" hidden>The example generator didn’t load. You can still calculate the limits.</p>
+        <p id="size-limit" hidden>The limits above still apply. To draw individual examples, use 1 to 200 people and up to 24 rows and 24 columns. Multiply the number of people by the number of cells. Keep that product at or below 20,000.</p>
+        <details id="builder" hidden>
+          <summary>Show one possible arrangement</summary>
+          <div class="example-layout">
+            <div class="choose">
+              <fieldset>
+                <legend>Choose a group</legend>
+                <label><input type="radio" name="group" value="same"><span></span><strong></strong></label>
+                <label><input type="radio" name="group" value="varying"><span></span><strong></strong></label>
+                <label><input type="radio" name="group" value="extra" checked><span></span><strong></strong></label>
+              </fieldset>
+              <label for="target">People in this group <output id="quantity" for="target"></output></label>
+              <input id="target" type="range" min="0" step="1" aria-describedby="possibilities">
+              <p id="possibilities"></p>
+              <p id="build-error" role="alert"></p>
+              <p><a id="download" download="fictional-people.csv">Download all the cards (CSV)</a></p>
+              <p id="csv-help">In the file, 1 means a hit. Add up the column called r1c1 to check the top left cell of your table. <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/030-overlap/#check-a-whole-arrangement">How to check the rest</a></p>
+            </div>
+            <section aria-labelledby="card-title">
+              <h3 id="card-title">Fictional people</h3>
+              <p id="card-help">Each card has the same rows and columns as your table. A filled circle is a hit. “One row” and “Several” both cover all columns. “Missed” means at least one column is empty. We put your group first. Changing the count can change every card.</p>
+              <ol id="cards" aria-describedby="card-help"></ol>
+              <div id="pager" hidden>
+                <button id="previous" type="button">Previous</button>
+                <span id="which"></span>
+                <button id="next" type="button">Next</button>
+              </div>
+            </section>
+          </div>
+          <p id="example-voice" class="sr" role="status" aria-atomic="true"></p>
+        </details>
         <noscript><p>Read the <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/030-overlap/proof.md">formula for a table of any size</a>.</p></noscript>
       </div>
     </section>
@@ -142,6 +176,7 @@
         <h2>Can we miss a number?</h2>
         <p>Give two people a two-by-two table with a 1 in each cell. If one person gets just the two diagonal hits, the other must take the opposite corners. Both need two rows. In every other arrangement, neither does. Zero and two work. One doesn’t.</p>
         <p>Now put a 2 in two opposite corners and zeros elsewhere. The row and column sums stay the same. The maximum stays at two, as it must. The minimum rises to two as well.</p>
+        <p>For any size of table, only the last result can skip a number. When it does, the missing count is always one less than the size of the group. <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/030-overlap/gaps.md">See why</a>.</p>
         <div class="variants" hidden>
           <button type="button" data-example="ones">Try four ones</button>
           <button type="button" data-example="corners">Try two twos</button>
@@ -151,7 +186,7 @@
         <h2>What started this?</h2>
         <p>A study of 73 people reports brain activation for four kinds of images. Each row is a brain region. Can we tell how many people showed activation for all four in the same region?</p>
         <p>Try two regions or the 17 marked <em>d</em> in <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf#page=110">Supplementary Table 23</a>. We converted the percentages to counts. The limits describe what the counts allow. The scans could tell us more.</p>
-        <p><a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/030-overlap/">Read the study example</a> · <a href="https://github.com/FactGraph/FactGraph/blob/main/proof/Overlap.lean">Lean proof</a></p>
+        <p><a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/030-overlap/">Read the study example</a> · <a href="https://github.com/FactGraph/FactGraph/blob/main/proof/Overlap.lean">Lean proof of the bounds</a></p>
       </section>
     </section>
 

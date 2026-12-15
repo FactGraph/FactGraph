@@ -2,7 +2,47 @@ const { test } = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
-const { calculate, examples, classify } = require("../../docs/overlap/limits");
+const calculator = require("../../docs/overlap/limits");
+const { calculate, examples, classify } = calculator;
+const Examples = require("../../docs/overlap/examples");
+
+// Check the downloaded records, without the generator's scoring function.
+function example(n, rows, key, k) {
+  const text = rows.map(row => row.join(" ")).join("\n");
+  const output = Examples.make(calculator, String(n), text, key, k);
+  const [header, ...data] = Examples.csv(output).trim().split("\r\n").map(s => s.split(","));
+  assert.deepEqual(header, ["fictional_person", "same", "varying", "extra",
+    ...rows.flatMap((row, i) => row.map((_, j) => "r" + (i + 1) + "c" + (j + 1)))]);
+  assert.equal(data.length, n);
+  const totals = rows.map(row => row.map(() => 0));
+  const groups = [0, 0, 0];
+  for (const [index, fields] of data.entries()) {
+    const [id, a, b, c, ...cells] = fields.map(Number);
+    assert.equal(id, index + 1);
+    assert.equal(fields.length, header.length);
+    const hit = new Set();
+    let full = false;
+    for (const row of totals) {
+      let sum = 0;
+      for (let j = 0; j < row.length; j++) {
+        const x = cells.shift();
+        assert.ok(x === 0 || x === 1);
+        row[j] += x;
+        sum += x;
+        if (x) hit.add(j);
+      }
+      if (sum === row.length) full = true;
+    }
+    const all = hit.size === rows[0].length;
+    assert.deepEqual([a, b, c], [+full, +all, +(all && !full)]);
+    assert.equal(fields[header.indexOf(key)], index < k ? "1" : "0");
+    groups[0] += a;
+    groups[1] += b;
+    groups[2] += c;
+  }
+  assert.deepEqual(totals, rows);
+  assert.deepEqual(output.totals, groups);
+}
 
 function limits({ people, rows }) {
   const { same, varying, extra } = calculate(String(people), rows.map(row => row.join(" ")).join("\n"));
@@ -65,8 +105,16 @@ function brute(n, r, c, choices) {
   for (const [key, result] of seen) {
     const entries = key.split(",").map(Number);
     const rows = Array.from({ length: r }, (_, i) => entries.slice(i * c, (i + 1) * c));
-    assert.deepEqual(limits({ people: n, rows }),
-      result.map(group => [Math.min(...group), Math.max(...group)]), key);
+    const answer = calculate(String(n), rows.map(row => row.join(" ")).join("\n"));
+    for (const [index, rule] of ["same", "varying", "extra"].entries()) {
+      const [a, b] = answer[rule];
+      const predicted = new Set();
+      for (let k = a; k <= b; k++) {
+        if (rule !== "extra" || k !== answer.gap?.count) predicted.add(Number(k));
+      }
+      assert.deepEqual(predicted, result[index], rule + " " + key);
+      if (n) for (const k of predicted) example(n, rows, rule, k);
+    }
   }
   return seen;
 }
@@ -90,9 +138,19 @@ test("small tables agree with enumeration even when an intermediate number is im
   assert.deepEqual(limits(examples.corners)[2], [2, 2]);
 });
 
+test("locates the two rows and columns and checks their borders", () => {
+  const a = calculate("3", "2 3 3 1\n0 2 1 0\n1 3 3 2");
+  assert.deepEqual(a.gap, { count: 2n, rows: [1, 3], cols: [1, 4] });
+  const b = calculate("3", "2 3 3 1\n0 2 1 0\n1 3 2 2");
+  assert.deepEqual(b.extra, a.extra);
+  assert.equal(b.gap, null);
+});
+
 test("handles counts beyond floating point precision and a pasted spreadsheet", () => {
   const n = "9007199254740993";
   assert.deepEqual(calculate(n, n + ",0\n0," + n).extra, [BigInt(n), BigInt(n)]);
+  const a = "9007199254740992";
+  assert.equal(calculate(n, a + ",1\n1," + a).gap.count, BigInt(a));
   const example = calculate(" 6 ", "1  1\n3 3");
   for (const text of ["1\t1\r\n3\t3\r\n", "1, 1\n3,3", "01 1\n3 03"]) {
     assert.deepEqual(calculate("6", text), example);
@@ -105,4 +163,39 @@ test("a blank cell, an invalid group size or a fractional count stops the calcul
   for (const n of ["", "-1", "2.5", "1e9", "0x10"]) assert.throws(() => calculate(n, "1"), /group size/);
   for (const t of ["", "  ", "\n", "1, ", "1,,2", "\t1", "1\t", "1\t\t2", "1\n2 3",
     "1\n\n2", "1.0", "2e1", "-2", "3/4", "1,three", "4"]) assert.throws(() => calculate("3", t));
+});
+
+test("every permitted count in the study presets has a complete witness", () => {
+  for (const { people, rows } of [examples.pair, examples.marked]) {
+    for (const [i, rule] of ["same", "varying", "extra"].entries()) {
+      const [lo, hi] = limits({ people, rows })[i];
+      for (let k = lo; k <= hi; k++) example(people, rows, rule, k);
+    }
+  }
+});
+
+test("exchanges when two people would change status at once", () => {
+  // These include a tight line with a mixed border, lines with spare
+  // marks, and a step involving three people on two different cells.
+  for (const [n, rows, k] of [
+    [3, [[1, 1], [1, 1]], 1],
+    [3, [[3, 2, 0, 3], [1, 3, 2, 3], [1, 0, 1, 2]], 2],
+    [6, [[3, 4, 5, 5], [2, 1, 1, 0], [5, 5, 0, 5], [2, 3, 1, 5]], 5],
+    [11, [[6, 1], [11, 0], [2, 5], [0, 5]], 10],
+    [13, [[12, 12, 11], [11, 12, 4], [13, 8, 3], [12, 8, 7], [7, 8, 11], [1, 1, 8],
+      [10, 10, 12], [2, 11, 4]], 2],
+  ]) example(n, rows, "extra", k);
+});
+
+test("an impossible count never produces a file", () => {
+  for (const k of [-1, 1, 3]) {
+    assert.throws(() => Examples.make(calculator, "2", "1 1\n1 1", "extra", k), /No arrangement/);
+  }
+  for (const k of [true, "2", 1.5]) {
+    assert.throws(() => Examples.make(calculator, "2", "1", "same", k), TypeError);
+  }
+  for (const n of ["0", "201", "9007199254740993"]) {
+    assert.throws(() => Examples.make(calculator, n, "0", "same", 0), RangeError);
+    assert.deepEqual(calculate(n, "0").same, [0n, 0n]);
+  }
 });

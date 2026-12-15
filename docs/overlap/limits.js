@@ -55,9 +55,25 @@ const Overlap = (() => {
     return { n, rows };
   }
 
+  // For extra, the only possible interior hole is n - 1. Look for a
+  // balanced square with the two required borders. An unrelated cell
+  // anywhere outside those rows and columns can take any value.
+  function exception(n, rows, cols, [lo, hi]) {
+    if (lo >= n - 1n || hi < n) return null;
+    const indices = (lines, absent) => lines.flatMap((line, i) => line.includes(absent) ? [] : [i]);
+    const rs = indices(rows, 0n);
+    const cs = indices(cols, n);
+    if (rs.length !== 2 || cs.length !== 2) return null;
+    if (rs.some(i => rows[i].some((x, j) => !cs.includes(j) && x !== n))) return null;
+    if (cs.some(j => cols[j].some((x, i) => !rs.includes(i) && x !== 0n))) return null;
+    const [[a, b], [c, d]] = rs.map(i => cs.map(j => rows[i][j]));
+    if (a !== d || b !== c || a + b !== n) return null;
+    return { count: n - 1n, rows: rs.map(i => i + 1), cols: cs.map(j => j + 1) };
+  }
+
   // Exact integer arithmetic. The maximum for "extra" uses only the row and
   // column sums. See margins_iff in proof/Overlap.lean. The minimum needs
-  // the individual cells too. Each interval gives just the two endpoints.
+  // the individual cells too.
   function calculate(people, text) {
     const { n, rows } = parse(people, text);
     const cols = rows[0].map((_, j) => rows.map(row => row[j]));
@@ -76,10 +92,10 @@ const Overlap = (() => {
       row: rowSums.indexOf(largest) + 1, col: totals.indexOf(smallest) + 1,
       cover, largest, smallest, forced, n
     };
-    return { same, varying, extra, trace };
+    return { same, varying, extra, trace, gap: exception(n, rows, cols, extra) };
   }
 
-  return { calculate, examples, classify };
+  return { calculate, examples, classify, parse };
 })();
 
 if (typeof module !== "undefined") module.exports = Overlap;

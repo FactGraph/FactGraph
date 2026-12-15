@@ -59,7 +59,7 @@ As many as 11 people can pass the varying rule. In another arrangement, nobody p
 
 ## Which numbers in between work?
 
-For each entry in the results table above, every whole number between the two limits works. Take the 17 regions marked *d*. There is an arrangement in which exactly 37 people need multiple regions. The same goes for any choice from zero through 65. Pick one result at a time. The three counts in a row must add up correctly if you want all three at once. We give no probabilities to the arrangements.
+For each entry in the results table above, every whole number between the two limits works. Take the 17 regions marked *d*. There is an arrangement in which exactly 37 people need multiple regions. The same goes for any choice from zero through 65. Pick one result at a time. In any single arrangement, same plus extra equals varying. We give no probabilities to the arrangements.
 
 For other tables there is [one possible gap](gaps.md). It can occur only under the extra rule, when everyone could qualify but exactly one person can’t be left out. You can spot the pattern by looking for two rows and two columns.
 
@@ -75,6 +75,16 @@ These questions came out of [an unsuccessful attempt to use a report scale to di
 * A hit requires at least one voxel in the region passing the activation test for the category. Different categories can use different voxels. The authors treat deactivation separately. A miss on our activation rule can coexist with a deactivation. A person can also have both in different voxels.
 * Footnote *d* marks regions where the authors say an effect would challenge integrated information theory. Eight also carry *c*, which marks regions the global neuronal workspace proponents didn't identify as relevant. We keep both readings visible. The full second block includes rows marked *a* that the authors distinguish from prefrontal cortex.
 * Our artificial assignments respect the counts. We imposed no additional anatomical, statistical or physiological constraints. We didn't estimate overlap in the scans. Neither a miss nor a hit settles what a person consciously saw.
+
+## Check a whole arrangement
+
+In the [calculator](https://factgraph.org/overlap/#calculator), choose **17 regions** and open **Show one possible arrangement**. Leave the last group selected and move the slider to 37. Download the CSV. The numbers on the cards refer to the rows of this particular file. Moving the slider can change every card.
+
+* Sum each column labelled with a row and column number. For example, `r1c1` should sum to 4 and `r1c2` to 2. Compare the 68 sums with the 17 rows in the form.
+* For one fictional person, pick out all the columns ending in `c1`. Is there a 1 anywhere? Repeat for `c2`, `c3` and `c4`. If all four answers are yes, `varying` should be 1.
+* In the same record, check each block of four. If any block is all ones, `same` should be 1. Subtract `same` from `varying` to get `extra`. The sum of `extra` down the file should be 37.
+
+The [example generator](../../docs/overlap/examples.js) builds the two endpoints and exchanges hits as in the [gap proof](gaps.md). It draws groups of 1 to 200. Each dimension can be at most 24 and the total number of binary entries at most 20,000. These limits keep the display manageable. The calculator uses exact integer arithmetic even for larger groups.
 
 ## Check it
 

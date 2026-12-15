@@ -45,9 +45,33 @@ async function check(name) {
       const read = await page.locator("#results td:visible").allTextContents();
       assert.deepEqual(read, expected.map(String));
     };
+    const checkCards = async (totals, number) => {
+      assert.deepEqual((await page.locator(".choose strong").allTextContents()).map(Number), totals);
+      assert.equal(await page.locator("#quantity").textContent(), String(number));
+      assert.equal(await button("#target").getAttribute("aria-valuetext"), String(number));
+      assert.equal(await page.locator("#build-error").textContent(), "");
+    };
+    const checkCsv = async () => {
+      const [download] = await Promise.all([page.waitForEvent("download"), button("#download").click()]);
+      assert.equal(download.suggestedFilename(), "fictional-people.csv");
+      const [header, ...rows] = readFileSync(await download.path(), "utf8").trim().split(/\r?\n/);
+      await download.delete();
+      const expected = inputs.marked[1].join(" ").split(" ").map(Number);
+      assert.equal(header.split(",").length, 4 + expected.length);
+      assert.equal(rows.length, 73);
+      const cells = rows.map(row => row.split(",").map(Number));
+      const totals = cells[0].map((_, i) => cells.reduce((s, r) => s + r[i], 0));
+      assert.equal(totals[3], 37);
+      assert.deepEqual(totals.slice(4), expected);
+      for (const [i, card] of (await page.locator("#cards svg").all()).entries()) {
+        const values = await card.locator("circle").evaluateAll(dots =>
+          dots.map(dot => Number(dot.getAttribute("fill") !== "none")));
+        assert.deepEqual(values, cells[i].slice(4));
+      }
+    };
     const fits = async () => {
       const overflow = await page.evaluate(() => {
-        const nodes = document.querySelectorAll("nav, h1, h2, button, td, th, p, li, table, input, textarea");
+        const nodes = document.querySelectorAll("nav, h1, h2, button, td, th, p, li, table, input, textarea, #cards svg, summary");
         return [...nodes].filter(node => {
           const box = node.getBoundingClientRect();
           return box.left < -1 || box.right > innerWidth + 1;
@@ -99,8 +123,51 @@ async function check(name) {
         assert.deepEqual([await page.inputValue("#population"), rows], inputs[key],
           "Check the numbers shown in the " + key + " example.");
         await page.locator(".result details").evaluate(details => { details.open = true; });
+        assert.equal(await button("#exception").isVisible(), key === "ones");
+        if (key === "library") {
+          await button("#builder summary").tap();
+          await button("#cards li").first().waitFor();
+          await checkCards([2, 4, 2], 2);
+          await button("#target").focus();
+          await page.keyboard.press("ArrowLeft");
+          assert.equal(await button("#quantity").textContent(), "1");
+          await button("input[value=same]").check();
+          assert.equal(await button("#quantity").textContent(), "4");
+          await button("input[value=varying]").check();
+          assert.equal(await button("#quantity").textContent(), "4");
+          await button("input[value=extra]").check();
+        } else if (key === "marked") {
+          await button("#target").fill("37");
+          assert.equal(await button("#quantity").textContent(), "37");
+          assert.equal(await button("#which").textContent(), "People 1 to 6 of 73");
+          await button("#next").tap();
+          assert.equal(await button("#which").textContent(), "People 7 to 12 of 73");
+          await button("#previous").tap();
+          if (width === 390 || width === 1440) await checkCsv();
+        } else if (key === "ones") {
+          await checkCards([0, 2, 2], 2);
+          await button("#target").focus();
+          await page.keyboard.press("ArrowLeft");
+          assert.equal(await button("#quantity").textContent(), "0");
+          assert.match(await button("#range-note").innerText(), /except 1/);
+        } else if (key === "corners") {
+          await checkCards([0, 2, 2], 2);
+          assert.ok(await button("#target").isDisabled());
+          await button("#builder summary").click();
+        }
         await fits();
       }
+      await page.fill("#population", "3");
+      assert.ok(await button("#builder").isHidden());
+      assert.equal(await button("#download").getAttribute("href"), null);
+      await page.fill("#counts", "2 3 3 1\n0 2 1 0\n1 3 3 2");
+      await button("button[type=submit]").click();
+      assert.match(await button("#exception").innerText(), /rows 1 and 3 and columns 1 and 4/);
+      assert.match(await button("#range-note").innerText(), /except 2/);
+      await page.fill("#population", "9007199254740993");
+      await button("button[type=submit]").click();
+      assert.ok(await button("#size-limit").isVisible());
+      assert.ok(await button("#builder").isHidden());
       await page.fill("#population", "73");
       await page.fill("#counts", "69\t69\t67\t69");
       await result([]);
@@ -116,8 +183,8 @@ async function check(name) {
       await result([0, 4, 0, 4, 0, 2]);
     }
     assert.deepEqual(errors, []);
-    assert.deepEqual(requests, []);
-    console.log(name, "passed at seven widths. No requests during the exercise.");
+    assert.deepEqual(requests.filter(s => !s.startsWith("blob:")), []);
+    console.log(name, "passed at seven widths. No network requests during the exercise.");
   } finally {
     await browser.close();
   }
