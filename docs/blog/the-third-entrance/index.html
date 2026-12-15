@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The third entrance · FactGraph</title>
-  <meta name="description" content="A subway elevator in Manhattan was down for 37 minutes. Could another entrance cover 17 of those minutes and add nothing?">
+  <meta name="description" content="We thought a third subway entrance guaranteed 30 extra minutes of access. Then we found a way to make every one of those minutes disappear.">
   <meta name="theme-color" content="#0b1017">
   <link rel="canonical" href="https://factgraph.org/blog/the-third-entrance/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../notes.css?v=2">
   <link rel="stylesheet" href="./entrances.css">
   <meta property="og:type" content="article">
   <meta property="og:title" content="The third entrance">
   <meta property="og:url" content="https://factgraph.org/blog/the-third-entrance/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="A subway elevator in Manhattan was down for 37 minutes. Could another entrance cover 17 of those minutes and add nothing?">
+  <meta property="og:description" content="We thought a third subway entrance guaranteed 30 extra minutes of access. Then we found a way to make every one of those minutes disappear.">
   <meta property="og:image" content="https://factgraph.org/blog/the-third-entrance/entrances.png">
   <meta property="og:image:alt" content="Three street elevators lead to two platform elevators at 14th Street. The two western routes share one elevator.">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,16 +28,17 @@
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="../">Research notes</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#logic">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">Research note <span>04</span></p>
+    <p class="eyebrow">Logic <span>Note 04</span></p>
     <h1>The third <em>entrance</em></h1>
-    <p class="deck">A subway elevator in Manhattan was down for 37 minutes. Could another entrance cover 17 of those minutes and add nothing?</p>
+    <p class="deck">We thought a third subway entrance guaranteed 30 extra minutes of access. Then we found a way to make every one of those minutes disappear.</p>
     <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
   </div>
   <figure class="scheme">
@@ -87,6 +88,8 @@
 </div>
 <div class="paper">
 <div class="prose">
+<p>Imagine arriving at a subway station in a wheelchair and finding the elevator out of service. The map shows another entrance a block away. Before you head over, it would help to know whether that route works when this one fails.</p>
+<p>We tried to answer a narrower question from the public records. How often was the entrance a block away the <em>only</em> way down by elevator?</p>
 <p>At 14th Street and Sixth Avenue in Manhattan, you can take two elevators down to the L platform. You can start on the northwest corner or the northeast corner. A third route starts a block west on Seventh Avenue. A passage leads to the same platform elevator you’d take from the northwest corner.</p>
 
 <p>Look at the <a href="https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevator-and-Escalator-Availabilit/rc78-7x78">MTA’s records</a> from 3 to 7 p.m. across December 2025. Both platform elevators were available throughout those hours. We’ll count which routes worked at a given instant.</p>

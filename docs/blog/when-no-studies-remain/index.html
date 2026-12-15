@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>When no studies remain · FactGraph</title>
-  <meta name="description" content="We reproduced four counts from a study of trial retractions. Two rows of the spreadsheet show why a reviewer might treat cases in the same count differently.">
+  <meta name="description" content="After researchers removed retracted trials, 218 analyses counted as changing both direction and statistical significance. In how many could you still calculate a result?">
   <meta name="theme-color" content="#0b1017">
   <link rel="canonical" href="https://factgraph.org/blog/when-no-studies-remain/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../notes.css?v=2">
   <link rel="stylesheet" href="./recount.css">
   <meta property="og:type" content="article">
   <meta property="og:title" content="When no studies remain">
   <meta property="og:url" content="https://factgraph.org/blog/when-no-studies-remain/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="We reproduced four counts from a study of trial retractions. Two rows of the spreadsheet show why a reviewer might treat cases in the same count differently.">
+  <meta property="og:description" content="After researchers removed retracted trials, 218 analyses counted as changing both direction and statistical significance. In how many could you still calculate a result?">
   <meta property="og:image" content="https://factgraph.org/blog/when-no-studies-remain/counts.png">
   <meta property="og:image:alt" content="Of 218 analyses counted as changing both ways, 203 had no studies left. In 15 the numbers crossed both thresholds.">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,22 +27,24 @@
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="../">Research notes</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#evidence">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">Research note <span>02</span></p>
+    <p class="eyebrow">Evidence <span>Note 02</span></p>
     <h1>When no <em>studies remain</em></h1>
-    <p class="deck">We reproduced four counts from a study of trial retractions. Two rows of the spreadsheet show why a reviewer might treat cases in the same count differently.</p>
+    <p class="deck">After researchers removed retracted trials, 218 analyses counted as changing both direction and statistical significance. In how many could you still calculate a result?</p>
     <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
   </div>
   <img class="split" src="counts.png" width="1500" height="1072" fetchpriority="high" alt="Of 218 analyses counted as changing both ways, 203 had no studies left. In 15 the numbers crossed both thresholds.">
 </div>
 <div class="paper">
 <div class="prose">
+<p>You’re updating a review when a journal withdraws a trial. A colleague tells you the result has changed direction. You might expect the new estimate to be on the other side of zero. In one of the two cases below, there’s no new estimate at all.</p>
 <p>Open <a href="https://osf.io/ukg3j/">the workbook</a> that Xu and colleagues published with their <a href="https://www.bmj.com/content/389/bmj-2024-082068.full">study in <i>The BMJ</i></a>. Choose the sheet called <i>Remove dup</i> and go to row 449.</p>
 
 <p>There were two trials. The researchers combined their results and got a mean difference of −3.96. One trial was retracted. When they took it out, the estimate moved to +0.40. The P value went from 0.04 to 0.94.</p>
@@ -107,7 +109,7 @@
 
 <p>The order of two edits matters too. Five rows have four zeros after exclusion even though some studies remain. The first edit replaces the estimate on each of those rows with one. The next edit checks for four zeros again. By then all five fail the test. Applying both edits to the original five rows would bring the count down by three, to 689.</p>
 
-<p>Across those variations the joint count stays at 218.</p>
+<p>Across those variations the joint count stays at 218. If we were handing those rows to a reviewer, we’d send two lists. On 15 rows we’d ask what changed the estimate. On the other 203 we’d ask where to find evidence now.</p>
 
 <aside>
   <h2>Check the rows</h2>

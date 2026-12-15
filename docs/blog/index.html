@@ -3,128 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Research notes · FactGraph</title>
-  <meta name="description" content="Reports from the open research project FactGraph.">
+  <title>Blog · FactGraph</title>
+  <meta name="description" content="Stories about how we make decisions and what it takes to change our minds.">
   <meta name="theme-color" content="#0b1017">
   <link rel="canonical" href="https://factgraph.org/blog/">
-  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="./feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph blog" href="./stories.xml">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="notes.css">
+  <link rel="stylesheet" href="../blog/notes.css?v=2">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Research notes">
+  <meta property="og:title" content="Blog">
   <meta property="og:url" content="https://factgraph.org/blog/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="Reports from the open research project FactGraph.">
-  <meta property="og:image" content="https://factgraph.org/blog/the-error-in-the-corrections/vlacq.jpg">
-  <meta property="og:image:alt" content="The row for 24626 in a table of logarithms printed in 1628.">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="Stories about how we make decisions and what it takes to change our minds.">
 </head>
 <body>
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../"><img src="../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="https://github.com/FactGraph/FactGraph">GitHub</a>
+    <a class="notes" aria-current="page" href="../blog/">Blog</a>
+    <a class="notes" href="../research-notes/">Research notes</a>
   </nav>
 </header>
 <main>
 <section class="contents">
-  <h1>Research <em>notes</em></h1>
-  <div class="interactive"><span>Try it yourself</span>
-    <a href="../try/">Was the van early? <span aria-hidden="true">→</span></a>
-    <a href="../overlap/">Who had to switch branches? <span aria-hidden="true">→</span></a>
-    <a href="../check/">The dot under the 1 <span aria-hidden="true">→</span></a>
-  </div>
-  <a class="entry" href="./forty-points/">
-    <img class="chart" src="./forty-points/balance.png" width="1200" height="800" alt="">
-    <div>
-      <p class="eyebrow">16 December 2026</p>
-      <h2>Forty points in balance</h2>
-      <p class="deck">I’ve erased nine of these forty points. I can still balance four survivors at the centre. Can you stop me with one more?</p>
-      <p class="to-article">Erase a point <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
-  <a class="entry" href="./take-away-any-two/">
-    <img class="chart" src="./take-away-any-two/sixteen.png" width="1200" height="800" alt="">
-    <div>
-      <p class="eyebrow">16 December 2026</p>
-      <h2>Take away any two</h2>
-      <p class="deck">Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?</p>
-      <p class="to-article">Try the cards <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
-  <a class="entry" href="./the-missing-pair/">
-    <img class="chart" src="./the-missing-pair/teams.png" width="1200" height="800" alt="">
-    <div>
-      <p class="eyebrow">16 December 2026</p>
-      <h2>The missing pair</h2>
-      <p class="deck">Six teams of four. Some people play on three teams. Can you pick two people to sit out so that every team is short a player?</p>
-      <p class="to-article">Pick two players <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
-  <a class="entry" href="./which-arrow-can-you-spare/">
-    <img class="chart" src="./which-arrow-can-you-spare/seven.png" width="1200" height="800" alt="">
-    <div>
-      <p class="eyebrow">16 December 2026</p>
-      <h2>Which arrow can you spare?</h2>
-      <p class="deck">Draw a line through the centre. We need three arrows on each side, whichever way you turn the line. Can you throw one away?</p>
-      <p class="to-article">Remove an arrow <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
-  <a class="entry" href="./the-question-we-skipped/">
-    <img class="chart" src="./the-question-we-skipped/train.svg" width="800" height="532" alt="">
-    <div>
-      <p class="eyebrow">15 December 2026</p>
-      <h2>The question we skipped</h2>
-      <p class="deck">You have six questions for a passenger. You ask one. When is it safe to fill in the other five?</p>
-      <p class="to-article">Ask the first question <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
-  <a class="entry" href="./the-third-entrance/">
-    <img class="chart" src="./the-third-entrance/entrances.png" width="1200" height="800" alt="">
-    <div>
-      <p class="eyebrow">15 December 2026</p>
-      <h2>The third entrance</h2>
-      <p class="deck">A subway elevator in Manhattan was down for 37 minutes. Could another entrance cover 17 of those minutes and add nothing?</p>
-      <p class="to-article">Arrange the outages <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
-  <a class="entry" href="./the-same-27/">
-    <img class="chart" src="./the-same-27/groups.png" width="1200" height="800" alt="">
-    <div>
-      <p class="eyebrow">15 December 2026</p>
-      <h2>Were they the same 27?</h2>
-      <p class="deck">In one brain region, 27 people showed a drop in activity for faces. The researchers counted 27 for invented symbols too.</p>
-      <p class="to-article">Try the two groups <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
-  <a class="entry" href="./when-no-studies-remain/">
-    <img class="chart" src="./when-no-studies-remain/counts.png" width="1500" height="1072" alt="">
-    <div>
-      <p class="eyebrow">15 December 2026</p>
-      <h2>When no studies remain</h2>
-      <p class="deck">We reproduced four counts from a study of trial retractions. Two rows of the spreadsheet show why a reviewer might treat cases in the same count differently.</p>
-      <p class="to-article">Read the note <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
-  <a class="entry" href="./the-error-in-the-corrections/">
-    <img src="./the-error-in-the-corrections/vlacq.jpg" width="890" height="595" alt="">
-    <div>
-      <p class="eyebrow">15 December 2026</p>
-      <h2>The error in the corrections</h2>
-      <p class="deck">The Astronomical Society of London’s report on its March 1827 meeting gives six numbers to help readers correct their tables. We tried the first one.</p>
-      <p class="to-article">Read the note <span aria-hidden="true">→</span></p>
-    </div>
-  </a>
+  <h1>Blog</h1>
+  <p class="deck">Our first story is still in the works. In the meantime, explore the questions behind our <a href="../research-notes/">research notes</a>.</p>
+  <section class="topic guide" id="decisions">
+    <h2>Decisions</h2>
+    <a href="../research-notes/#logic">Which questions can you afford to skip? <span>Logic notes →</span></a>
+  </section>
+  <section class="topic guide" id="discoveries">
+    <h2>Discoveries</h2>
+    <a href="../research-notes/#mathematics">How did a survey about trains lead us to a geometry problem? <span>Mathematics notes →</span></a>
+  </section>
+  <section class="topic guide" id="inside-factgraph">
+    <h2>Inside FactGraph</h2>
+    <a href="../try/">What happens to a conclusion when you take away a piece of evidence? <span>Try FactGraph →</span></a>
+  </section>
 </section>
 </main>
 <footer>
   <nav aria-label="More from FactGraph">
     <a class="home" href="../">FactGraph</a>
     <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
-    <a href="./feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="./stories.xml" type="application/atom+xml">Atom feed</a>
     <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
   </nav>
 </footer>

@@ -104,7 +104,8 @@ a {
   letter-spacing: .045em;
   color: #c6c8cf;
 }
-.notebook:hover { color: #efcf9f; }
+.notebook { display: flex; gap: 1.5em; }
+.notebook a:hover { color: #efcf9f; }
 @media (max-height: 260px) {
   .notebook { right: auto; left: 16px; bottom: 0; }
 }

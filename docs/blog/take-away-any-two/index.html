@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Take away any two · FactGraph</title>
-  <meta name="description" content="Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?">
+  <meta name="description" content="Four cards suffice to make our average today. If two cards could go missing tomorrow, we have to keep all sixteen. Can you find out why?">
   <meta name="theme-color" content="#0a1017">
   <link rel="canonical" href="https://factgraph.org/blog/take-away-any-two/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../notes.css?v=2">
   <link rel="stylesheet" href="cards.css">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Take away any two">
   <meta property="og:url" content="https://factgraph.org/blog/take-away-any-two/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?">
+  <meta property="og:description" content="Four cards suffice to make our average today. If two cards could go missing tomorrow, we have to keep all sixteen. Can you find out why?">
   <meta property="og:image" content="https://factgraph.org/blog/take-away-any-two/sixteen.png">
   <meta property="og:image:alt" content="Four of sixteen cards are highlighted. Two have weight nine and two have weight one.">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,16 +28,17 @@
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="../">Research notes</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#mathematics">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">Research note <span>08</span></p>
+    <p class="eyebrow">Mathematics <span>Note 08</span></p>
     <h1>Take away <em>any two</em></h1>
-    <p class="deck">Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?</p>
+    <p class="deck">Four cards suffice to make our average today. If two cards could go missing tomorrow, we have to keep all sixteen. Can you find out why?</p>
     <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
   </div>
 
@@ -107,7 +108,8 @@
     <p class="back" data-interactive hidden><a href="#board">Try another choice <span aria-hidden="true">↑</span></a></p>
   </section>
 
-<p>Why bother with a third card? Imagine I want to save space. I put away one card for good. <em>Then</em> you get to cross out two. Can I get away with keeping fifteen?</p>
+<p>Think of these cards as rows of data. We want a weighted average of 1/20 in each of the four columns. If you tell me which two rows you distrust, I can leave them out and send you just four others that make the target.</p>
+<p>Now reverse the order. I have to decide what to keep <em>before</em> you tell me which two rows to leave out. If I discard even one card, can you pick two more that put the target out of reach?</p>
 <p>You can test every card with a pencil. The four A cards have a 1 in the position printed beside the A and zeros elsewhere. To make B₁₂, put a 2 in position 1 and a −1 in position 2. Fill both remaining places with −4. Use the same rule for every other B.</p>
 <h2>Six ways to make the target</h2>
 <p>Here are all six rows I use. Cross out a card everywhere you see it. Try A₁ and B₁₂ first.</p>

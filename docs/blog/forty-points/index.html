@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Forty points in balance · FactGraph</title>
-  <meta name="description" content="I’ve erased nine of these forty points. I can still balance four survivors at the centre. Can you stop me with one more?">
+  <meta name="description" content="You can match the average of a million points in three dimensions with just four. How many would you keep if any nine could go missing?">
   <meta name="theme-color" content="#0a1017">
   <link rel="canonical" href="https://factgraph.org/blog/forty-points/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -12,13 +12,13 @@
   <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
-  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../notes.css?v=2">
   <link rel="stylesheet" href="crossings.css">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Forty points in balance">
   <meta property="og:url" content="https://factgraph.org/blog/forty-points/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="I’ve erased nine of these forty points. I can still balance four survivors at the centre. Can you stop me with one more?">
+  <meta property="og:description" content="You can match the average of a million points in three dimensions with just four. How many would you keep if any nine could go missing?">
   <meta property="og:image" content="https://factgraph.org/blog/forty-points/balance.png">
   <meta property="og:image:alt" content="Four rays in space meet at the centre. Nine points on the first ray have been erased.">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,16 +28,17 @@
 <header class="mast">
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
-    <a class="notes" href="../">Research notes</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#mathematics">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">Research note <span>09</span></p>
+    <p class="eyebrow">Mathematics <span>Note 09</span></p>
     <h1>Forty points <em>in balance</em></h1>
-    <p class="deck">I’ve erased nine of these forty points. I can still balance four survivors at the centre. Can you stop me with one more?</p>
+    <p class="deck">You can match the average of a million points in three dimensions with just four. How many would you keep if any nine could go missing?</p>
     <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
   </div>
   <figure id="balance" aria-label="A projection of forty points in three dimensions">
@@ -131,6 +132,8 @@
 </div>
 <div class="paper">
 <div class="prose">
+<p>Suppose you’re archiving measurements with three numbers apiece. You want to keep enough records to reproduce a particular average. You can change the weights, but you might later have to throw out nine faulty records. You don’t know which nine.</p>
+<p>Here’s a collection where every record earns its place. Nine points have already gone. Can you erase one more so that no choice of weights will bring the average back to the centre?</p>
 <h2 id="weights">Why the last point on A matters</h2>
 <p>The picture shows four rays in three dimensions. From the centre, go one step to the right for A, one step forward for B or one step up for C. To get to D, go one step left, one step back and one step down. The four moves cancel.</p>
 <p>Each ray has a point at every step from 1 to 10. In the opening picture the only point left on A is ten steps out. We write that point as 10A. Put a weight of 1 there. Put a weight of 10 on the nearest point of each other ray. Each direction now contributes ten times its original move. Divide by the total weight of 31 and the average is still the centre.</p>
