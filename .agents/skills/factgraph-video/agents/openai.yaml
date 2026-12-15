@@ -1,0 +1,4 @@
+interface:
+  display_name: "FactGraph video"
+  short_description: "Write, storyboard and produce a FactGraph research film"
+  default_prompt: "Use $factgraph-video to turn this research into a FactGraph episode. Start with two different openings and show what we see and hear."
