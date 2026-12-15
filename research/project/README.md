@@ -76,6 +76,8 @@ The first edit keeps the proofs on the recorded inputs. It puts the preview and 
 
 We checked the parent target `verify` by preview only at [`b3051f8`](https://github.com/FactGraph/FactGraph/commit/b3051f8). We ran `proof-overlap` on the good and bad files. The graph keeps those observations separate. Compare the files with `git diff` to judge a particular change. A comment can put the same evidence in doubt as a change in how Make handles a failure.
 
+At [`dca6215`](https://github.com/FactGraph/FactGraph/commit/dca6215) we added two checks for a flood recovery example. The instructions record went stale as expected. In a fresh export we previewed `verify` and repeated the good and faulty runs of `proof-overlap`. Make returned 0 on the clean proof and 2 on the false equality. A third copy ignored the failure and returned 0. The previews of `verify` and `proof-overlap` stayed the same after we told Make to ignore the error. The three runs took about 59 seconds. We updated the instructions record and kept the original proof records. We didn't run the whole build.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).
@@ -83,6 +85,8 @@ The first version of [our browser test](https://github.com/FactGraph/FactGraph/b
 The [small graph](../../docs/try/checks.graph) is an excerpt of the full record. A [test](test_project.py) checks both the text and the answers after simulated edits. The small graph assumes the files match. This script checks their bytes. A change to the Rust source puts the comparison with that source in question. The distributed browser program is a separate file. An edit to Rust alone leaves a result obtained from those same distributed bytes intact. To check the connection again, rebuild the native example and run [the comparison](../../experiments/032-reader/compare.cjs).
 
 We repeated the van checks at [`69e2423`](https://github.com/FactGraph/FactGraph/commit/69e2423) after adding [a third example](https://factgraph.org/try/?case=five) to the same page. Changing a coefficient in that example preserves every verdict and every set of reasons. [A separate test](../rounds/012/results.md) checks the sums. The file match for the van covers the shared page code. It tells us nothing about the sums.
+
+We repeated the van display checks in Chromium and WebKit at [`1b8bed9`](https://github.com/FactGraph/FactGraph/commit/1b8bed9). We also tried the [new example](https://factgraph.org/try/?case=recovery) at all 64 settings in both browsers. The page record here still refers to the van. A change to [the recovery graph](../../docs/try/recovery.graph) alone would leave that check intact.
 
 ## A wrong input that gave the right answer
 
