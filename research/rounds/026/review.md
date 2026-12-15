@@ -16,6 +16,8 @@ We put the two sizes in the opening. There really were two ties before turning t
 
 Editorial reread [the revised note at 5418f96](https://github.com/FactGraph/FactGraph/tree/5418f96/docs/blog/beyond-four-rays) and asked why checking the crossing was necessary in the first place. We restored a comparison. Each spacing has 363 test directions. Each of those directions has exactly 310 hits, even in the version that fails. We checked all the integer products at both sets of test positions. The [review of the other nine notes](https://github.com/FactGraph/FactGraph/commit/72408aa) covers the change of index.
 
+Editorial checked [both sides of the new link at e5c670f](https://github.com/FactGraph/FactGraph/commit/e5c670f), ran both Python checks and counted the dot products independently. All 363 tests in each example gave 310 positive scores and 932 negative. Both versions have the same signs at the indexed tests. They disagree at the crossing.
+
 ## Repeat the display checks
 
 Run `node --test experiments/037-directions/choose.test.js` from the repository root. To check the controls with Playwright installed, serve `docs` locally and run
