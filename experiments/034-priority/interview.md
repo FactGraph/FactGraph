@@ -49,3 +49,9 @@ The trade-off is exact. For $\alpha+\beta\le1$, say “finite” immediately wit
 `approximate` and `tradeoff` cover a generalisation. A question can be any vector of differences in real quantities over finitely many types. Compare totals using a nonnegative first list $v$. Break ties with a positive second list $w$. For each fixed question the finite lists $w+t v$ eventually give exactly the same reply. Taking $v_H>0$ and $v_L=0$ gives the absolute priority case. The formal result bounds errors for this comparison model. The coin example and the doubling procedure are on paper.
 
 The [small comparison result](argument.md) fits here too. If an initial record admits a fit beyond the ceiling, the $v$ and $w$ in that proof keep every $w+t v$ compatible with the initial replies. Even if the interview starts with that record, it faces the same difficulty.
+
+## Check the two claims separately
+
+Run `make proof-interview` at the repository root. [The first check](../../proof/InterviewCounts.lean) lets the interviewer compare whole numbers of H and L. The 5% implication holds even if the promise covers only positive integer weights for H. [The second check](../../proof/InterviewAmounts.lean) covers the general error bound. Both [count a verdict](../../proof/InterviewRun.lean) if it occurs in some finite number of steps on that run. To read these as probabilities we assume the events can be measured. Lean uses the outer measure associated with the probability measure when evaluating a set of runs.
+
+In [round eleven](../../research/rounds/011/results.md) we changed the definition of a tie on a copy. The original proof still passed. The two new checks gave different answers.

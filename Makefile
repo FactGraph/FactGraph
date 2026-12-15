@@ -1,4 +1,4 @@
-.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority prepare-announcements research
+.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-interview prepare-announcements research
 
 # Rebuild the browser module on a machine with wasm32-unknown-unknown.
 reader:
@@ -162,13 +162,22 @@ proof-entrances:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Finset.Lattice.Union Mathlib.Data.Finset.Max Mathlib.Algebra.Order.BigOperators.Group.Finset
 	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Entrances.lean
 
-proof-priority:
-	cd experiments/004-cyrus && lake exe cache get Mathlib.LinearAlgebra.Matrix.ToLinearEquiv Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Basis.VectorSpace Mathlib.Data.Real.Basic Mathlib.Data.Real.Archimedean Mathlib.MeasureTheory.Measure.Typeclasses.Probability Mathlib.Data.Matrix.Mul Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+proof-interview:
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.MeasureTheory.Measure.Typeclasses.Probability Mathlib.Data.Matrix.Mul Mathlib.Tactic.Linarith
+	cd experiments/004-cyrus && lake env sh -ec '\
+	  out=$$(mktemp -d); cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; \
+	  export LEAN_PATH="$$out:$$LEAN_PATH"; \
+	  lean -DwarningAsError=true -R ../../proof -o "$$out/Interview.olean" ../../proof/Interview.lean; \
+	  lean -DwarningAsError=true -R ../../proof -o "$$out/InterviewRun.olean" ../../proof/InterviewRun.lean; \
+	  lean -DwarningAsError=true -R ../../proof ../../proof/InterviewCounts.lean; \
+	  lean -DwarningAsError=true -R ../../proof ../../proof/InterviewAmounts.lean'
+
+proof-priority: proof-interview
+	cd experiments/004-cyrus && lake exe cache get Mathlib.LinearAlgebra.Matrix.ToLinearEquiv Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Basis.VectorSpace Mathlib.Data.Real.Basic Mathlib.Data.Real.Archimedean Mathlib.Data.Matrix.Mul Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
 	cd experiments/004-cyrus && lake env sh -ec '\
 	  out=$$(mktemp -d); cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; \
 	  lean -DwarningAsError=true -R ../../proof -o "$$out/Priority.olean" ../../proof/Priority.lean; \
-	  LEAN_PATH="$$out:$$LEAN_PATH" lean -DwarningAsError=true -R ../../proof ../../proof/Certificate.lean; \
-	  lean -DwarningAsError=true -R ../../proof ../../proof/Interview.lean'
+	  LEAN_PATH="$$out:$$LEAN_PATH" lean -DwarningAsError=true -R ../../proof ../../proof/Certificate.lean'
 
 verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority check-galaxy check-recheck
 	cargo build --locked --release
