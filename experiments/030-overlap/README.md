@@ -16,7 +16,7 @@ The [study team looked for either an increase or a decrease](https://github.com/
 
 ## Did anyone show the pair more than once?
 
-**At least six people** had both responses in two or more categories. Five people could supply at most 20 pairs. If everyone else supplied just one, that would make 88. The four categories together require at least 89. [Every count from 6 to 53 works](repeat.md). There could be nobody with the pair in three categories.
+**At least six people** had both responses in two or more categories. Five people could supply at most 20 pairs. If everyone else supplied just one, that would make 88. The four categories together require at least 89. [Every count from 6 to 53 works](repeat.md). There could be nobody with the pair in three categories. [Try changing the overlap between two groups of 27](https://factgraph.org/blog/the-same-27/) or [check the five limits](linked.md).
 
 ## A result that depends on the choice of regions
 

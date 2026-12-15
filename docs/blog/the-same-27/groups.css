@@ -1,0 +1,183 @@
+.spread { grid-template-columns: 1.05fr 1fr; gap: 4%; }
+.spread::before { background: radial-gradient(ellipse at 52% 48%, #1d364880, transparent 64%); }
+.still { width: 100%; }
+.wheel {
+  --gold: #f5bd76;
+  --blue: #7fdfd5;
+  color: #e4edf3;
+  font: 430 1rem/1.3 var(--sans);
+  margin: 2.4rem auto;
+  text-align: center;
+  width: min(100%, 26rem);
+}
+.key, .key span, .track, .actions, .edges, .sum {
+  display: flex;
+  align-items: center;
+}
+.key { justify-content: center; gap: 2em; }
+.key span { gap: .45em; }
+.key span:first-child { color: var(--gold); }
+.key span:last-child { color: var(--blue); }
+.key i { width: .7em; height: .7em; border-radius: 100%; border: 2px solid; }
+.key span:last-child i { box-shadow: 0 0 0 2px var(--night), 0 0 0 3px currentColor; margin-right: .18em; }
+.key b { font-weight: 540; font-variant-numeric: tabular-nums; }
+.dial { position: relative; width: min(100%, 22rem); margin: .9rem auto .2rem; }
+#rings { width: 100%; display: block; }
+#rings path { stroke: currentColor; color: #394653; stroke-width: 6.5; stroke-linecap: round; }
+#rings path.face.hit { color: var(--gold); }
+#rings path.symbol.hit { color: var(--blue); stroke-width: 7.7; }
+.dial-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  flex-direction: column;
+  font-size: 1.12rem;
+}
+.dial-label .example {
+  text-transform: uppercase;
+  font: 470 .73rem/1.3 var(--sans);
+  color: #b0bfca;
+  letter-spacing: .175em;
+}
+.dial output {
+  font: 400 clamp(5.4rem, 7.3vw, 6.6rem)/.96 var(--text);
+  letter-spacing: -.045em;
+  color: #fff7ea;
+  margin: .23em 0 -.06em;
+  font-variant-numeric: lining-nums;
+}
+button {
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  text-underline-offset: .2em;
+}
+button:hover, button:focus-visible { text-decoration: underline; }
+input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+  height: 44px;
+  accent-color: var(--blue, #175d55);
+}
+.track { gap: .9rem; margin-inline: auto; max-width: 23rem; }
+.track button { white-space: nowrap; color: var(--blue); }
+.wheel figcaption {
+  margin: .3em auto 0;
+  color: #bac5cf;
+  font-size: .97rem;
+  line-height: 1.38;
+  max-width: 33ch;
+  text-align: center;
+}
+.results.ledger thead th { font-family: var(--sans); }
+.results.ledger tfoot td { font-variant-numeric: tabular-nums; }
+.results.ledger tbody td:last-child, .results.ledger tfoot td:last-child { color: #8a380e; font-weight: 550; }
+.sum {
+  margin: 1.45em auto 1.15em;
+  font: 400 clamp(1.6rem, 4vw, 2.5rem)/1 var(--text);
+  font-variant-numeric: lining-nums;
+  justify-content: center;
+  gap: .59em;
+}
+.sum div { text-align: center; }
+.sum strong { font-weight: 400; }
+.sum div:last-child { color: #903c19; }
+.sum div span { display: block; font: 440 1rem/1.25 var(--sans); margin-top: .33em; }
+.sum > span { padding-bottom: .62em; color: var(--sub); }
+#try {
+  width: calc(100% + 4.5rem);
+  margin: 2em -2.25rem;
+  padding: 2.1rem 2.25rem 1.75rem;
+  font: 410 1.08rem/1.38 var(--sans);
+  background: #efece3;
+  border-block: 1px solid #d3cec1;
+  scroll-margin-top: 1rem;
+  --sea: #105e57;
+  --brick: #893d1a;
+}
+#try h3 { margin: 0 0 .35em; font: 400 2.05rem/1.1 var(--text); letter-spacing: -.025em; }
+#try p { text-wrap: pretty; }
+.choice {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 .65rem;
+  margin-top: 1.1rem;
+}
+.choice label { font-weight: 510; }
+.choice output { color: var(--sea); font: 550 1.45rem/1.1 var(--digits); }
+.choice input, .edges { grid-column: 1 / -1; }
+.edges {
+  justify-content: space-between;
+  gap: 1em;
+  margin: -.5rem 0 -.45rem;
+  color: var(--sea);
+  font: 500 1rem/1.3 var(--sans);
+}
+#permitted { margin: 1.55rem 0 1rem; }
+#bars { display: grid; gap: .27em; }
+#bars [role="listitem"] { display: grid; grid-template-columns: 5em auto 2em; align-items: center; gap: .75rem; }
+#bars [role="listitem"] > span:nth-child(2) { background: #dfdbcf; }
+#bars span span { display: block; height: .72rem; background: #828880; }
+#bars [role="listitem"]:nth-child(n+3) span span { background: var(--brick); }
+#bars [role="listitem"]:nth-child(n+3) { color: var(--brick); }
+#bars strong { text-align: right; font: 500 1rem var(--digits); }
+#details { margin-top: 1rem; padding: .38rem 0; border-block: 1px solid #ccc7bb; }
+#details summary { cursor: pointer; font-weight: 500; padding: .6rem 0; color: var(--sea); }
+#details p, #try figcaption { font-size: 1rem; line-height: 1.4; color: #454e53; }
+.rack { margin-block: .6rem; max-height: 19rem; overflow: auto; }
+#entries { border-collapse: collapse; width: 100%; background: var(--paper); text-align: center; }
+#entries td, #entries th { padding: .4em .2em; border-bottom: 1px solid #d3cec1; }
+#entries th { font-weight: 500; }
+#entries thead th { position: sticky; top: 0; background: #263841; color: white; }
+#entries .pair { color: #772604; font-weight: bold; background: #f8deca; }
+#entries td:last-child { font: 1rem var(--digits); }
+.actions { flex-wrap: wrap; gap: .3rem 2rem; margin-block: .6em; }
+.actions a { color: var(--sea); padding: .5em 0; text-decoration-color: currentColor; }
+@media (max-width: 830px) {
+  .spread { grid-template-columns: 1fr; gap: 0; }
+  .intro { padding-bottom: 1.5rem; }
+  .wheel { margin-top: 0; }
+  .dial { max-width: 19.2rem; }
+  .dial output { font-size: 5.4rem; }
+  #try { margin-inline: calc(50% - 50vw); width: 100vw; padding-inline: 6vw; }
+}
+@media (max-width: 520px) {
+  .results.ledger { font-size: clamp(.86rem, 3.65vw, 1.02rem); }
+  .results.ledger th:last-child { max-width: 6em; }
+  .sum { font-size: 1.6rem; gap: .38em; }
+  .sum div span { font-size: .86rem; }
+  .byline { margin-top: 1.15rem; }
+  h1 { font-size: clamp(2.7rem, 12vw, 3.65rem); }
+  .intro { padding: 1.65rem 0 1.3rem; }
+  .spread .deck { font-size: 1.23rem; }
+  .wheel figcaption { font-size: .91rem; }
+  .key { gap: 1.5em; }
+  .dial { width: min(78vw, 18rem); margin-top: .55rem; }
+  .dial output { font-size: 4.7rem; }
+  .dial-label { font-size: 1rem; }
+  .track { gap: .55rem; }
+  #entries { font-size: clamp(.72rem, 3.35vw, .9rem); }
+  #entries td { padding-inline: .1em; }
+  #try { font-size: 1.02rem; }
+}
+@media (forced-colors: active) {
+  #rings path { forced-color-adjust: none; color: GrayText; stroke-width: 2; }
+  #rings path.face.hit, #rings path.symbol.hit { color: CanvasText; stroke-width: 9; }
+}
+@media print {
+  .wheel, #try, .still, .byline { display: none; }
+  .spread { display: block; }
+  .sum { break-inside: avoid; }
+}

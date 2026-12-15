@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Were they the same 27? · FactGraph</title>
+  <meta name="description" content="In one brain region, 27 people showed a drop in activity for faces. The researchers counted 27 for invented symbols too.">
+  <meta name="theme-color" content="#0b1017">
+  <link rel="canonical" href="https://factgraph.org/blog/the-same-27/">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="./groups.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Were they the same 27?">
+  <meta property="og:url" content="https://factgraph.org/blog/the-same-27/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="In one brain region, 27 people showed a drop in activity for faces. The researchers counted 27 for invented symbols too.">
+  <meta property="og:image" content="https://factgraph.org/blog/the-same-27/groups.png">
+  <meta property="og:image:alt" content="Two rings show a fictional example with ten people in both groups of 27.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="pairs.js"></script>
+  <script defer src="groups.js"></script>
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Research note <span>03</span></p>
+    <h1>Were they <em>the same 27?</em></h1>
+    <p class="deck">In one brain region, 27 people showed a drop in activity for faces. The researchers counted 27 for invented symbols too.</p>
+    <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
+  </div>
+  <figure class="wheel" id="wheel" hidden>
+    <div class="key">
+      <span><i></i>Faces <b>27</b></span>
+      <span><i></i>Symbols <b>27</b></span>
+    </div>
+    <div class="dial">
+      <svg viewBox="-175 -175 350 350" id="rings" aria-hidden="true"></svg>
+      <div class="dial-label">
+        <span class="example">Example</span>
+        <output for="overlap" id="both">10</output>
+        <span>in both groups</span>
+      </div>
+    </div>
+    <div class="track">
+      <button type="button" data-overlap="0" aria-label="No one in both groups">None</button>
+      <input type="range" min="0" max="27" value="10" id="overlap" aria-label="Number in both groups of 27">
+      <button type="button" data-overlap="27" aria-label="All 27 in both groups">All 27</button>
+    </div>
+    <figcaption>Each position represents one of 73 people. Faces form the inner ring. Move the slider to change the overlap.</figcaption>
+  </figure>
+  <noscript><img class="still" src="groups.png" width="1200" height="800" alt="An example with ten people in both groups of 27."></noscript>
+</div>
+<div class="paper">
+<div class="prose">
+<p>Look for <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12137136.1/41586_2025_8888_MOESM1_ESM.pdf#page=111">G_front_sup in Table 23</a>. It’s the row for the superior frontal gyrus. Under deactivation, the first and last entries are both 36.99%. That’s 27 of the 73 people in this part of the study.</p>
+
+<p>The first entry is for faces. The last is for symbols that look like letters, which the researchers call false fonts. The two lists could have exactly the same names. They could also have nobody in common.</p>
+
+<p>With eight numbers from the table we can prove that some people <em>must</em> turn up more than once.</p>
+
+<h2>Who showed both responses more than once?</h2>
+
+<p>The <a href="https://doi.org/10.1038/s41586-025-08888-1">Cogitate Consortium</a> studied activity in different parts of the brain as people viewed four kinds of images. We picked two regions. For each kind of image, count a <strong>pair</strong> when the same person showed an increase in the occipital pole and a decrease in the superior frontal gyrus.</p>
+
+<table class="ledger results">
+  <caption>People out of 73, from Table 23</caption>
+  <thead>
+    <tr><th scope="col">Image</th><th scope="col">Increase</th><th scope="col">Decrease</th><th scope="col">At least<br>this many pairs</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Faces</th><td>69</td><td>27</td><td>23</td></tr>
+    <tr><th scope="row">Objects</th><td>69</td><td>30</td><td>26</td></tr>
+    <tr><th scope="row">Letters</th><td>67</td><td>23</td><td>17</td></tr>
+    <tr><th scope="row">Symbols</th><td>69</td><td>27</td><td>23</td></tr>
+  </tbody>
+  <tfoot><tr><th scope="row">Total</th><td>274</td><td>107</td><td>89</td></tr></tfoot>
+</table>
+
+<p>We added the last column. Take faces. Just four people lack the increase. Even if all four showed the decrease, that leaves at least 23 who had both.</p>
+
+<p>Together the four rows require at least 89 pairs. Could just five people have a pair more than once?</p>
+
+<div class="sum" aria-label="Five people times four pairs, plus 68 people times one pair, gives 88 pairs">
+  <div><strong>5 × 4</strong><span>five people</span></div>
+  <span>+</span>
+  <div><strong>68 × 1</strong><span>everyone else</span></div>
+  <span>=</span>
+  <div><strong>88</strong><span>one short</span></div>
+</div>
+
+<p>Even if those five people had a pair in all four categories, we’d be one short. <strong>At least six people had pairs more than once.</strong> At the other end, 54 people with two pairs apiece would need 108 decreases. There are only 107.</p>
+
+<h2>Suppose the two lists match</h2>
+
+<p>Now the same 27 people show a decrease for faces and for symbols. At most four of them miss the increase for faces. At most four miss it for symbols. That leaves <strong>at least 19</strong> with both pairs.</p>
+
+<p>Anyone outside those 27 needs a pair for objects and another for letters. Only 23 people showed the decrease for letters. So even with a perfect match the repeat count could reach <strong>27 + 23 = 50</strong>.</p>
+
+<figure id="try" hidden>
+  <h3>Build a group of 73</h3>
+  <p>These people are fictional. Both sliders keep the eight study counts fixed.</p>
+  <div class="choice">
+    <label for="shared">People in both groups of 27</label>
+    <output for="shared" id="shared-value">10</output>
+    <input type="range" min="0" max="27" value="10" id="shared">
+    <div class="edges">
+      <button type="button" data-overlap="0">No overlap</button>
+      <button type="button" data-overlap="27">Same 27</button>
+    </div>
+  </div>
+  <div class="choice">
+    <label for="repeat">People with pairs at least twice</label>
+    <output for="repeat" id="repeat-value">6</output>
+    <input type="range" min="6" max="53" value="6" id="repeat" aria-describedby="permitted">
+    <div class="edges">
+      <button type="button" id="few">Fewest · 6</button>
+      <button type="button" id="many">Most · 53</button>
+    </div>
+  </div>
+  <p id="permitted" role="status"></p>
+  <div id="bars" aria-label="Fictional people by number of pairs" role="list"></div>
+  <details id="details">
+    <summary>See the 73 fictional records</summary>
+    <p>An up arrow means an increase at the occipital pole. A down arrow means a decrease in the superior frontal gyrus. Two arrows together make a pair. A dot means neither.</p>
+    <div class="rack" tabindex="0" role="region" aria-label="Scroll through the example">
+      <table id="entries">
+        <thead><tr><th scope="col">ID</th><th scope="col">Faces</th><th scope="col">Objects</th><th scope="col">Letters</th><th scope="col">Symbols</th><th scope="col">Pairs</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </details>
+  <div class="actions">
+    <a id="csv" download>Download the CSV</a>
+    <a id="example-link" href="#try">Link to this example</a>
+  </div>
+  <figcaption>The second slider keeps both lists of 27 fixed. If you change the overlap, the repeat count moves only if it falls outside the new range.</figcaption>
+</figure>
+
+<p>Every whole number from 19 to 50 works with the same two lists. Would it still be worth asking whether they match?</p>
+
+<h2>What could a yes tell us?</h2>
+
+<p>Imagine two ways someone might have filled out the table. We made them up to see how much we could learn from a match.</p>
+
+<p><strong>Shuffle the names.</strong> Draw a fresh list for each of the eight counts. Everyone has an equal chance each time. On average, about ten of the 27 people counted for faces also appear on the list for symbols. Once we have the first list, only one of about 75 quintillion possible second groups would match it exactly.</p>
+
+<p><strong>Keep a fixed order.</strong> Rank the 73 people once in each region. Take the first 69 names for a count of 69, the first 27 for 27, and so on. Now the two groups of 27 have to be identical.</p>
+
+<p>For choosing between those two rules, we’d ask whether the lists match. If we draw the two rankings independently and uniformly, a yes or no can <a href="https://github.com/FactGraph/FactGraph/blob/main/research/rounds/003/repeat.md#could-we-use-the-shorter-answer-to-choose-between-these-two-rules">do more than the full repeat count</a>. This advantage depends on the rules we made up.</p>
+
+<p>Allow one name to change on one list under the ranking rule. A mismatch can now happen either way. We’d ask whether <strong>at least 26 names</strong> match. One change can’t break that guarantee. Two can.</p>
+
+<p>If we wanted to know how many people in the study actually had repeated pairs, we’d ask for that number directly. Neither rule tells us what happened in the scans.</p>
+
+<aside>
+  <h2>Check our work</h2>
+  <p>Try a case where nobody belongs to both groups of 27. Why does the minimum go up to eight? Start by asking who could have <em>four</em> pairs. <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/030-overlap/linked.md">Check the five limits</a> or <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/030-overlap/repeat.md">read the general proof</a>.</p>
+  <p>We picked the regions and questions after reading the paper. A response here means that at least one small volume in the region passed the study’s test. The two responses could occur at different times. These counts don’t test either theory of consciousness in the paper.</p>
+  <p>Found a different result? <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml">Show us how to reproduce it</a> with fictional data. Please keep people’s records private.</p>
+  <p class="credit">Source · <a href="https://doi.org/10.1038/s41586-025-08888-1">Cogitate Consortium, Nature (2025)</a>, Supplementary Table 23, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We converted the percentages to counts for the 73 participants in the replication group. <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/030-overlap/README.md#reading-the-source">Sources and methods</a>.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="../feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

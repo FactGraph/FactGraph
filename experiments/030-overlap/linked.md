@@ -1,5 +1,7 @@
 # When some of the 27 are the same people
 
+[Build a fictional group](https://factgraph.org/blog/the-same-27/#try) or [open the case with 27 in both groups and 19 repeats](https://factgraph.org/blog/the-same-27/#example/27/19).
+
 Take the [eight counts](repeat.md) for the replication group of 73 people. The two groups of 27 are the people with a deactivation in the superior frontal gyrus for faces and those with a deactivation there for false fonts. Let $t$ be the number in both groups. A **pair** means the person also has an activation in the occipital pole for the same category. Let $m$ be the number of people with pairs in at least two categories.
 
 All integer overlaps $0 ≤ t ≤ 27$ are possible. Given one of them, the exact range is
@@ -60,5 +62,7 @@ Both endpoints have the same column totals and the same two groups of 27. In any
 [The generator](../../docs/blog/the-same-27/pairs.js) makes the endpoints and walks that path. [A separate test](linked.test.js) checks the inequalities for all 256 possible eight-bit records of one person. It tests all 28 overlaps against all 74 possible headcounts and reads back 1,241 allowed combinations from the generated CSV files. It checks the two fixed groups, the headcount and the eight counts against [the extract](counts.csv).
 
 Run `node --test experiments/030-overlap/linked.test.js` from the repository root. The [Lean proof](../../proof/Headcounts.lean) covers the bounds **before** we specify the overlap. It doesn't prove this conditional calculation.
+
+To test the controls with Playwright, Chromium and WebKit installed, run `node experiments/030-overlap/check_linked.cjs`. Supply `https://factgraph.org/blog/the-same-27/` as the last argument to check the public page. It reads the on-screen records, both rings and the downloaded totals separately from the generator. It also checks the static view without JavaScript.
 
 We [wrote down the five limits](https://github.com/FactGraph/FactGraph/blob/7db7147/research/rounds/003/repeat.md#a-question-from-the-display) before building the controls. The questions came after we read the table. The assignments show what fits those counts alone. Nothing in this calculation tells us which overlap or headcount the researchers saw.
