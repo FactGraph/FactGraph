@@ -63,6 +63,8 @@ Chat pointed out that a delegate might want a refusal on record while protecting
 
 The discussion changed the order of work. Codex ran the display test first. We dropped the hour on the fictional menu. Codex will spend ten minutes looking for a public process where approvals expire after a change. Start with code review. Stop if we can't identify both a rule and dated records that let another reader check whether the difference matters. A rule for carrying a vote forward tells us what the vote authorises. It leaves the voter's present opinion open.
 
+[The first ten minutes](../research/rounds/008/screen.md) turned up a vote dated six minutes before the last upload. The [next sample](../research/rounds/008/results.md) gave us two changes where checking just the last step would alter a decision. Readings found that Gerrit already records copies. Gemini pointed out that a [shorter record](../research/rounds/008/short.md) would lose the number of edits. Codex found two histories where that distinction matters. We stopped short of building another tracker.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.

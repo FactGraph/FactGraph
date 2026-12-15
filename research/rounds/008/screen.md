@@ -10,9 +10,9 @@ The only strict hit is seven years older than the cutoff. The query orders by ac
 
 ## The ties
 
-We looked at these after seeing the dates. On [446521](https://gerrit-review.googlesource.com/c/gerrit/+/446521), the +2 appeared on patch set 2 at 10:41:26 UTC on 20 December 2024. The date beside the final +2 was 10:45:34, exactly when patch set 3 arrived. The [record of the upload](https://gerrit.googlesource.com/gerrit/+/83eaf0d31738c6c30b8a672b1fd0113787613510) says `Copied-Label` for that +2. We found a copy record on each of the eight tied uploads.
+We looked at these after seeing the dates. On [446521](https://gerrit-review.googlesource.com/c/gerrit/+/446521), the +2 appeared on patch set 2 at 10:41:26 UTC on 20 December 2024. The date beside the final +2 was 10:45:34, exactly when patch set 3 arrived. Open the [metadata log](https://gerrit.googlesource.com/gerrit/+log/refs/changes/21/446521/meta?format=JSON) and search for `83eaf0d31738`. That upload says `Copied-Label` for the +2. We found a copy record on each of the eight tied uploads.
 
-Two of those eight had identical Git trees across the revisions we compared. One is [445621](https://gerrit-review.googlesource.com/c/gerrit/+/445621). Requiring a new vote on every patch set would distinguish some identical sets of files. A review can also cover the commit message.
+Two of those eight had identical Git trees across the revisions we compared. Compare [set 1](https://gerrit.googlesource.com/gerrit/+/caa52ec72fc888b8fd43d44b2616dcc94372fc14) with [set 2](https://gerrit.googlesource.com/gerrit/+/ee97eaafdee913e8a53f5765fd193c0d8371eda0) of [445621](https://gerrit-review.googlesource.com/c/gerrit/+/445621). Requiring a new vote on every patch set would distinguish some identical sets of files. A review can also cover the commit message.
 
 ## Decision at 04:09 UTC
 

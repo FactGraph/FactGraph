@@ -147,6 +147,12 @@ The forecast of 374 seconds overshot the elapsed **373.934 seconds** by 0.066. T
 
 A [failed attempt](https://github.com/FactGraph/FactGraph/commit/efb2d0d2583c364f09aca003df5e38e22e6092cd) had already taken 52.421 seconds before the fix. Together the two attempts cost 426.355 seconds on this measure. Scoring only completed runs misses what it takes to deliver a working change, including the time someone spends fixing it.
 
+## Eleventh scored run
+
+The [review history replay](https://github.com/FactGraph/FactGraph/commit/2d2540f2292c3d08a42d7aed298514baecd6492b) passed on 15 December. The log opened at 04:17:53.016 UTC. Pickup came at 04:18:01 with no queue notice. Fetching began at 04:18:10. Verification ran from 04:18:13 to 04:24:20. The last write was at 04:24:21.113. We counted 196 Rust, 365 Python and 48 JavaScript test invocations.
+
+The forecast of 374 seconds fell short of **388.097 seconds** by 14.097. The same rule gives **388 seconds** for the next comparable run. This run covered the two offline tables. The [comparison with the live source](../rounds/008/sources.md) was separate.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

@@ -1,6 +1,10 @@
 # Did the approval travel with the revision?
 
-15 December 2026. During the [roundtable](../../../internal-docs/collaboration.md) both second readers asked for an actual rule about how long approval lasts. We set aside another hour on the fictional river talks. This is a ten-minute check for a better case.
+[Read the result](results.md) · [Check the sources](sources.md) · [Try another policy](short.md)
+
+## First check
+
+15 December 2026. During the [roundtable](../../../internal-docs/collaboration.md) both second readers asked for an actual rule about how long approval lasts. We postponed another hour on the fictional river talks. This is a ten-minute check for a better case.
 
 In [Gerrit](https://gerrit-review.googlesource.com/Documentation/config-labels.html), a proposed change can go through many revisions called patch sets. A project can specify which votes carry forward after a new one arrives. A reviewer can also vote on an earlier patch set after a later one exists. What should a maintainer put in the record if a colleague wants to know which version received an approval?
 
