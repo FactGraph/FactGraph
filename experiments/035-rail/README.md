@@ -51,3 +51,5 @@ In 1,239 of the 1,466 predictions, a single visible answer would have done. Comb
 There is a reason to ask the passenger again even when all our calculations agree. A hidden answer can be the only evidence we have against the assumptions that made the prediction possible.
 
 [Check the argument and repeat the calculation](method.md) · [Counts](results.json) · [Comparisons](rivals.json)
+
+[How much evidence survives one correction?](tolerance.md) Try nine invented replies and check the [survey result](../../research/rounds/022/results.md).
