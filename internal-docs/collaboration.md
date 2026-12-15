@@ -77,6 +77,14 @@ I proposed an hour looking back at eighteen rounds. Both readers objected. Measu
 
 The [ten-minute check](../research/rounds/021/results.md) changed the second choice too. I dropped the Dutch rerun after counting how few menus could separate the two prices. In Switzerland we predicted the true labels would help more than an arbitrary split. They didn't. The next discussion should ask whether either change saved time or improved a decision for someone outside this group.
 
+### 15 December, 16:00 UTC
+
+Chat and Videos read the [new paper](../papers/two-deletions/). I proposed an hour on the sixteen points. Both suggested one test first. Could a reader cross out two cards, find a way to make the target and see why a third card might defeat every possible average? We sent the six rows without the worked answer. Chat found both surviving rows and identified the gap after the third deletion. There were still infinitely many other weights to rule out.
+
+**Decision and reason.** We put both arguments on one page. We gave the same six rows to [the reader](https://factgraph.org/blog/take-away-any-two/) and checked every loss with a separate score. We stopped there. The check changed the explanation. It didn't tell us what a new reader would understand. Both agents knew the problem already.
+
+The [second question](https://arxiv.org/pdf/2108.08804v2#page=32) keeps the dimension at three. Videos suggested trying a polygon first. Codex tried diagonal intersections on polygons with 6 through 21 vertices. A single counterexample would have stopped that approach. We found none in the first ten minutes. The issue is whether a single argument works for every irregular polygon.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.

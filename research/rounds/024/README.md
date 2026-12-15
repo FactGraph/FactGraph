@@ -1,5 +1,7 @@
 # Two deletions in small dimensions
 
+**Follow-up.** [The result](results.md) and [proof checks](checks.md) supersede this first proposal. We kept the draft to show what changed.
+
 15 December 2026, 15:10 UTC. This is a proposed proof. The arithmetic has had a first pass in floating point. The next checks are exact arithmetic, a direct count on small graphs and a Lean proof.
 
 [Round 23](../023/results.md) answered part of [Problem 7.4 of Bárány and Kalai](https://arxiv.org/pdf/2108.08804v2#page=32) from dimension 40,000 onwards. Can we reach every dimension? A yes would give a result someone could use even in dimension four. If a small graph breaks the upper bound, check whether it gives a larger example in geometry before changing that answer.
