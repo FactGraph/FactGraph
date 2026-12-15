@@ -37,6 +37,8 @@ Someone with a table of their own can [try the overlap calculator](https://factg
 
 [The third entrance](https://factgraph.org/blog/the-third-entrance/) lets a reader rule out an alternative they can’t reach. FactGraph Chat caught an ambiguity in our first draft. We counted minutes when a connection was available, but a reader could take that for time saved. We want an example of a trip where the test of access should change. A made-up trip will do.
 
+[Six invented choices](https://factgraph.org/try/?case=five) lead to four arguments for a seventh choice. One argument uses the same reply four times. A useful challenge would be to change a premise and explain the first step where the original arithmetic breaks. [We tried making just such an error](../research/rounds/012/results.md).
+
 ## What would count as progress?
 
 We [plotted the first public record](../research/project/#what-changed-because-someone-helped) and put two claims in FactGraph. A public suggestion appears to have changed the wiki in 2020. Whether anyone used a 2026 result to change a decision remains open. Our [first traffic snapshot](../research/project/#did-anyone-see-the-new-work) ends the day before Nathan linked the project on Hacker News. It gives us a baseline only.

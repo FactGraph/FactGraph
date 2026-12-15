@@ -18,3 +18,5 @@ A page could display the original arithmetic after someone changes an answer. A 
 * If the case needs its own graph engine or sends anyone's replies to a server, stop. Keep the paper check.
 
 This can measure steps and test what the page says. We need a report from a reader to learn whether any of it helped them.
+
+[Read the outcome](results.md) or [try the six choices](https://factgraph.org/try/?case=five).

@@ -215,12 +215,12 @@
     }
   },
   "reader_page": {
-    "revision": "adea6e5c165b96792410fe75d699782c76f4e42f",
+    "revision": "69e2423b8dd100b8c9ff0d61bd67ebd4c0792a2c",
     "premise": "The page and display test match the tested copies",
     "files": {
-      "docs/try/index.html": "d48d1b27a86741158f8d9c1418de21acfee34310f940bb2f6b656240b75f4d3d",
-      "docs/try/app.js": "ef557ea4dc5ea90c7116385a47128ee020c70b5a6c5f80a38fcf71a84f622b18",
-      "docs/try/reader.css": "4ebc297f5066fe1ad50cdaf9f8cc83aea5177cd2458b96c71e1351b1dde48dcc",
+      "docs/try/index.html": "c615e6d0a982182916b54ed52617e7a9b33fedf532ce61782606f231a171bac1",
+      "docs/try/app.js": "3d03effa165929ad1f197264ba0fb13081a53d03c88695515cef6c4900ce3b9e",
+      "docs/try/reader.css": "51aadec7598b9d6c352f5b55dc4c5bd47d7a87e95dd40347053e99f2e50f2464",
       "experiments/032-reader/browser.cjs": "f4e492005a8883dc265c2fc9325533039a06a040903b9c412985152ea8c5a35b"
     }
   },

@@ -68,6 +68,8 @@ The first version of [our browser test](https://github.com/FactGraph/FactGraph/b
 
 The [small graph](../../docs/try/checks.graph) is an excerpt of the full record. A [test](test_project.py) checks both the text and the answers after simulated edits. The small graph assumes the files match. This script checks their bytes. A change to the Rust source puts the comparison with that source in question. The distributed browser program is a separate file. An edit to Rust alone leaves a result obtained from those same distributed bytes intact. To check the connection again, rebuild the native example and run [the comparison](../../experiments/032-reader/compare.cjs).
 
+We repeated the van checks at [`69e2423`](https://github.com/FactGraph/FactGraph/commit/69e2423) after adding [a third example](https://factgraph.org/try/?case=five) to the same page. Changing a coefficient in that example preserves every verdict and every set of reasons. [A separate test](../rounds/012/results.md) checks the sums. The file match for the van covers the shared page code. It tells us nothing about the sums.
+
 ## A wrong input that gave the right answer
 
 While making the [overlap calculator](https://factgraph.org/overlap/), we copied a row incorrectly. An early draft gave 61 for a maximum that Lean put at 65. We traced this to the list of brain regions in the browser preset. We fixed the list before publication and added [a comparison with the CSV](../../experiments/030-overlap/overlap.test.js).
