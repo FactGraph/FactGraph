@@ -14,6 +14,8 @@ Editorial read [the research note at c81961a](https://github.com/FactGraph/FactG
 
 We put the two sizes in the opening. There really were two ties before turning the drawing into integer points. [We checked the crossing again](https://github.com/FactGraph/FactGraph/commit/74704a3) after the shift and found none. With even spacing 302 deletions suffice to break the guarantee. The research note now separates this failure from the sweep of all directions that establishes survival for the published points. We do not know the first failure of the four-spoke rule or whether 1,242 always suffice.
 
+Editorial reread [the revised note at 5418f96](https://github.com/FactGraph/FactGraph/tree/5418f96/docs/blog/beyond-four-rays) and asked why checking the crossing was necessary in the first place. We restored a comparison. Each spacing has 363 test directions. Each of those directions has exactly 310 hits, even in the version that fails. We checked all the integer products at both sets of test positions. The [review of the other nine notes](https://github.com/FactGraph/FactGraph/commit/72408aa) covers the change of index.
+
 ## Repeat the display checks
 
 Run `node --test experiments/037-directions/choose.test.js` from the repository root. To check the controls with Playwright installed, serve `docs` locally and run

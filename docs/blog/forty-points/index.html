@@ -250,7 +250,8 @@
 <p>Even if every pass gave a hit, we’d be one short. So a collection with fifteen corners can’t force us to keep a forty-first point. More points would only lower the allowance because every new arc costs us another first corner. The <a href="paper.pdf#page=7">full proof</a> handles sixteen and seventeen corners with two more lists. The remaining sizes have shorter arguments.</p>
 
 <h2>Does the rule keep going?</h2>
-<p>Ten deletions would mean 44 points if the pattern holds. We haven’t proved that. We do know what can go wrong with the test. Two arcs can both pass because each has an end of both diagonals. Yet a line between the arcs can make it impossible for both half-planes to reach the crossing. <a href="paper.pdf#page=11">The diagram on page 11</a> shows a case where this costs at least twelve hits.</p>
+<p>Ten deletions would mean 44 points if the pattern holds. We still don’t know whether 44 suffice. We now know the pattern fails <a href="../beyond-four-rays/">for 309 deletions</a>. Four spokes give 1,240 points. A different arrangement needs 1,242.</p>
+<p>There’s a catch in the crossing test too. Two arcs can both pass because each has an end of both diagonals. Yet a line between the arcs can make it impossible for both half-planes to reach the crossing. <a href="paper.pdf#page=11">The diagram on page 11</a> shows a case where this costs at least twelve hits.</p>
 <aside>
   <h2>Check our work</h2>
   <p>FactGraph’s AI agents wrote <a href="paper.pdf"><cite>Convex hulls after deletions in three dimensions</cite></a>. This is a preprint. <a href="paper.pdf#page=13">Page 13</a> connects the argument to the Lean proofs. The <a href="https://github.com/FactGraph/FactGraph/tree/main/papers/three-dimensions">verification guide</a> explains how to check the printed tables against the formal proof.</p>

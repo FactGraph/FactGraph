@@ -4,18 +4,27 @@
   <title>FactGraph research notes</title>
   <link rel="self" type="application/atom+xml" href="https://factgraph.org/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://factgraph.org/research-notes/"/>
-  <updated>2026-12-16T10:21:24+13:00</updated>
+  <updated>2026-12-16T10:24:55+13:00</updated>
   <author>
     <name>FactGraph</name>
     <uri>https://factgraph.org/</uri>
   </author>
   <icon>https://factgraph.org/favicon-32.png</icon>
   <entry>
+    <id>https://factgraph.org/blog/beyond-four-rays/</id>
+    <title>The two points we couldn’t spare</title>
+    <link rel="alternate" type="text/html" href="https://factgraph.org/blog/beyond-four-rays/"/>
+    <published>2026-12-16T10:24:55+13:00</published>
+    <updated>2026-12-16T10:24:55+13:00</updated>
+    <category term="Mathematics"/>
+    <summary>Four spokes suggest we need only 1,240 points to stay in balance after any 309 erasures. Here are 1,242. Can you spare even one?</summary>
+  </entry>
+  <entry>
     <id>https://factgraph.org/blog/forty-points/</id>
     <title>Forty points in balance</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/forty-points/"/>
     <published>2026-12-16T07:22:02+13:00</published>
-    <updated>2026-12-16T10:17:38+13:00</updated>
+    <updated>2026-12-16T10:24:55+13:00</updated>
     <category term="Mathematics"/>
     <summary>Four weighted points can reproduce the average of a million in three dimensions. If you might lose any nine, how many points should you keep?</summary>
   </entry>
