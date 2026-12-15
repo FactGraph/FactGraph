@@ -15,3 +15,5 @@ Run `cargo test --locked --lib nzpolicy` and `cargo run --locked --profile test 
 [Check the competing nominal GDP figures](denominator.md) before calculating the thresholds.
 
 [Compare the survey midpoint with current policy](review.md) in Grok’s review of close calls.
+
+[First evidence checkpoint](collection.md) records the search limits and an example of repeated evidence.
