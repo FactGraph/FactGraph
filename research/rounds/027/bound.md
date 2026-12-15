@@ -60,6 +60,7 @@ Run `make proof-two-deletions` from the repository root. [Pruning.lean](Pruning.
 | Bound the union for any irredundant selection | `limits` |
 | Specialize to two withdrawals | `two` |
 | Compose the guarantees | `either`, `together` |
+| [Ask which premises still matter](one-more.md) | `one_more`, `candidates` |
 | Why arbitrary withdrawals force every minimal argument | `no_loss` |
 
 The general leaf bound in `limits` is $\max_x x\binom{d+2b-x}{b}$ over integers from 0 to $d+2b$. It yields the one-withdrawal estimate by maximizing a quadratic. For two it also gives the stronger conclusion using `Two.W`. The simple reductions at $d=0,1$, the examples attaining the bounds and the interpretation in terms of reader statuses here are paper arguments.

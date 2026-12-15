@@ -271,6 +271,12 @@ The run took **1,193.746 seconds**. The forecast of 992 seconds missed by 201.74
 
 The Make trace took 1,173.374 seconds. The geometry step rose from 356.999 to 491.258 seconds. The work before it took another 76.468 seconds compared with the previous run. The extra time in geometry was less than half the 300 seconds we allowed for thirty new files. Dividing that difference by thirty would mix changes in the older checks with the cost of the new ones. Copying this total gives **1,194 seconds** next time. A separate check of the new 119 bound runs only part of the suite, so it won’t count as the next full run.
 
+## Twenty-ninth run
+
+The [published fifth paper and both updated indexes](https://github.com/FactGraph/FactGraph/commit/0376b49a6154c85e543c1889d54d65cdbeb8714b) passed the full Linux check. The log opened at 21:43:57.937 UTC on 15 December. Fetching began at 21:44:15 and verification ran from 21:44:19 to 22:00:56. The last write came at 22:00:57.074. We counted 196 Rust, 453 Python and 74 JavaScript test invocations.
+
+The run took **1,019.137 seconds**. Copying the previous duration to the nearest second gave 1,194 seconds, high by 174.863. The Make trace took 997.564 seconds. The geometry step took 365.231 seconds, down 126.027 despite the extra proof. The worker changed. There were three Rust compilations and a fresh clone of Mathlib. A shorter proof check ran alongside part of the geometry step in another slot on the same worker. We cannot tell how much each change mattered. Copying the latest time gives **1,019 seconds** for the next comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

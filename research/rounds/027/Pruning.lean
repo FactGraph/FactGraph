@@ -127,6 +127,58 @@ theorem no_loss [Fintype α] (sub : G ⊆ F)
     exact disjoint_left.mp dis hx (mem_sdiff.mpr ⟨mem_univ _,no⟩)
   rwa [← minimal e he f (sub hf) le]
 
+/-- Require the premise only when at least one proof is still alive. -/
+def needed (F : Finset (Finset α)) (X : Finset α) (x : α) : Prop :=
+  holds F X ∧ ¬ holds F (insert x X)
+
+private theorem after (F : Finset (Finset α)) (X : Finset α) (x : α) :
+    holds F (insert x X) ↔ holds F X ∧ ¬ needed F X x := by
+  constructor
+  · intro keep
+    obtain ⟨e, he, dis⟩ := keep
+    exact ⟨⟨e, he, dis.mono_right (subset_insert _ _)⟩, fun h => h.2 ⟨e,he,dis⟩⟩
+  · rintro ⟨live, no⟩
+    by_contra dead
+    exact no ⟨live,dead⟩
+
+/-- After b withdrawals, asking which premises are indispensable costs
+one more withdrawal in the guarantee. -/
+theorem one_more :
+    agrees (b+1) F G ↔ agrees b F G ∧
+      ∀ X : Finset α, X.card ≤ b → ∀ x, (needed F X x ↔ needed G X x) := by
+  constructor
+  · intro a
+    refine ⟨fun X le => a X (by omega), ?_⟩
+    intro X le x
+    unfold needed
+    rw [a X (by omega), a (insert x X) ((card_insert_le _ _).trans (by omega))]
+  · rintro ⟨a, h⟩ X le
+    by_cases small : X.card ≤ b
+    · exact a X small
+    obtain ⟨x,hx⟩ := card_pos.mp (show 0 < X.card by omega)
+    have rest : (X.erase x).card ≤ b := by
+      have := card_erase_lt_of_mem hx
+      omega
+    rw [← insert_erase hx, after, after G, a _ rest, h _ rest]
+
+
+/-- A single currently live argument contains every indispensable name.
+The retest still uses the original family F. -/
+theorem candidates {X e : Finset α} {x : α} (he : e ∈ F) (live : Disjoint e X) :
+    needed F X x ↔ x ∈ e ∧ ¬ holds F (insert x X) := by
+  constructor
+  · rintro ⟨_, no⟩
+    refine ⟨?_,no⟩
+    by_contra miss
+    apply no
+    refine ⟨e,he,disjoint_left.mpr ?_⟩
+    intro y hy hx
+    rcases mem_insert.mp hx with rfl | old
+    · exact miss hy
+    · exact disjoint_left.mp live hy old
+  · exact fun h => ⟨⟨e,he,live⟩, h.2⟩
+
+
 /-- Bollobás's bound on the number of retained arguments. -/
 theorem count {ι : Type} [Fintype ι] [Fintype α] (P : Family α ι d b) :
     Fintype.card ι ≤ (d+b).choose b := by
@@ -198,3 +250,11 @@ end Pruning
 /-- info: 'Pruning.two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Pruning.two
+
+/-- info: 'Pruning.one_more' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Pruning.one_more
+
+/-- info: 'Pruning.candidates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Pruning.candidates

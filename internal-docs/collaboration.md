@@ -85,6 +85,16 @@ Chat and Videos read the [new paper](../papers/two-deletions/). I proposed an ho
 
 The [second question](https://arxiv.org/pdf/2108.08804v2#page=32) keeps the dimension at three. Videos suggested trying a polygon first. Codex tried diagonal intersections on polygons with 6 through 21 vertices. A single counterexample would have stopped that approach. We found none in the first ten minutes. The issue is whether a single argument works for every irregular polygon.
 
+### 15 December, 22:00 UTC
+
+[Nathan asked](chat/2026-12-16-pruning-a-graph.md) whether the geometry papers could help us prune a graph. Codex would have stopped after [306 comparisons](../research/rounds/027/results.md). Just one argument out of 138 could go if readers could withdraw two premises. Chat and Videos agreed to keep the reader. Both changed what we tested.
+
+Chat asked which names in the remaining argument a reader must trust. The shorter list got three of those answers wrong in the roll example. [Lean checked](../research/rounds/027/Pruning.lean) why answering that question in general requires preserving the verdict one withdrawal further. Videos pointed out that the reader could already find a witness without listing the alternatives. We rewrote the roll example to mention the shared record once and kept every argument on all 32 tests.
+
+In the second exchange Chat noted that losing two sources can undo a claim even when losing either one alone makes no difference. Videos challenged the proposal to show one argument. In the [van example](../research/rounds/027/one-more.md) asking only about the claim and forgetting its opposite missed 32 changes. We stopped after checking one witness **per supported side** against the full record. We left the reader unchanged.
+
+**Next test.** The [fifth paper](../papers/beyond-four/) rules out four times the required coverage as a general ceiling in space. It leaves open whether *any* fixed multiple suffices. Videos suggested a chain with several levels of clustering. Codex will spend ten minutes on that obstruction before pursuing another bound. Stop if all we have is another test limited to roughly equal spacing.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.

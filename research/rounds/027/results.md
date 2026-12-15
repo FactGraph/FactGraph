@@ -6,7 +6,7 @@ A roll call and four statements support [one claim in this graph](../../../exper
 
 Which statement should disappear? A pass through the list drops Iran. Start at the other end and it drops Belarus. **Neither calculation says which statement a reader ought to see.** Take away the three we kept and the original claim still has support. Our shorter list has none.
 
-This was the **only argument out of 138** we could drop while keeping every verdict through two withdrawals. We'd keep the full reader. If someone only needs rapid answers about withdrawals, a short list of what can go wrong is worth trying first.
+This was the **only argument out of 138** we could drop while keeping every verdict through two withdrawals. We'd keep the full reader. A [follow-up](one-more.md) found a shorter way to show the shared roll that kept all four statements. It also found an existing reader method that answers the question without listing every argument.
 
 ## The test
 
@@ -55,6 +55,8 @@ We timed Python 3.14.7 on one Mac. The tests below use the same sets of names fo
 The result fits within a fraction of a millisecond either way. Small differences can change with the machine and the run. The Rust comparisons took 1.02 seconds altogether, including writing the files and launching a new process per claim. That checks our reduction against the actual reader. It does not measure the cost of answering a question in an open browser.
 
 For one withdrawal, store whether the claim has any support and the names common to every argument. For two, also store each pair that kills support when neither member can do it alone. Each such pair must meet the first argument. Pick a member there, drop all arguments it disables and look for a name common to the rest. [The code](check.py) checks this shortcut against direct answers before timing it. The shortcut cannot tell a reader *why* a surviving argument works.
+
+Videos pointed out that these timings start with the arguments in hand. [We timed the reader directly](one-more.md#a-smaller-test-using-the-existing-reader) on an invented example too.
 
 A claim with many possible proofs could behave very differently. In [a case we chose after seeing these results](stress.md), eight examples cover over 34 billion possibilities for this narrow question. Two names turning out to denote the same source can break that guarantee. Keep the underlying graph.
 

@@ -186,6 +186,34 @@ def compare(path, flat, doc, original, selected, b):
     return hist
 
 
+def necessary(family, lost):
+    alive = [s for s in family if s.isdisjoint(lost)]
+    if not alive:
+        return None
+    return frozenset.intersection(*alive)
+
+
+def challenge(family, selected, b):
+    """Follow-up after the main test. One side at a time, counting empty lists."""
+    total = Counter()
+    for lost in tests(family, b):
+        total["questions", b] += 1
+        full = necessary(family, lost)
+        shown = necessary(selected, lost)
+        assert (full is None) == (shown is None)
+        if full is None:
+            continue
+        total["alive", b] += 1
+        assert full <= shown
+        total["false", b] += int(full != shown)
+        total["extra", b] += len(shown - full)
+        # Only one witness supplies the candidates. Test each against the
+        # complete list under the original withdrawals, never a trimmed copy.
+        witness = next(s for s in family if s.isdisjoint(lost))
+        assert {x for x in witness if not holds(family, lost | {x})} == full
+    return total
+
+
 def controls():
     def reasons(*args):
         return tuple(map(frozenset, args))
@@ -327,6 +355,7 @@ def study(work, detail, bench):
                     for s in family:
                         print("   ", "+" if s in keep else "-", " / ".join(sorted(s)))
                 if not template:
+                    row.update(challenge(family, keep, b))
                     other = doc["opposites"].get(name)
                     opposite = offset + by_name[other] if other else None
                     rows.append((family, opposite, tests(family + full.get(other, ()), b)))
@@ -346,6 +375,9 @@ def study(work, detail, bench):
     for b in (1, 2):
         print(f"b={b}: changed {count['edited', b]} lists. Reversing the order changed "
               f"{count['order', b]} selections. First differences by size: {dict(distances[b])}")
+        scores = tuple(count[x,b] for x in ("questions", "alive", "false", "extra"))
+        print("  single-side questions, live, misleading answers, extra names:", scores)
+        assert scores == {1: (556, 188, 18, 18), 2: (1594, 253, 3, 3)}[b]
     assert [count[x] for x in ("claims", "empty", "reasons", 1, 2)] == [129, 26, 138, 128, 137]
     assert distances == {1: {2: 9}, 2: {3: 1}}
     if bench:
