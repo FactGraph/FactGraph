@@ -1,8 +1,8 @@
 # How large can a positive $k$-basis be?
 
-**FactGraph · Preprint 2 · 15 December 2026 UTC**
+**FactGraph · Preprint 3 · 15 December 2026 UTC**
 
-[Read the ten-page paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Earlier work](prior-art.md) · [Experiments](../../experiments/037-directions/)
+[Read the eleven-page paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Earlier work](prior-art.md) · [Experiments](../../experiments/037-directions/)
 
 Point anywhere in nine dimensions. At least three of our 92 vectors have positive dot product with your direction. Take away any one and we can show you a direction with only two hits. The **maximum** in this example is somewhere between 92 and 171.
 
@@ -13,6 +13,8 @@ $$
 $$
 
 The same estimate holds for the largest minimal $k$-fold covers of affine space of dimension $n-1$ by open half-spaces. It still holds if we allow complements of arbitrary convex sets.
+
+**Correction in version 3.** In [version 2](https://github.com/FactGraph/FactGraph/tree/da037a68be21a7f8a30ca9d61b8cf0583a4b5496/papers/positive-k-bases) and the first release we missed [Bárány and Perles’s 1990 lower bound](https://users.renyi.hu/~barany/cikkek/36.pdf#page=2). It already gives the same leading coefficient for a related question that counts points on the boundary. Page 10 shows how to transfer it to strict hits in one more dimension. The 92 vectors and all the formal bounds are unchanged. [What the earlier work gives](prior-art.md).
 
 **What changed in version 2?** [Version 1](https://github.com/FactGraph/FactGraph/tree/27d6ea35c0dab1f7da0e53c257644e3dbb4d3b05/papers/positive-k-bases) allowed up to $2kn$ exceptions on page 6. The better of two opposite tilts of the dividing plane keeps at least half of those witnesses. The allowance drops to $kn$. This lowers the nine-dimensional upper bound from 198 to 171. The example and the leading term stay the same.
 
@@ -40,7 +42,7 @@ The paper uses $n$ for the number of coordinates and $k$ for the required hits. 
 
 The two `growth` theorems give integer inequalities for every $n\ge k^2$. Multiply the estimate above by $k^k(k-1)!$ to compare the statements. Each theorem quantifies the error constant before the dimension.
 
-**Paper proofs.** Lean bounds $M$ directly by $P_k(n+2k-2)+kn$. Page 6 also proves $M\le H+kn$. The planar calculation on page 6, the positive hull equivalence on page 9 and the list of contradictions attaining the page 5 lower bound are on paper. For the 92 constraints Lean's lower bound implies that a list certifying failure after any two exceptions needs at least 28 contradictions. Page 4 supplies 28. More minimal contradictions can exist.
+**Paper proofs.** Lean bounds $M$ directly by $P_k(n+2k-2)+kn$. Page 6 also proves $M\le H+kn$. The planar calculation on page 6, the positive hull equivalence on page 9, the transfer on page 10 and the list of contradictions attaining the page 5 lower bound are on paper. For the 92 constraints Lean's lower bound implies that a list certifying failure after any two exceptions needs at least 28 contradictions. Page 4 supplies 28. More minimal contradictions can exist.
 
 ## Reproduce the checks
 

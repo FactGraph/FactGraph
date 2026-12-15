@@ -42,7 +42,7 @@
 \begin{document}
 \color{ink}
 \pdfbookmark[1]{Main result}{front}
-\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 2}\par
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 3}\par
 \vspace{5mm}
 \noindent{\fontsize{23}{27}\selectfont\bfseries How large can a positive $k$-basis be?\par}
 \smallskip
@@ -52,7 +52,7 @@
 \bigskip
 \noindent\key{Abstract.}
 Every open half-space bounded by a hyperplane through the origin must
-contain at least $k$ of our vectors. How many can all be necessary? For fixed $k\ge2$ we determine the leading
+contain at least $k$ of our vectors. How many can all be necessary? For fixed $k\ge2$ we give bounds with a common leading
 term in dimension $n$. The same answer holds for finite minimal $k$-fold
 covers of $\RR^{n-1}$ by open half-spaces, even if the covering sets may
 be complements of arbitrary convex sets. We construct integer vectors whose constraints contain Tuza's
@@ -89,9 +89,9 @@ $P_k(N)=\max_{0\le x\le N}x\binom{N-x}{b}$ over integers. For $n\ge k^2$,
 \end{align}
 The upper bounds hold for all $n\ge2$.
 \end{theorem}
-\noindent For $k=3$ the coefficient is $2/27$. Wotzlaw
-\cite[Theorem 10.4.2]{W} gave an upper bound of order $n^k$ and
-examples of order $n^2$. The distinction first matters at $k=3$.
+\noindent\key{Correction.} B\'ar\'any and Perles \cite[Theorem 3]{BP} already gave
+a geometric lower bound with this leading coefficient. We missed their
+work in versions 1 and 2. Section~\ref{sec:core} shows how it applies here.
 
 \clearpage
 \section{A test you can do by hand}\label{sec:nine}
@@ -538,11 +538,62 @@ set pairs. Iarovikova et al.\ \cite[Section 4, Case 1]{IK} use a related
 restriction before applying the set-pairs inequality. In Lemma~\ref{lem:pairs} we keep the
 union of the transversals and charge $b$ positions per pair.
 
-The steps linking these results are the geometric realization
-\eqref{eq:forms} and the reduction in Lemma~\ref{lem:orient}. We have
-not located a prior matching geometric asymptotic. This preprint
-makes no claim of priority.
+Our finite bounds use the integer vectors \eqref{eq:forms} and the
+reduction in Lemma~\ref{lem:orient}. We next give a second way to get
+the leading term from earlier results. We make no priority claim.
+\clearpage
+\section{The earlier bound for the core}\label{sec:core}
+\noindent\key{Correction to versions 1 and 2.}
+An update to Question 3.9 in Blum et al.\ \cite{BH} led us to
+B\'ar\'any and Perles \cite{BP}. Their Theorem 3 already gives the
+leading coefficient on the lower side. Its transfer to our problem
+takes a little care at the boundary.
 
+Fix $b=k-1$. In $\RR^d$ let $f(d,b)$ be the largest size of a minimal
+finite multiset whose convex hull contains zero after every deletion of
+at most $b$ entries. One can translate any test point to zero. This is
+the Carath\'eodory number of the $b$-core. For integers $d>r>b>0$,
+B\'ar\'any and Perles proved
+\[
+ f(d,b)\ \ge\ d+b+(d-r)\binom{r}{b}.
+\]
+Choosing $r=\lfloor bd/(b+1)\rfloor$ gives the leading coefficient in
+Theorem~\ref{th:main}. For three hits the choice $r\sim 2d/3$ gives $2/27$.
+
+\linehead{The boundary matters.}
+After any $b$ deletions, every nonzero direction must have a
+\emph{nonnegative} product with a remaining point. This is equivalent
+to convex hull membership by separation. Thus each direction counts
+at least $k$ nonnegative products. Removing any one index spoils this,
+so for each index some direction counts exactly $k$, including that
+index. All uncounted products are strictly negative.
+
+\linehead{Passing to strict hits in one more dimension.}
+For each point $v$ use the vector $(v,1)$. At $(y,1)$ these give at
+least $k$ strict hits. If $y$ counts exactly $k$, take $\lambda>0$ so large that
+$\lambda v\cdot y<-1$ for all uncounted $v$. Now
+\[
+ (v,1)\cdot(\lambda y,1)=\lambda v\cdot y+1
+\]
+is strictly positive for the $k$ counted points and strictly negative
+for all others. Each index is therefore still needed.
+These vectors give a minimal open half-space cover on this chart if
+$v\ne0$ for all points, as in \cite[Section 4]{BP} after translation.
+
+For the whole sphere, add $k$ distinct positive multiples of
+$(\pm\epsilon e_j,-1)$ for each sign and each $1\le j\le d$.
+Choose $\epsilon>0$ small enough to miss the finitely many rescaled
+witnesses. Every nonzero direction with last coordinate nonpositive
+gets at least $k$ hits from the added vectors. Rescale repeated vectors
+by distinct positive factors so that they are all different. Trim to a
+minimal cover. Every lifted point must survive. This proves
+$f(d,b)\le M(d+1,k)$.
+
+Taking $d=n-1$ thus gives the same leading term in the lower
+bounds for all three problems. On the upper side one can use the critical
+hypergraph estimate in \cite{IK} with the reductions in
+Sections~\ref{sec:edges} and~\ref{sec:hemisphere}. The explicit example
+of 92 and the bounds of Theorem~\ref{th:main} are unchanged.
 \clearpage
 \section{Verification guide}\label{sec:check}
 \noindent\href{\repo}{\textbf{FactGraph}} is an open research project.
@@ -575,13 +626,19 @@ depending only on $k$ times $n^{k-1}$. For $M$ it bounds the
 nonexceptional part directly by $P_k(n+2b)$. The intermediate
 comparison with $H$, the planar case, the list attaining the lower bound in
 Section~\ref{sec:pairs} and the positive hull equivalence in
-Section~\ref{sec:prior} are paper proofs.
+Section~\ref{sec:prior} are paper proofs. So is Section~\ref{sec:core}.
 
 \begingroup
-\small
+\fontsize{10}{11.7}\selectfont
 \setlength{\parskip}{0pt}
-\begin{thebibliography}{9}
-\setlength{\itemsep}{2pt}
+\begin{thebibliography}{11}
+\setlength{\itemsep}{1pt}
+\bibitem{BP} I. B\'ar\'any and M. Perles.
+\doi{10.1007/BF02123009}{The Carath\'eodory number for the $k$-core}.
+\emph{Combinatorica} 10 (1990), 185--194. \href{https://users.renyi.hu/~barany/cikkek/36.pdf\#page=2}{Theorem 3}.
+\bibitem{BH} A. Blum, S. Hanneke, C. Pabbaraju and D. Saless.
+\href{https://arxiv.org/pdf/2504.08377v4\#page=7}{Proofs as explanations: short certificates for reliable predictions}.
+arXiv:2504.08377v4 (2025).
 \bibitem{B} B. Bollob\'as. \doi{10.1007/BF01904851}{On generalized graphs}.
 \emph{Acta Math. Acad. Sci. Hungar.} 16 (1965), 447--452.
 \bibitem{E} J. Eckhoff. A survey of the Hadwiger--Debrunner $(p,q)$-problem.
