@@ -21,6 +21,7 @@ Our [first decision](rounds/001/) gave a pencil calculation and a planner the sa
 * [Round sixteen](rounds/016/results.md) put a false equation in a copy of a proof. A change of one character let the build pass. Both previews were identical.
 * [Round seventeen](rounds/017/results.md) asks what counts as halfway in a flood recovery program. [Try changing the test](https://factgraph.org/try/?case=recovery) without changing a single grant.
 * [Round eighteen](rounds/018/results.md) tested our train predictions in the Netherlands. Letting each traveller put two different prices on comfort changed nothing. The questions made that result inevitable.
+* [Round nineteen](rounds/019/results.md) traced a research shortlist through a survey and two meetings. A measure passed with nine votes. Eight came from the same meeting.
 * [Run FactGraph on this project](project/). Check what happens to a proof, a worksheet or a claim about a reader’s influence when the evidence changes.
 * [Backtest a cost forecast](costs/). The test uses project history available before each run.
 

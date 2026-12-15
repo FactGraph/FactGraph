@@ -43,6 +43,7 @@ research:
 	python3 -B -m unittest discover -s research
 	python3 -B -m unittest discover -s research/costs -p forecast.py
 	python3 -B -m unittest discover -s research/rounds/002
+	python3 -B -m unittest discover -s research/rounds/019
 	cargo test --locked --release --example agreement --example clocks --example antalya --example packages
 	python3 -B experiments/010-judges/solve.py
 	python3 -B -m unittest discover -s experiments/010-judges
