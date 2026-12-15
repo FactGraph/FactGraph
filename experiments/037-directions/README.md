@@ -48,7 +48,9 @@ We're sharing a proof and checking prior work. We haven't established priority. 
 
 ## Reproduce the checks
 
-At the repository root, `make proof-directions` checks the [first family](../../proof/Directions.lean) and the [stronger construction](../../proof/Blocks.lean) in Lean. The files share the definition of a strictly positive hit. `Blocks.construction` proves the finite lower bound for all admissible parameters. `Blocks.failure_on_slice` places every deletion witness on the stated plane. `Blocks.ninety_two` gives the nine-dimensional example. The upper bound and the passage to asymptotics are paper arguments.
+At the repository root, `make proof-directions` checks the [Lean proofs](../../papers/positive-k-bases/lean/). `Blocks.construction` gives the second family for all admissible parameters. `Blocks.failure_on_slice` puts each deletion witness on the same plane. For nine dimensions `Blocks.ninety_two` and `Hemisphere.nine` give $92\le M(9,3)\le198$.
+
+`SmallCovers.compress` bounds the number of indices needed after the Helly reduction. `Hemisphere.upper` bounds $M(n,k)$ directly. `Growth.growth` proves the main estimate for $M$ with integer inequalities. It uses $p=n-\lfloor n/k\rfloor$, a simpler choice with the same leading term. The optimized finite choice of $p$ and the comparison with $H$ are proved above and in the [upper bound](upper.md).
 
 To inspect the vectors or try an independent solver, run these commands from this directory.
 

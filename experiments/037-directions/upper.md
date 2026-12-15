@@ -63,8 +63,20 @@ There is a vector $g$ strictly positive on all outside witnesses. For instance t
 
 On the plane $g\cdot w=1$, **all** the original inequalities give a $k$-fold cover by proper open half-spaces. Retain both indices when two coincide. Each outside witness can be scaled onto the plane by a positive factor, so its $k$ hits remain exactly the same. Every one of the corresponding $k$ indices is compulsory in any $k$-fold subcover. In particular a minimal subcover includes the index of every vector with an outside witness. We may therefore count at most $H(n,k)$ such vectors. Adding the first count gives $M(n,k)\le H(n,k)+2kr$.
 
+## The direct proof used in Lean
+
+[Hemisphere.orient](../../papers/positive-k-bases/lean/Hemisphere.lean) uses ordinary Helly twice. This version bounds $M$ directly without having to identify the affine section with $\mathbb R^{n-1}$.
+
+Call a witness $w_i$ exceptional if every $h$ with $w_j\cdot h\le0$ for all $j$ gives $w_i\cdot h=0$. For each other witness pick such an $h$ giving strict inequality at that witness. Add the chosen $h$'s to get $g$. All the other witnesses satisfy $g\cdot w_i<0$.
+
+Take a basis $B$ for the span of the exceptional witnesses from among them. Write $t=\sum_{w\in B}w$. On $t\cdot x<0$ some witness must satisfy $w_j\cdot x>0$. Otherwise every term of $t\cdot x$ vanishes by exceptionality. Ordinary Helly keeps at most $n$ such tests. Indeed, the closed half-spaces $w_j\cdot x\le0$ all contain zero, so any empty intersection must include the test region too.
+
+If a vector fails these tests and the tests from $B$, it has $t\cdot x\ge0$ and all terms are nonpositive. It therefore vanishes on the span of $B$. This accounts for all vectors positive on any exceptional witness using at most $2n$ tests of $k$ hits each.
+
+On $g\cdot x<0$ the same Helly argument keeps the edge size at most $n$. The first two sections now count the remaining vectors.
+
 ## Relation to earlier bounds
 
-The affine step is the tolerance form of Helly's theorem. See [Kim and Lew, Theorems 1.1 and 6.6 and the text following 6.6](https://doi.org/10.1007/s00493-023-00044-5). The set-pair argument follows the approach in [Iarovikova et al., `4, Case 1](https://arxiv.org/pdf/2611.36499#page=11). Their Corollary 5 applies to our edge family with rank bound $n$ and transversal number $k$. In their notation $K(n,k-1)=P_k(n+k-1)$. The extra $b$ places in our upper bound account for the union of transversals inside the same maximization.
+The affine step is the tolerance form of Helly's theorem. See [Kim and Lew, Theorems 1.1 and 6.6 and the text following 6.6](https://doi.org/10.1007/s00493-023-00044-5). The set-pair argument follows the approach in [Iarovikova et al., Section 4, Case 1](https://arxiv.org/pdf/2611.36499#page=11). Their Corollary 5 applies to our edge family with rank bound $n$ and transversal number $k$. In their notation $K(n,k-1)=P_k(n+k-1)$. The extra $b$ places in our upper bound account for the union of transversals inside the same maximization.
 
 [Main result](README.md) · [Integer construction](vectors.md)

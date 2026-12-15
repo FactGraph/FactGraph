@@ -1,6 +1,6 @@
 # How many directions can all be necessary?
 
-15 December 2026. The [Lean proof](../../proof/Directions.lean) checks the finite construction below. We use the convention on slides 26 and 30 of [Royer, *Positive spanning sets and their connections to polyhedra*](https://www.lamsade.dauphine.fr/~croyer/docs/slidesLIPN26.pdf).
+15 December 2026. The [Lean proof](../../papers/positive-k-bases/lean/Directions.lean) checks the finite construction below. We use the convention on slides 26 and 30 of [Royer, *Positive spanning sets and their connections to polyhedra*](https://www.lamsade.dauphine.fr/~croyer/docs/slidesLIPN26.pdf).
 
 Consider a finite set of vectors in $\mathbb R^n$. Every nonzero direction must give **strictly positive** dot products with at least $k$ members. No proper subset may keep this property. Write $M(n,k)$ for the largest possible size of such a set. This is a minimal positive $k$-spanning set, also called a positive $k$-basis. A set can be minimal under deletion and still be very large.
 

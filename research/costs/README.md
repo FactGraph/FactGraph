@@ -203,6 +203,12 @@ We turned on GNU Make’s `--trace` for both attempts. [Start times](steps.csv) 
 
 The run took **458.455 seconds**. Our forecast of 438 was low by 20.455. The Make trace alone took 443.379 seconds. Our next forecast for a complete run is **458 seconds**.
 
+## Nineteenth scored run
+
+[The two constructions](https://github.com/FactGraph/FactGraph/commit/487bad48a34e7c9815ddf3090cb2cab66fb7a56f) passed on 15 December. The log opened at 11:08:13.927 UTC. Pickup came at 11:08:14 and fetching began at 11:08:24. Verification ran from 11:08:29 to 11:15:44. The last write was at 11:15:45.059. We counted 196 Rust, 453 Python and 51 JavaScript test invocations.
+
+We forecast 458 seconds. The run took **451.131 seconds**, a miss of 6.869 seconds. The next forecast is **451 seconds** for a comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

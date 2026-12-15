@@ -192,11 +192,13 @@ proof-priority: proof-interview
 	  LEAN_PATH="$$out:$$LEAN_PATH" lean -DwarningAsError=true -R ../../proof ../../proof/Certificate.lean'
 
 proof-directions:
-	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Fintype.Powerset Mathlib.Data.Real.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Analysis.Convex.Radon Mathlib.Data.Fintype.Perm Mathlib.Data.Fintype.Powerset Mathlib.Data.Real.Basic Mathlib.LinearAlgebra.Dimension.Finrank Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
 	cd experiments/004-cyrus && lake env sh -ec '\
-	  out=$$(mktemp -d); cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; \
-	  lean -DwarningAsError=true -R ../../proof -o "$$out/Directions.olean" ../../proof/Directions.lean; \
-	  LEAN_PATH="$$out:$$LEAN_PATH" lean -DwarningAsError=true -R ../../proof ../../proof/Blocks.lean'
+	  src=../../papers/positive-k-bases/lean; out=$$(mktemp -d); \
+	  cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; export LEAN_PATH="$$out:$$LEAN_PATH"; \
+	  for name in Directions Blocks SmallCovers Hemisphere Growth; do \
+	    lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
+	  done'
 
 verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-hidden proof-directions check-galaxy check-recheck
 	cargo build --locked --release
