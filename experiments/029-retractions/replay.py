@@ -176,35 +176,76 @@ def show_rows(sheet, data):
                          len({v.both for v in choices}) > 1])
 
 
+def verify_readout(rows, result):
+    """Check the displayed split, labels, totals and diagnostics after recalculation."""
+    def totals(name):
+        return [result[name][col] for col in HEADINGS]
+
+    def limits(side):
+        return [result["p_tie_bounds"][col][side] for col in HEADINGS]
+
+    expected = {
+        8: ["Complete rows", result["rows"]],
+        10: ["Raw counts", "Direction", "Significance", "Both", "Either"],
+        11: ["Published comparison", *totals("binary32_sequential")],
+        12: ["Strict test on sheet values", *totals("workbook_sequential")],
+        16: ["Special rule", result["special"]],
+        17: ["Two numerical crossings", len(result["numerical_both"])],
+        22: ["Lowest possible", *limits(0)],
+        23: ["Highest possible", *limits(1)],
+        27: ["Input checks", "Four zeros", "Equal counts", "P ties", "P beyond 0 to 1"],
+        28: ["Rows", result["special"] + len(result["first_edit"]),
+             result["special"] + len(result["equal_counts_without_special"]),
+             result["p_ties"], len(result["outside_unit_interval"])],
+    }
+    for n, want in expected.items():
+        if n > len(rows) or list(rows[n - 1][:len(want)]) != want:
+            raise ValueError(f"Readout row {n} disagrees or needs recalculation")
+
+
+def verify_entries(rows, sheet, data):
+    """Match the 11 source fields used in the recount and all 16 calculated columns."""
+    seen = set()
+    for n, values in enumerate(rows, start=2):
+        key = values[1], values[5]
+        if key not in sheet or key in seen:
+            raise ValueError(f"Unknown or repeated worksheet key {key}")
+        seen.add(key)
+        row = sheet[key]
+        for i, name in zip((1, 5, 6, 7, 9, 11, 14, 15, 16, 17, 18), COLUMNS, strict=True):
+            if values[i] != getattr(row, name):
+                raise ValueError(f"Entries row {n} has different {name} at {key}")
+        flag, choices = classify(data[key]), possible(row)
+        same = row.noofretraction == row.noofstudies
+        estimate = 1 if row.empty_code and not same else row.exclude_es
+        expected = (
+            True, row.empty_code, estimate, flag.special, row.null,
+            flag.direction, flag.significance, flag.both, flag.either,
+            row.tie, len(choices) > 1, len({v.both for v in choices}) > 1,
+            flag.both and not flag.special,
+            not (0 <= row.all_p <= 1 and 0 <= row.exclude_p <= 1),
+            same, classify(row).significance,
+        )
+        for col, got, want in zip("T U V W X Y Z AA AB AC AD AE AF AG AH AI".split(),
+                                  values[19:35], expected, strict=True):
+            if got != want and not (col == "X" and got == "" and want is None):
+                raise ValueError(f"Entries!{col}{n} disagrees at {key}")
+    if seen != sheet.keys():
+        raise ValueError("Missing rows in worksheet")
+
+
 def verify_worksheet(path, sheet, data, result):
-    """Compare recalculated spreadsheet flags to the independent Python ones."""
+    """Read saved results. This does not evaluate formulas."""
     import openpyxl
 
     book = openpyxl.load_workbook(path, read_only=True, data_only=True)
     try:
-        readout = book["Readout"]
-        for n, expected in [
-            (11, result["binary32_sequential"].values()),
-            (12, result["workbook_sequential"].values()),
-            (22, [result["p_tie_bounds"][name][0] for name in HEADINGS]),
-            (23, [result["p_tie_bounds"][name][1] for name in HEADINGS]),
-        ]:
-            if list(readout.values)[n - 1][1:5] != tuple(expected):
-                raise ValueError(f"Readout row {n} disagrees or needs recalculation")
-        seen = set()
-        for values in book["Entries"].iter_rows(min_row=2, max_col=35, values_only=True):
-            key = values[1], values[5]
-            if key not in sheet or key in seen:
-                raise ValueError(f"Unknown or repeated worksheet key {key}")
-            seen.add(key)
-            flag, choices = classify(data[key]), possible(sheet[key])
-            expected = (flag.special, flag.direction, flag.significance, flag.both, flag.either,
-                        len(choices) > 1, len({v.both for v in choices}) > 1,
-                        classify(sheet[key]).significance)
-            if tuple(values[i] for i in (22, 24, 25, 26, 27, 29, 30, 34)) != expected:
-                raise ValueError(f"Entries flags disagree at {key}")
-        if seen != sheet.keys():
-            raise ValueError("Missing rows in worksheet")
+        verify_readout(list(book["Readout"].iter_rows(max_row=28, max_col=5, values_only=True)),
+                       result)
+        entries = book["Entries"]
+        if (entries["W1"].value, entries["AF1"].value) != ("Special", "Numerical both"):
+            raise ValueError("Expected the two split indicators in W and AF")
+        verify_entries(entries.iter_rows(min_row=2, max_col=35, values_only=True), sheet, data)
     finally:
         book.close()
 
@@ -223,7 +264,7 @@ def main():
         raise SystemExit("Tallies or row identifiers differ from checks.json")
     if args.worksheet:
         verify_worksheet(args.worksheet, sheet, data, result)
-        print("Worksheet totals and eight indicators per row agree.", file=sys.stderr)
+        print("Worksheet readout, 11 inputs and 16 calculations per row agree.", file=sys.stderr)
     if args.rows:
         show_rows(sheet, data)
     else:

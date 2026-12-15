@@ -12,6 +12,16 @@ NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 
 class BlankTemplate(unittest.TestCase):
+    def test_readout_points_to_the_split_and_input_checks(self):
+        with ZipFile(BOOK) as archive:
+            sheet = ET.fromstring(archive.read("xl/worksheets/sheet1.xml"))
+        formulas = {cell.get("r"): cell.findtext(f"{NS}f") for cell in sheet.iter(f"{NS}c")}
+        self.assertEqual(formulas["B8"], "SUM(Entries!T2:T3903)")
+        for cell, col in {"B16": "W", "B17": "AF", "B28": "U", "C28": "AH",
+                          "D28": "AC", "E28": "AG"}.items():
+            self.assertEqual(formulas[cell],
+                             f'IF($B$8=3902,SUM(Entries!{col}2:{col}3903),"")')
+
     def test_blank_with_formulas_only(self):
         with ZipFile(BOOK) as archive:
             self.assertEqual([p for p in archive.namelist() if p.startswith("xl/worksheets/")],
@@ -33,6 +43,8 @@ class BlankTemplate(unittest.TestCase):
                 formula = cell.findtext(f"{NS}f")
                 if not formula or cell.findtext(f"{NS}v"):
                     self.fail(f"Expected only a formula at {cell.get('r')}")
+                if cell.get("r") == f"AF{n}":
+                    self.assertEqual(formula, f'IF($T{n}=1,AA{n}-W{n},"")')
                 refs = re.findall(r"\b[A-Z]+(\d+)\b", formula)
                 if not refs or set(refs) != {str(n)}:
                     self.fail(f"Check references at {cell.get('r')}")

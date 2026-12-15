@@ -7,7 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from replay import HERE, audit, checked, index, reachable
+from replay import HERE, audit, checked, index, reachable, verify_entries, verify_readout
 from tallies import HEADINGS, Row, bounds, classify, count, possible, single
 
 
@@ -87,6 +87,57 @@ class Replay(unittest.TestCase):
             path.write_bytes(b"wrong workbook")
             with self.assertRaisesRegex(ValueError, "differs"):
                 checked(path)
+
+    def test_readout_includes_the_two_parts_of_both(self):
+        result = json.loads((HERE / "checks.json").read_text())
+        table = {
+            8: ["Complete rows", 3902],
+            10: ["Raw counts", "Direction", "Significance", "Both", "Either"],
+            11: ["Published comparison", 392, 692, 218, 866],
+            12: ["Strict test on sheet values", 392, 625, 218, 799],
+            16: ["Special rule", 203],
+            17: ["Two numerical crossings", 15],
+            22: ["Lowest possible", 392, 625, 218, 799],
+            23: ["Highest possible", 392, 756, 219, 929],
+            27: ["Input checks", "Four zeros", "Equal counts", "P ties", "P beyond 0 to 1"],
+            28: ["Rows", 208, 205, 134, 8],
+        }
+        rows = [table.get(n, []) for n in range(1, 29)]
+        verify_readout(rows, result)
+        for n in table:
+            for i, cell in enumerate(table[n]):
+                with self.subTest(n=n, i=i):
+                    table[n][i] = None
+                    with self.assertRaisesRegex(ValueError, f"Readout row {n} "):
+                        verify_readout(rows, result)
+                    table[n][i] = cell
+        table[16][1], table[17][1] = 15, 203
+        with self.assertRaisesRegex(ValueError, "Readout row 16"):
+            verify_readout(rows, result)
+
+    def test_every_calculated_column_and_source_fields(self):
+        # One RR changes both. Another has no remaining studies.
+        sheet = index([row(1, all_p=.01), empty(2, noofretraction=2)])
+        data = index(r.as_single() for r in sheet.values())
+        rows = [
+            [None, "paper", None, None, None, 1, 2, 1, None, "RR", None,
+             .55, None, None, .01, 1.25, .61, 2.31, .8,
+             1, 0, 1.25, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1],
+            [None, "paper", None, None, None, 2, 2, 2, None, "RR", None,
+             .55, None, None, .05, 0, 0, 0, 0,
+             1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1],
+        ]
+        verify_entries(rows, sheet, data)
+        for i, cell in enumerate(rows[0]):
+            if cell is not None:
+                with self.subTest(i=i):
+                    rows[0][i] = None
+                    with self.assertRaises(ValueError):
+                        verify_entries(rows, sheet, data)
+                    rows[0][i] = cell
+        rows[0][31], rows[1][31] = 0, 1  # right total, wrong rows
+        with self.assertRaisesRegex(ValueError, "AF2"):
+            verify_entries(rows, sheet, data)
 
     def test_saved_totals(self):
         receipt = json.loads((HERE / "checks.json").read_text())
