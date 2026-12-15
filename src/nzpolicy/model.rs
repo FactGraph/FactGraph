@@ -1232,10 +1232,10 @@ pub fn income_proxy_caution(ids: &[impl AsRef<str>], catalogue: &EvidenceCatalog
 
 pub fn source_after_cutoff(published: &str) -> Result<bool, ()> {
     let stamp = parse_utc(published)?;
-    let (cy, cm, cd, cmin) = (2026, 11, 2, 20 * 60 + 53);
+    let (cy, cm, cd, cutoff_second) = (2026, 11, 2, (20 * 60 + 53) * 60);
     match stamp {
         Utc::DateOnly(y, m, d) => Ok((y, m, d) >= (cy, cm, cd)),
-        Utc::At(y, m, d, minute) => Ok((y, m, d, minute) > (cy, cm, cd, cmin)),
+        Utc::At(y, m, d, second) => Ok((y, m, d, second) > (cy, cm, cd, cutoff_second)),
     }
 }
 
@@ -1246,7 +1246,7 @@ enum Utc {
 
 fn parse_utc(published: &str) -> Result<Utc, ()> {
     let s = published.trim();
-    if s.len() < 10 {
+    if !s.is_ascii() || s.len() < 10 || !s[..10].bytes().enumerate().all(|(i,c)| i == 4 || i == 7 || c.is_ascii_digit()) {
         return Err(());
     }
     let y: i32 = s[0..4].parse().map_err(|_| ())?;
@@ -1258,6 +1258,7 @@ fn parse_utc(published: &str) -> Result<Utc, ()> {
     if !(1..=12).contains(&mo) || !(1..=31).contains(&d) {
         return Err(());
     }
+    if civil_from_days(days_from_civil(y, mo, d)) != (y, mo, d) { return Err(()); }
     if s.len() == 10 {
         return Ok(Utc::DateOnly(y, mo, d));
     }
@@ -1269,11 +1270,18 @@ fn parse_utc(published: &str) -> Result<Utc, ()> {
         return Err(());
     }
     let mm: i32 = s[14..16].parse().map_err(|_| ())?;
+    if hh > 23 || mm > 59 || !s[11..13].bytes().chain(s[14..16].bytes()).all(|c| c.is_ascii_digit()) {
+        return Err(());
+    }
+    let mut second = 0;
     let rest = &s[16..];
     let rest = if let Some(stripped) = rest.strip_prefix(':') {
         if stripped.len() < 2 {
             return Err(());
         }
+        if !stripped[..2].bytes().all(|c| c.is_ascii_digit()) { return Err(()); }
+        second = stripped[..2].parse::<i32>().map_err(|_| ())?;
+        if second > 59 { return Err(()); }
         &stripped[2..]
     } else {
         rest
@@ -1283,13 +1291,16 @@ fn parse_utc(published: &str) -> Result<Utc, ()> {
     }
     let mut off = 0i32;
     if rest != "Z" {
-        if !(rest.starts_with('+') || rest.starts_with('-')) || rest.len() < 6 || rest.as_bytes().get(3) != Some(&b':')
+        if !(rest.starts_with('+') || rest.starts_with('-')) || rest.len() != 6 || rest.as_bytes().get(3) != Some(&b':')
         {
             return Err(());
         }
         let sign = if rest.starts_with('+') { 1 } else { -1 };
         let oh: i32 = rest[1..3].parse().map_err(|_| ())?;
         let om: i32 = rest[4..6].parse().map_err(|_| ())?;
+        if oh > 23 || om > 59 || !rest[1..3].bytes().chain(rest[4..6].bytes()).all(|c| c.is_ascii_digit()) {
+            return Err(());
+        }
         off = sign * (oh * 60 + om);
     }
     let mut days = days_from_civil(y, mo, d);
@@ -1302,7 +1313,7 @@ fn parse_utc(published: &str) -> Result<Utc, ()> {
         minute -= 24 * 60;
     }
     let (y2, m2, d2) = civil_from_days(days);
-    Ok(Utc::At(y2, m2, d2, minute))
+    Ok(Utc::At(y2, m2, d2, minute * 60 + second))
 }
 
 fn days_from_civil(y: i32, m: u32, d: u32) -> i32 {
@@ -2401,9 +2412,7 @@ fn gap_ppm(floor: &[&MechCalc], pair: [Letter; 2], gdp: Option<f64>) -> Option<u
     for a in floor.iter().filter(|m| m.letter == pair[0]) {
         for b in floor.iter().filter(|m| m.letter == pair[1]) {
             if let (Some(sa), Some(sb)) = (a.s, b.s) {
-                let pa = ppm_unrounded(sa, gdp)?;
-                let pb = ppm_unrounded(sb, gdp)?;
-                gaps.push((pa - pb).abs());
+                gaps.push(ppm_unrounded((sa - sb).abs(), gdp)?);
             }
         }
     }
@@ -2411,17 +2420,9 @@ fn gap_ppm(floor: &[&MechCalc], pair: [Letter; 2], gdp: Option<f64>) -> Option<u
         return None;
     }
     let max_gap = gaps.iter().copied().fold(0.0_f64, f64::max);
-    let rounded = round_half_away(max_gap)?;
-    if rounded < 0 {
-        return None;
-    }
-    let u = rounded as u64;
-    let unrounded_fires = max_gap < f64::from(LOCKED_THRESHOLDS.close_half_modest_ppm);
-    let int_fires = contract::gap_below_half_modest(u);
-    if unrounded_fires != int_fires {
-        return Some(u64::from(LOCKED_THRESHOLDS.close_half_modest_ppm));
-    }
-    Some(u)
+    // The gate compares to an integer threshold with a strict inequality.
+    // Taking the floor preserves that comparison even just below the boundary.
+    Some(max_gap.floor() as u64)
 }
 
 fn close_money(a: f64, b: f64) -> bool {
@@ -3021,6 +3022,18 @@ pub fn sealed_graph_feed(ev: &Evaluation) -> bool {
 mod tests {
     use super::*;
 
+    fn marked(md: &'static str, name: &str) -> &'static str {
+        let tag = format!("<<<EXAMPLE {name}>>>");
+        let start = md.find(&tag).unwrap_or_else(|| panic!("missing {tag}")) + tag.len();
+        let rest = md[start..].trim_start_matches(['\r', '\n']);
+        let end = rest.find("<<<END>>>").expect("end");
+        rest[..end].trim()
+    }
+
+    fn guide() -> &'static str {
+        include_str!("../../research/nzpolicy/author.md")
+    }
+
     #[test]
     fn denominator_bands_and_ppm_map() {
         let rounded = 455_000.0 * 1e6;
@@ -3092,4 +3105,279 @@ mod tests {
         assert_eq!(unit_scale_hint("persons"), None);
     }
 
+    #[test]
+    fn guide_example_is_d_and_recomputes() {
+        let md = guide();
+        let cat = load_evidence(marked(md, "evidence").as_bytes()).unwrap();
+        let case = load_case(marked(md, "case").as_bytes()).unwrap();
+        let ev = rehearse(&case, &cat, &EvalOpts::default()).unwrap();
+        assert!(ev.synthetic);
+        assert!(!ev.study_answer_emitted);
+        assert!(!ev.freeze_bound);
+        assert_eq!(ev.rule_letter, Letter::D);
+        assert!((ev.point_s_nzd.unwrap() - 36_350_000.0).abs() < 1e-3, "{}", ev.point_s_nzd.unwrap());
+        assert!((ev.point_s_ppm_unrounded.unwrap() - 363.5).abs() < 1e-6);
+        assert_eq!(ev.robust, "yes");
+        assert!(ev.arithmetic_ok);
+        assert!(ev.portfolio_rewrites_letter == false);
+        assert!(ev.missing.is_empty(), "{:?}", ev.missing);
+        assert!(study_answers().is_none());
+        let letter = ev.node_plan.claims.iter().find(|c| c.name == "syn_transfer:letter:rule").unwrap();
+        assert!(letter.antecedents.iter().any(|a| a == "syn_n_low"));
+        assert!(letter.antecedents.iter().any(|a| a == "syn_gain_low_a"));
+        assert!(!letter.antecedents.iter().any(|a| a.starts_with("syn_transfer:record")));
+        let result = ev.node_plan.claims.iter().find(|c| c.kind == "result").unwrap();
+        assert!(result.record.is_some());
+        assert!(result.conditions.iter().any(|c| c == "v1:equal_persons"));
+        let mut cat2 = cat.clone();
+        let mut row = cat2.get("syn_gain_low_a").unwrap().clone();
+        row.value = EvidenceValue::Num(25_000.0);
+        cat2.upsert(row).unwrap();
+        let ev2 = rehearse(&case, &cat2, &EvalOpts::default()).unwrap();
+        assert!((ev2.point_s_nzd.unwrap() - ev.point_s_nzd.unwrap()).abs() > 1.0);
+        assert_eq!(ev2.rule_letter, Letter::D);
+        assert_ne!(ev2.input_hash, ev.input_hash);
+        let mut opts = EvalOpts::default();
+        opts.retracted.push("syn_n_low".into());
+        let ev3 = rehearse(&case, &cat, &opts).unwrap();
+        assert_eq!(ev3.rule_letter, Letter::X);
+        assert!(ev3.missing.iter().any(|m| m.contains("syn_n_low")), "{:?}", ev3.missing);
+    }
+
+    #[test]
+    fn floor_opposition_and_separator() {
+        let (mut case, cat) = money_case(53_000_000.0, 100_000.0, 110_000.0);
+        case.mechanisms[2].effects[0].per_person_nzd = Expr::Lit { v: -200_000_000.0 };
+        let ev = rehearse(&case, &cat, &EvalOpts::default()).unwrap();
+        assert_eq!(ev.rule_letter, Letter::X, "{:?}", ev.x_reason);
+        assert_eq!(ev.x_reason.as_deref(), Some("mechanisms_undetermined"));
+        assert!(ev.missing.iter().any(|m| m.contains("separator")), "{:?}", ev.missing);
+        assert_ne!(ev.rule_letter, Letter::D);
+
+        case.separators.push(Separator {
+            observation: "mon_sep".into(),
+            supports: "m0".into(),
+            against: "m2".into(),
+        });
+        let ev = rehearse(&case, &cat, &EvalOpts::default()).unwrap();
+        assert_eq!(ev.rule_letter, Letter::D);
+        assert!(ev.mechanisms.iter().any(|m| m.id == "m2" && m.separated && !m.meets_floor));
+        let expected = 53_000_000.0 * 100_000.0 / 110_000.0;
+        assert!((ev.point_s_nzd.unwrap() - expected).abs() < 1.0, "{}", ev.point_s_nzd.unwrap());
+
+        let mut opts = EvalOpts::default();
+        opts.retracted.push("mon_sep".into());
+        let ev = rehearse(&case, &cat, &opts).unwrap();
+        assert_eq!(ev.rule_letter, Letter::X);
+
+        case.separators.clear();
+        case.mechanisms[0].weight_thousandths = Some(800);
+        case.mechanisms[1].weight_thousandths = Some(0);
+        case.mechanisms[2].weight_thousandths = Some(200);
+        let ev = rehearse(&case, &cat, &EvalOpts::default()).unwrap();
+        assert_eq!(ev.rule_letter, Letter::D);
+        assert!((ev.point_s_nzd.unwrap() - expected).abs() < 1.0, "{}", ev.point_s_nzd.unwrap());
+        assert!(ev.arithmetic_ok);
+        assert!(ev.mechanisms.iter().any(|m| m.id == "m2" && !m.meets_floor));
+        assert!(ev.mechanisms.iter().any(|m| m.id == "m0" && m.meets_floor));
+    }
+
+    #[test]
+    fn external_mcf_is_subtracted_once() {
+        let (mut case, cat) = money_case(53_000_000.0, 100_000.0, 110_000.0);
+        case.fiscal.mcf = Some(Expr::Lit { v: 1.5 });
+        for m in &mut case.mechanisms {
+            m.fiscal_cost_nzd = Some(Expr::Lit { v: 2_000_000.0 });
+        }
+        let ev = rehearse(&case, &cat, &EvalOpts::default()).unwrap();
+        let expect = 53_000_000.0 * 100_000.0 / 110_000.0 - 2_000_000.0 * 1.5;
+        assert!((ev.point_s_nzd.unwrap() - expect).abs() < 1.0, "{}", ev.point_s_nzd.unwrap());
+        assert!(ev.arithmetic_ok);
+        assert!(!ev.portfolio_rewrites_letter);
+    }
+
+    #[test]
+    fn lexical_veto_forces_a_only_for_a_listed_ground() {
+        let (mut case, cat) = money_case(53_000_000.0, 100_000.0, 110_000.0);
+        case.veto = Some(VetoSpec { granted: true, ground: VetoGroundName::Torture });
+        let ev = rehearse(&case, &cat, &EvalOpts::default()).unwrap();
+        assert_eq!(ev.rule_letter, Letter::A);
+        assert!(ev.veto_applied);
+        case.veto = Some(VetoSpec {
+            granted: true,
+            ground: VetoGroundName::PropertyOrEconomicLiberty,
+        });
+        let ev = rehearse(&case, &cat, &EvalOpts::default()).unwrap();
+        assert!(!ev.veto_applied);
+        assert_ne!(ev.rule_letter, Letter::A);
+    }
+
+    #[test]
+    fn change_grid_maximises_value() {
+        let (mut case, cat) = money_case(0.0, 100_000.0, 110_000.0);
+        case.scale = ItemScale::Amount;
+        case.status_quo.setting_evidence = Some("mon_set".into());
+        case.move_grid_tenths = vec![-100, 0, 200];
+        let per = Expr::Mul {
+            a: Box::new(Expr::Param { name: "move_tenths".into() }),
+            b: Box::new(Expr::Lit { v: 1_000.0 }),
+        };
+        for m in &mut case.mechanisms {
+            m.effects[0].per_person_nzd = per.clone();
+        }
+        let ev = rehearse(&case, &cat, &EvalOpts::default()).unwrap();
+        assert_eq!(ev.point_move_tenths, Some(200));
+        assert_eq!(ev.setting_observed, Some(10.0));
+        assert!(ev.arithmetic_ok);
+    }
+
+    #[test]
+    fn missing_gdp_is_not_a_letter() {
+        let (case, cat) = money_case(53_000_000.0, 100_000.0, 110_000.0);
+        let mut opts = EvalOpts::default();
+        opts.retracted.push("mon_gdp".into());
+        let ev = rehearse(&case, &cat, &opts).unwrap();
+        assert_eq!(ev.rule_letter, Letter::X);
+        assert!(ev.point_s_ppm_unrounded.is_none());
+        assert!(ev.gdp_working_nzd.is_none());
+        assert!(ev.missing.iter().any(|m| m.contains("mon_gdp") || m.contains("GDP")), "{:?}", ev.missing);
+    }
+
+    #[test]
+    fn guide_pins_working_gdp_leaf() {
+        let md = guide();
+        assert!(md.contains("nz_gdp_expenditure_ye_jun2026"));
+        assert!(md.contains("456843"));
+        assert!(md.contains("million_NZD"));
+        assert!(md.contains("nz_gdp_nominal_ye_jun2026_rounded"));
+        assert!(md.contains("billion_NZD_rounded"));
+    }
+
+    fn money_case(per: f64, y_ref: f64, y: f64) -> (Case, EvidenceCatalogue) {
+        let cat = load_evidence(
+            br#"[{"id":"mon_gdp","proposition":"Synthetic current-price expenditure total.","value":100000,"unit":"million_NZD","period":"ye","population":"synthetic economy","publisher":"Synthetic","title":"Synthetic GDP","locator":"synthetic://mon/gdp","published":"2026-06-01","retrieved":"2026-06-02","credence":1,"credence_reason":"fixture"},{"id":"mon_gdp_r","proposition":"Synthetic rounded headline.","value":100,"unit":"billion_NZD_rounded","period":"ye","population":"synthetic economy","publisher":"Synthetic","title":"Synthetic rounded GDP","locator":"synthetic://mon/gdp-r","published":"2026-06-01","retrieved":"2026-06-02","credence":1,"credence_reason":"fixture"},{"id":"mon_practice","proposition":"Synthetic code 0 means practice rejects the proposition.","value":0,"unit":"code","period":"2026","population":"synthetic","publisher":"Synthetic","title":"Synthetic practice","locator":"synthetic://mon/practice","published":"2026-06-01","retrieved":"2026-06-02","credence":1,"credence_reason":"fixture"},{"id":"mon_sep","proposition":"Synthetic separator observation stands.","value":1,"unit":"code","period":"2026","population":"synthetic","publisher":"Synthetic","title":"Synthetic separator","locator":"synthetic://mon/sep","published":"2026-06-01","retrieved":"2026-06-02","credence":1,"credence_reason":"fixture"},{"id":"mon_set","proposition":"Synthetic current setting level.","value":10,"unit":"index","period":"2026","population":"synthetic","publisher":"Synthetic","title":"Synthetic setting","locator":"synthetic://mon/set","published":"2026-06-01","retrieved":"2026-06-02","credence":1,"credence_reason":"fixture"}]"#,
+        )
+        .unwrap();
+        let effect = || Effect {
+            group: "g".into(),
+            per_person_nzd: Expr::Lit { v: per },
+            channel: Channel::Income,
+            requires_clauses: vec![],
+        };
+        let mech = |id: &str, predicts: &str, response: &str| Mechanism {
+            id: id.into(),
+            weight_thousandths: None,
+            predicts: predicts.into(),
+            response: response.into(),
+            effects: vec![effect()],
+            fiscal_cost_nzd: None,
+        };
+        let case = Case {
+            id: "mon".into(),
+            theme: "synthetic money case".into(),
+            scale: ItemScale::Agree,
+            instrument: Instrument::TargetedSubsidy,
+            migration_item: false,
+            irreversible: false,
+            regime_change_if_nonzero: false,
+            regime_if_abs_tenths_gt: None,
+            status_quo: StatusQuo {
+                practice_evidence: Some("mon_practice".into()),
+                ..StatusQuo::default()
+            },
+            gdp: GdpSpec {
+                working_id: "mon_gdp".into(),
+                working_field: None,
+                working_scale_to_nzd: 1_000_000.0,
+                sensitivity_id: "mon_gdp_r".into(),
+                sensitivity_field: None,
+                sensitivity_scale_to_nzd: 1_000_000_000.0,
+                choice_reason: "synthetic expenditure total".into(),
+            },
+            baseline: BaselineSpec {
+                kind: BaselineKind::Income,
+                reference_income: Some(Expr::Param { name: "y_ref".into() }),
+                deprivation_rate: None,
+                deprivation_weight: None,
+            },
+            params: vec![
+                Param {
+                    name: "y_ref".into(),
+                    source: ParamSource::Judgement { value: y_ref },
+                    lo: None,
+                    hi: None,
+                    reason: "synthetic reference income".into(),
+                },
+                Param {
+                    name: "y".into(),
+                    source: ParamSource::Judgement { value: y },
+                    lo: None,
+                    hi: None,
+                    reason: "synthetic group income".into(),
+                },
+            ],
+            groups: vec![Group {
+                id: "g".into(),
+                count: Expr::Lit { v: 1.0 },
+                baseline_income: Some(Expr::Param { name: "y".into() }),
+                scope: Scope::Resident,
+                horizon_years: None,
+                channels: vec![Channel::Income],
+            }],
+            stakeholder_gaps: vec![],
+            mechanisms: vec![
+                mech("m0", "gain sticks", "substitution does not bind"),
+                mech("m1", "gain partly offset", "avoidance is partial"),
+                mech("m2", "gain reverses", "compliance_cost dominates"),
+            ],
+            alternatives: vec![],
+            separators: vec![],
+            move_grid_tenths: vec![],
+            veto: None,
+            option_penalty: None,
+            fiscal: FiscalSpec { mcf: None, mode: FiscalMode::ExternalMcf },
+            budget_parts: vec![],
+            budget_total: None,
+            response_gap: None,
+            instrument_gap: None,
+            shared_refs: vec![],
+            notes: vec![],
+        };
+        (case, cat)
+    }
+}
+
+#[cfg(test)]
+mod independent_checks {
+    use super::*;
+
+    #[test]
+    fn do_not_accept_a_second_after_the_cutoff() {
+        assert_eq!(source_after_cutoff("2026-11-02T20:53:00Z"), Ok(false));
+        assert_eq!(source_after_cutoff("2026-11-02T20:53:01Z"), Ok(true));
+        assert_eq!(source_after_cutoff("2026-11-03T09:53:01+13:00"), Ok(true));
+    }
+
+    #[test]
+    fn a_malformed_timestamp_cannot_qualify_a_report() {
+        for stamp in ["2026-02-31", "2026-09-01T25:62:00Z", "2026-09-01T06:15:xxZ",
+                      "2026-09-01T06:15:00+13:00bad", "2026-09-01T06:15:00+99:00"] {
+            assert!(source_after_cutoff(stamp).is_err(), "{stamp}");
+        }
+    }
+
+    #[test]
+    fn gaps_preserve_the_strict_inequality() {
+        let mechanism = |letter, s| MechCalc {
+            id: format!("{letter:?}"), weight: 500, s: Some(s), letter,
+            move_tenths: None, predicts: String::new(), separated: false,
+            used: BTreeSet::new(),
+        };
+        for delta in [99_000.0, 99_499.0, 99_500.0, 99_800.0, 99_999.0, 100_000.0, 100_001.0] {
+            let a = mechanism(Letter::C, 160_000.0);
+            let b = mechanism(Letter::D, 160_000.0 + delta);
+            let gap = gap_ppm(&[&a, &b], [Letter::C, Letter::D], Some(1_000_000_000.0)).unwrap();
+            assert_eq!(contract::gap_below_half_modest(gap), delta < 100_000.0, "gap in dollars {delta}");
+        }
+    }
 }
