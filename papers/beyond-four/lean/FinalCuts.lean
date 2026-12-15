@@ -13,7 +13,7 @@ namespace Bow
 open Hemisphere Exchanges Tolerance Two Depth ReturnMap
 variable {n b : ℕ}
 
-variable {I : Type} [Fintype I] {q : ℕ}
+variable {I : Type} [Fintype I]
 
 theorem tiny (hb : 0 < b) (v : Tests b n) :
     ∃ F, Cut F ∧ ∀ u : Tests b n, (F (trial u) ↔ u = v) := by
@@ -46,11 +46,13 @@ theorem extra_card (b n : ℕ) :
     smul_eq_mul,mul_one]
   ring
 
-theorem final_count (hb : 0 < b) (hn : 0 < n) (F : I → Pt → Prop) (shape : ∀ i, Cut (F i))
+theorem tight_list (hb : 0 < b) (hn : 0 < n) (F : I → Pt → Prop) (shape : ∀ i, Cut (F i))
     (active : ∀ i, ∃ v : Tests b n, F i (trial v))
-    (eq : ∀ p, hits F p = totalHits b n p)
-    (bound : sufficient 3 (weight b n-1) q) :
-    Fintype.card I + 3*(n+b*(2*n+4)) ≤ q := by
+    (eq : ∀ p, hits F p = totalHits b n p) :
+    ∃ G : I ⊕ Extra b n → Pt → Prop, (∀ i, Cut (G i)) ∧
+      (∀ i, ∃ v : Tests b n, G i (trial v)) ∧
+      (∀ v : Tests b n, hits G (trial v) = weight b n) ∧
+      ∀ w, inHull b n w → weight b n ≤ hits G (Pt.read w) := by
   choose iso cut mark using fun v : Tests b n => tiny hb v
   let G : I ⊕ Extra b n → Pt → Prop := Sum.elim F (fun z => iso z.1)
   have total (p : Pt) : hits G p = totalHits b n p + ∑ v : Tests b n,
@@ -61,8 +63,7 @@ theorem final_count (hb : 0 < b) (hn : 0 < n) (F : I → Pt → Prop) (shape : �
     rw [total]
     simp only [tick,mark,mul_ite,mul_one,mul_zero,sum_ite_eq,mem_univ,if_true]
     exact at_trial v
-  rw [← extra_card,← Fintype.card_sum]
-  refine tight_bound (b:=b) (n:=n) G ?_ ?_ tight ?_ (by unfold weight; positivity) bound
+  refine ⟨G,?_,?_,tight,?_⟩
   · rintro (i|v)
     · exact shape i
     exact cut v.1

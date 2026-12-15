@@ -1,6 +1,6 @@
 import BeyondFour
 
-/-! Audit the chart argument, incidences and the finite counterexample. -/
+/-! Check the geometry and lower bound. -/
 
 /-- info: 'Bow.pairs_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -38,6 +38,14 @@ import BeyondFour
 #guard_msgs in
 #print axioms Bow.tight_bound
 
+/-- info: 'Bow.tight_list' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.tight_list
+
+/-- info: 'Bow.three_cuts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.three_cuts
+
 /-- info: 'Bow.final_count' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Bow.final_count
@@ -53,6 +61,10 @@ import BeyondFour
 /-- info: 'Bow.all_hits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Bow.all_hits
+
+/-- info: 'Bow.layers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.layers
 
 /-- info: 'Bow.family' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

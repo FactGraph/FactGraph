@@ -1,6 +1,14 @@
 import AllDepths
 
-/-! Check the estimates used to pass from a subsequence to all depths. -/
+/-! Check the depth intervals and the lower limit. -/
+
+/-- info: 'Bow.interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.interval
+
+/-- info: 'Bow.all_large' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.all_large
 
 /-- info: 'Bow.pad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

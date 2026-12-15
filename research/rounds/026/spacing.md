@@ -12,7 +12,7 @@ Our [previous example](https://github.com/FactGraph/FactGraph/tree/6a00272/resea
 
 ## The construction
 
-Fix integers $b\ge1$, $n\ge2$. For the small example use $b=4,n=13$. In the plane $A+B+C=1$ take the three coordinate corners as tests. Along each side put $b$ blocks of $s=2n+4$ tests. Use the same prescription in all three rotations.
+Fix integers $b\ge1$, $n\ge1$. For the small example use $b=4,n=13$. In the plane $A+B+C=1$ take the three coordinate corners as tests. Along each side put $b$ blocks of $s=2n+4$ tests. Use the same prescription in all three rotations.
 
 On $AB$ use $t=(1+B-A)/2$ and take the bow
 $$
@@ -85,7 +85,22 @@ $$
  3bL+3n+3b(3n+2)+3b(2n+4)+3n
  =4k+b(n-6)-2n.
 $$
-At $b=4,n=13$ this is $4\cdot310+2$. For $b=n\to\infty$ the ratio tends to $4+1/5$. [Propagation](lean.md#how-far-does-one-example-go) turns this subsequence into a bound on the lower limit. This does not determine the first failure or the exact limit.
+At $b=4,n=13$ this is $4\cdot310+2$.
+
+## What happens between examples?
+
+For a fixed polygon we can gain one unit of depth with **three** new cuts. Isolate corner $A$, then use $B>0$ and $B<tC$ for a positive $t$ smaller than every positive $B$ at a test. At $A$ neither inequality holds. Everywhere else $B+C>0$ since $A<1$. If $B\le0$ the second inequality holds. If $B>0$ at a test, then $B>t\ge tC$. The three cuts add exactly one hit at each vertex. Each contains a vertex.
+
+Write $k_0=5bn+2n+6b$ and $N_0=21bn+6n+18b$. For any integer $r\ge0$, repeating those cuts gives
+$$
+ f(3,k-1)\ge N_0+3r=4k+(6bn-k),\qquad k=k_0+r.
+$$
+So $(b,n)$ beats four rays on the entire integer interval $[k_0,6bn)$. The eight pairs
+$(5,15),(7,11),(5,16),(9,9),(7,12),(5,17),(8,11),(7,13)$
+cover 435 through 545. For $k\ge530$, take $b=4$ and $n=\lfloor(k-24)/22\rfloor$. Then $n\ge23$ and $22n+24\le k\le22n+45<24n$.
+So the formula fails **after every deletion count from 434 on**. The first failure remains unknown.
+
+For $b=n$ the depths $5n^2+8n$ are $10n+13$ apart. Filling the gap with $r\le10n+12$ gives $21k-5(N_0+3r)=48n+6r\le108n+72$. This proves the lower limit above. See [`three_cuts`](../../../papers/beyond-four/lean/ThreeMore.lean), [`layers`](../../../papers/beyond-four/lean/BeyondFour.lean) and [`all_large` and `lower_limit`](../../../papers/beyond-four/lean/AllDepths.lean).
 
 ## Why check the crossings too?
 

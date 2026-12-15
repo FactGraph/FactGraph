@@ -1,5 +1,5 @@
 import CutList
-import FinalCuts
+import ThreeMore
 
 /-!
 Put the three lists together. The first example here needs more than
@@ -47,13 +47,20 @@ theorem number (b n : ℕ) : Fintype.card (Three b n) + 3*(n+b*(2*n+4)) =
 
 theorem weight_eq (b n : ℕ) : weight b n = 5*b*n + 2*n + 6*b := by unfold weight; ring
 
+/-- Each extra unit of depth earns three more points. -/
+theorem layers {q r : ℕ} (hb : 0 < b) (hn : 0 < n)
+    (bound : sufficient 3 (5*b*n + 2*n + 6*b + r - 1) q) :
+    21*b*n + 6*n + 18*b + 3*r ≤ q := by
+  rw [← weight_eq] at bound
+  rw [← number]
+  exact final_count hb hn (firstCuts b n) all_shapes all_used (all_hits b n) bound
+
 /-- A family of lower bounds for finite sets of distinct points in dimension three. -/
 theorem family {q : ℕ} (hb : 0 < b) (hn : 0 < n)
     (bound : sufficient 3 (5*b*n + 2*n + 6*b - 1) q) :
     21*b*n + 6*n + 18*b ≤ q := by
-  rw [← weight_eq] at bound
-  rw [← number]
-  exact final_count hb hn (firstCuts b n) all_shapes all_used (all_hits b n) bound
+  simpa using layers (r:=0) hb hn (by simpa using bound :
+    sufficient 3 (5*b*n + 2*n + 6*b + 0 - 1) q)
 
 theorem after_309 {q : ℕ} (bound : sufficient 3 309 q) : 1242 ≤ q :=
   family (b:=4) (n:=13) (by decide) (by decide) bound

@@ -224,7 +224,7 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	  fi; \
 	  if test "$@" = proof-beyond-four; then \
 	    src=../../papers/beyond-four/lean; \
-	    for name in SeparateMisses CoverBudget Inward ReturnTest RepeatCover ReturnAudit GeometricGaps ChartCuts BowLines BlockChart SwitchPair TwoEnds BowedTests AtBows Midpoints LeftRight AcrossTriangle TestDepth TestOrbits SingleContact ContactLines TightCount FinalCuts CutList BeyondFour BowAudit AllDepths GrowthAudit; do \
+	    for name in SeparateMisses CoverBudget Inward ReturnTest RepeatCover ReturnAudit GeometricGaps ChartCuts BowLines BlockChart SwitchPair TwoEnds BowedTests AtBows Midpoints LeftRight AcrossTriangle TestDepth TestOrbits SingleContact ContactLines TightCount FinalCuts CutList ThreeMore BeyondFour BowAudit AllDepths GrowthAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'
