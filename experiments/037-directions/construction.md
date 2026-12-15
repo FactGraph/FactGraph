@@ -1,6 +1,6 @@
 # How many directions can all be necessary?
 
-15 December 2026. First argument. We are checking its relationship to earlier work. We use the convention on slides 29–37 of [Royer, *Positive spanning sets and their connections to polyhedra*](https://www.lamsade.dauphine.fr/~croyer/docs/slidesLIPN26.pdf).
+15 December 2026. The [Lean proof](../../proof/Directions.lean) checks the finite construction below. We use the convention on slides 26 and 30 of [Royer, *Positive spanning sets and their connections to polyhedra*](https://www.lamsade.dauphine.fr/~croyer/docs/slidesLIPN26.pdf).
 
 Consider a finite set of vectors in $\mathbb R^n$. Every nonzero direction must give **strictly positive** dot products with at least $k$ members. No proper subset may keep this property. Write $M(n,k)$ for the largest possible size of such a set. This is a minimal positive $k$-spanning set, also called a positive $k$-basis. A set can be minimal under deletion and still be very large.
 
@@ -10,7 +10,7 @@ $$
 M(p+q,k)\ \ge\ kp+q\binom{p}{k-1}.
 $$
 
-For every fixed $k\ge2$ the maximum therefore has order $n^k$ as $n$ grows. The upper bound $kn(n+1)^{k-1}$ is [Woltzlaw's Theorem 10.4.2](https://d-nb.info/994563116/34). Immediately after the proof Woltzlaw contrasts this upper bound with examples of order $n^2$. We don't determine the exact maximum.
+For every fixed $k\ge2$ the maximum therefore has order $n^k$ as $n$ grows. Ronald Frank Wotzlaw proved the upper bound $kn(n+1)^{k-1}$ in his [2009 thesis](https://doi.org/10.14279/depositonce-2146). See [Theorem 10.4.2, printed p. 180](https://d-nb.info/994563116/34#page=194). The paragraph after the proof contrasts that bound with examples of order $n^2$. When $k=2$ and $n\ge4$, maximizing $p(n+2-p)$ gives $\lfloor(n+2)^2/4\rfloor$, exactly the size in [his Theorem 10.3.1](https://d-nb.info/994563116/34#page=191). The gain in the exponent starts at $k=3$.
 
 ## The vectors
 
@@ -38,6 +38,8 @@ For $B_{S,h}$, set $y_h=1$ and $x_i=1$ for $i\in S$. Set everything else to zero
 
 Deleting the chosen vector in either case leaves at most $k-1$ positive values at that direction.
 
+Both types of witness satisfy $\sum_i x_i-(k-2)Y=1$. Restricting to that affine hyperplane keeps the cover and every deletion witness. Each form gives a proper open half-space there. Its coefficient vector has unequal entries in the first block, so the form varies on the plane. Two such half-spaces could coincide only if their forms were positive multiples on the plane, hence everywhere since the plane spans the vector space.
+
 ## Size
 
 Set $q=\lfloor n/k\rfloor$ and $p=n-q$. For fixed $k\ge2$ and large enough $n$, the hypotheses hold and
@@ -47,6 +49,8 @@ $$
 \ \ge\ \frac{(1-1/k)^{k-1}}{k!}.
 $$
 
-This follows by expanding the $k-1$ factors of the binomial coefficient and using $p/n\to1-1/k$ and $q/n\to1/k$. For $p=6$, $q=k=3$ we get $18+45=63$ vectors in nine dimensions. The family with $k$ copies of both signs of each coordinate direction has 54.
+This follows by expanding the $k-1$ factors of the binomial coefficient and using $p/n\to1-1/k$ and $q/n\to1/k$. For $p=6$, $q=k=3$ we get $18+45=63$ vectors in nine dimensions. For comparison, taking three different positive lengths along each of the 18 signed coordinate directions gives 54 vectors.
+
+The condition $p\ge k+1$ matters for this choice of vectors. At $p=k$, $q=1$, the test $x=-e_1$, $y=0$ gives only one positive value. In general this test gives $q\binom{p-1}{k-1}$, exactly $k$ at $p=k+1$, $q=1$.
 
 Our first finite checks used $c=0,1,\ldots,k-1$. We replaced 1 by $k$ to keep the last case of the proof the same at $k=2$. The unaltered coefficients include 2 already for $k\ge3$.
