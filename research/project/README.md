@@ -18,7 +18,7 @@ python3 -B research/project/check_project.py --edit docs/overlap/limits.js
 python3 -B research/project/check_project.py --without 'We accept the transcription of the VITALITY rule and the released inputs'
 ```
 
-The [reader](check_project.py) compares the files on disk with [ten lists of SHA-256 hashes](files.json). A missing or changed file withdraws every match that depended on it. `--edit` simulates the same thing without writing a file. `--without` sets aside a named observation or assumption. Repeat either option to combine changes. Use `--json` to see the supports. If you set `CARGO_TARGET_DIR`, set `FACTGRAPH_REHEARSAL_GRAPH` to the path of the built example.
+The [reader](check_project.py) compares the files on disk with [lists of SHA-256 hashes](files.json). A missing or changed file withdraws every match that depended on it. `--edit` simulates the same thing without writing a file. `--without` sets aside a named observation or assumption. Repeat either option to combine changes. Use `--json` to see the supports. If you set `CARGO_TARGET_DIR`, set `FACTGRAPH_REHEARSAL_GRAPH` to the path of the built example.
 
 An open result means we lack support in this record. “Would suffice” lists a way to restore support among the premises we just set aside. The graph file alone assumes all the recorded matches. Run the reader to check them.
 
@@ -61,6 +61,14 @@ python3 -B research/project/check_project.py --without 'The activation percentag
 ```
 
 Both the formal result and the browser comparison keep their support. We lose the argument that connects them to the people in the table. A second check of a shared input can matter more than a third implementation of the formula.
+
+## Can we produce the numbers in between?
+
+The [first calculator check](https://github.com/FactGraph/FactGraph/blob/cea82aed70e4d6ed8f01b868ec92772802667717/research/project/files.json) covered the endpoints. When we added [cards for fictional people](https://factgraph.org/overlap/#calculator), FactGraph left the mathematics supported and set aside the old browser comparison. We then repeated it in both browsers. We chose 37 in the example from 17 regions. We checked the 68 cell totals in the downloaded file and compared its first six records with the visible cards.
+
+A [separate test](../../experiments/030-overlap/overlap.test.js) takes every count from zero through 65. For each one it generates 73 fictional records, reads the CSV back and checks both the totals and the group each person belongs to. This gives us examples at every count even if we set aside the general argument about [gaps](../../experiments/030-overlap/gaps.md).
+
+Try `--edit docs/overlap/lab.js`. We lose support for the displayed answer. The examples still stand. Now try `--edit experiments/030-overlap/overlap.test.js` instead. This time the browser comparison stands and we have to check the examples again. Neither withdrawal changes the result of the endpoint proof.
 
 ## What changed because someone helped?
 

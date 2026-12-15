@@ -37,6 +37,8 @@ observation | Overlap proof and Lean inputs
 observation | Table 23 extract and PDF reader
 observation | Check of the marked rows in Lean
 observation | Calculator page and browser check
+observation | Example generator and recount against the CSV
+observation | Recounted all 66 synthetic groups and their 68 cell totals
 observation | Lean accepted the theorem about 65
 observation | The PDF check matched 48 labels and 384 counts
 observation | The marked Lean inputs matched the CSV
@@ -53,6 +55,9 @@ claim | The calculator passed the input and output comparison
 support | The calculator passed the input and output comparison | Calculator page and browser check ; Both browsers displayed the marked counts and the expected limits
 claim | The displayed limit of 65 has a checked route to the study and proof
 support | The displayed limit of 65 has a checked route to the study and proof | The counts alone permit at most 65 people to need several marked regions ; The calculator passed the input and output comparison
+
+claim | The 17 marked rows in the CSV allow every extra count from 0 to 65
+support | The 17 marked rows in the CSV allow every extra count from 0 to 65 | Example generator and recount against the CSV ; Recounted all 66 synthetic groups and their 68 cell totals
 
 # No witness about the actual scans follows from an endpoint construction.
 claim | Exactly 65 participants needed several marked regions

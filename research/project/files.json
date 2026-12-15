@@ -92,15 +92,26 @@
     }
   },
   "calculator": {
-    "revision": "f9ce22f8d9bd1ad35b3fae6ddbbb283b276e5919",
+    "revision": "5eaf8fb3a3d1d211e2ec87d3b22cf346452d15d3",
     "premise": "Calculator page and browser check",
     "files": {
-      "docs/overlap/index.html": "e873f6e9a8f61bc8d5cf361a53ae5905cbf8b178e7b7e8a27027f33983c9b746",
-      "docs/overlap/lab.js": "fa8996915012aa3558afe9e66e75cc145ca3d53a7528c3e9725c8d809d61f61c",
-      "docs/overlap/limits.js": "d7fa1a58d27be84c6c66ec44a80fd09a0428b1fe0fc0fb5dcadb3fd163d70330",
-      "docs/overlap/overlap.css": "51351dc234c54de1a7900e3e714e7979de80a55d76bfc74947601a71f908fb28",
-      "experiments/030-overlap/browser.cjs": "618544ee5b058b59d5029d35b1df859be3cf1bab23c50e85fb04da582856f878",
-      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb"
+      "docs/overlap/index.html": "23074dd5d69a58d97a866ecafc6d34cb450a9ca8a555a5b184212d9bbf2d2753",
+      "docs/overlap/lab.js": "997fcb7c57d76b65a6d22c0b9a2d4ecbb8af9bb654b0e0894624d6887dbfcdd1",
+      "docs/overlap/limits.js": "ac16598605b45aa119dd2fe1211f4341d1040dedcc76d7fce0fa86d725202888",
+      "docs/overlap/overlap.css": "b3cfa8e732c63dc0ba2e166c6ac7c974d40747e93f065ecc09c8bef227b78096",
+      "experiments/030-overlap/browser.cjs": "4f8348e60c3692311e755df5aed81415a56c66c531b9ff4f077e7de7e6cde056",
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb",
+      "docs/overlap/examples.js": "9ef0ea9423aeb77e0e8b031cb87c798a0ffa5519eb411300c01c335bf96ab671"
+    }
+  },
+  "records": {
+    "revision": "5eaf8fb3a3d1d211e2ec87d3b22cf346452d15d3",
+    "premise": "Example generator and recount against the CSV",
+    "files": {
+      "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb",
+      "docs/overlap/limits.js": "ac16598605b45aa119dd2fe1211f4341d1040dedcc76d7fce0fa86d725202888",
+      "docs/overlap/examples.js": "9ef0ea9423aeb77e0e8b031cb87c798a0ffa5519eb411300c01c335bf96ab671",
+      "experiments/030-overlap/overlap.test.js": "4e4b41a7d1c313a8522d363eaea548e8dd041cd3d684086bd87e855779e189dd"
     }
   }
 }
