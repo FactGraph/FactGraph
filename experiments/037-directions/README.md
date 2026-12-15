@@ -119,3 +119,14 @@ BROWSER=webkit node experiments/037-directions/pairs-browser.cjs http://127.0.0.
 ```
 
 These checks compare the visible team sheet to the paper for all 120 choices. They check the 24 orders with all six teams, then with each team omitted. Both browsers rejected six deliberate errors. We changed a player, a team’s status and the displayed count in separate copies. We also changed a winner, hid a winner and changed the total number of orders with a winner. This exercise checks the illustrations. The [upper bound](../../papers/set-pairs/) for sufficiently large sets uses a separate proof.
+
+## A target after two deletions
+
+[Take away any two](https://factgraph.org/blog/take-away-any-two/) gives those same six teams coordinates and weights. [Page 11](../../papers/two-deletions/paper.pdf#page=11) is the pencil version. Run `node --test experiments/037-directions/cards.test.js` to check the sixteen points and all 120 pairs and 560 triples of deletions. A surviving row certifies success. When no row survives we need a separate proof of failure. The test checks the score of every surviving card against the target.
+
+```sh
+BROWSER=chromium node experiments/037-directions/cards-browser.cjs http://127.0.0.1:8000/blog/take-away-any-two/ --faults
+BROWSER=webkit node experiments/037-directions/cards-browser.cjs http://127.0.0.1:8000/blog/take-away-any-two/ --faults
+```
+
+In each browser we checked 697 selections at 320 and 1,280 pixels. That includes the empty selection and every single card. We also tried keyboard input and a copy with JavaScript off. Eight broken displays failed the checks. We changed a card, a multiplier, a sum, a count, a score and the target. We hid an explanation and a score. [The proof for arbitrary point sets](../../papers/two-deletions/) is separate.

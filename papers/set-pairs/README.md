@@ -20,6 +20,8 @@ Take every $b$-subset of the same $p$ elements on the right. On the left put the
 * **For convex geometry**, read pages 9–12. How many points might you need to keep a given point in the convex hull after any two deletions? In dimension 40,000 the worst case needs **4,741,274,118,520** points. The formula answers the first part of [Bárány and Kalai’s Problem 7.4](https://arxiv.org/pdf/2108.08804v2#page=32) for dimensions at least 40,000. Their other question fixes dimension three and varies the number of deletions.
 * **For positive bases**, start with the [92 arrows](../positive-k-bases/). Pages 13–18 here show why, at the maximum in sufficiently large dimension, one open hemisphere already needs every arrow. Some directions used to prove necessity can still lie on the equator.
 
+**Update for two deletions.** [How many points suffice after two deletions?](../two-deletions/) replaces the first four cutoffs below. The new proof applies to all long sides of size at least two and every positive dimension for the geometric statements. The last row still needs a separate proof. The table records what this paper proved.
+
 ## Two different cutoffs
 
 The same expression counts several things. Write $k=b+1$. Each row below gives a **sufficient** range for $b=2$. The paper gives bounds for every fixed $b\ge2$.

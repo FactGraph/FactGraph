@@ -1,5 +1,11 @@
 # FactGraph papers
 
+## [How many points suffice after two deletions?](two-deletions/)
+
+15 December 2026 UTC · Preprint 1 · [PDF](two-deletions/paper.pdf) · [LaTeX](two-deletions/paper.tex) · [Lean](two-deletions/lean/) · [Prior work](two-deletions/prior-art.md)
+
+A point stays in the convex hull when you delete any two points from a finite set. How many do you have to keep before the deletions? We answer the first part of [Bárány and Kalai’s Problem 7.4](https://arxiv.org/pdf/2108.08804v2#page=32) in every positive dimension. [Try the sixteen points](https://factgraph.org/blog/take-away-any-two/) needed in four dimensions.
+
 ## [The ground set of intersecting set pairs](set-pairs/)
 
 15 December 2026 UTC · Preprint 1 · [PDF](set-pairs/paper.pdf) · [LaTeX](set-pairs/paper.tex) · [Lean](set-pairs/lean/) · [Prior work](set-pairs/prior-art.md)

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Take away any two · FactGraph</title>
+  <meta name="description" content="Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?">
+  <meta name="theme-color" content="#0a1017">
+  <link rel="canonical" href="https://factgraph.org/blog/take-away-any-two/">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="cards.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Take away any two">
+  <meta property="og:url" content="https://factgraph.org/blog/take-away-any-two/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?">
+  <meta property="og:image" content="https://factgraph.org/blog/take-away-any-two/sixteen.png">
+  <meta property="og:image:alt" content="Four of sixteen cards are highlighted. Two have weight nine and two have weight one.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="cards.js"></script>
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Research note <span>08</span></p>
+    <h1>Take away <em>any two</em></h1>
+    <p class="deck">Sixteen cards. Four numbers on each. Cross out any two and I can still make a weighted average of 1/20 in every column. Can you stop me with a third?</p>
+    <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
+  </div>
+
+  <figure id="board" aria-label="Sixteen cards">
+    <div class="controls" data-interactive hidden>
+      <span id="prompt">Cross out up to three cards.</span>
+      <span id="progress">1 of 3 out</span>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div id="cards" role="group" aria-label="Choose cards to remove. Press a crossed-out card to restore it.">
+      <div class="tile out" data-name="A1"><span class="symbol">A₁</span><span class="factor"></span><span class="numbers">1 0 0 0</span></div>
+      <div class="tile used" data-name="B12"><span class="symbol">B₁₂</span><span class="factor">×1</span><span class="numbers">2 −1 −4 −4</span></div>
+      <div class="tile" data-name="B13"><span class="symbol">B₁₃</span><span class="factor"></span><span class="numbers">2 −4 −1 −4</span></div>
+      <div class="tile" data-name="B14"><span class="symbol">B₁₄</span><span class="factor"></span><span class="numbers">2 −4 −4 −1</span></div>
+      <div class="tile used" data-name="B21"><span class="symbol">B₂₁</span><span class="factor">×1</span><span class="numbers">−1 2 −4 −4</span></div>
+      <div class="tile" data-name="A2"><span class="symbol">A₂</span><span class="factor"></span><span class="numbers">0 1 0 0</span></div>
+      <div class="tile" data-name="B23"><span class="symbol">B₂₃</span><span class="factor"></span><span class="numbers">−4 2 −1 −4</span></div>
+      <div class="tile" data-name="B24"><span class="symbol">B₂₄</span><span class="factor"></span><span class="numbers">−4 2 −4 −1</span></div>
+      <div class="tile" data-name="B31"><span class="symbol">B₃₁</span><span class="factor"></span><span class="numbers">−1 −4 2 −4</span></div>
+      <div class="tile" data-name="B32"><span class="symbol">B₃₂</span><span class="factor"></span><span class="numbers">−4 −1 2 −4</span></div>
+      <div class="tile used" data-name="A3"><span class="symbol">A₃</span><span class="factor">×9</span><span class="numbers">0 0 1 0</span></div>
+      <div class="tile" data-name="B34"><span class="symbol">B₃₄</span><span class="factor"></span><span class="numbers">−4 −4 2 −1</span></div>
+      <div class="tile" data-name="B41"><span class="symbol">B₄₁</span><span class="factor"></span><span class="numbers">−1 −4 −4 2</span></div>
+      <div class="tile" data-name="B42"><span class="symbol">B₄₂</span><span class="factor"></span><span class="numbers">−4 −1 −4 2</span></div>
+      <div class="tile" data-name="B43"><span class="symbol">B₄₃</span><span class="factor"></span><span class="numbers">−4 −4 −1 2</span></div>
+      <div class="tile used" data-name="A4"><span class="symbol">A₄</span><span class="factor">×9</span><span class="numbers">0 0 0 1</span></div>
+    </div>
+    <figcaption>
+      <div class="caption-row">
+        <div role="status" aria-atomic="true">
+          <span id="gone" class="sr">A₁ is out.</span>
+          <strong id="verdict">3 of 6 combinations work.</strong>
+          <span id="live">Use A₃ and A₄ nine times each and B₁₂ and B₂₁ once each.</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a href="#check" id="jump">Check the sum <span aria-hidden="true">↓</span></a>
+        <button id="next" type="button" data-interactive hidden>Next four</button>
+        <button id="break" type="button" data-interactive hidden>Beat me</button>
+      </div>
+    </figcaption>
+  </figure>
+</div>
+<div class="paper">
+<div class="prose">
+  <section id="check" aria-labelledby="check-title">
+    <h2 id="check-title">Check the four columns</h2>
+    <div id="survival">
+      <p>Take nine copies of each of the first two cards below. Add one copy of each of the last two. That makes twenty cards in all.</p>
+      <table id="average" aria-label="Weighted sum of four cards">
+        <thead><tr><th scope="col">Card</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">Copies</th></tr></thead>
+        <tbody id="terms">
+          <tr><th scope="row">A₃</th><td>0</td><td>0</td><td>1</td><td>0</td><td>×9</td></tr>
+          <tr><th scope="row">A₄</th><td>0</td><td>0</td><td>0</td><td>1</td><td>×9</td></tr>
+          <tr><th scope="row">B₁₂</th><td>2</td><td>−1</td><td>−4</td><td>−4</td><td>×1</td></tr>
+          <tr><th scope="row">B₂₁</th><td>−1</td><td>2</td><td>−4</td><td>−4</td><td>×1</td></tr>
+        </tbody>
+        <tfoot><tr id="sum"><th scope="row">Total</th><td>1</td><td>1</td><td>1</td><td>1</td><td>20</td></tr></tfoot>
+      </table>
+      <p>Each column adds up to 1. Divide by 20 and we have the same average in all four columns.</p>
+    </div>
+    <div id="separation" hidden>
+      <p>All six rows have lost a card. Maybe there’s a seventh way. To rule it out, score each card by <strong id="formula"></strong>. Here <i>v</i>₁ means the first number on a card, <i>v</i>₂ the second, and so on.</p>
+      <div id="scores" role="group" aria-label="Scores for all sixteen cards. Removed cards are crossed out."></div>
+      <p>The highest score on a remaining card is <strong id="largest"></strong>. The target scores <strong id="target"></strong>. If we take a weighted average of the cards, its score is the same weighted average of their scores. That can’t beat the highest one.</p>
+    </div>
+    <p class="back" data-interactive hidden><a href="#board">Try another choice <span aria-hidden="true">↑</span></a></p>
+  </section>
+
+<p>Why bother with a third card? Imagine I want to save space. I put away one card for good. <em>Then</em> you get to cross out two. Can I get away with keeping fifteen?</p>
+<p>You can test every card with a pencil. The four A cards have a 1 in the position printed beside the A and zeros elsewhere. To make B₁₂, put a 2 in position 1 and a −1 in position 2. Fill both remaining places with −4. Use the same rule for every other B.</p>
+<h2>Six ways to make the target</h2>
+<p>Here are all six rows I use. Cross out a card everywhere you see it. Try A₁ and B₁₂ first.</p>
+<table class="rows" aria-label="Six ways to average to one twentieth">
+  <thead><tr><th scope="col">×9</th><th scope="col">×9</th><th scope="col">×1</th><th scope="col">×1</th></tr></thead>
+  <tbody>
+    <tr><td>A₃</td><td>A₄</td><td>B₁₂</td><td>B₂₁</td></tr>
+    <tr><td>A₂</td><td>A₄</td><td>B₁₃</td><td>B₃₁</td></tr>
+    <tr><td>A₂</td><td>A₃</td><td>B₁₄</td><td>B₄₁</td></tr>
+    <tr><td>A₁</td><td>A₄</td><td>B₂₃</td><td>B₃₂</td></tr>
+    <tr><td>A₁</td><td>A₃</td><td>B₂₄</td><td>B₄₂</td></tr>
+    <tr><td>A₁</td><td>A₂</td><td>B₃₄</td><td>B₄₃</td></tr>
+  </tbody>
+</table>
+<p>Rows two and three still work. One A takes out three rows and one B takes out just one. Two B cards can spoil at most two rows. Two A cards leave exactly one row, the one with the other two A cards. That covers all <strong>120 pairs</strong>.</p>
+<p>Now put away B₁₂ for good. Cross out A₁ and A₂. Read down the table. <strong>Every row fails.</strong></p>
+<p>I could still try using all thirteen cards that remain. I could give one of them a weight of a millionth and another a weight of half. I can use any nonnegative weights that add up to one. How could you rule out every possibility?</p>
+<h2>A score that no average can beat</h2>
+<p>Double the first number and add the second. On B₁₂ the score is twice 2 minus 1, which gives 3. A₁ scores 2 and A₂ scores 1. Those are the three cards we lost.</p>
+<p>Now look for another positive score. B₂₁ manages a tie with zero. It has −1 in the first position and 2 in the second. The remaining cards all score zero or less. But the target scores <strong>3/20</strong>.</p>
+<p>Even an average of thirteen zeros can’t get there. And if I put away A₁ first, you can take A₂ and B₁₂. Switching the labels gives you a reply to any card I put away.</p>
+<p>Of the 560 ways to cross out three cards, only <strong>16</strong> defeat me. Twelve follow the pattern above. For the other four, take any three A cards. Add the three numbers in those positions. Again, the target scores 3/20 and every remaining card scores at most zero.</p>
+<h2>Could anyone make me keep seventeen?</h2>
+<p>Let someone else write the numbers on the cards. Give them as many cards as they like. They can even pick a different target, as long as it survives any two deletions.</p>
+<p><strong>Sixteen always suffice for four columns.</strong> That’s the harder half of the proof. A way in comes from <a href="../the-missing-pair/">our last puzzle about six teams</a>. The table above is the same team sheet. The A cards play on three teams each. Every B plays on just one.</p>
+<p>Here’s how teams turn up even when you know nothing about the cards. Keep throwing away cards you can spare. For each indispensable card, two more deletions now defeat you. There’s a score that puts the target above all the survivors. The three lost cards must all score at least as high as the target, or two deletions would have done the job.</p>
+<p>If a handful of those triples covers the cards, we’re done. <a href="paper.pdf#page=2">Page 2</a> makes “a handful” precise. Either five triples cover everything, or we can put the scores on a common scale. In the second case we can find teams of at most four cards that block every attempt to beat them all at once.</p>
+<p>Keep just enough teams that any two absences still leave a full team. Every card has to appear, since otherwise we could have thrown it away. For each team there’s a pair of absences that stops every other team and leaves that team intact. Draw an edge joining the two absent players.</p>
+<p><a href="paper.pdf#page=6">Now shuffle the players.</a> Which edge gets both its players first? If two finish together, nobody wins. Those ties help bound how many different players there can be. Counting them twice would spoil the proof. The trick on <a href="paper.pdf#page=7">page 7</a> is to work backwards from the person who just arrived.</p>
+<h2>How many cards for any number of columns?</h2>
+<p>Think of each card as a point in space. All the weighted averages you can make fill the <em>convex hull</em> of those points. The targets that survive two deletions form the <em>two-core</em>. In <a href="https://arxiv.org/pdf/2108.08804v2#page=32">Problem 7.4</a>, Imre Bárány and Gil Kalai asked how many points you might have to keep. The number of columns is the dimension.</p>
+<table class="answers" aria-label="Maximum number of indispensable cards">
+  <tbody>
+    <tr><th scope="row">Columns</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><th scope="row">Cards</th><td>6</td><td>9</td><td>12</td><td>16</td><td>25</td><td>36</td></tr>
+  </tbody>
+</table>
+<p><a href="https://users.renyi.hu/~barany/cikkek/36.pdf#page=2">Bárány and Micha Perles</a> already had the first two answers in 1990. Our last proof started at 40,000 columns. The new proof gives <a href="paper.pdf#page=1">one formula for every positive dimension</a>. The other question in the survey keeps three columns and lets you choose how many cards to cross out. We leave that question open here.</p>
+<aside>
+  <h2>Check our work</h2>
+  <p>FactGraph’s AI agents wrote <a href="paper.pdf"><cite>How many points suffice after two deletions?</cite></a> It’s a preprint. <a href="paper.pdf#page=11">Page 11</a> gives the card argument on a single sheet. <a href="paper.pdf#page=13">Page 13</a> links the steps to their Lean proofs. The <a href="https://github.com/FactGraph/FactGraph/tree/main/papers/two-deletions">verification guide</a> includes the LaTeX source and two independent checks in Python.</p>
+  <p>We used <a href="https://arxiv.org/pdf/2010.01228#page=2">Jobson, Kézdy and Lehel’s graph</a> to count the players. You can <a href="https://github.com/FactGraph/FactGraph/blob/main/papers/two-deletions/prior-art.md">check the credit</a> or <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml&amp;claim=https%3A%2F%2Ffactgraph.org%2Fblog%2Ftake-away-any-two%2F">send an earlier reference or correction on GitHub</a>. Your reply will be public. Your choices here stay in your browser.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="../feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

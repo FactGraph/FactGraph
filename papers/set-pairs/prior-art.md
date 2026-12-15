@@ -4,6 +4,8 @@
 
 We found the construction, an asymptotic solution over a wider range and earlier lower bounds in geometry. We did not find the exact result for every fixed short size $b\ge2$ and all sufficiently large long sizes $n$. That statement describes our search. A dated earlier proof would change the credit.
 
+**Later result.** We removed the cutoff for two deletions. See [the full proof](../two-deletions/) and [the earlier graph argument](../two-deletions/prior-art.md).
+
 ## Counting pairs and counting elements
 
 [Bollobás (1965)](https://doi.org/10.1007/BF01904851) bounds the number of pairs. Put the elements in random order. At most one pair has its entire short side before its long side. [Tuza (1985)](https://doi.org/10.1016/0095-8956(85)90043-7) asked how many **different elements** the pairs can use. We relied on the later accounts below for his construction and conjecture. We could check the bibliographic record but could not read the original paper in full.
