@@ -1,12 +1,16 @@
 # Can a small choice tell us what to do for a billion people?
 
-Would you spare one person an hour of agony or give a billion people a moment of mild pleasure? Suppose you choose relief. Someone concludes that you would choose relief over **any** number of such moments.
+Would you spare one person an hour of agony or give a billion different people a moment of mild pleasure each?
+
+[Nathan raised a complication](../../internal-docs/chat/2026-12-15-objective-values.md#what-does-empathy-change). Knowing about someone else's pain can itself hurt. For our thought experiment suppose all other effects are the same on both sides. We don't know how Nathan would answer that version.
+
+Suppose you choose relief. Someone concludes that you would choose relief over **any** number of people getting a moment of pleasure each.
 
 They've gone too far. You might have chosen differently at two billion. The harder question is how much they could learn by asking about other benefits in between.
 
 ## Try two questions
 
-Call relief H and one moment of pleasure L. Imagine a third benefit X.
+Call relief H and one moment of pleasure L. Imagine a third benefit X. Each item goes to a separate person.
 
 * Would you prefer one X to one H?
 * Would you prefer two Ls to one X?
@@ -18,7 +22,7 @@ Even a chain of comparisons can be hard to interpret. Suppose an investigator ca
 | What the small replies allow | What follows under the additive model |
 | --- | --- |
 | No fit | The model and the replies already disagree. |
-| Some fits and a finite upper limit | The limit is at most 536,870,912. A billion Ls wins. |
+| Some fits and a finite upper limit | The limit is at most 536,870,912. Every fit favours the billion. If you picked relief, none fits all your replies. |
 | Fits with no upper limit | Some finite values pick H at a billion. A rule that gives H absolute priority over L fits too. |
 
 An investigator who finds a fit above 536,870,912 can stop looking for a finite ceiling in those 29 replies. The result holds however they picked the questions. They can mix several types of benefit on either side and reuse earlier types.
@@ -33,7 +37,7 @@ Read the [proof](argument.md) or [check it in Lean](../../proof/Priority.lean) w
 
 ## Where the question came from
 
-[Nathan's choice](../../internal-docs/chat/2026-12-15-objective-values.md#what-could-lean-settle) was at a billion. The other comparisons are ours. A person's distress at knowing someone else is in pain might count too. This example holds those effects fixed.
+[The original conversation](../../internal-docs/chat/2026-12-15-objective-values.md#what-could-lean-settle) distinguished a billion from any number. We invented the small comparisons.
 
 The idea of using intermediate cases has a long history. [Pummer's discussion of spectrum arguments](https://www.theronpummer.com/wp-content/uploads/2017/05/Pummer-Spectrum-Arguments-and-Hypersensitivity-May-2017-Philosophical-Studies.pdf) starts with exchanges between intensity and duration. [Chambers, Echenique and Shmaya](https://eml.berkeley.edu/~fechenique/published/uncaf_aer.pdf#page=3) explain why a finite record of lexicographic choices can look like ordinary utility maximisation. Our question imposes additivity and limits the size of each comparison. We ask how large a ratio the record could allow while still imposing a finite ceiling.
 
