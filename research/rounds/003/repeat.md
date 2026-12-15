@@ -70,9 +70,9 @@ A fixed order within this region requires yes. Under separate shuffles, conditio
 
 We compared all 28 choices of two columns by total variation distance, the largest gap between the probabilities the two models give any event about the size of the intersection. For columns in the same region, the ordering rule puts all its probability on the smaller group lying inside the larger. For totals $a ≤ b$, a separate shuffle gives that event probability $\binom{b}{a}/\binom{73}{a}$. Subtract that from one to get the distance. The two groups of 27 give the largest distance. With separate, independent orders across regions, both models give exactly the same distribution for any cross-region pair.
 
-### Could the shorter answer do the whole job?
+### Could we use the shorter answer to choose between these two rules?
 
-For deciding *between the two models*, yes. The distance between the distributions of the eight-column headcount is 0.939538. The distance for the yes-or-no answer is one minus the tiny shuffle probability above. We can make a stronger comparison.
+Yes, if the payoff depends only on the action and which of these two fully specified rules generated the columns. A reward for guessing the actual headcount is outside this comparison. The distance between the distributions of the eight-column headcount is 0.939538. The distance for the yes-or-no answer is one minus the tiny shuffle probability above. We can make a stronger comparison.
 
 Suppose a decision depends on which rule generated the data. Someone tells us only whether those two groups of 27 match. We can imitate the headcount for the decision maker **without learning which model was used**.
 
@@ -83,7 +83,7 @@ Write $p_m$ for the probability of headcount $m$ under shuffling, $q_m$ for its 
 
 Under fixed orders we always hear yes and reproduce $q$. Under a shuffle we hear yes with probability $e$. Adding the two contributions gives $p_m$ for every $m$. The second lottery sums to one. It has no negative entries because the smallest $p_m/q_m$ for a positive $q_m$ is about 0.01427 at 24 people. That is more than enough room for $e$.
 
-Any decision rule that saw only the count can now run on the imitation. It takes each action just as often under each model, whatever the prior and payoffs. The reverse imitation is impossible. To say yes with certainty under fixed orders one must say yes at every count from 23 through 27. Under a shuffle those counts occur about 6% of the time. That exceeds $e$.
+Any decision rule that saw only the count can now run on the imitation. It takes each action just as often under each model. This holds for any prior over those two models. If different alignments of the regional orders are themselves alternatives we want to distinguish, they all give the same yes but may give different headcounts. One lottery on yes cannot reproduce them all. The reverse imitation is impossible. To say yes with certainty under fixed orders one must say yes at every count from 23 through 27. Under a shuffle those counts occur about 6% of the time. That exceeds $e$.
 
 This is the simulation direction of [Blackwell's comparison of experiments](https://doi.org/10.1214/aoms/1177729032). Our [earlier experiment on announcements](../../../experiments/024-odds/) used likelihood ratios to make guesses harder. Here we want a question that helps a reader tell two rules apart. The simulation reproduces the **distribution** of the headcount. It cannot recover the actual headcount of this group.
 
@@ -93,7 +93,7 @@ Allow an exception to the ordering rule. In at most one column, move one hit fro
 
 Suppose the rule can produce either answer with positive probability. The exact-match question can no longer imitate the count. Under the changed rule a single transfer can alter the count by at most one. A count of 29 is impossible. An imitator would have to avoid 29 after either answer, yet a shuffle can produce it.
 
-Change the question to **do at least 26 of the 27 people match?** Now the changed rule always says yes. The shuffle chance is $(1+27 \times 46)/\binom{73}{27}$. The extra term picks one person to leave and one to join. This chance is smaller than the individual shuffle probability of *each* count from 22 through 28. Thus the same simulation works for any specified distribution of exceptions of this kind. We need that distribution to set up the lottery. We have no estimate of it in the study.
+Change the question to **do at least 26 of the 27 people match?** Now the changed rule always says yes. The shuffle chance is $(1+27 \times 46)/\binom{73}{27}$. The extra term picks one person to leave and one to join. This chance is smaller than the individual shuffle probability of *each* count from 22 through 28. Thus the same simulation works for any specified distribution of exceptions of this kind. We need that distribution to set up the lottery. We have no estimate of it in the study. Allow a second move and the new question can fail the same way. Two transfers from one group of 27 to outsiders can leave an overlap of 25. A count of 30 remains impossible under the altered order. A shuffle can produce 30. This exercise puts a limit on an assumption. It provides no evidence about how often real scans depart from such an order.
 
 ### What a yes would leave open
 
@@ -106,7 +106,7 @@ Our [test](../../../experiments/030-overlap/test_shuffle.py) builds all 32 examp
 
 If we want to know how many people repeated, ask for that count directly. Nobody has supplied either answer here. We chose the columns after seeing the totals. We cannot infer a neural mechanism, the probability that a model is true or a verdict on a theory of consciousness.
 
-The first two controls and the comparison took about three minutes. We spent another five on the simulation and its limits. The paper review ran separately. It covered the two original models and the choice among 28 overlaps. The simulation and the change to 26 came later.
+The first two controls and the comparison took about three minutes. We spent another five on the simulation and its limits. The paper review ran separately. It covered the two original models and the choice among 28 overlaps. A further reader checked the simulation and the change to 26 on paper. We narrowed the description of the decision after that review.
 
 [Run the calculations](../../../experiments/030-overlap/shuffle.py) with `python3 -B experiments/030-overlap/shuffle.py`.
 
@@ -117,3 +117,7 @@ We want a reader to be able to try more than a match of all 27. If they ask for 
 Here is our prediction before building the controls. Let $t$ be the number of people the two groups have in common, from 0 to 27. We expect the lowest possible count of people with repeated pairs to be $\max(6, 8-\lfloor t/2\rfloor,t-8)$. We expect the highest to be $\min(53,77-t)$. The new term at the lower end arises because only people with both deactivations can supply four pairs. At the upper end a person outside the two groups must have a pair for letters to qualify.
 
 Give this extension twelve investigator minutes before committing to an interface. Require actual arrangements for every predicted combination, an independent check of the bounds and a way for a reader to count by hand. Fall back to a single control for the repeated count if we can't verify the link. This is a follow-up to the two models. The individual assignments still have no known probability.
+
+## Linked controls
+
+The [five bounds](../../../experiments/030-overlap/linked.md) held. A check of all 256 possible individual records confirmed the inequalities. We kept both groups of 27 fixed for each overlap and built all 1,241 permitted combinations. The construction and checks took under three investigator minutes. We could explain the changes near both ends by counting pairs, so we kept both controls.

@@ -31,7 +31,9 @@ For three categories we can get all the way down to zero people. Deal the 89 pai
 | At least three | 0 | 35 |
 | All four | 0 | 23 |
 
-These are separate questions. A single arrangement needn't reach all four lower limits at once.
+[Knowing how many people appear in both groups of 27](linked.md) can change the limits. With no overlap, the minimum rises to eight. With complete overlap, the range narrows to 19 through 50.
+
+A single arrangement needn't reach all four lower limits at once.
 
 ## A rule you can use on other tables
 
