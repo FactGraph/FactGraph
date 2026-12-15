@@ -8,7 +8,7 @@ $$
 \liminf_{k\to\infty}\frac{f(3,k-1)}{k}\ge\frac{21}{5}.
 $$
 
-Here is the paper argument for checking. All counts include multiplicities.
+Lean checks [the bound for each pair of parameters](lean/BeyondFour.lean) and [the lower limit](lean/AllDepths.lean). For the latter we prove that every real number below 4.2 is eventually a strict lower bound for the ratio. The files count repeated cuts separately. The points in the resulting sets are distinct.
 
 ## The construction
 
