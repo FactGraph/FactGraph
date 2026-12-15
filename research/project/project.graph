@@ -123,6 +123,29 @@ support | The controls have a checked path to the counts in Table 23 | The linke
 claim | The two groups of 27 in the study were identical
 claim | Exactly six participants had repeated pairs
 
+# FactGraph, 15 December 2026. The case of the van.
+# These lines record tests run on particular files. The browser assumes
+# a match. Run research/project/check_project.py to check the file hashes.
+# See research/rounds/007/results.md for the runs and their limits.
+
+observation | The van file and web engine match the tested copies
+observation | The page and display test match the tested copies
+observation | The separate calculation matches the tested copy
+observation | The Rust reader and comparison match the tested copies
+observation | We checked the verdicts directly at all 128 settings
+observation | Two browsers passed all 256 checks of verdicts and reasons
+observation | The web engine and Rust agreed on 257 readings
+
+claim | We checked the original verdict at every setting
+claim | We checked the reasons shown in both van arguments
+claim | We compared both van arguments with the Rust reader
+claim | An outside reader used the van example to change a decision
+
+support | We checked the original verdict at every setting | The van file and web engine match the tested copies ; The separate calculation matches the tested copy ; We checked the verdicts directly at all 128 settings
+support | We checked the original verdict at every setting | The van file and web engine match the tested copies ; The page and display test match the tested copies ; Two browsers passed all 256 checks of verdicts and reasons
+support | We checked the reasons shown in both van arguments | The van file and web engine match the tested copies ; The page and display test match the tested copies ; Two browsers passed all 256 checks of verdicts and reasons
+support | We compared both van arguments with the Rust reader | The van file and web engine match the tested copies ; The Rust reader and comparison match the tested copies ; The web engine and Rust agreed on 257 readings
+
 # Distinguish recorded activity from its interpretation.
 observation | Three retained stars at the December snapshot
 observation | Issue 2 mentioned four projects

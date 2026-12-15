@@ -4,6 +4,8 @@ The guard remembers a van arriving before an alarm sounded. Three newspapers rep
 
 Did the van arrive before the alarm?
 
+[Try a version with a closing bell](https://factgraph.org/try/). Change the argument so the log relies on the same guard. Then set aside his identification of the van.
+
 ## Keep the parts someone else might dispute
 
 A reporter may have an excellent recording of a mistaken witness. Someone should be able to rely on the recording while doubting the witness.

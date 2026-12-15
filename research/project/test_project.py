@@ -217,6 +217,38 @@ class History(unittest.TestCase):
                                      "open" if claim in expected else "supported")
         self.assertEqual(p.check(path)["status"], "supported")
 
+    def test_what_the_reader_shows_and_what_the_engine_returns(self):
+        # A visitor can set aside the same evidence on a much smaller page.
+        excerpt = p.ROOT / "docs/try/checks.graph"
+        self.assertIn(excerpt.read_text(), p.GRAPH.read_text())
+        verdict = "We checked the original verdict at every setting"
+        reasons = "We checked the reasons shown in both van arguments"
+        native = "We compared both van arguments with the Rust reader"
+        decision = "An outside reader used the van example to change a decision"
+        for path, lost in [
+            ("docs/try/app.js", {reasons}),
+            ("experiments/032-reader/browser.cjs", {reasons}),
+            ("experiments/032-reader/reader.test.js", set()),
+            ("src/document.rs", {native}),
+            ("examples/rehearsal_graph.rs", {native}),
+            ("docs/try/reader.wasm", {verdict, reasons, native}),
+            ("docs/try/depot.graph", {verdict, reasons, native}),
+        ]:
+            with self.subTest(edit=path):
+                missing = [v["premise"] for v in p.FILES.values() if path in v["files"]]
+                self.assertTrue(missing)
+                for claim in [verdict, reasons, native, decision]:
+                    result = p.check(claim, missing, graph=excerpt)
+                    # Only the full graph echoes unrelated assumptions.
+                    full = p.check(claim, missing)
+                    self.assertEqual(result["view"], [])
+                    self.assertEqual(result, {**full, "view": []})
+                    self.assertEqual(result["status"],
+                                     "open" if claim in lost or claim == decision else "supported")
+        direct, display, common = map(premise, ["reader_math", "reader_page", "reader_web"])
+        self.assertEqual(ways(p.check(verdict, [common, direct, display])),
+                         {frozenset([common, direct]), frozenset([common, display])})
+
     def test_interest_does_not_establish_reuse(self):
         self.assertEqual(p.check(INTEREST, [STARS])["status"], "supported")
         self.assertEqual(p.check(SUGGESTION)["status"], "supported")

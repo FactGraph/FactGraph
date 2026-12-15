@@ -29,6 +29,8 @@ Someone without a rare book can [try a different question on page 91](https://fa
 
 A reader who works with spreadsheets can [check our recount](https://factgraph.org/blog/when-no-studies-remain/). The authors shared their data and methods. We want to make it easier to understand the result. A hunt for errors in someone else's paper could discourage people from sharing data.
 
+Someone with a different explanation can [edit an argument](https://factgraph.org/try/). The strongest reply here would be a reason we missed that changes a conclusion, plus a case where the old and new versions give the same answer. A reader can also [question our evidence for the page itself](https://factgraph.org/try/?case=checks). The page sends us no record of the edits.
+
 Someone with a table of their own can [try the overlap calculator](https://factgraph.org/overlap/). The fictional library register gives a reader a way to look for a counterexample before seeing the argument. A second invitation asks whether they can break a limit with public or fictional data. Leave personal records out of a public report.
 
 [Were they the same 27?](https://factgraph.org/blog/the-same-27/) gives a reader two groups from a published table. Try an example with no names in common. Can the number of people with repeated pairs drop below eight? The page offers all 73 fictional records for a check by hand or in a spreadsheet. A useful reply could be a counterexample or an account of which part of the question was hard to follow. No personal data are needed.

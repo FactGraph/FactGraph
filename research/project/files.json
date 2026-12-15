@@ -1,11 +1,11 @@
 {
   "rules": {
-    "revision": "f6c9925bdb0435c9ffa7552869bfb36be9727991",
+    "revision": "a0de80ee12b7318c6fe75a82b663d8fb9e684b86",
     "premise": "Files used to generate the rules",
     "files": {
-      "Cargo.toml": "fbada14b84541251a6274dceb7c82e37cf02e8701c06cab15a283d7fd6c9cad2",
+      "Cargo.toml": "a2dcc28729482801c5623ca0617293ea66ac4a87b776a5043c350bad228ae70f",
       "Cargo.lock": "375839bfd217e88744711d83fd3f22a906fd7e61c7177f65763b3a4e5ab587ff",
-      "src/lib.rs": "c4aa9cac20f4f55c686b1f23da12c19e4eaee91de9879981f8624250b2711143",
+      "src/lib.rs": "edf2ffbf57d4c345fbedb18dec1b53ed9e32ba9259c7f60a74dc54c1ba9b6aca",
       "src/support.rs": "f15c528c2b6c1bd442d5f0887a183028834c8b9b848927f69dce8917796f0030",
       "src/support/withdrawals.rs": "fef2de890936f1f479279514e42668499c430dc6f4453243c700d8917a700636",
       "examples/page91.rs": "1a681c452f8c95051d9b3e67ede7c6bb2624eb432963edd33c847a092a2da30b",
@@ -115,11 +115,11 @@
     }
   },
   "gaps": {
-    "revision": "33699a689f3eedd9405e2a5e8b642347e1586853",
+    "revision": "a0de80ee12b7318c6fe75a82b663d8fb9e684b86",
     "premise": "Exchange proof and build instructions",
     "files": {
       "proof/Gaps.lean": "1aa80b078c29638c66f66e49e911686f348e1f2095cf9477dd9b6593053ffc42",
-      "Makefile": "f0464be4e4f1fe6510e0ade9c1547959b219dae9663fee58efd65a1f1edc8266"
+      "Makefile": "8647f6bafbbba1e9560da6ee7353ae8a865cf3492703156cf05128a47dc77d38"
     }
   },
   "transfer": {
@@ -130,11 +130,11 @@
     }
   },
   "threshold": {
-    "revision": "33699a689f3eedd9405e2a5e8b642347e1586853",
+    "revision": "a0de80ee12b7318c6fe75a82b663d8fb9e684b86",
     "premise": "Nested threshold proof and checker",
     "files": {
       "proof/Headcounts.lean": "4b2fb585c770635d1469e61f4ae5eff6f7bb0713a2f10b0eed99f440abcc4ac6",
-      "Makefile": "f0464be4e4f1fe6510e0ade9c1547959b219dae9663fee58efd65a1f1edc8266",
+      "Makefile": "8647f6bafbbba1e9560da6ee7353ae8a865cf3492703156cf05128a47dc77d38",
       "experiments/004-cyrus/lake-manifest.json": "556b8e9f22c2f30b67eb19c9daa5ae5d70d6c772f53fa4751bdcf64e8c8a2a94",
       "experiments/004-cyrus/lakefile.toml": "65115e34ad4802e92def509ceb58bbc0b31a6835039f76f2f61949a6ea5313ec",
       "experiments/004-cyrus/lean-toolchain": "5317c8854953eedca0a84a65376b6d17b5e875e6fc51f3086b1631d86d29b29c"
@@ -182,6 +182,46 @@
       "docs/blog/the-same-27/pairs.js": "d20b0dc93e0a258eccdec708db9155ad00d24a3e14ad036809260720d60cf671",
       "experiments/030-overlap/check_linked.cjs": "1f9c11daa2a611e6b37edf14b9b298d99769d12807d2391241395db4ba3c0985",
       "experiments/030-overlap/counts.csv": "866f44c470a889a75beead5b0439ab4b27340c81f7623088b924390f5e8d4bfb"
+    }
+  },
+  "reader_web": {
+    "revision": "a0de80ee12b7318c6fe75a82b663d8fb9e684b86",
+    "premise": "The van file and web engine match the tested copies",
+    "files": {
+      "docs/try/depot.graph": "d7f634b0ce427cd0ee14fc43c1c38cefe23cae53331feb9eff9ebc6279f6e41f",
+      "docs/try/reader.js": "831d6138aa7f89c254c25ffd07e78c703d4e722cc683ed27a0b7c84c6e49e731",
+      "docs/try/reader.wasm": "e53dc35b7f3205e7c98f6a539409132e2af1b2620daab4552ffa200cff22ecfb"
+    }
+  },
+  "reader_math": {
+    "revision": "a0de80ee12b7318c6fe75a82b663d8fb9e684b86",
+    "premise": "The separate calculation matches the tested copy",
+    "files": {
+      "experiments/032-reader/reader.test.js": "4b16bc34dbb8b5fe37728f293dc15f0d4203d28b6b2a228f737b5dd0a3340ebb"
+    }
+  },
+  "reader_native": {
+    "revision": "a0de80ee12b7318c6fe75a82b663d8fb9e684b86",
+    "premise": "The Rust reader and comparison match the tested copies",
+    "files": {
+      "Cargo.toml": "a2dcc28729482801c5623ca0617293ea66ac4a87b776a5043c350bad228ae70f",
+      "Cargo.lock": "375839bfd217e88744711d83fd3f22a906fd7e61c7177f65763b3a4e5ab587ff",
+      "src/lib.rs": "edf2ffbf57d4c345fbedb18dec1b53ed9e32ba9259c7f60a74dc54c1ba9b6aca",
+      "src/support.rs": "f15c528c2b6c1bd442d5f0887a183028834c8b9b848927f69dce8917796f0030",
+      "src/support/withdrawals.rs": "fef2de890936f1f479279514e42668499c430dc6f4453243c700d8917a700636",
+      "src/document.rs": "feb7ba8cb520b15cfbd36b63046d9befb858ab610cf858feae6f54699c0806c7",
+      "examples/rehearsal_graph.rs": "8682ccf12461c1b70c5884d798d4ec16bb5938e79a4223c2c4ebf158cd7ec6b4",
+      "experiments/032-reader/compare.cjs": "599854cbc2dfe80fb7199f01d2ff4f97048a42a9911f9b7ebcd2acc64ff8f843"
+    }
+  },
+  "reader_page": {
+    "revision": "fea32348c2f2b29d7f7719d0d9cd8b05897327b1",
+    "premise": "The page and display test match the tested copies",
+    "files": {
+      "docs/try/index.html": "d48d1b27a86741158f8d9c1418de21acfee34310f940bb2f6b656240b75f4d3d",
+      "docs/try/app.js": "ef557ea4dc5ea90c7116385a47128ee020c70b5a6c5f80a38fcf71a84f622b18",
+      "docs/try/reader.css": "4ebc297f5066fe1ad50cdaf9f8cc83aea5177cd2458b96c71e1351b1dde48dcc",
+      "experiments/032-reader/browser.cjs": "91caa9919c0eb616e46ec97c8d5347c25fedffb50ffc42c74e37393dabd11465"
     }
   }
 }

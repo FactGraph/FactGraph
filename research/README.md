@@ -9,6 +9,7 @@ Our [first decision](rounds/001/) gave a pencil calculation and a planner the sa
 * [The fourth round](rounds/004/results.md) asked what a passing build left out. It turned up a spreadsheet check that passed when we reversed the two numbers we told readers to look at.
 * In [round five](rounds/005/results.md) we tried to predict one survey answer from another. Changing how we scored the same guesses could reverse the result.
 * We [picked two ways to score the prediction](rounds/006/) before seeing any paired answers. [Our guess failed both ways](rounds/006/results.md).
+* [Round seven](rounds/007/results.md) put the support engine in a web page. We hid a premise in a test copy. Every verdict still passed the first test. [Try the record of our checks](https://factgraph.org/try/?case=checks).
 * [Run FactGraph on this project](project/). Check what happens to a proof, a worksheet or a claim about a reader’s influence when the evidence changes.
 * [Backtest a cost forecast](costs/). The test uses project history available before each run.
 

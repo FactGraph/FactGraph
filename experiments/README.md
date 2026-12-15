@@ -4,6 +4,8 @@ These experiments explore individual questions. The code and interfaces will cha
 
 ## Run a first example
 
+[Try FactGraph in your browser](https://factgraph.org/try/). Turn a premise off or [write your own argument](032-reader/). Save the file and you can check it again with Rust.
+
 From the repository root, run the [witness example](../examples/witness.rs) with Rust and Cargo. It needs no data download.
 
 ```sh

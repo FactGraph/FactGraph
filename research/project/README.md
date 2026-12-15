@@ -6,6 +6,8 @@ We also looked for evidence that anyone had done something differently because o
 
 Both questions ask how far a piece of evidence goes. We put them in [one graph](project.graph) and used FactGraph to see what survives a challenge.
 
+[Try the checks on the reader itself](https://factgraph.org/try/?case=checks). Set aside the match for the page and display test. The original verdict still has a check. Use the arrow to go to the second claim. The reasons shown on screen have lost their only check. The last claim asks about a change in a reader's decision. Even with every switch on, it stays open.
+
 ## Try a change
 
 From the repository root, build the existing [graph reader](../../examples/rehearsal_graph.rs) and run the check with Python 3.10 or later.
@@ -13,6 +15,7 @@ From the repository root, build the existing [graph reader](../../examples/rehea
 ```sh
 cargo build --locked --release --example rehearsal_graph
 python3 -B research/project/check_project.py
+python3 -B research/project/check_project.py --edit docs/try/app.js
 python3 -B research/project/check_project.py --edit docs/check/rules.css
 python3 -B research/project/check_project.py --edit docs/overlap/limits.js
 python3 -B research/project/check_project.py --without 'We accept the transcription of the VITALITY rule and the released inputs'
@@ -24,6 +27,7 @@ An open result means we lack support in this record. “Would suffice” lists a
 
 | Change | Which check loses support? | What can we still say? |
 | --- | --- | --- |
+| Edit the [van page](../../docs/try/app.js) | The display check on the reasons | The direct calculation still checks the engine's verdict. The same files still match the command line. |
 | Edit the HTML answer | The comparison in two browsers | Lean checked the calculation. The CSS rules still match the Rust output. |
 | Edit `docs/check/rules.css` | Both the Rust comparison and the browser comparison | The Lean result still applies to the recorded calculation. |
 | Replace the [blank worksheet](../../docs/blog/when-no-studies-remain/worksheet.xlsx) | The run in LibreOffice Calc | The Python recount still gives the same split of 218. |
@@ -41,6 +45,12 @@ The [hashes](files.json) refer to specific commits. We chose which files count. 
 [Git diff](https://git-scm.com/docs/git-diff) is enough to see the edits. [DVC](https://dvc.org/doc/command-reference/status) can track changed dependencies in a pipeline. Here we wanted to ask which reasons still stand when someone doubts an interpretation even though no file has changed.
 
 Run `make proof-tables` and `cargo test --locked --release --test page91` to repeat the page checks. If Node can load Playwright and both browsers are installed, run `node research/project/browser.cjs` locally or `node research/project/browser.cjs https://factgraph.org/check/` against the public page. The [worksheet instructions](../../experiments/029-retractions/#run-the-recount) include the two source downloads.
+
+## A missing reason that left every verdict intact
+
+The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).
+
+The [small graph](../../docs/try/checks.graph) is an excerpt of the full record. A [test](test_project.py) checks both the text and the answers after simulated edits. The small graph assumes the files match. This script checks their bytes. A change to the Rust source puts the comparison with that source in question. The distributed browser program is a separate file. An edit to Rust alone leaves a result obtained from those same distributed bytes intact. To check the connection again, rebuild the native example and run [the comparison](../../experiments/032-reader/compare.cjs).
 
 ## A wrong input that gave the right answer
 
