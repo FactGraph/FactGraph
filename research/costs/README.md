@@ -101,6 +101,20 @@ The log opened at 00:42:06.762 UTC. The worker took it at 00:42:07 without a que
 
 On 15 December the log opened at 01:03:19.145 UTC. Pickup was in the same second. Fetching began at 01:03:31. Verification ran from 01:03:35 to 01:09:11. The final log write was at 01:09:11.648. We counted 190 Rust, 310 Python and 41 JavaScript test invocations. The proofs passed. We ran the interactive checks separately in Chromium and WebKit.
 
+## Five forecasts on the second machine
+
+The [exchange proof and updated study checks](https://github.com/FactGraph/FactGraph/commit/8a84bfd80e33596adab0e5a25eeddfde1c82c62a) passed. On 15 December the log opened at 01:27:37.354 UTC. Pickup was in the same second. Fetching began at 01:27:51. Verification ran from 01:27:54 to 01:33:32. The last log write was at 01:33:32.882. We counted 190 Rust, 315 Python and 41 JavaScript test invocations.
+
+| Run on B | Forecast (s) | Elapsed (s) | Under by (s) |
+| --- | ---: | ---: | ---: |
+| 1 | 303 | 334.5 | 31.5 |
+| 2 | 335 | 350.3 | 15.3 |
+| 3 | 350 | 351.8 | 1.8 |
+| 4 | 352 | 352.5 | 0.5 |
+| 5 | 353 | 355.5 | 2.5 |
+
+The median miss is 2.5 seconds. All five forecasts were low as the suite grew. Copying the last time gives **356 seconds** for the next comparable run. A job with only 356 seconds to spare would have little protection against an overrun. We'll keep the forecast separate from the time we reserve.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
