@@ -80,6 +80,8 @@ At [`dca6215`](https://github.com/FactGraph/FactGraph/commit/dca6215) we added t
 
 We repeated that test at [`716f30d`](https://github.com/FactGraph/FactGraph/commit/716f30de0e8771f634b072bef9768d9070170a0d) after adding `proof-pairs` to `verify`. The exit codes were again 0, 2 and 0. Adding the minus sign left both previews unchanged. A separate 63-second run of `proof-pairs` succeeded. Adding the same false equality to its last file made Make exit with code 2. The graph's instructions record still covers the overlap check alone.
 
+At [`6f73574`](https://github.com/FactGraph/FactGraph/commit/6f7357461e6819d4ccee10b827569c643ad31590) we added the proof about cores to the same target. We repeated both checks on Linux. The overlap exit codes stayed at 0, 2 and 0, with identical previews. The full set-pair target took 81 seconds. The false equality at the end of `PairsAudit.lean` made Make exit with code 2.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).
