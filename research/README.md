@@ -27,6 +27,7 @@ Our [first decision](rounds/001/) gave a pencil calculation and a planner the sa
 * [Round twenty-two](rounds/022/results.md) let a simpler account correct one reply. All eleven extra fits disappeared. [Nine invented answers](../experiments/035-rail/tolerance.md) show how overlapping contradictions can survive any one correction.
 * [Round twenty-three](rounds/023/results.md) counted the orders left over in a permutation proof. It gave an exact answer to a question about the [arrows](../experiments/037-directions/) in large dimensions.
 * [Round twenty-four](rounds/024/results.md) made the count exact in every positive dimension for points that survive two deletions. [Six ways to make one target](../papers/two-deletions/paper.pdf#page=11) show why four dimensions can need sixteen points.
+* [Round twenty-five](rounds/025/) kept the dimension at three. [One arc](rounds/025/nine.md) in a polygon let us rule out the need for a forty-first point after nine deletions.
 * [Run FactGraph on this project](project/). Check what happens to a proof, a worksheet or a claim about a reader’s influence when the evidence changes.
 * [Backtest a cost forecast](costs/). The test uses project history available before each run.
 

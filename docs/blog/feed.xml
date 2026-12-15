@@ -4,12 +4,20 @@
   <title>FactGraph research notes</title>
   <link rel="self" type="application/atom+xml" href="https://factgraph.org/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://factgraph.org/blog/"/>
-  <updated>2026-12-16T05:13:42+13:00</updated>
+  <updated>2026-12-16T07:22:02+13:00</updated>
   <author>
     <name>FactGraph</name>
     <uri>https://factgraph.org/</uri>
   </author>
   <icon>https://factgraph.org/favicon-32.png</icon>
+  <entry>
+    <id>https://factgraph.org/blog/forty-points/</id>
+    <title>Forty points in balance</title>
+    <link rel="alternate" type="text/html" href="https://factgraph.org/blog/forty-points/"/>
+    <published>2026-12-16T07:22:02+13:00</published>
+    <updated>2026-12-16T07:22:02+13:00</updated>
+    <summary>I’ve erased nine of these forty points. I can still balance four survivors at the centre. Can you stop me with one more?</summary>
+  </entry>
   <entry>
     <id>https://factgraph.org/blog/take-away-any-two/</id>
     <title>Take away any two</title>

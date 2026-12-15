@@ -1,5 +1,11 @@
 # FactGraph papers
 
+## [Convex hulls after deletions in three dimensions](three-dimensions/)
+
+15 December 2026 UTC · Preprint 1 · [PDF](three-dimensions/paper.pdf) · [LaTeX](three-dimensions/paper.tex) · [Lean](three-dimensions/lean/) · [Prior work](three-dimensions/prior-art.md)
+
+For the second part of [Problem 7.4](https://arxiv.org/pdf/2108.08804v2#page=32), fix the dimension at three and vary the number of deletions. For zero through nine deletions we get four times that number plus four. [Erase a point or move an arc](https://factgraph.org/blog/forty-points/) to see why the last case comes down to one missing hit.
+
 ## [How many points suffice after two deletions?](two-deletions/)
 
 15 December 2026 UTC · Preprint 1 · [PDF](two-deletions/paper.pdf) · [LaTeX](two-deletions/paper.tex) · [Lean](two-deletions/lean/) · [Prior work](two-deletions/prior-art.md)

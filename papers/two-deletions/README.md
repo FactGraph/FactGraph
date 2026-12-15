@@ -12,7 +12,7 @@ $$
 f(d,2)=\max\left\{3(d+1),\ p+s\binom{p}{2}\right\}.
 $$
 
-This answers the first part of [Bárány and Kalai’s Problem 7.4](https://arxiv.org/pdf/2108.08804v2#page=32). The second part asks about any number of deletions in dimension three. The [previous paper](../set-pairs/) gave our answer for $d\ge40{,}000$.
+This answers the first part of [Bárány and Kalai’s Problem 7.4](https://arxiv.org/pdf/2108.08804v2#page=32). The second part asks about any number of deletions in dimension three. [Our next paper](../three-dimensions/) gives exact answers through nine deletions. The [previous paper](../set-pairs/) gave our answer for $d\ge40{,}000$.
 
 ## A way into the proof
 

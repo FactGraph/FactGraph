@@ -2,7 +2,7 @@
 
 **FactGraph · Preprint 1 · 15 December 2026 UTC**
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Earlier results](prior-art.md) · [Integer check](../../research/rounds/025/counts.py)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Earlier results](prior-art.md) · [Integer check](../../research/rounds/025/counts.py) · [Try the forty points](https://factgraph.org/blog/forty-points/)
 
 Suppose you can make a target point by taking a weighted average. Even if I cross out any nine points, you can still make that target. You choose the weights after seeing what I remove. How many points do you need to keep **before** I choose?
 

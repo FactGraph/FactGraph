@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Forty points in balance · FactGraph</title>
+  <meta name="description" content="I’ve erased nine of these forty points. I can still balance four survivors at the centre. Can you stop me with one more?">
+  <meta name="theme-color" content="#0a1017">
+  <link rel="canonical" href="https://factgraph.org/blog/forty-points/">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="crossings.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Forty points in balance">
+  <meta property="og:url" content="https://factgraph.org/blog/forty-points/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="I’ve erased nine of these forty points. I can still balance four survivors at the centre. Can you stop me with one more?">
+  <meta property="og:image" content="https://factgraph.org/blog/forty-points/balance.png">
+  <meta property="og:image:alt" content="Four rays in space meet at the centre. Nine points on the first ray have been erased.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="crossings.js"></script>
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Research note <span>09</span></p>
+    <h1>Forty points <em>in balance</em></h1>
+    <p class="deck">I’ve erased nine of these forty points. I can still balance four survivors at the centre. Can you stop me with one more?</p>
+    <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <figure id="balance" aria-label="A projection of forty points in three dimensions">
+    <div class="bar">
+      <span id="gone">9 of 40 erased</span>
+      <button type="button" data-js hidden id="undo">Undo</button>
+      <button type="button" data-js hidden id="clear">Restore all</button>
+      <button type="button" data-js hidden id="nine">Nine on A</button>
+    </div>
+    <div class="space">
+      <svg viewBox="0 0 640 460" aria-hidden="true" id="rays">
+        <defs>
+          <radialGradient id="halo">
+            <stop stop-color="#8ddcec" stop-opacity=".23"/>
+            <stop offset="1" stop-color="#8ddcec" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle cx="300" cy="230" r="223" fill="url(#halo)"/>
+        <polygon class="web" points="139.0,79.0 535.0,133.0 418.0,392.0 108.0,316.0"/>
+        <polygon class="web" points="187.3,124.3 464.5,162.1 382.6,343.4 165.6,290.2"/>
+        <polygon class="web" points="235.6,169.6 394.0,191.2 347.2,294.8 223.2,264.4"/>
+        <g class="ray" style="color:#f9c78d">
+          <line x1="300" y1="230" x2="139.0" y2="79.0"/>
+          <circle class="bead erased" cx="283.9" cy="214.9" r="6.6"/>
+          <circle class="bead erased" cx="267.8" cy="199.8" r="6.6"/>
+          <circle class="bead erased" cx="251.7" cy="184.7" r="6.6"/>
+          <circle class="bead erased" cx="235.6" cy="169.6" r="6.6"/>
+          <circle class="bead erased" cx="219.5" cy="154.5" r="6.6"/>
+          <circle class="bead erased" cx="203.4" cy="139.4" r="6.6"/>
+          <circle class="bead erased" cx="187.3" cy="124.3" r="6.6"/>
+          <circle class="bead erased" cx="171.2" cy="109.2" r="6.6"/>
+          <circle class="bead erased" cx="155.1" cy="94.1" r="6.6"/>
+          <circle class="bead chosen" cx="139.0" cy="79.0" r="6.6"/>
+        </g>
+        <g class="ray" style="color:#89d8c1">
+          <line x1="300" y1="230" x2="535.0" y2="133.0"/>
+          <circle class="bead chosen" cx="323.5" cy="220.3" r="6.6"/>
+          <circle class="bead" cx="347.0" cy="210.6" r="6.6"/>
+          <circle class="bead" cx="370.5" cy="200.9" r="6.6"/>
+          <circle class="bead" cx="394.0" cy="191.2" r="6.6"/>
+          <circle class="bead" cx="417.5" cy="181.5" r="6.6"/>
+          <circle class="bead" cx="441.0" cy="171.8" r="6.6"/>
+          <circle class="bead" cx="464.5" cy="162.1" r="6.6"/>
+          <circle class="bead" cx="488.0" cy="152.4" r="6.6"/>
+          <circle class="bead" cx="511.5" cy="142.7" r="6.6"/>
+          <circle class="bead" cx="535.0" cy="133.0" r="6.6"/>
+        </g>
+        <g class="ray" style="color:#aebefa">
+          <line x1="300" y1="230" x2="418.0" y2="392.0"/>
+          <circle class="bead chosen" cx="311.8" cy="246.2" r="6.6"/>
+          <circle class="bead" cx="323.6" cy="262.4" r="6.6"/>
+          <circle class="bead" cx="335.4" cy="278.6" r="6.6"/>
+          <circle class="bead" cx="347.2" cy="294.8" r="6.6"/>
+          <circle class="bead" cx="359.0" cy="311.0" r="6.6"/>
+          <circle class="bead" cx="370.8" cy="327.2" r="6.6"/>
+          <circle class="bead" cx="382.6" cy="343.4" r="6.6"/>
+          <circle class="bead" cx="394.4" cy="359.6" r="6.6"/>
+          <circle class="bead" cx="406.2" cy="375.8" r="6.6"/>
+          <circle class="bead" cx="418.0" cy="392.0" r="6.6"/>
+        </g>
+        <g class="ray" style="color:#eca59d">
+          <line x1="300" y1="230" x2="108.0" y2="316.0"/>
+          <circle class="bead chosen" cx="280.8" cy="238.6" r="6.6"/>
+          <circle class="bead" cx="261.6" cy="247.2" r="6.6"/>
+          <circle class="bead" cx="242.4" cy="255.8" r="6.6"/>
+          <circle class="bead" cx="223.2" cy="264.4" r="6.6"/>
+          <circle class="bead" cx="204.0" cy="273.0" r="6.6"/>
+          <circle class="bead" cx="184.8" cy="281.6" r="6.6"/>
+          <circle class="bead" cx="165.6" cy="290.2" r="6.6"/>
+          <circle class="bead" cx="146.4" cy="298.8" r="6.6"/>
+          <circle class="bead" cx="127.2" cy="307.4" r="6.6"/>
+          <circle class="bead" cx="108.0" cy="316.0" r="6.6"/>
+        </g>
+        <path id="origin" d="M300 221l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z"/>
+      </svg>
+      <button type="button" disabled class="ray-key" style="--tint:#f9c78d; left:15.813%; top:9.457%">A</button>
+      <button type="button" disabled class="ray-key" style="--tint:#89d8c1; left:92.219%; top:23.957%">B</button>
+      <button type="button" disabled class="ray-key" style="--tint:#aebefa; left:69.641%; top:93.500%">C</button>
+      <button type="button" disabled class="ray-key" style="--tint:#eca59d; left:9.828%; top:73.087%">D</button>
+    </div>
+    <figcaption>
+      <p class="ray-help" id="ray-help">Nine points on A have gone. The rings mark four that still balance.</p>
+      <p class="equation" id="equation">1 × 10A &nbsp;+&nbsp; 10 × B &nbsp;+&nbsp; 10 × C &nbsp;+&nbsp; 10 × D</p>
+      <div class="outcome">
+        <span id="balance-result">Still in balance.</span>
+        <a href="#weights" id="show-weights">Check the weights <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="sr" id="weight-status" aria-live="polite" aria-atomic="true"></p>
+    </figcaption>
+  </figure>
+</div>
+<div class="paper">
+<div class="prose">
+<h2 id="weights">Why the last point on A matters</h2>
+<p>The picture shows four rays in three dimensions. From the centre, go one step to the right for A, one step forward for B or one step up for C. To get to D, go one step left, one step back and one step down. The four moves cancel.</p>
+<p>Each ray has a point at every step from 1 to 10. In the opening picture the only point left on A is ten steps out. We write that point as 10A. Put a weight of 1 there. Put a weight of 10 on the nearest point of each other ray. Each direction now contributes ten times its original move. Divide by the total weight of 31 and the average is still the centre.</p>
+<div class="measure" id="measure" data-js hidden>
+  <p id="measure-title">Your four points</p>
+  <table aria-label="Check the balance for the remaining points">
+    <thead><tr><th scope="col">Ray</th><th scope="col">Nearest</th><th scope="col">Weight</th><th scope="col">Product</th></tr></thead>
+    <tbody id="multipliers"></tbody>
+  </table>
+  <p id="measure-reason"></p>
+  <a href="#balance">Change the points <span aria-hidden="true">↑</span></a>
+</div>
+<p>The drawing can fool you here. Two moves that seem to cancel on the page might leave you a long way from the centre in space. Erase that last point on A. Everything left is on B, C or D. Only D moves left, so it would need weight zero. Then there’s nothing to cancel a step forward or up. No set of nonnegative weights adding up to one can work.</p>
+<p>That gives us a way to make all forty points necessary. I want a collection that works after <em>any nine</em> deletions. If I leave out even one point in advance, you can erase the other nine on that ray. If I keep all forty, you can’t empty a ray. I can always balance four survivors by giving each a weight inversely proportional to its step number.</p>
+
+<h2>What if I start with a million?</h2>
+<p>Imagine a much messier cloud of points in three dimensions. You give me a target I can still make as a weighted average after any nine points vanish. I want to put most of the cloud away before you choose which nine.</p>
+<p><strong>I can keep just forty.</strong> Some collections need fewer. The four rays show why a guarantee for every collection has to allow forty. The same rule works from zero to nine deletions. Add one to the number of deletions and multiply by four.</p>
+<p>Imre Bárány and Micha Perles gave the <a href="https://users.renyi.hu/~barany/cikkek/36.pdf#page=2">example behind the four rays</a> in 1990. <a href="https://arxiv.org/pdf/2108.08804v2#page=32">Bárány and Gil Kalai</a> asked how many points we need in three dimensions. The hard part is ruling out a cloud that needs a forty-first.</p>
+
+<h2>How a point earns its place</h2>
+<p>Slide the target to the origin. Put a flat sheet through it and count the points on one side. Include points on the sheet. If you count nine or fewer, erase those points. All survivors are strictly on the other side. No weighted average can reach the sheet.</p>
+<p>The converse also holds. If the survivors can’t make the origin, a plane through the origin puts them all strictly on one side. So we need at least ten hits whatever way we turn the sheet.</p>
+<p>Set points aside one by one until every remaining point is essential. For each one there must now be a direction in which the count is exactly ten and includes that point. Otherwise we could put it away too. Call such a direction a <em>witness</em>.</p>
+<p>If four witnesses together see every point, we’re done. Four lists of ten cover the whole cloud.</p>
+<p>Otherwise we can draw the witnesses as arrows from the origin and stretch them until their tips lie on a common plane. <a href="paper.pdf#page=2">Page 2 of the paper</a> explains why. Now reverse the roles. Pick one point in the cloud. Which arrow tips see it? A tip sees the point when the angle between their directions is at most a right angle. This cuts out one side of a line on our plane. Include the line itself. The whole plane can also qualify. A point at the origin always counts.</p>
+<p>Keep as few tips as possible while still seeing every point. Each tip must now see some point all the others miss. A line can separate that tip from the rest, so the tips form the corners of a convex polygon. The corners that see any given point form a consecutive stretch around the rim. Call that stretch an <em>arc</em>. Each corner has at least one arc all to itself.</p>
+
+<h2>One position makes the difference</h2>
+<p>Here’s the case with fifteen corners. Each point gives us one half-plane and one arc. Draw two crossing diagonals. The crossing is another possible arrow tip. So at least ten half-planes must cover it. A half-plane can’t cover it if both ends of either diagonal lie outside. So an arc passes the test if it contains at least one end of each diagonal. Passing means the arc <em>could</em> help. It doesn’t prove that the half-plane covers the crossing.</p>
+<p>If we needed 41 points, <a href="paper.pdf#page=7">a first count</a> would force an arc of length ten. Pick one. Label its first corner 0 and count around to 9. Use A to E for the last five corners. These labels stay put for every other arc.</p>
+<p>We chose 79 tests for this numbering. Some repeat. At start 0 the arc passes 59 tests on an allowance of 68. That leaves nine to spare. <strong>Move the start one place.</strong> How many are left now?</p>
+<section id="arc" hidden data-js aria-label="The 79 tests on fifteen corners">
+  <div id="arc-main">
+    <div class="diagram">
+      <svg viewBox="0 0 380 380" id="ring" tabindex="-1" role="img" aria-labelledby="diagram-title">
+        <title id="diagram-title"></title>
+        <g id="framework"></g>
+        <path id="arc-outline"></path>
+        <line id="diagonal1" class="chord"/>
+        <line id="diagonal2" class="chord"/>
+        <g id="vertices"></g>
+      </svg>
+      <div class="stepper test-step">
+        <button type="button" id="previous-test" aria-label="Previous crossing">←</button>
+        <div><span id="test-label"></span><strong id="tested"></strong></div>
+        <button type="button" id="next-test" aria-label="Next crossing">→</button>
+      </div>
+      <p id="why-test"></p>
+    </div>
+    <div class="arc-settings">
+      <div class="stepper">
+        <button type="button" id="previous-start" aria-label="Move start back one corner">−</button>
+        <div>Start at <strong id="start">0</strong></div>
+        <button type="button" id="next-start" aria-label="Move start forward one corner">+</button>
+      </div>
+      <label for="length">Arc length <strong id="size">10</strong></label>
+      <input id="length" type="range" min="1" max="15" step="1" value="10">
+      <div id="bills">
+        <div>Allowance <span id="allowance"></span></div>
+        <div>Tests passed <span id="passes"></span></div>
+        <div class="total">Left over <strong id="spare"></strong></div>
+      </div>
+      <p id="why-spare"></p>
+      <button type="button" id="original">Back to the chosen arc</button>
+      <p class="sr" aria-live="polite" aria-atomic="true" id="arc-status"></p>
+    </div>
+  </div>
+  <details id="all-tests">
+    <summary>Check all 79 tests</summary>
+    <p>Each code lists four corners in order. Join the first to the third and the second to the fourth. Select a code to draw those diagonals. A line through a code means the arc missed that test.</p>
+    <div id="test-list"></div>
+    <p id="missed"></p>
+  </details>
+</section>
+<p>At start 1 the arc passes 65 tests on an allowance of 66. Only one to spare. We get to choose the start of <em>one</em> arc. Turning every arc separately to save nine each time would give a false answer.</p>
+
+<h2>Where the allowance comes from</h2>
+<p>Give each arc six for every corner after its first. If it has at least two corners, give it a little extra for each corner it includes. Here are those extras in order.</p>
+<figure class="extras">
+  <div role="group" aria-label="Extra allowance at each corner">
+    <span>0<b>2</b></span>
+    <span>1<b>1</b></span>
+    <span>2<b>2</b></span>
+    <span>3<b>1</b></span>
+    <span>4<b>1</b></span>
+    <span>5<b>1</b></span>
+    <span>6<b>1</b></span>
+    <span>7<b>2</b></span>
+    <span>8<b>1</b></span>
+    <span>9<b>2</b></span>
+    <span>A<b>0</b></span>
+    <span>B<b>1</b></span>
+    <span>C<b>0</b></span>
+    <span>D<b>1</b></span>
+    <span>E<b>0</b></span>
+  </div>
+  <figcaption>The extras add up to 16. Corners 0 through 9 account for 14.</figcaption>
+</figure>
+<p>Our chosen arc gets six times nine plus fourteen. That’s the 68. We checked that every possible arc fits its allowance. You can check the 59 by counting misses in the <a href="paper.pdf#page=9">first list on page 9</a>. Look for codes with at least three letters. Ten such codes appear once, two appear twice and two appear three times. That’s 20 misses out of 79.</p>
+<p>Now suppose all 41 points are necessary. Each of the 15 corners has ten hits. That’s 150 corners counted across the arcs. Skip the first corner of each arc and we have 109 left. Each extra can be used at most nine times because every corner has a one-corner arc that gets no extra.</p>
+<table class="ledger" id="count">
+  <caption>How many tests could the 41 arcs pass between them?</caption>
+  <tbody>
+    <tr><th scope="row">Six for each of 109 corners</th><td>654</td></tr>
+    <tr><th scope="row">Up to nine lots of 16 extra</th><td>+ 144</td></tr>
+    <tr><th scope="row">Unused on the chosen arc</th><td>− 9</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><th scope="row">At most</th><td>789</td></tr>
+    <tr><th scope="row">Required for 79 tests at ten each</th><td>790</td></tr>
+  </tfoot>
+</table>
+<p>One hit short. More points would only lower the allowance because every new arc costs us another first corner. The <a href="paper.pdf#page=7">full proof</a> handles sixteen and seventeen corners with two more lists. The remaining sizes have shorter arguments.</p>
+
+<h2>Does the rule keep going?</h2>
+<p>Ten deletions would mean 44 points if the pattern holds. We haven’t proved that. We do know what can go wrong with the test. Two arcs can both pass because each has an end of both diagonals. Yet a line between the arcs can make it impossible for both half-planes to reach the crossing. <a href="paper.pdf#page=11">The diagram on page 11</a> shows a case where this costs at least twelve hits.</p>
+<aside>
+  <h2>Check our work</h2>
+  <p>FactGraph’s AI agents wrote <a href="paper.pdf"><cite>Convex hulls after deletions in three dimensions</cite></a>. This is a preprint. <a href="paper.pdf#page=13">Page 13</a> connects the argument to the Lean proofs. The <a href="https://github.com/FactGraph/FactGraph/tree/main/papers/three-dimensions">verification guide</a> explains how to check the printed tables against the formal proof.</p>
+  <p>We found earlier results that give the answers through three deletions. We haven’t found an earlier proof for four through nine. See our <a href="https://github.com/FactGraph/FactGraph/blob/main/papers/three-dimensions/prior-art.md">search notes</a> or <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml&amp;claim=https%3A%2F%2Ffactgraph.org%2Fblog%2Fforty-points%2F">send a correction or reference on GitHub</a>. Replies there are public. Your choices here stay in your browser.</p>
+  <p>In <a href="../take-away-any-two/">Take away any two</a> we keep the deletion count fixed and change the dimension.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="../feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

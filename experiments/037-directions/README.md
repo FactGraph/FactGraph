@@ -130,3 +130,17 @@ BROWSER=webkit node experiments/037-directions/cards-browser.cjs http://127.0.0.
 ```
 
 In each browser we checked 697 selections at 320 and 1,280 pixels. That includes the empty selection and every single card. We also tried keyboard input and a copy with JavaScript off. Eight broken displays failed the checks. We changed a card, a multiplier, a sum, a count, a score and the target. We hid an explanation and a score. [The proof for arbitrary point sets](../../papers/two-deletions/) is separate.
+
+## Forty points in balance
+
+[Try the four rays and the fifteen corners](https://factgraph.org/blog/forty-points/). [Page 2](../../papers/three-dimensions/paper.pdf#page=2) shows why the rays work. [Page 9](../../papers/three-dimensions/paper.pdf#page=9) lists the crossing tests. Run these checks from the root after starting the same server.
+
+```sh
+node --test experiments/037-directions/crossings.test.js
+BROWSER=chromium node experiments/037-directions/crossings-browser.cjs http://127.0.0.1:8000/blog/forty-points/ --faults
+BROWSER=webkit node experiments/037-directions/crossings-browser.cjs http://127.0.0.1:8000/blog/forty-points/ --faults
+```
+
+The first check reads the list in the LaTeX source. Starting at corner 2 with five corners gives 30 passes. Change 0127 to 0126 and we get 31 against the same allowance of 30. Changing the order of the tests leaves the answer alone.
+
+Both browsers checked 1,001 distributions of at most ten erasures at widths of 320 and 1,280 pixels. We also tried all 225 arcs and selected each of the 63 distinct crossings. Six faults changed a weight, the verdict, the pass count, a diagonal, the final sum and a test code. Two more checks hid the explanation and the unused allowance. The [Lean proof](../../papers/three-dimensions/) covers arbitrary finite point sets in three dimensions.
