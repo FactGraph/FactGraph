@@ -86,6 +86,8 @@ At [`99d1ad4`](https://github.com/FactGraph/FactGraph/commit/99d1ad4a0fc2af52484
 
 At [`3b075bf`](https://github.com/FactGraph/FactGraph/commit/3b075bf51ee973e8067d2584ea9dc8926d79d4d7) the full verification target includes `proof-two-deletions`. We repeated the overlap checks on a clean Linux export. The exit codes were 0, 2 and 0. Both previews matched. The new target took about 188 seconds including the earlier proofs. Adding a purported proof of `0 = 1` to the end of `TwoAudit.lean` stopped Make with exit code 2. We also [checked the transitive axioms](../rounds/024/checks.md) after removing one proof.
 
+At [`c869a5f`](https://github.com/FactGraph/FactGraph/commit/c869a5fcc09bf46d4d2f0d57d21d163d72d84c02) we added `proof-three-dimensions`. The overlap test in a clean export on macOS returned 0, 2 and 0. Both previews matched. The combined proof target passed on Linux in 321 seconds including the first Mathlib download. The instructions record still concerns the overlap test alone.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).

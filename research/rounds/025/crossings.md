@@ -2,7 +2,7 @@
 
 15 December 2026 UTC · [Question](README.md) · [Integer check](counts.py)
 
-Put $k=b+1$. We get $f(3,b)=4k$ for $0\le b\le8$ and an upper bound of order $k\log k$ for all $b$. This argument does not require the polygon conjecture. We give the geometric argument on paper. A short Python check verifies the integer tables.
+Put $k=b+1$. We get $f(3,b)=4k$ for $0\le b\le8$ and an upper bound of order $k\log k$ for all $b$. This argument does not require the polygon conjecture. [Lean](../../../papers/three-dimensions/lean/ThreeDimensions.lean) checks both finite bounds from the definition of the core. A short Python check verifies the integer tables separately.
 
 ## How many witnesses do we need?
 
@@ -97,3 +97,13 @@ On thirteen vertices put the following arcs at **each** start.
 This gives 390 arcs. Each vertex sees 97. All 715 quadrilaterals have at least 97 eligible arcs. Yet $390>4\cdot97$.
 
 Here is the lost information. Exactly 97 arcs are eligible at $(0,1,3,9)$. Four copies hit just $12,0,1$ and four others hit just $3,\ldots,10$. The line through 2 and 11 separates the two open caps. No point of the polygon can lie in a side from each group. At most 93 of the eligible arcs could cover the crossing. This rules out a geometric realization at depth 97 for every shape of the polygon. It also tells us what a stronger argument could use.
+
+Chat found a way to account for twelve losses at a single crossing. Take $(0,3,6,9)$. Again there are 97 eligible arcs. Pair up distinct copies as follows. Endpoints are inclusive and indices wrap at 13.
+
+| Four copies of | Pair three with | Pair one with |
+|---|---|---|
+| $0,\ldots,3$ | $5,\ldots,10$ | $6,\ldots,11$ |
+| $6,\ldots,9$ | $12,\ldots,4$ | $11,\ldots,3$ |
+| $3,\ldots,6$ | $8,\ldots,0$ | $9,\ldots,1$ |
+
+Each pair leaves a spare vertex in each gap between its two arcs. Join the spare vertices. One member of the pair must miss the crossing, so at most 85 can cover it. The Python check verifies the gaps and makes sure no copy is spent twice. This example is separate from the Lean proofs.

@@ -149,6 +149,26 @@ def obstruction():
     assert scores[q] == k and eligible(near, q) and eligible(far, q)
     assert sum(num for arc, num in arcs if arc == near) == 4
     assert sum(num for arc, num in arcs if arc == far) == 4
+    # One crossing can lose several pairs of supports at once.
+    # In each pair two unused vertices give a separating chord.
+    q = (0, 3, 6, 9)
+    assert scores[q] == k
+    left = {(a, s): count for a in range(m) for s, count in lengths.items()}
+    lost = 0
+    for start, first, second in [(0, 5, 6), (6, 12, 11), (3, 8, 9)]:
+        for other, num in [(first, 3), (second, 1)]:
+            a = (start, 4)
+            b = (other, 6)
+            for key in (a, b):
+                r, s = key
+                arc = {(r + j) % m for j in range(s)}
+                assert eligible(arc, q)
+                assert left[key] >= num
+                left[key] -= num
+            gap = (other - start) % m
+            assert 4 < gap and gap + 6 < m
+            lost += num
+    assert scores[q] - lost == 85
     return scores
 
 
