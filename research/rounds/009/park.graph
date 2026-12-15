@@ -1,0 +1,28 @@
+# East Side Coastal Resiliency, 23 February 2023.
+# See results.md for sources. Each test concerns that day alone.
+# We start with a literal reading of the meeting record.
+# We leave the land counted in the fraction open.
+
+observation | The team reported no access from Stuyvesant Cove Park to East River Park
+observation | Slide 11 directs people to street entrances
+observation | Slide 13 shows 52 percent open in the PA1 update
+observation | The January question asks for percentages to return
+observation | The meeting record credits a request for the percentage
+
+assumption | The report is accurate for every route inside the parks
+assumption | The route in request 188 must cross between these parks
+assumption | The chart accurately covers just the land in request 186
+
+claim | People could go south from Solar One to Montgomery Street inside the parks
+claim | A break between the parks prevented the trip inside
+claim | The project listed a way back in from the street
+claim | At least half of East River Park was open
+claim | The group asked for percentages and the city credited a request
+
+support | A break between the parks prevented the trip inside | The team reported no access from Stuyvesant Cove Park to East River Park ; The report is accurate for every route inside the parks ; The route in request 188 must cross between these parks
+oppose | Through access | People could go south from Solar One to Montgomery Street inside the parks | A break between the parks prevented the trip inside
+support | The project listed a way back in from the street | Slide 11 directs people to street entrances
+support | At least half of East River Park was open | Slide 13 shows 52 percent open in the PA1 update ; The chart accurately covers just the land in request 186
+support | The group asked for percentages and the city credited a request | Slide 13 shows 52 percent open in the PA1 update ; The January question asks for percentages to return ; The meeting record credits a request for the percentage
+
+without | The chart accurately covers just the land in request 186

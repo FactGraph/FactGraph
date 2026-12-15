@@ -19,3 +19,5 @@ Go further if we can recover the request, a dated response and one real way the 
 The competing use of this time is a check of how easily a reader can challenge a result on our site. We tried one path [in round eight](../008/sources.md). The [traffic report](../../project/#did-anyone-see-the-new-work) still ended on 13 December when we checked at 04:25 UTC. It can't tell us yet who saw the new work.
 
 Stay with public records. This is a historical question about what an institution promised to measure. We won't infer anyone's preferences from where they live, rate a neighbourhood or recommend a flood plan.
+
+[What the project reported and what the requests would require](results.md) · [Try the argument](park.graph)
