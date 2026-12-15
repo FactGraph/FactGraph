@@ -1,4 +1,8 @@
-.PHONY: serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing prepare-announcements research
+.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing prepare-announcements research
+
+# Rebuild the browser module on a machine with wasm32-unknown-unknown.
+reader:
+	python3 -B experiments/032-reader/build.py
 
 serve:
 	cargo run --locked --release -- serve
@@ -24,6 +28,7 @@ check:
 	cargo clippy --locked --release --all-targets -- -D warnings
 	node --check web/app.js
 	node --check web/map.js
+	node --check docs/try/reader.js
 	node --test experiments/*/*.test.js
 	$(MAKE) research
 	$(MAKE) check-calibration
@@ -61,6 +66,7 @@ research:
 	python3 -B -m unittest discover -s experiments/031-pairing
 	python3 -B research/rounds/006/replay.py
 	python3 -B -m unittest discover -s research/rounds/006
+	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" node experiments/032-reader/compare.cjs
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
