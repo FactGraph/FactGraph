@@ -80,6 +80,13 @@ h1 em { color: var(--gold); }
 #custom, #checks, #five { grid-template-columns: 1fr; }
 #checks p, #five p { max-width: 38em; }
 #custom p { max-width: 44em; }
+#milestones { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(1rem, 1.3vw, 1.15rem); }
+#milestones caption { text-align: left; padding-bottom: .75rem; color: var(--gold); font-weight: 460; }
+#milestones th, #milestones td { border-top: 1px solid #ffffff38; padding: .45rem .35rem; text-align: center; }
+#milestones th { font-weight: 480; }
+#milestones th:first-child { padding-left: 0; text-align: left; width: 53%; }
+#milestones thead tr + tr { color: #b8c6d5; }
+#milestones .active { color: var(--night); background: var(--gold); font-weight: 620; }
 .time { width: 100%; display: block; overflow: visible; }
 .time .times { font: 520 19.5px var(--sans); fill: #fffaf4; font-variant-numeric: tabular-nums; }
 .time .zones { font: 420 17px var(--sans); fill: #b8c6d5; }

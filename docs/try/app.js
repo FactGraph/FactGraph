@@ -16,11 +16,12 @@ const hint = ui("hint");
 
 const query = new URLSearchParams(location.search).get("case");
 // Only fetch a published example. Never treat a query parameter as a path.
-const example = ["checks", "five"].includes(query) ? query : "depot";
+const example = ["checks", "five", "recovery"].includes(query) ? query : "depot";
 const paper = {
   depot: "ideas/design.md",
   checks: "research/project/README.md",
-  five: "experiments/034-priority/five.md"
+  five: "experiments/034-priority/five.md",
+  recovery: "experiments/036-recovery/README.md"
 };
 const target = "Five L beat H";
 let calculation;
@@ -79,10 +80,12 @@ function linkGuard(text) {
 }
 
 function heading(id) {
-  for (const name of ["depot", "checks", "five", "custom"]) ui(name).hidden = name !== id;
+  for (const name of ["depot", "checks", "five", "recovery", "custom"]) ui(name).hidden = name !== id;
   ui("explain").hidden = id !== "depot";
   ui("record").hidden = id !== "checks";
   ui("sums").hidden = id !== "five";
+  ui("measures").hidden = id !== "recovery";
+  ui("floods").hidden = id !== "depot";
   ui("another").hidden = id !== "depot";
   ui("inspect").hidden = example === "checks";
 }
@@ -100,6 +103,17 @@ function scene(text) {
   heading(id);
   ui("challenge").hidden = id !== "depot" || !isOriginal || !editor.hidden;
   ui("reset").textContent = isOriginal ? "Reset" : "Original case";
+  if (id === "recovery") {
+    // The table always shows the four readings of the published figures.
+    // Highlight only the comparisons whose three premises are still in.
+    const kept = new Set(reading.snapshot.leaves.filter(l => l.in).map(l => l.id));
+    for (const cell of document.querySelectorAll("#milestones [data-needs]")) {
+      const active = cell.dataset.needs.split(" ").every(name => kept.has(name));
+      cell.classList.toggle("active", active);
+      cell.setAttribute("aria-label", cell.textContent + (active ? ", in use" : ", set aside"));
+    }
+    return;
+  }
   if (id === "five") {
     hint.textContent = reading.snapshot.leaves.every(l => l.in)
       ? "Try taking back E. Can you still make the case for five Ls?"
@@ -219,6 +233,16 @@ const words = {
 function conclude() {
   const { claims, conflicts } = reading.snapshot;
   const claim = claims[selected];
+  if (!ui("recovery").hidden) {
+    hint.textContent = selected === 2
+      ? "The totals don’t link completed works to the households that needed a waiver."
+      : {
+        refuted: "Try counting approvals too. The work on the ground stays the same.",
+        supported: "Try counting only completed works against the revised target.",
+        contested: "The tests disagree. Choose one or try the third claim.",
+        open: "Choose a target and a milestone. Keep the matching count switched on."
+      }[claims[0].status];
+  }
   const other = claims.find(c => reading.opposites[claim.name] === c.name);
   const name = words[claim.status];
   const position = (selected+1) + " of " + claims.length;
@@ -297,7 +321,9 @@ function begin(text) {
 
 function syncHelp() {
   const offer = example === "depot" && model(draft.value) === model(starter);
-  heading(scenario(draft.value));
+  // The table highlights a checked reading, never an unfinished edit.
+  const id = scenario(draft.value);
+  heading(id === "recovery" ? "custom" : id);
   ui("shared").hidden = !offer;
   document.querySelector("#syntax h2").hidden = !offer;
   document.querySelector("#syntax p").hidden = !offer;

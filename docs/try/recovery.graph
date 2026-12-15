@@ -1,0 +1,27 @@
+# Northern Rivers, Australia. Snapshot at 30 November 2026.
+# The NSW Reconstruction Authority reports the two counts. The NSW
+# Auditor-General gives the two targets. We propose the halfway tests.
+# See experiments/036-recovery/ for sources, dates and what each unit means.
+# Count each milestone separately. Nothing in these two totals links
+# completed work to the households that needed a waiver.
+
+assumption | Count approvals
+assumption | Count completions
+assumption | Use the earlier target of 420
+assumption | Use the revised target of 600
+observation | 415 grants approved
+observation | 229 works completed
+
+claim | Resilient measures reached at least halfway
+claim | Resilient measures fell short of halfway
+claim | At least half the households that needed a waiver finished the work
+
+# Half of 420 is 210. Half of 600 is 300.
+support | Resilient measures reached at least halfway | Count approvals ; Use the earlier target of 420 ; 415 grants approved
+support | Resilient measures reached at least halfway | Count approvals ; Use the revised target of 600 ; 415 grants approved
+support | Resilient measures reached at least halfway | Count completions ; Use the earlier target of 420 ; 229 works completed
+support | Resilient measures fell short of halfway | Count completions ; Use the revised target of 600 ; 229 works completed
+oppose | Different tests give different answers | Resilient measures reached at least halfway | Resilient measures fell short of halfway
+
+without | Count approvals
+without | Use the earlier target of 420

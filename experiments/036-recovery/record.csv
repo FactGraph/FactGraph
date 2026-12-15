@@ -1,0 +1,12 @@
+source,as_of,stream,unit,count
+audit_p20,before_revision,buybacks,target,1345
+audit_p20,before_revision,measures,target,420
+audit_p20,2025-08,buybacks,target,1000
+audit_p20,2025-08,measures,target,600
+audit_p7,2026-03-31,buybacks,settled,793
+audit_p8,2026-03-31,measures,activities_completed,54
+update,2026-11-30,buybacks,offers_made,1008
+update,2026-11-30,buybacks,offers_accepted,912
+update,2026-11-30,buybacks,settled,888
+update,2026-11-30,measures,grants_approved,415
+update,2026-11-30,measures,works_completed,229

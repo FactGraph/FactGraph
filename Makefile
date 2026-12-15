@@ -33,6 +33,7 @@ check:
 	node --check experiments/032-reader/browser.cjs
 	node --input-type=module --check < docs/try/five.js
 	node --check experiments/034-priority/browser.cjs
+	node --check experiments/036-recovery/browser.cjs
 	node --test experiments/*/*.test.js
 	$(MAKE) research
 	$(MAKE) check-calibration
@@ -71,6 +72,7 @@ research:
 	python3 -B -m unittest discover -s experiments/033-entrances
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/034-priority
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/035-rail
+	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/036-recovery
 	python3 -B research/rounds/006/replay.py
 	python3 -B -m unittest discover -s research/rounds/006
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" node experiments/032-reader/compare.cjs
