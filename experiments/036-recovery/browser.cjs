@@ -100,8 +100,9 @@ async function exercise(fault) {
       }
       await page.click("#edit");
       assert.equal(await page.isVisible("#milestones"), false);
+      assert.match(await page.innerText("#syntax"), /Numbers inside names are just text/);
       const draft = page.locator("#source");
-      await draft.fill((await draft.inputValue()).replaceAll("415 grants", "212 grants"));
+      await draft.fill((await draft.inputValue()).replaceAll("415 grants", "205 grants"));
       await page.click("#apply");
       await page.waitForSelector("#board:visible");
       assert.equal(await page.isVisible("#milestones"), false);

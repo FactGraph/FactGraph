@@ -63,6 +63,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [Two entrances to the L platform](033-entrances/) How much does having another route help when we can't see when lifts failed together?
 - [Small choices and a billion people](034-priority/) How large a trade-off can follow from a few choices about small groups?
 - [When eight answers point the wrong way](035-rail/) How well do eight choices between trains predict a ninth?
+- [What counts as halfway?](036-recovery/) Does the answer change when a grant is approved but work remains? [Try both tests](https://factgraph.org/try/?case=recovery).
 - [Would knowing one answer help you guess another?](031-pairing/) A prediction can beat a shuffle and still lose to a guess that ignores the person's reply.
 
 ## Check the code
@@ -73,7 +74,7 @@ Run `make fetch` first if you haven’t downloaded the data. If you have the ori
 make check
 ```
 
-Run `make research` for the checks in 010 through 024, the offline part of 026, the age extract in 027, the adaptive planner in 028 and the offline tests in 029 through 031, 033 and 034. These checks skip the sky data. Use `make check-recheck` to compare the short handoff in 026 with the full fit. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
+Run `make research` for the checks in 010 through 024, the offline part of 026, the age extract in 027, the adaptive planner in 028 and the offline tests in 029 through 031 and 033 through 036. These checks skip the sky data. Use `make check-recheck` to compare the short handoff in 026 with the full fit. The clocks example uses the [IANA time zone database](https://docs.python.org/3/library/zoneinfo.html#data-sources) from the operating system or the Python `tzdata` package.
 
 | Lean check | Command |
 | --- | --- |
