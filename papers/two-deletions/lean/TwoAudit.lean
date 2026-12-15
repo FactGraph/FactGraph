@@ -70,3 +70,19 @@ import Pentagon
 /-- info: 'Two.exact_edges' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Two.exact_edges
+
+/-- info: 'Two.Average.weighted' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.Average.weighted
+
+/-- info: 'Two.Average.intact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.Average.intact
+
+/-- info: 'Two.Average.explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.Average.explicit
+
+/-- info: 'Two.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.sixteen

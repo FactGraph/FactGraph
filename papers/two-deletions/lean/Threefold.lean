@@ -62,11 +62,6 @@ theorem indexed (h : distinctCore d b m) : coreSize d b m := by
   obtain ⟨v,x,_,ok⟩ := h
   exact ⟨v,x,ok⟩
 
-theorem big_example (hd : 4 ≤ d) : distinctCore d 2 (W (d+2)) := by
-  obtain ⟨hi,le,eq⟩ := room hd
-  rw [eq]
-  exact block_example (by decide : 1 ≤ 2) hi le
-
 theorem core_cap (hd : 1 ≤ d) (h : coreSize d 2 m) :
     m ≤ max (3*(d+1)) (W (d+2)) := by
   obtain ⟨v,x,full,need⟩ := h

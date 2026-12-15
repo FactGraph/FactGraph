@@ -307,16 +307,17 @@ theorem move (dim : 0 < n) {v : Fin m → Space n}
 /-- All the deletion witnesses have a strictly positive sum. Moving the
 test point in direction 1 therefore keeps every one of them valid for
 the closed rule. -/
-theorem block_example (hb : 1 ≤ b) {p : ℕ} (hp : b+2 ≤ p) (le : p ≤ n) :
-    ∃ (v : Fin (p + (n-p+b)*p.choose b) → Space n) (x : Space n), Function.Injective v ∧
-      survives b v x univ ∧ ∀ S, S ⊂ univ → ¬survives b v x S := by
-  have dim : 0 < n := by omega
+theorem attain (hb : 2 ≤ b) (hn : (b+1)^2 ≤ n) :
+    coreSize n b (Growth.lower n b) := by
+  have dim : 0 < n := by nlinarith
+  obtain ⟨hp,le,val,_⟩ := Growth.parameters (show 1 ≤ b by omega) hn
   obtain ⟨C,_,_,hC⟩ := exists_subsuperset_card_eq (empty_subset (univ : Finset (Fin n)))
-    (Nat.zero_le p) (by simpa)
+    (Nat.zero_le (Growth.core n b)) (by simpa)
   have hk : 2 ≤ b+1 := by omega
   have h : b+1+1 ≤ C.card := by omega
   let D := Blocks.family C (b+1)
-  have card : D.card = p + (n-p+b)*p.choose b := by
+  have card : D.card = Growth.lower n b := by
+    rw [val]
     simp [D, Blocks.family_card h, Blocks.size, hC]
   rw [←card]
   let f := (Fintype.equivFinOfCardEq (Fintype.card_coe D)).symm
@@ -341,7 +342,7 @@ theorem block_example (hb : 1 ≤ b) {p : ℕ} (hp : b+2 ≤ p) (le : p ≤ n) :
     change _ ≤ (Directions.hits D w).card at good
     rwa [←eq,same,card_map] at good
   obtain ⟨t,pos,kept⟩ := move dim enough
-  refine ⟨e,t • 1,e.injective,kept,?_⟩
+  refine ⟨e,t • 1,kept,?_⟩
   intro S lt valid
   have sub : S.map e ⊂ D := by
     calc
@@ -361,13 +362,6 @@ theorem block_example (hb : 1 ≤ b) {p : ℕ} (hp : b+2 ≤ p) (le : p ≤ n) :
   obtain ⟨mem,ge⟩ := mem_filter.mp hi
   rw [Hemisphere.flip w (e i)] at ge
   exact mem_filter.mpr ⟨mem,sum.trans_le ge⟩
-
-theorem attain (hb : 2 ≤ b) (hn : (b+1)^2 ≤ n) :
-    coreSize n b (Growth.lower n b) := by
-  obtain ⟨hp,le,val,_⟩ := Growth.parameters (show 1 ≤ b by omega) hn
-  rw [val]
-  obtain ⟨v,x,_,crit⟩ := block_example (by omega : 1 ≤ b) hp le
-  exact ⟨v,x,crit⟩
 
 /-- Sharp large-dimensional answer for the Carathéodory number of
 the b-core. In particular b=2 needs only the sufficient cutoff 40000. -/
