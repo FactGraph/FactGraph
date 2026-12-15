@@ -51,4 +51,6 @@ Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Supp
 
 Two possible objections came out of [the discussion of trust](chat/2026-12-15-who-changes-their-mind.md). How could a reader detect an error even if they trust the speaker? What would tell us the speaker needs to listen instead? For an example of a group reconsidering its own criteria, see [GiveWell’s choice of equal weights](chat/2026-12-15-who-tried-the-whole-thing.md#why-pick-equal-weights).
 
+Nathan wants to [keep each person in the model](chat/2026-12-15-all-the-weights.md). What could we learn about the conditions of an agreement from knowing only how each person would vote? The budget example gives two groups with identical preferences. Only one can agree.
+
 The chair's job is to keep this record short enough that the next researcher will actually read it. Add a link to a separate investigation when the arithmetic needs more room.

@@ -15,3 +15,5 @@ Respondents to a survey in Ghana and Kenya tended to put more weight on saving y
 Why should uncertainty favour equal weights? Who should get to challenge that principle? Would a different answer change where money went? GiveWell reports that its planned short-term allocations were fairly stable over the alternatives it tried.
 
 This is a question for discussion. We haven’t repeated that analysis. Finding precedents for parts of the project leaves the originality of the whole open.
+
+Nathan [clarified the ambition](2026-12-15-all-the-weights.md). Our question skipped over what each respondent believed and what they might accept together. A group could agree on a weight for one decision and still disagree about what is right.

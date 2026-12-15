@@ -79,3 +79,5 @@ He also asked whether agents that never feel empathy could learn [why to care](c
 Nathan imagines [one quantitative model and dataset](chat/2026-12-15-one-model-of-humanity.md) that could represent everything from falling in love to making a law. He thinks that dismissing emotion as irrational cuts the investigation short. Our open question is which relationships we can measure and whether we have good reasons to put them on a common scale.
 
 He came back to [persuasion](chat/2026-12-15-who-changes-their-mind.md) and [who has tried something this broad](chat/2026-12-15-who-tried-the-whole-thing.md). It's possible to work for years on a good model that nobody uses. A proposed test of an explanation would ask readers to distinguish sound arguments from faulty ones. Raising confidence in both would count against the explanation.
+
+By [all the numbers](chat/2026-12-15-all-the-weights.md), Nathan means keeping each person’s beliefs, motives and needs in view. That includes selfish and harmful motives. Distinguish what each person prefers from what they would accept and do together. The question of what they ought to do stays open even if everyone agrees.
