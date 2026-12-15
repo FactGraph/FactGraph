@@ -78,6 +78,8 @@ We checked the parent target `verify` by preview only at [`b3051f8`](https://git
 
 At [`dca6215`](https://github.com/FactGraph/FactGraph/commit/dca6215) we added two checks for a flood recovery example. The instructions record went stale as expected. In a fresh export we previewed `verify` and repeated the good and faulty runs of `proof-overlap`. Make returned 0 on the clean proof and 2 on the false equality. A third copy ignored the failure and returned 0. The previews of `verify` and `proof-overlap` stayed the same after we told Make to ignore the error. The three runs took about 59 seconds. We updated the instructions record and kept the original proof records. We didn't run the whole build.
 
+We repeated that test at [`716f30d`](https://github.com/FactGraph/FactGraph/commit/716f30de0e8771f634b072bef9768d9070170a0d) after adding `proof-pairs` to `verify`. The exit codes were again 0, 2 and 0. Adding the minus sign left both previews unchanged. A separate 63-second run of `proof-pairs` succeeded. Adding the same false equality to its last file made Make exit with code 2. The graph's instructions record still covers the overlap check alone.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).

@@ -33,6 +33,10 @@ import Critical
 #guard_msgs in
 #print axioms Exchanges.Family.deficit
 
+/-- info: 'Exchanges.two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.two
+
 /-- info: 'Exchanges.prepared' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Exchanges.prepared

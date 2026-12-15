@@ -80,16 +80,16 @@ private theorem cp (x b : ℕ) : x.choose b ≤ x^b :=
 
 def factor (b : ℕ) := 3 * (1 + 2^b)
 def allowance (b : ℕ) := 1 + (factor b)^(b+1)*(b+1)*b*(b+1)*scale b
-def cutoff (b : ℕ) :=
+def general (b : ℕ) :=
   (b+1)^2 + (b+1) + 3 * scale b * threshold b (allowance b)
 
-theorem initial (h : cutoff b ≤ n) : (b+1)^2 ≤ n := by
-  unfold cutoff at h
+private theorem enough (h : general b ≤ n) : (b+1)^2 ≤ n := by
+  unfold general at h
   omega
 
-theorem prepared (hb : 2 ≤ b) (hn : cutoff b ≤ n) :
+private theorem ready_large (hb : 2 ≤ b) (hn : general b ≤ n) :
     Ready n b (allowance b) (lower n b) := by
-  have start := initial hn
+  have start := enough hn
   have big := (parameters (show 1 ≤ b by omega) start).2.2.2
   let d := n-(b+1)
   have high : d^(b+1) ≤ scale b * lower n b :=
@@ -106,7 +106,7 @@ theorem prepared (hb : 2 ≤ b) (hn : cutoff b ≤ n) :
     let c := 3 * scale b
     have large : c * R ≤ d := by
       dsimp [c,R,d]
-      unfold cutoff at hn
+      unfold general at hn
       omega
     have lower_power : c ≤ c^b := by
       simpa using Nat.pow_le_pow_right (by dsimp [c]; omega : 1 ≤ c) (show 1 ≤ b by omega)
@@ -131,6 +131,51 @@ theorem prepared (hb : 2 ≤ b) (hn : cutoff b ≤ n) :
           (Nat.mul_le_mul_left _ high)))
       _ = lower n b * ((factor b)^(b+1)*(b+1)*b*(b+1)*scale b) := by ring
       _ ≤ _ := Nat.mul_le_mul_left _ (Nat.le_add_left _ _)
+
+/-- With b = 2 we can use the numerical tests directly. -/
+theorem two (hn : 40000 ≤ n) : Ready n 2 5100 (lower n 2) := by
+  have start : (2+1)^2 ≤ n := by omega
+  have h : 4 * (n-3)^3 ≤ 54 * lower n 2 := by
+    simpa [scale] using (parameters (by decide : 1 ≤ 2) start).2.2.2
+  have calc1 : 54 * ((n+2) * (15302^2)) ≤ 2 * (4*(n-3)^3) := by
+    obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le hn
+    rw [show 40000+m-3 = m+39997 by omega]
+    nlinarith [Nat.zero_le (m^2),Nat.zero_le (m^3)]
+  have calc2 : 54 * (375 * (n+2)^3) ≤ (4*(n-3)^3) * 5100 := by
+    obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le hn
+    rw [show 40000+m-3 = m+39997 by omega]
+    nlinarith [Nat.zero_le (m^2),Nat.zero_le (m^3)]
+  refine ⟨le_rfl,by decide,full_peak le_rfl start,?_,?_⟩
+  · have aux (x : ℕ) (t : 54 * ((n+2) * (x^2)) ≤ 2 * (4*(n-3)^3)) :
+        (n+2) * x.choose 2 ≤ lower n 2 := by
+      have z := Nat.descFactorial_le_pow x 2
+      rw [Nat.descFactorial_eq_factorial_mul_choose,show Nat.factorial 2 = 2 by decide] at z
+      nlinarith [Nat.mul_le_mul_left (n+2) z]
+    rw [show threshold 2 5100 = 15302 by decide]
+    exact aux _ calc1
+  · have z := Nat.descFactorial_le_pow (5*(n+2)) 3
+    rw [Nat.descFactorial_eq_factorial_mul_choose] at z
+    change 6 * Nat.choose (5*(n+2)) 3 ≤ _ at z
+    change Nat.choose (5*(n+2)) 3 * 3 * 2 * 3 ≤ _
+    nlinarith
+
+def cutoff (b : ℕ) := if b = 2 then 40000 else general b
+def L (b : ℕ) := if b = 2 then 5100 else allowance b
+
+theorem initial (h : cutoff b ≤ n) : (b+1)^2 ≤ n := by
+  unfold cutoff at h
+  split at h
+  · subst b; omega
+  · exact enough h
+
+theorem prepared (hb : 2 ≤ b) (hn : cutoff b ≤ n) :
+    Ready n b (L b) (lower n b) := by
+  unfold cutoff at hn
+  unfold L
+  split at hn
+  · subst b; exact two hn
+  · rw [if_neg (by assumption)]
+    exact ready_large hb hn
 
 /-- Fixed short side, sufficiently large long side. -/
 theorem exact_bound (P : Family α ι n b) (hb : 2 ≤ b) (hn : cutoff b ≤ n) :
