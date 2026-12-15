@@ -17,3 +17,9 @@ Nathan would relieve one person’s agony for an hour over giving a billion peop
 My example left two questions tangled together. Does counting the distress of everyone who knows about the pain change which option produces more total wellbeing? If the pleasure still wins on that measure, should the intensity of one person’s suffering decide the choice anyway?
 
 One way to separate them is to hold the pain fixed and vary who knows about it. Would we give the same priority to someone whose suffering nobody will ever discover? This is a proposed thought experiment.
+
+## What changes when we stop watching?
+
+Nathan pointed out that repeated news of suffering can leave us numb. He sees that as a way to keep functioning when the distress would otherwise overwhelm us.
+
+My reading is that a person can feel less distress about a disaster and still want just as much help to reach the people affected. A possible test for FactGraph is to replay a funding decision after six months of coverage. If need and the expected benefit of aid stay the same, should a change in the audience’s response alter the allocation?
