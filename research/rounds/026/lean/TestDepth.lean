@@ -34,7 +34,7 @@ theorem test_range (v : Place b n) :
   simp only [Pt.rot,Pt.t]
   constructor <;> linarith
 
-theorem at_corner (b n : ℕ) : totalHits b n apex + 2*n = weight b n := by
+theorem at_corner (b n : ℕ) : totalHits b n apex + n = weight b n := by
   rw [total_eq,off_field b n (p:=apex) (by norm_num [apex]) (by norm_num [apex,Pt.t]),
     off_field b n (p:=apex.rot) (by norm_num [apex,Pt.rot]) (by norm_num [apex,Pt.rot,Pt.t]),
     off_field b n (p:=apex.rot.rot) (by norm_num [apex,Pt.rot]) (by norm_num [apex,Pt.rot,Pt.t])]
@@ -55,7 +55,7 @@ def seed : Side b n → Pt
   | none => apex
   | some v => testOn v
 def shortage : Side b n → ℕ
-  | none => 2*n
+  | none => n
   | some _ => 1
 abbrev Tests (b n : ℕ) := Fin 3 × Side b n
 def turn (i : Fin 3) (p : Pt) := ![p,p.rot,p.rot.rot] i

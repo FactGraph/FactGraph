@@ -58,9 +58,9 @@ import BeyondFour
 #guard_msgs in
 #print axioms Bow.family
 
-/-- info: 'Bow.after_592' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Bow.after_309' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Bow.after_592
+#print axioms Bow.after_309
 
 /-- info: 'Bow.four_rays_fail' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

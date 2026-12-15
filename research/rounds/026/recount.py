@@ -17,7 +17,7 @@ def integer_point(point):
 def polygon(b, n, even=False):
     # Walk from A to B, then rotate twice. Each point is a positive
     # multiple of its representative in the plane A+B+C=1.
-    sigma = Fraction(1, 100*b)
+    sigma = Fraction(2, 9*b)
     eps = sigma / (10 * 4**n)
     u = [1 - Fraction(1, 4**i) for i in range(n+1)] + [1]
     if even:
@@ -25,7 +25,7 @@ def polygon(b, n, even=False):
     side = [(1, 0, 0)]
     for j in range(b):
         for x in u + [4-y for y in reversed(u)]:
-            t = sigma * (100*j + 48 + x)
+            t = Fraction(2*j+1,2*b) + sigma*(x-2)
             h = eps * t * (1-t)
             side.append(integer_point((1-t+h/2, t+h/2, -h)))
     return side + [(z, x, y) for x, y, z in side] + [(y, z, x) for x, y, z in side]
@@ -35,7 +35,7 @@ def arcs(b, n):
     size = 2*n+4
     side = 1 + size*b
     for o in (0, side, 2*side):
-        for _ in range(2*n):
+        for _ in range(n):
             yield o+2*side, o+side            # inward
             yield o-1, o+1                    # isolate the corner
         for j in range(b):
@@ -95,7 +95,7 @@ def along(u, v, rows):
 def verify(b, n, even=False):
     points = polygon(b, n, even)
     m = len(points)
-    k = 5*b*n + 4*n + 6*b
+    k = 5*b*n + 2*n + 6*b
     for i in range(m):
         edge = products(normal(points[i-1], points[i]), points)
         assert min(edge) == 0 and edge.count(0) == 2
@@ -115,7 +115,7 @@ def verify(b, n, even=False):
         assert size > 0
         price += mult * (size-1)
     assert set(depth) == {k}
-    assert m*k-price == sum(copies.values()) == 21*b*n + 12*n + 18*b
+    assert m*k-price == sum(copies.values()) == 21*b*n + 6*n + 18*b
 
     # Every open cell has at least the hits at any vertex of its closure.
     least = min(along(i, j, rows) for i, j in rows)
@@ -135,7 +135,7 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable the checks.")
     print("spacing  vertices  cuts  price  vertex-depth  least-on-chords  centre")
-    for name, even, expected in (("cluster", False, 593), ("even", True, 586)):
-        result = verify(9, 11, even)
+    for name, even, expected in (("cluster", False, 310), ("even", True, 302)):
+        result = verify(4, 13, even)
         print(name, *result)
-        assert result == (705, 2373, 415692, 593, expected, expected)
+        assert result == (363, 1242, 111288, 310, expected, expected)

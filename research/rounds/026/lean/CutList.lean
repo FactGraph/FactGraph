@@ -14,7 +14,7 @@ variable {n b : ℕ}
 
 abbrev Bundle (n : ℕ) := (Unit ⊕ Fin n ⊕ Fin n) ⊕ (Unit ⊕ Fin n)
 abbrev Group (b n : ℕ) :=
-  ((Fin n × (Fin b ⊕ Fin b)) ⊕ Fin (2*n)) ⊕ (Fin b × Bundle n)
+  ((Fin n × (Fin b ⊕ Fin b)) ⊕ Fin n) ⊕ (Fin b × Bundle n)
 
 def lateral (j : Fin b) (n : ℕ) : Bundle n → Pt → Prop :=
   Sum.elim

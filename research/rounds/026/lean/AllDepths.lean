@@ -13,8 +13,8 @@ namespace Bow
 open Hemisphere Exchanges Tolerance Two Depth ReturnMap
 variable {n b : ℕ}
 
-def steps (n : ℕ) : ℕ := 5*n*n + 10*n
-def sizeAt (n : ℕ) : ℕ := 21*n*n + 30*n
+def steps (n : ℕ) : ℕ := 5*n*n + 8*n
+def sizeAt (n : ℕ) : ℕ := 21*n*n + 24*n
 
 variable {B q : ℕ}
 
@@ -24,11 +24,11 @@ theorem pad (hn : 0 < n) (le : steps n ≤ B+1) (bound : sufficient 3 B q) :
   have e : B+1 = 1*(steps n-1+1) + (B+1-steps n) := by omega
   have sm := divide (by decide : 0 < 3) (by decide : 0 < 1) e bound
   have l : sizeAt n ≤ q - (B+1-steps n) := by
-    rw [steps,show 5*n*n+10*n = 5*n*n+4*n+6*n by ring] at sm
+    rw [steps,show 5*n*n+8*n = 5*n*n+2*n+6*n by ring] at sm
     rw [Nat.div_one] at sm
     have h := family hn hn sm
-    rw [sizeAt,steps,show 5*n*n+10*n = 5*n*n+4*n+6*n by ring,
-      show 21*n*n+30*n = 21*n*n+12*n+18*n by ring]
+    rw [sizeAt,steps,show 5*n*n+8*n = 5*n*n+2*n+6*n by ring,
+      show 21*n*n+24*n = 21*n*n+6*n+18*n by ring]
     exact h
   have hpos : 0 < sizeAt n := by unfold sizeAt; positivity
   omega
@@ -52,12 +52,12 @@ theorem last (h : steps 1 ≤ B+1) :
   exact z
 
 theorem error (hn : 0 < n) (lo : steps n ≤ B+1) (hi : B+1 < steps (n+1))
-    (bound : sufficient 3 B q) : 21*(B+1) ≤ 5*q+220*n+224 := by
+    (bound : sufficient 3 B q) : 21*(B+1) ≤ 5*q+208*n+192 := by
   have a := pad hn lo bound
-  have g : B+1 - steps n ≤ 10*n+14 := by
-    have e : steps (n+1) = steps n + 10*n+15 := by unfold steps; ring
+  have g : B+1 - steps n ≤ 10*n+12 := by
+    have e : steps (n+1) = steps n + 10*n+13 := by unfold steps; ring
     omega
-  have e : 21*steps n = 5*sizeAt n + 60*n := by unfold steps sizeAt; ring
+  have e : 21*steps n = 5*sizeAt n + 48*n := by unfold steps sizeAt; ring
   omega
 
 /-- For every real c less than 21/5, eventually every sufficient q
@@ -65,7 +65,7 @@ exceeds c times the depth. This does not require a bounded sequence. -/
 theorem lower_limit {c : ℝ} (hc : c < 21/5) :
     ∀ᶠ B : ℕ in atTop, ∀ q, sufficient 3 B q → c * (B+1 : ℝ) < (q : ℝ) := by
   have eps : 0 < 21-5*c := by linarith
-  obtain ⟨m,hm⟩ := exists_nat_gt (444/(21-5*c))
+  obtain ⟨m,hm⟩ := exists_nat_gt (400/(21-5*c))
   refine eventually_atTop.mpr ⟨steps (m+1),fun B le q bound => ?_⟩
   have mono : Monotone steps := by
     intro a b h
@@ -77,7 +77,7 @@ theorem lower_limit {c : ℝ} (hc : c < 21/5) :
     by_contra! ne
     exact hi.not_ge ((mono (Nat.add_le_add_right ne 1)).trans (by omega))
   have more := (div_lt_iff₀ eps).mp (hm.trans (Nat.cast_lt.mpr lt))
-  have a : 21*((B:ℝ)+1) ≤ 5*q+220*n+224 := by exact_mod_cast error hn lo hi bound
+  have a : 21*((B:ℝ)+1) ≤ 5*q+208*n+192 := by exact_mod_cast error hn lo hi bound
   have b : (n:ℝ)*n ≤ (B:ℝ)+1 := by
     have t : n*n ≤ steps n := by unfold steps; rw [mul_assoc]; omega
     exact_mod_cast t.trans lo

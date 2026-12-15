@@ -12,7 +12,7 @@ namespace Bow
 open Hemisphere Exchanges Tolerance Two Depth ReturnMap
 variable {n b : ℕ}
 
-def localX (j : Fin b) (p : Pt) : ℝ := p.t/σ b - (100*j.val+48)
+def localX (j : Fin b) (p : Pt) : ℝ := p.t/σ b - (9/2*j.val+1/4)
 def localZ (j : Fin b) (n : ℕ) (p : Pt) : ℝ :=
   localX j p * (4 - localX j p) - (p.c + sag (eps b n) p.t)/(eps b n * σ b^2)
 def clearOf (b n : ℕ) (p : Pt) := 0 < p.c + sag (eps b n) p.t

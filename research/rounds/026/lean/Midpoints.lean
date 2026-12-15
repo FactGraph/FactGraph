@@ -35,17 +35,17 @@ theorem band_bounds (j : Fin b) (n : ℕ) {x} (lo : 0 ≤ x) (hi : x ≤ 4) :
   have t := on_bounds e f a c
   exact ⟨t.1,t.2.1⟩
 
-theorem band_scale (j : Fin b) (n : ℕ) {x} (lo : 0 ≤ x) (hi : x ≤ 4) :
-    (b:ℝ) * band j n x ≤ j.rev.val + (3:ℝ)/5 := by
+theorem band_scale (j : Fin b) (n : ℕ) {x : ℝ} (lo : 0 ≤ x) (hi : x ≤ 4) :
+    (b:ℝ) * band j n x ≤ j.rev.val + (1:ℝ)/2 + (2-x)*2/9 + 1/90 := by
   obtain ⟨a,c⟩ := block_bounds j lo hi
   have e := (sag_bounds (eps_bounds (Fin.pos j) n).1 a c).2
-  have t : eps b n ≤ σ b :=
-    (show σ b * δ n / 10 ≤ σ b from by
-      nlinarith [δ_one n,σ_pos (Fin.pos j)])
+  have t : eps b n ≤ σ b / 10 := by
+    unfold eps
+    nlinarith [δ_one n,σ_pos (Fin.pos j)]
   have rev : (j.rev.val:ℝ)+1+j.val = b := by
     exact_mod_cast (show j.rev.val+1+j.val=b by rw [Fin.val_rev]; omega)
-  have bs : (b:ℝ)*σ b = 1 / 100 := by linarith [scale_eq (Fin.pos j)]
-  have u : (b:ℝ)*atBlock j x = (100*j.val+48+x)/100 := by
+  have bs : (b:ℝ)*σ b = 2 / 9 := by linarith [scale_eq (Fin.pos j)]
+  have u : (b:ℝ)*atBlock j x = (9/2*j.val+1/4+x)*2/9 := by
     unfold atBlock
     rw [← mul_assoc,bs]
     ring
@@ -56,8 +56,9 @@ def streak (b n : ℕ) (x v : ℝ) := ∑ j : Fin b, tick (band j n x < v)
 
 /-- A missed threshold at rank r implies that every prior threshold counts,
 or there is an even earlier miss. Use the first miss. -/
-theorem estimate (b n : ℕ) {v x : ℝ} (lv : v ≤ 1) (lo : 0 ≤ x) (hi : x ≤ 4) :
-    (b:ℝ)*v ≤ streak b n x v + (3:ℝ)/5 := by
+theorem estimate (b n : ℕ) {v x z : ℝ} (lv : v ≤ 1) (lz : 0 ≤ z)
+    (rank : ∀ j : Fin b, (b:ℝ)*band j n x ≤ j.rev.val + z) :
+    (b:ℝ)*v ≤ streak b n x v + z := by
   let S := univ.filter fun j : Fin b => band j n x < v
   have card : S.card = streak b n x v := by unfold S;rw [card_filter];rfl
   by_cases h : S.card = b
@@ -84,17 +85,46 @@ theorem estimate (b n : ℕ) {v x : ℝ} (lv : v ≤ 1) (lo : 0 ≤ x) (hi : x �
   have ge : v ≤ band j n x := le_of_not_gt fun t => q (mem_filter.mpr ⟨mem_univ _,t⟩)
   rw [← card]
   apply (mul_le_mul_of_nonneg_left ge (by positivity : 0 ≤ (b:ℝ))).trans
-  exact (band_scale j n lo hi).trans (by gcongr)
+  exact (rank j).trans (by gcongr)
 
-theorem three_streaks (b n : ℕ) {p : Pt} (unit : p.total = 1)
-    (ha : p.a ≤ 1) (hb : p.b ≤ 1) (hc : p.c ≤ 1)
-    {x : ℝ} (lo : 0 ≤ x) (hi : x ≤ 4) :
-    b ≤ streak b n x p.a + streak b n x p.b + streak b n x p.c + 1 := by
+/-- Each list alone loses at most 0.8 or 0.3. If the counts differ,
+integrality recovers the extra unit. -/
+theorem two_lists (b : ℕ) (i : Fin n) {v : ℝ} (lv : v ≤ 1) :
+    2*(b:ℝ)*v ≤ (streak b n (hi i) v:ℝ) + streak b n (4-lo i) v + 3/5 := by
+  obtain ⟨a,l,c⟩ := bounds i
+  have u : 3/4 ≤ lo i := by
+    calc
+      _ = pos 1 := by norm_num [pos,δ]
+      _ ≤ _ := pos_mono.monotone (by omega)
+  have d : (b:ℝ)*v ≤ streak b n (4-lo i) v + (3:ℝ)/10 :=
+    estimate b n lv (by norm_num) (by
+      intro j
+      linarith [band_scale j n (x:=4-lo i) (by linarith) (by linarith)])
+  have e : (b:ℝ)*v ≤ streak b n (hi i) v + (4:ℝ)/5 :=
+    estimate b n lv (by norm_num) (by
+      intro j
+      linarith [band_scale j n (x:=hi i) (by linarith) (by linarith)])
+  rcases le_or_gt (streak b n (4-lo i) v) (streak b n (hi i) v) with h|h
+  · have t : (streak b n (4-lo i) v:ℝ) ≤ streak b n (hi i) v := by exact_mod_cast h
+    linarith
+  have t : (streak b n (hi i) v:ℝ) + 1 ≤ streak b n (4-lo i) v := by
+    exact_mod_cast (Nat.succ_le_of_lt h)
+  linarith
+
+theorem three_streaks (b : ℕ) (i : Fin n) {p : Pt} (unit : p.total = 1)
+    (ha : p.a ≤ 1) (hb : p.b ≤ 1) (hc : p.c ≤ 1) :
+    2*b ≤ (streak b n (hi i) p.a + streak b n (4-lo i) p.a) +
+      (streak b n (hi i) p.b + streak b n (4-lo i) p.b) +
+      (streak b n (hi i) p.c + streak b n (4-lo i) p.c) + 1 := by
   by_contra! h
-  have v : (streak b n x p.a:ℝ) + streak b n x p.b + streak b n x p.c + 2 ≤ b := by
-    exact_mod_cast (show streak b n x p.a + streak b n x p.b + streak b n x p.c + 2 ≤ b by omega)
+  have u : ((streak b n (hi i) p.a:ℝ) + streak b n (4-lo i) p.a) +
+      (streak b n (hi i) p.b + streak b n (4-lo i) p.b) +
+      (streak b n (hi i) p.c + streak b n (4-lo i) p.c) + 2 ≤ 2*(b:ℝ) := by
+    exact_mod_cast (show (streak b n (hi i) p.a + streak b n (4-lo i) p.a) +
+      (streak b n (hi i) p.b + streak b n (4-lo i) p.b) +
+      (streak b n (hi i) p.c + streak b n (4-lo i) p.c) + 2 ≤ 2*b by omega)
   unfold Pt.total at unit
-  linarith [estimate b n ha lo hi,estimate b n hb lo hi,estimate b n hc lo hi,
+  linarith only [u,two_lists b i ha,two_lists b i hb,two_lists b i hc,
     congrArg (fun v : ℝ => (b:ℝ)*v) unit]
 
 end Bow

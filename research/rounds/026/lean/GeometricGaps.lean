@@ -84,10 +84,10 @@ theorem no_gap (i : Fin n) (r : Fin (n+2)) :
   · exact Or.inl (step h (by omega))
   exact Or.inr (step (by omega : i.val+2 ≤ r.val) (by omega))
 
-def σ (b : ℕ) : ℝ := 1 / (100 * b : ℝ)
+def σ (b : ℕ) : ℝ := 2 / (9 * b : ℝ)
 def eps (b n : ℕ) : ℝ := σ b * δ n / 10
 theorem σ_pos (hb : 0 < b) : 0 < σ b := by unfold σ; positivity
-theorem scale_eq (hb : 0 < b) : σ b * (100 * b) = 1 := by
+theorem scale_eq (hb : 0 < b) : σ b * (9 / 2 * b) = 1 := by
   unfold σ
   field_simp
 theorem eps_bounds (hb : 0 < b) (n) : 0 < eps b n ∧ eps b n ≤ 1 / 10 := by
@@ -98,7 +98,7 @@ theorem eps_bounds (hb : 0 < b) (n) : 0 < eps b n ∧ eps b n ≤ 1 / 10 := by
   unfold eps
   exact ⟨by positivity, by nlinarith [δ_one n]⟩
 
-def atBlock (j : Fin b) (x : ℝ) : ℝ := σ b * (100 * j.val + 48 + x)
+def atBlock (j : Fin b) (x : ℝ) : ℝ := σ b * (9 / 2 * j.val + 1 / 4 + x)
 theorem block_lt (j : Fin b) {x y} (lt : x < y) : atBlock j x < atBlock j y :=
   mul_lt_mul_of_pos_left (by linarith) (σ_pos (Fin.pos j))
 
@@ -107,7 +107,7 @@ theorem block_bounds (j : Fin b) {x : ℝ} (hx : 0 ≤ x) (lx : x ≤ 4) :
   have h := σ_pos (Fin.pos j)
   unfold atBlock
   refine ⟨by positivity,?_⟩
-  rw [← scale_eq (Fin.pos j)]
+  conv => rhs; rw [← scale_eq (Fin.pos j)]
   apply mul_lt_mul_of_pos_left _ h
   linarith [show (j.val:ℝ)+1 ≤ b by exact_mod_cast j.isLt]
 
@@ -121,6 +121,6 @@ theorem reflect_t (j : Fin b) (x : ℝ) : atBlock j.rev (4-x) = 1 - atBlock j x 
   have eq : (j.rev.val:ℝ) + 1 + j.val = b := by
     exact_mod_cast (show j.rev.val + 1 + j.val = b by rw [Fin.val_rev]; omega)
   unfold atBlock
-  linear_combination scale_eq (Fin.pos j) + 100 * σ b * eq
+  linear_combination scale_eq (Fin.pos j) + 9 / 2 * σ b * eq
 
 end Bow

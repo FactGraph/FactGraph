@@ -39,28 +39,28 @@ theorem all_hits (b n : ℕ) (p : Pt) : hits (firstCuts b n) p = totalHits b n p
   exact congrArg₂ (· + ·) (congrArg₂ (· + ·) (group_hits b n p) (group_hits b n p.rot))
     (group_hits b n p.rot.rot)
 
-theorem number (b n : ℕ) : Fintype.card (Three b n) + 3*(2*n+b*(2*n+4)) =
-    21*b*n + 12*n + 18*b := by
+theorem number (b n : ℕ) : Fintype.card (Three b n) + 3*(n+b*(2*n+4)) =
+    21*b*n + 6*n + 18*b := by
   simp only [Three,Group,Bundle,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin,
     Fintype.card_unit]
   ring
 
-theorem weight_eq (b n : ℕ) : weight b n = 5*b*n + 4*n + 6*b := by unfold weight; ring
+theorem weight_eq (b n : ℕ) : weight b n = 5*b*n + 2*n + 6*b := by unfold weight; ring
 
 /-- A family of lower bounds for finite sets of distinct points in dimension three. -/
 theorem family {q : ℕ} (hb : 0 < b) (hn : 0 < n)
-    (bound : sufficient 3 (5*b*n + 4*n + 6*b - 1) q) :
-    21*b*n + 12*n + 18*b ≤ q := by
+    (bound : sufficient 3 (5*b*n + 2*n + 6*b - 1) q) :
+    21*b*n + 6*n + 18*b ≤ q := by
   rw [← weight_eq] at bound
   rw [← number]
   exact final_count hb hn (firstCuts b n) all_shapes all_used (all_hits b n) bound
 
-theorem after_592 {q : ℕ} (bound : sufficient 3 592 q) : 2373 ≤ q :=
-  family (b:=9) (n:=11) (by decide) (by decide) bound
+theorem after_309 {q : ℕ} (bound : sufficient 3 309 q) : 1242 ≤ q :=
+  family (b:=4) (n:=13) (by decide) (by decide) bound
 
-theorem four_rays_fail : ¬sufficient 3 592 (4*593) := by
+theorem four_rays_fail : ¬sufficient 3 309 (4*310) := by
   intro bound
-  have := after_592 bound
+  have := after_309 bound
   omega
 
 end Bow

@@ -33,9 +33,9 @@ theorem one_rows (b n : ℕ) : rows b n 1 = b*(2*n) := by
       rw [e _ (a.trans l).le (by linarith),e _ (by linarith) (by linarith)]
     _ = _ := by simp; ring
 
-def weight (b n : ℕ) := (b+2)*(2*n) + 3*b*(n+2)
+def weight (b n : ℕ) := (b+1)*(2*n) + 3*b*(n+2)
 def part (b n : ℕ) (p : Pt) :=
-  rows b n p.a + 2*n * tick (0 < p.a) + field b n p
+  rows b n p.a + n * tick (0 < p.a) + field b n p
 def totalHits (b n : ℕ) (p : Pt) :=
   part b n p + part b n p.rot + part b n p.rot.rot
 
@@ -47,20 +47,17 @@ def totalHits (b n : ℕ) (p : Pt) :=
 
 theorem count_mid (b n : ℕ) {p : Pt}
     (unit : p.total = 1) (ha : p.a ≤ 1) (hb : p.b ≤ 1) (hc : p.c ≤ 1) :
-    b*(2*n) ≤ rows b n p.a + rows b n p.b + rows b n p.c + 2*n := by
+    b*(2*n) ≤ rows b n p.a + rows b n p.b + rows b n p.c + n := by
   have each (i : Fin n) :
       2*b ≤ (streak b n (hi i) p.a + streak b n (4-lo i) p.a) +
         (streak b n (hi i) p.b + streak b n (4-lo i) p.b) +
-        (streak b n (hi i) p.c + streak b n (4-lo i) p.c) + 2 := by
-    obtain ⟨a,l,h⟩ := bounds i
-    have g := three_streaks b n unit ha hb hc (a.trans l).le (by linarith)
-    have f := three_streaks b n unit ha hb hc (show 0 ≤ 4-lo i by linarith) (by linarith)
-    omega
+        (streak b n (hi i) p.c + streak b n (4-lo i) p.c) + 1 :=
+    three_streaks b i unit ha hb hc
   have w := sum_le_sum (s := univ) fun i _ => each i
   rw [sum_const,card_univ,Fintype.card_fin,smul_eq_mul] at w
   rw [sum_add_distrib,sum_add_distrib,sum_add_distrib,sum_const,card_univ,
     Fintype.card_fin,smul_eq_mul] at w
-  rw [show n*(2*b)=b*(2*n) by ring,mul_comm n 2] at w
+  rw [show n*(2*b)=b*(2*n) by ring,mul_one] at w
   exact w
 
 theorem off_field (b n : ℕ) {p : Pt} (h : 0 ≤ p.c) (r : 0 ≤ p.t ∧ p.t ≤ 1) :
@@ -69,11 +66,11 @@ theorem off_field (b n : ℕ) {p : Pt} (h : 0 ≤ p.c) (r : 0 ≤ p.t ∧ p.t �
 theorem total_eq (b n : ℕ) (p : Pt) :
     totalHits b n p =
       rows b n p.a + rows b n p.b + rows b n p.c +
-      2*n*(tick (0 < p.a)+tick (0 < p.b)+tick (0 < p.c)) +
+      n*(tick (0 < p.a)+tick (0 < p.b)+tick (0 < p.c)) +
       field b n p + field b n p.rot + field b n p.rot.rot := by
   unfold totalHits part
-  change rows b n p.a + _ + _ + (rows b n p.b + 2*n*tick (0<p.b) + _) +
-    (rows b n p.c + 2*n*tick (0<p.c) + _) = _
+  change rows b n p.a + _ + _ + (rows b n p.b + n*tick (0<p.b) + _) +
+    (rows b n p.c + n*tick (0<p.c) + _) = _
   ring
 
 def safe (b n : ℕ) (p : Pt) := p.c < 1 ∧ 0 ≤ p.t ∧ p.t ≤ 1 ∧ clearOf b n p

@@ -39,7 +39,7 @@ theorem tiny (hb : 0 < b) (v : Tests b n) :
 abbrev Extra (b n : ℕ) := (v : Tests b n) × Fin (shortage v.2)
 
 theorem extra_card (b n : ℕ) :
-    Fintype.card (Extra b n) = 3*(2*n+b*(2*n+4)) := by
+    Fintype.card (Extra b n) = 3*(n+b*(2*n+4)) := by
   rw [Fintype.card_sigma,Fintype.sum_prod_type]
   simp only [Fintype.card_fin,Fintype.sum_option,shortage]
   simp only [sum_const,card_univ,Fintype.card_fin,Place,Fintype.card_prod,Fintype.card_bool,
@@ -50,7 +50,7 @@ theorem final_count (hb : 0 < b) (hn : 0 < n) (F : I → Pt → Prop) (shape : �
     (active : ∀ i, ∃ v : Tests b n, F i (trial v))
     (eq : ∀ p, hits F p = totalHits b n p)
     (bound : sufficient 3 (weight b n-1) q) :
-    Fintype.card I + 3*(2*n+b*(2*n+4)) ≤ q := by
+    Fintype.card I + 3*(n+b*(2*n+4)) ≤ q := by
   choose iso cut mark using fun v : Tests b n => tiny hb v
   let G : I ⊕ Extra b n → Pt → Prop := Sum.elim F (fun z => iso z.1)
   have total (p : Pt) : hits G p = totalHits b n p + ∑ v : Tests b n,

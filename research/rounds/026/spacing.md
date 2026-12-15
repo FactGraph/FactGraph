@@ -1,24 +1,24 @@
-# Clustering the tests removes the middle gap
+# Two clusters per block cut the example to 309 deletions
 
 [First example](bow.md) · [Return theorem](lean.md) · 15 December 2026 UTC
 
-A new spacing gives **$f(3,592)\ge2373$**. Four rays give 2372. Varying two parameters gives
+The wider spacing gives **$f(3,309)\ge1242$**. Four rays give 1240. Varying two parameters gives
 
 $$
 \liminf_{k\to\infty}\frac{f(3,k-1)}{k}\ge\frac{21}{5}.
 $$
 
-Lean checks [the bound for each pair of parameters](lean/BeyondFour.lean) and [the lower limit](lean/AllDepths.lean). For the latter we prove that every real number below 4.2 is eventually a strict lower bound for the ratio. The files count repeated cuts separately. The points in the resulting sets are distinct.
+Our [previous example](https://github.com/FactGraph/FactGraph/tree/6a00272/research/rounds/026) needed 592 deletions. We can halve the inward cuts by counting both ends of a block together. Lean checks [the finite bound](lean/BeyondFour.lean) and [the lower limit](lean/AllDepths.lean). We count repeated cuts separately. The points in space are distinct.
 
 ## The construction
 
-Fix integers $b\ge1$, $n\ge2$. For the small example use $b=9,n=11$. In the plane $A+B+C=1$ take the three coordinate corners as tests. Along each side put $b$ blocks of $s=2n+4$ tests. Use the same prescription in all three rotations.
+Fix integers $b\ge1$, $n\ge2$. For the small example use $b=4,n=13$. In the plane $A+B+C=1$ take the three coordinate corners as tests. Along each side put $b$ blocks of $s=2n+4$ tests. Use the same prescription in all three rotations.
 
 On $AB$ use $t=(1+B-A)/2$ and take the bow
 $$
  C=-h(t),\quad h(t)=\epsilon t(1-t),\quad B=t-C/2,\quad A=1-t-C/2.
 $$
-Take $\sigma=1/(100b)$ and $\epsilon=\sigma4^{-n}/10$. Block $j$ for $0\le j<b$ has
+Take $\sigma=2/(9b)$ and $\epsilon=\sigma4^{-n}/10$. Block $j$ for $0\le j<b$ has
 $$
  t=(j+1/2)/b+\sigma(x-2).
 $$
@@ -28,15 +28,19 @@ Every test satisfies $0\le t\le1$ and $C\ge-h(t)$. For example tests on the othe
 
 ## Cut across two sides at once
 
-Write $L=2n$. Use the $n$ gaps $(u_i,u_{i+1})$, $1\le i\le n$, and the $n$ reflected gaps in every block. For each gap at corner $A$ draw the cut $A>a$ where $a$ is the coordinate of the far endpoint as counted from $A$ along $AB$. The same threshold results from $AC$. Use all three corners and add $L$ copies each of $A>0,B>0,C>0$.
+Write $L=2n$. Use the $n$ gaps $(u_i,u_{i+1})$, $1\le i\le n$, and the $n$ reflected gaps in every block. For each gap at corner $A$ draw the cut $A>a$ where $a$ is the coordinate of the far endpoint as counted from $A$ along $AB$. The same threshold results from $AC$. Use all three corners and add $n$ copies each of $A>0,B>0,C>0$.
 
-On the positive triangle each fixed gap position gives at least $b-1$ hits summed across the three corners. Indeed each list of thresholds is within $1/(10b)$ of the evenly spaced midpoints, so coordinate $v$ gives at least $bv-0.6$ hits. The total is integral. This gives at least $(b+2)L$ hits including the inward cuts.
+In the positive triangle fix $i$, and sort the two lists of $b$ thresholds together at one corner. In order from the bottom they are no greater than
+$$
+ \frac{j+0.3}{b},\quad\frac{j+0.8}{b},\qquad j=0,\ldots,b-1.
+$$
+Indeed, in reverse order of blocks, the scaled values are $j+1/2+(2-x)\cdot 2/9+bh(t)/2$. Take $x=4-u_i\ge3$ in the first list and $x=u_{i+1}\ge3/4$ in the second. The height correction is at most $1/90$. Thus a coordinate $v$ gives at least $2bv-0.6$ hits. Add over the three corners. We get at least $2b-1.8$ hits, hence at least $2b-1$ since the count is an integer. Over the $n$ pairs of lists the inward cuts bring this to $(b+1)L$.
 
 When $C\le0$, pair the two parallel families at $A,B$ using each physical gap on $AB$. If $p<q$ are its two parameters along the side, the pair is
 $$
  A>1-q+h(q)/2,\qquad B>p+h(p)/2.
 $$
-Their thresholds sum to less than 1 since $q-p\ge\sigma4^{-n}$. Thus each pair gives at least one hit. If both hit call the second a bonus. Together with the two inward families we have $(b+2)L$ hits before bonuses.
+Their thresholds sum to less than 1 since $q-p\ge\sigma4^{-n}$. Thus each pair gives at least one hit. If both hit call the second a bonus. Together with the two inward families we have $(b+1)L$ hits before bonuses.
 
 ## What costs a bonus?
 
@@ -69,19 +73,19 @@ We claim $F$ is at most the bonuses in this block when $C\le0$. Else it vanishes
 
 So the depth away from tests is at least
 $$
- k=(b+2)L+3b(n+2).
+ k=(b+1)L+3b(n+2).
 $$
 
 ## Count at the tests instead of adding prices
 
-At a test in an $AB$ block the parallel pairs each hit exactly once, since no gap has a test in its interior. Only two inward families hit. On the block itself $F=1$. To see this, take the left test $u_i$. The closed end counts once, exactly $\min(i,n)$ central caps count and exactly $\min(i,n)$ open caps count. Elsewhere $F=0$. Thus the test gets $k-1$ hits. Each corner gets $k-L$. Add a cut isolating each noncorner test, and $L$ such cuts per corner.
+At a test in an $AB$ block the parallel pairs each hit exactly once, since no gap has a test in its interior. Only two inward families hit. On the block itself $F=1$. To see this, take the left test $u_i$. The closed end counts once, exactly $\min(i,n)$ central caps count and exactly $\min(i,n)$ open caps count. Elsewhere $F=0$. Thus the test gets $k-1$ hits. Each corner gets $k-n$. Add a cut isolating each noncorner test, and $n$ such cuts per corner.
 
 Now every test has exactly $k$ hits. Every cut hits at least one test, including the complements and each open cap. Thus the [return theorem](lean.md) gives a lower bound equal to the number of cuts,
 $$
- 3(b+1)L+3b(3n+2)+3b(2n+4)+3L
- =4k+b(n-6)-4n.
+ 3bL+3n+3b(3n+2)+3b(2n+4)+3n
+ =4k+b(n-6)-2n.
 $$
-At $b=9,n=11$ this is $4\cdot593+1$. For $b=n\to\infty$ the ratio tends to $4+1/5$. [Propagation](lean.md#how-far-does-one-example-go) turns this subsequence into a bound on the lower limit. This does not determine the first failure or the exact limit.
+At $b=4,n=13$ this is $4\cdot310+2$. For $b=n\to\infty$ the ratio tends to $4+1/5$. [Propagation](lean.md#how-far-does-one-example-go) turns this subsequence into a bound on the lower limit. This does not determine the first failure or the exact limit.
 
 ## Why check the crossings too?
 
@@ -89,17 +93,17 @@ Run `python3 -B recount.py` in this directory. It uses integer determinants and 
 
 | Spacing within each half of a block | Hits at every vertex | Fewest on the chords | At the central crossing |
 | --- | ---: | ---: | ---: |
-| Geometric | 593 | 593 | 593 |
-| Even | 593 | 586 | 586 |
+| Geometric | 310 | 310 | 310 |
+| Even | 310 | 302 | 302 |
 
-For both runs we used the same lists of arcs and the same 705 vertices by index. Each arc means the open side through its two endpoints. For an isolating cut these are the two neighbours of the vertex. The script checks every vertex sign, including all zeros. Then it moves along each chord. It removes all departures at a crossing before adding any arrivals, since a point on a line misses both open sides. The hits at a vertex of a closed cell persist on the relative interior of that cell. This covers the polygon including its boundary. The check uses the actual cuts, so it needs no further subdivision by other diagonals.
+For both runs we used the same lists of arcs and the same 363 vertices by index. Each arc means the open side through its two endpoints. For an isolating cut these are the two neighbours of the vertex. The script checks every vertex sign, including all zeros. Then it moves along each chord. It removes all departures at a crossing before adding any arrivals, since a point on a line misses both open sides. The hits at a vertex of a closed cell persist on the relative interior of that cell. This covers the polygon including its boundary. The check uses the actual cuts, so it needs no further subdivision by other diagonals.
 
-Here is the discrepancy by hand. Keep the two clusters in each block and change the first to $u_i=i/12$. The other is its reflection. The two open caps $N_0,N'_0$ miss their common crossing $(x,z)=(2,2)$. All other $N$ cuts miss too. The closed middle cap $P_i$ hits when
+Here is the discrepancy by hand. Keep the two clusters in each block and change the first to $u_i=i/14$. The other is its reflection. The two open caps $N_0,N'_0$ miss their common crossing $(x,z)=(2,2)$. All other $N$ cuts miss too. The closed middle cap $P_i$ hits when
 
 $$
-(i/12)(4-i/12)\le2.
+(i/14)(4-i/14)\le2.
 $$
 
-Exactly the first seven hit. Neither end cap hits and there is no gap bonus at the centre. We lose seven hits. In the clustered construction even the first middle threshold is $39/16>2$. All the middle complements hit.
+Exactly the first eight hit. Neither end cap hits and there is no gap bonus at the centre. We lose eight hits. In the clustered construction even the first middle threshold is $39/16>2$. All the middle complements hit.
 
 This calculation checks one finite cover. The proof for every pair of parameters uses no crossing enumeration.
