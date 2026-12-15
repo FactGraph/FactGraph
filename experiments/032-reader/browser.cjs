@@ -36,8 +36,8 @@ async function verdict(page, value) {
 
 // Walk a Gray code starting from the published settings. Each step
 // flips one checkbox. Predict the result directly from those boxes.
-async function allSettings(page, shared = false) {
-  await page.evaluate(async linked => {
+async function allSettings(page, shared = false, firstOnly = false) {
+  await page.evaluate(async ([linked, limit]) => {
     const byId = id => document.getElementById(id);
     const ids = ["o1","o2","o3","o4","a1","a2","a3"];
     const names = [
@@ -52,14 +52,21 @@ async function allSettings(page, shared = false) {
       const terms = (el, query) => Array.from(el.querySelectorAll(query))
         .filter(visible).map(x => x.innerText);
       const common = terms(group, ".joint strong > span:not(.and)");
-      return Array.from(group.querySelectorAll("li")).filter(visible)
+      const paths = Array.from(group.querySelectorAll("li")).filter(visible)
         .map(li => common.concat(terms(li, "span:not(.and)")));
+      // A caption can disagree with a perfectly good list.
+      if (common.length) {
+        const count = terms(group, ".joint .qual")[0];
+        const expected = paths.length === 2 ? "Both routes need" : "All " + paths.length + " routes need";
+        if (count !== expected) throw Error("Wrong route count");
+      }
+      return paths;
     }
     const key = sets => JSON.stringify(sets.map(row => row.slice().sort()).sort());
     const start = linked ? 47 : 63;
     let prev = start;
     // One final step closes the cycle and restores the starting file.
-    for (let i = 0; i <= 128; i++) {
+    for (let i = 0; i <= limit; i++) {
       const code = i % 128;
       const mask = start ^ code ^ (code >> 1);
       if (prev !== mask) {
@@ -87,14 +94,43 @@ async function allSettings(page, shared = false) {
         throw Error("Wrong explanation at setting " + mask);
       }
       const expected = early ? (late ? "Contested" : "Supported") : (late ? "Refuted" : "Open");
+      const name = "The van arrived before the bell";
+      if (byId("judgement").querySelector("h3").innerText !== name ||
+          byId("compact").querySelector(".claim").textContent !== name ||
+          byId("position").innerText !== "1 of 3") throw Error("Wrong claim");
       if (byId("board").hidden || byId("judgement").querySelector(".badge").textContent !== expected ||
           byId("compact").querySelector(".badge").textContent !== expected ||
           byId("clashes").textContent.includes("Two clock settings") !== (utc && local)) {
         throw Error("Wrong conclusion at setting " + mask);
       }
     }
-  }, shared);
+  }, [shared, firstOnly ? 0 : 128]);
   await verdict(page, shared ? "Open" : "Contested");
+}
+
+// Negative controls. Change one displayed fact in this tab, run the
+// same check on the opening state and require the intended failure.
+async function challenge(page) {
+  const cases = [
+    ["#paths .pro .joint", "hidden", true, /Wrong explanation/],
+    ["#premise-a2", "checked", false, /Wrong switch a2/],
+    ["#premise-a2 + span", "textContent", "The log uses local time", /Wrong label a2/],
+    ["#paths .pro .joint .qual", "textContent", "All 4 routes need", /Wrong route count/],
+    ["#judgement h3", "textContent", "The van arrived after the bell", /Wrong claim/]
+  ];
+  for (const [selector, key, wrong, error] of cases) {
+    const change = value => page.locator(selector).evaluate((el, [field, val]) => {
+      const before = el[field];
+      el[field] = val;
+      return before;
+    }, [key, value]);
+    const actual = await change(wrong);
+    try {
+      await assert.rejects(allSettings(page, false, true), error);
+    } finally {
+      await change(actual);
+    }
+  }
 }
 
 async function exercise(page) {
@@ -103,6 +139,7 @@ async function exercise(page) {
   await fits(page);
   assert.match(await page.textContent("#hint"), /assuming UTC/);
   assert.equal(await page.locator("#paths .pro li").count(), 3);
+  await challenge(page);
   await allSettings(page);
   await page.click("#reset");
   await verdict(page, "Contested");
@@ -253,7 +290,7 @@ async function run() {
       await exercise(page);
       await records(page);
       assert.deepEqual(errors, []);
-      console.log(engine, width, "256 readings and explanations, edits, errors, saved file, reload and project example passed");
+      console.log(engine, width, "five damaged displays rejected, 256 readings and explanations, edits, errors, saved file, reload and project example passed");
       await page.close();
     }
     const page = await browser.newPage();
