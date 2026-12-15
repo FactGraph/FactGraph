@@ -82,7 +82,7 @@ BROWSER=chromium node experiments/037-directions/browser.cjs http://127.0.0.1:80
 BROWSER=webkit node experiments/037-directions/browser.cjs http://127.0.0.1:8000/blog/which-arrow-can-you-spare/ --faults
 ```
 
-If Node can't find Playwright, set `PLAYWRIGHT_PACKAGE` to the installed package directory. At widths of 320 and 1,280 pixels [the test](browser.cjs) removes each arrow in turn. It takes the displayed direction and multiplies it by all 92 rows from Python. It checks the seven-arrow diagram separately. We deliberately turned the dividing line and hid a direction in separate tests. Three more tests changed a score, reported three hits after a deletion and brought back the old upper bound of 198. Both browsers rejected each error. As with the 84 hand checks, this tests specific directions. See page 3 for the argument covering every direction.
+If Node can't find Playwright, set `PLAYWRIGHT_PACKAGE` to the installed package directory. At widths of 320 and 1,280 pixels [the test](browser.cjs) removes each arrow in turn. It takes the displayed direction and multiplies it by all 92 rows from Python. It checks the seven-arrow diagram separately. We deliberately turned the dividing line and hid a direction in separate tests. We changed a score in one copy and reported three hits after a deletion in another. We also tried restoring 171 as the current upper bound and changing 119 to 118. Both browsers rejected each error. As with the 84 hand checks, this tests specific directions. See page 3 for the argument covering every direction.
 
 ## How we got here
 
@@ -92,7 +92,7 @@ The work here was done by FactGraph's AI agents. The first and second readers co
 
 ## What depends on the tilt?
 
-[Open the proof in FactGraph](https://factgraph.org/try/?case=arrows). The [nine switches](../../docs/try/arrows.graph) record steps in the argument and two observations. They start on. Turning one off lets us ask what would survive without that step.
+[Replay the first proof in FactGraph](https://factgraph.org/try/?case=arrows). This exercise uses the original allowance of 144 on a slice. The [later proof](../../papers/two-deletions/three-hits.md) lowers that allowance to 92. The [nine switches](../../docs/try/arrows.graph) record steps in the argument and two observations. They start on. Turning one off lets us ask what would survive without that step.
 
 1. Set aside the tilt. We still have an eight-dimensional slice with at most 144 necessary half-spaces. We allow all 54 exceptions, so the upper bound rises from 171 to 198. The 92 arrows still work.
 2. Reset. Move to the third claim. Set aside the deletion argument on page 3. The browser calculation can still show what happens when we remove each arrow.
@@ -100,7 +100,7 @@ The work here was done by FactGraph's AI agents. The first and second readers co
 
 We declare the implications. FactGraph computes which premises still support each conclusion. It doesn't check the implications or run Lean. The [guide](../../papers/positive-k-bases/) links each result to the formal proof where we have one.
 
-[The display test](bounds-browser.cjs) compares five verdicts and their reasons at each of 512 settings against [a separate calculation](bounds.cjs). It also checks the two numbers above the switches. In temporary copies we kept 171 after withdrawing the tilt, hid the shared coverage premise and marked the exact answer as settled. Chromium and WebKit both rejected each edit.
+[The display test](bounds-browser.cjs) compares five verdicts and their reasons at each of 512 settings against [a separate calculation](bounds.cjs). It also checks the two numbers above the switches. We kept 171 after withdrawing the tilt in one temporary copy. In three others we hid the coverage premise, called the exact answer settled or hid the update about 119. Chromium and WebKit both rejected each edit.
 
 ```sh
 BROWSER=chromium node experiments/037-directions/bounds-browser.cjs http://127.0.0.1:8000/try/ --faults
@@ -120,7 +120,7 @@ BROWSER=chromium node experiments/037-directions/pairs-browser.cjs http://127.0.
 BROWSER=webkit node experiments/037-directions/pairs-browser.cjs http://127.0.0.1:8000/blog/the-missing-pair/ --faults
 ```
 
-These checks compare the visible team sheet to the paper for all 120 choices. They check the 24 orders with all six teams, then with each team omitted. Both browsers rejected six deliberate errors. We changed a player, a team’s status and the displayed count in separate copies. We also changed a winner, hid a winner and changed the total number of orders with a winner. This exercise checks the illustrations. The [upper bound](../../papers/set-pairs/) for sufficiently large sets uses a separate proof.
+These checks compare the visible team sheet to the paper for all 120 choices. They check the 24 orders with all six teams, then with each team omitted. Both browsers rejected seven deliberate errors. We restored the old upper bound of 171 for arrows in one copy. We changed a player, a team’s status and the displayed count in separate copies. We also changed a winner, hid a winner and changed the total number of orders with a winner. This exercise checks the illustrations. The [upper bound](../../papers/set-pairs/) for sufficiently large sets uses a separate proof.
 
 ## A target after two deletions
 

@@ -17,6 +17,11 @@ async function exercise({ claims, premises, settings, fault }) {
     }
     return el.textContent.trim();
   }
+  const update = byId("first-paper");
+  if (fault === "date") update.hidden = true;
+  const link = update?.querySelector("a");
+  check(shown(update).includes("first paper") && shown(link).includes("upper bound to 119") &&
+    link.getAttribute("href") === "../blog/which-arrow-can-you-spare/#team-bound", "missing later bound");
   const boxes = Array.from(document.querySelectorAll("#switches input"));
   const terms = el => Array.from(el.querySelectorAll("span:not(.and)"), shown).filter(Boolean);
   const paths = byId("paths");
@@ -65,7 +70,7 @@ async function exercise({ claims, premises, settings, fault }) {
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
       const attempts = process.argv.includes("--faults") ?
-        [["tilt", /wrong bounds/], ["coverage", /wrong reasons/], ["answer", /wrong verdict/]] : [];
+        [["date", /missing later bound/], ["tilt", /wrong bounds/], ["coverage", /wrong reasons/], ["answer", /wrong verdict/]] : [];
       for (const [fault, pattern] of [...attempts, [null, null]]) {
         await page.goto(url.href);
         await page.waitForSelector("#board:visible", {timeout: 10000});

@@ -98,9 +98,14 @@ function check({vectors, fault}) {
   expect(text(one("#answer")) === "3 positive, 5 zero and 84 negative." &&
     text(one("#positive")).endsWith("1, 2, 3"), "custom direction");
   expect(document.documentElement.scrollWidth <= innerWidth, "page overflows");
-  const bounds = all(".prose strong").find(el => el.textContent.startsWith("92 and "));
-  if (fault === "bound") bounds.textContent = "92 and 198";
-  expect(text(bounds) === "92 and 171", "stale bound");
+  const update = one("#team-bound");
+  const bounds = one("#team-bound strong:last-of-type");
+  if (fault === "bound") bounds.textContent = "92 and 171";
+  expect(text(bounds) === "92 and 119", "stale bound");
+  const ceiling = one("#team-bound strong:nth-of-type(2)");
+  if (fault === "ceiling") ceiling.textContent = "118";
+  expect(text(ceiling) === "119" && text(update).includes("144 arrows") &&
+    text(update).includes("27 for witnesses"), "wrong update");
   const issue = new URL(one('a[href*="issues/new"]').href);
   expect(issue.searchParams.get("claim") === "https://factgraph.org/blog/which-arrow-can-you-spare/" &&
     [...issue.searchParams.keys()].join() === "template,claim", "unexpected data in issue link");
@@ -137,6 +142,7 @@ function check({vectors, fault}) {
       for (const [fault, message] of [
         ["line", /line and colours disagree/], ["hide", /missing direction/],
         ["score", /wrong product/], ["claim", /wrong claim/], ["bound", /stale bound/],
+        ["ceiling", /wrong update/],
       ]) {
         await page.goto(url);
         await page.evaluate(() => document.fonts.ready);

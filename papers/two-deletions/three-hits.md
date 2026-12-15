@@ -15,7 +15,7 @@ For each arrow choose a nonzero direction in which removing it would spoil the g
 Scale each direction with a negative score until it scores $-1$. These directions now lie in an eight-dimensional affine plane. Multiplying by a positive number preserves every sign. For each arrow mark where the arrow scores above zero on this slice. Call a set of arrows a team if their marks together cover the slice.
 
 1. After any two arrows disappear, at least one hit remains at every point. Some team survives. By Helly’s theorem we can take a team of at most nine arrows. Apply it to the closed complements of the marks in eight dimensions.
-2. Drop whole teams until dropping another would break that guarantee. For each remaining team there are two arrows whose absence stops every other team and leaves this one intact. One absence cannot do that. If it could, removing one more arrow from this team would stop them all.
+2. Start with all teams of at most nine arrows. Drop whole teams until dropping another would break that guarantee. For each remaining team there are two arrows whose absence stops every other team and leaves this one intact. One absence cannot do that. If it could, removing one more arrow from this team would stop them all.
 3. Every arrow with a witness on this slice belongs to a remaining team. Erase the other two hits at its witness. A team still covers the slice, and only this arrow can cover that point.
 4. The [team bound in Theorem 3](paper.pdf#page=3) applies to teams of at most nine with these pairs of absences. In the notation of the paper, $N=9+2=11$, $s=\lfloor 11/3\rfloor=3$ and $p=8$. Their union therefore has at most $8+3\binom{8}{2}=92$ arrows.
 

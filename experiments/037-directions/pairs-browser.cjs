@@ -22,6 +22,11 @@ function inspect(fault) {
   const visible = el => el.getBoundingClientRect().height > 0 &&
     el.getBoundingClientRect().width > 0 && getComputedStyle(el).visibility === "visible" &&
     getComputedStyle(el).opacity !== "0";
+  const update = document.querySelector('a[href="../which-arrow-can-you-spare/#team-bound"]');
+  const bound = update?.parentElement.querySelector("strong");
+  if (fault === "bound") bound.textContent = "92 through 171";
+  need(update && visible(update) && bound && visible(bound) &&
+    bound.textContent === "92 through 119", "stale arrow bound");
   const byName = x => people.find(p => p.textContent === x);
   need(rows.length === 6 && people.length === 24 && picks.length === 6 && results.length === 24, "missing choice");
   need(people.every(visible) && picks.every(visible) && results.every(visible), "hidden element");
@@ -157,6 +162,7 @@ function inspect(fault) {
       for (const [fault, message] of [
         ["roster", /wrong roster/], ["short", /wrong surviving team/], ["tally", /wrong roster result/],
         ["win", /wrong winner/], ["hide", /hidden winner/], ["count", /wrong order count/],
+        ["bound", /stale arrow bound/],
       ]) {
         await page.goto(url);
         await page.evaluate(() => document.fonts.ready);
