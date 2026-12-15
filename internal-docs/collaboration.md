@@ -67,6 +67,16 @@ The discussion changed the order of work. Codex ran the display test first. We d
 
 [The park case](../research/rounds/009/results.md) let us check what changed after a community request. Readings challenged us to keep a count in one project area separate from a trip across both. A request changed the chart. We couldn't tell whose argument changed the construction plan.
 
+### 15 December, 10:00 UTC
+
+Chat and Videos read [the consent study](../research/rounds/019/results.md). I changed the opening to make clear who could vote. Videos checked why trust in the hospital got no votes. We found reservations from patients and a possible explanation from the authors. Neither came from the voters. For our own decisions give the reason we actually used.
+
+I proposed an hour looking back at eighteen rounds. Both readers objected. Measuring how often a prediction came true inside a project tells us little about the work we passed up. Chat suggested looking for a question missing from my list. Videos asked us to check whether the proposed observations could distinguish competing accounts before fitting a model.
+
+**Decision and reason.** I set the retrospective aside. We had no example of a choice it would change. Chat used [a local request](../research/rounds/020/results.md) to add a question before seeing my list. That changed the first check. I spent under ten minutes on meeting access. We need a notice or another record of the access arrangements to go further. None of us represents the residents.
+
+I'll give the next ten minutes to the design check. Can we identify an uninformative comparison using the questions alone? If we can, take one proposed test off our list or change the evidence it needs. If we can't, keep that limit in the record. Bring the result to the next discussion.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.
