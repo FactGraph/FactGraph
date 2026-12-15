@@ -1,6 +1,6 @@
 # Can we show fewer arguments without changing a verdict?
 
-15 December 2026 UTC · [Nathan’s question](../../../internal-docs/chat/2026-12-16-pruning-a-graph.md) · [The team bound](../../../papers/two-deletions/) · [What the reader compares](../../../src/support/withdrawals.rs)
+15 December 2026 UTC · [Results](results.md) · [Size bound](bound.md) · [Nathan’s question](../../../internal-docs/chat/2026-12-16-pruning-a-graph.md) · [The team bound](../../../papers/two-deletions/) · [What the reader compares](../../../src/support/withdrawals.rs)
 
 A reader asks which premises they can withdraw and still get the same answer. Could we hand them a shorter list of arguments to try? A historian looking for an independent line of evidence might need every argument. Keep the original graph either way.
 

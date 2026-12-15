@@ -66,8 +66,8 @@ def lookup(index, lost):
 def greedy(family, b):
     """Try to drop each reason in order. Equal minimal cuts suffice."""
     goal = cuts(family, b)
-    kept = list(family)
-    for reason in family:
+    kept = list(dict.fromkeys(family))
+    for reason in tuple(kept):
         trial = [s for s in kept if s != reason]
         if cuts(trial, b) == goal:
             kept = trial
@@ -178,8 +178,8 @@ def compare(path, flat, doc, original, selected, b):
             assert first is None
         else:
             # A discarded minimal reason will matter if all other leaves go.
-            expected = next(len(t) for t in tests(before[0]+before[1],
-                            len(leaves(before[0]+before[1])))
+            names = sorted(leaves(before[0] + before[1]))
+            expected = next(len(t) for t in through(names, len(names))
                             if status(*before, t) != status(*after, t))
             assert expected == first and first > b, (name, first)
             hist[first] += 1
@@ -193,6 +193,7 @@ def controls():
     # Discard BC and removing A is suddenly decisive.
     triangle = reasons("AB", "AC", "BC")
     assert len(check(triangle, 1)[0]) == 3
+    assert greedy(triangle + triangle, 1) == triangle
     assert holds(triangle, {"A"}) and not holds(triangle[:-1], {"A"})
     # An inclusion-minimal family need not have minimum size.
     trap = reasons("DE") + triangle
@@ -206,6 +207,20 @@ def controls():
     for family in ((), (EMPTY,), four, triangle, trap):
         for b in (1, 2):
             check(family, b)
+
+    # Sharp examples for four premises per argument. The two maxima need
+    # different lists. For each reason the two missing core names isolate it.
+    all_four = tuple(map(frozenset, combinations(range(6), 4)))
+    core = frozenset(range(4))
+    teams = tuple((core - frozenset(pair)) | {2*i+4, 2*i+5}
+                  for i, pair in enumerate(combinations(core, 2)))
+    for family, n, d in ((all_four, 15, 6), (teams, 6, 16)):
+        assert len(family) == n and len(leaves(family)) == d
+        assert all(len(s) == 4 for s in family)
+        assert greedy(family, 2) == family
+        for i, s in enumerate(family):
+            assert any(holds(family, t) and not holds(family[:i]+family[i+1:], t)
+                       for t in tests(family, 2))
 
     # The six minimal contradictions in experiments/035-rail/tolerance.md.
     train = reasons("2345", "1367", "1289", "1235", "1237", "1239")
