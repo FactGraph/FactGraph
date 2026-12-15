@@ -47,6 +47,10 @@ Two later readings changed [the overlap example](../research/rounds/003/follow-u
 
 In [round four](../research/rounds/004/results.md) we thought we had two separate checks of the spreadsheet result. Our second reader pointed out that we used the first method to verify the second. The comparison even missed the cells showing the answer. We separated the checks and tested them on three faulty copies.
 
+Two readers challenged [the question about 27 people](../research/rounds/003/repeat.md). A yes or no could stand in for a count in a decision about two particular models. A decision about the people in the study was a different matter. Putting the two criticisms together gave us the [examples with 19 and 50 people](https://factgraph.org/blog/the-same-27/#example/27/19).
+
+In [round five](../research/rounds/005/results.md), the first reader asked us to keep the two extreme answers separate in a survey. That changed which prediction won. The other reader supplied two short bounds on how many people could give a higher answer in one question than another. Their reconstruction of one extreme looked unique. We found a second way to reach it.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.

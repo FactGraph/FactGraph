@@ -19,3 +19,9 @@ If the authors wanted to answer **our** questions, we'd first ask whether every 
 We didn't contact anyone. There's no reason to send individual responses for this calculation. Even aggregate figures can be sensitive in a small group.
 
 The [river negotiation](../../../experiments/020-packages/) remains a different problem. A forecast about a survey answer doesn't tell us what a person would be prepared to sign. We left the question of private offers open.
+
+## Checking an archive that offers only counts
+
+We [predicted which threshold requests were necessary](cuts.md). [Eight out of 25](../../../experiments/031-pairing/cuts.md) settle the direction. Thirteen settle all three original scores. We found a single table that ties the direction count 55 to 55 and the exact match contest 70 to 70. Drop any of the 13 requests. We can change that answer alone and break at least one tie. The construction took under two minutes. The general rule passed a local Lean check within six more minutes. Planning adaptively bought nothing on this example.
+
+The next question is whether the forecast comparison matters with [real pairings](../006/). That test is separate from the exercise in Ghana and Kenya. The ordering of the original interview questions remains unknown. We treat the offer brackets as ordered in the charts.
