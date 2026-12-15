@@ -146,6 +146,31 @@ support | We checked the original verdict at every setting | The van file and we
 support | We checked the reasons shown in both van arguments | The van file and web engine match the tested copies ; The page and display test match the tested copies ; Two browsers passed all 256 checks of verdicts and reasons
 support | We compared both van arguments with the Rust reader | The van file and web engine match the tested copies ; The Rust reader and comparison match the tested copies ; The web engine and Rust agreed on 257 readings
 
+# An interviewer can see a tie. The checks use different arithmetic
+# and share the run evaluator and the probability argument. The final
+# applications are deductions on paper in research/rounds/011/common.md.
+observation | Interview proof and finite run evaluator match the tested files
+observation | Whole count comparison matches the tested file
+observation | Real amount comparison matches the tested file
+observation | The three interview promises match the version we read
+observation | Lean checked the finite run against the original definition
+observation | Lean checked the detection bound for all integer weights and its axioms
+observation | Lean checked the error bound for real weights and its axioms
+assumption | Accept the deduction using integer weights
+assumption | Accept the deduction using real weights
+
+claim | We checked what counts as a verdict
+claim | We checked the detection bound for integer weights
+claim | We checked the three error terms for real weights
+claim | The three interview promises are incompatible in the stated model
+claim | An interview established that someone gives relief absolute priority
+
+support | We checked what counts as a verdict | Interview proof and finite run evaluator match the tested files ; Lean checked the finite run against the original definition
+support | We checked the detection bound for integer weights | We checked what counts as a verdict ; Whole count comparison matches the tested file ; Lean checked the detection bound for all integer weights and its axioms
+support | We checked the three error terms for real weights | We checked what counts as a verdict ; Real amount comparison matches the tested file ; Lean checked the error bound for real weights and its axioms
+support | The three interview promises are incompatible in the stated model | The three interview promises match the version we read ; We checked the detection bound for integer weights ; Accept the deduction using integer weights
+support | The three interview promises are incompatible in the stated model | The three interview promises match the version we read ; We checked the three error terms for real weights ; Accept the deduction using real weights
+
 # Distinguish recorded activity from its interpretation.
 observation | Three retained stars at the December snapshot
 observation | Issue 2 mentioned four projects

@@ -177,6 +177,10 @@ The forecast of 385 seconds fell short of **400.363 seconds** by 15.363. Our nex
 
 The forecast was 400 seconds. The run took **404.742 seconds**, a miss of 4.742 seconds. The next forecast is **405 seconds** for a comparable run.
 
+## A shorter run with a different question
+
+In [round eleven](../rounds/011/cost.md) we forecast under 100 seconds for two proof targets on a warm machine. We measured 51.897 seconds. The run took 112.477 seconds from pickup including the other checks and deliberate errors. We left most of the suite out. The forecast for the next complete run stays at **405 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

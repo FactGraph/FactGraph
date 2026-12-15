@@ -46,6 +46,22 @@ The [hashes](files.json) refer to specific commits. We chose which files count. 
 
 Run `make proof-tables` and `cargo test --locked --release --test page91` to repeat the page checks. If Node can load Playwright and both browsers are installed, run `node research/project/browser.cjs` locally or `node research/project/browser.cjs https://factgraph.org/check/` against the public page. The [worksheet instructions](../../experiments/029-retractions/#run-the-recount) include the two source downloads.
 
+## Two reasons to doubt an interview
+
+A researcher offers [three promises](../rounds/011/common.md) about telling a very large value from absolute priority. Two deductions show why the promises conflict. One uses whole numbers. The other uses real weights. Both start from the same account of what counts as a verdict.
+
+Try changing the file that proves the result for whole numbers. Then set aside one step of the other argument.
+
+```sh
+python3 -B research/project/check_project.py --edit proof/InterviewCounts.lean
+python3 -B research/project/check_project.py --edit proof/InterviewCounts.lean \
+    --without 'Accept the deduction using real weights'
+```
+
+The first command leaves the conclusion supported. The second leaves it open. We could restore the check on counts or convince the reader of the deduction using real weights. Changing `proof/Interview.lean` alone would cost us both checks. Nothing here establishes how anyone would answer.
+
+The file matches record the [run on Linux](../rounds/011/cost.md#what-we-paid). We checked the proofs directly in the pinned Lean environment as well as through Make. A change to the makefile alone leaves that direct check standing. Changing a shared proof marks both uses for review, even when a [fresh run](../rounds/011/results.md) recovers one. The deductions from the two theorems to the three promises are on paper. We record a match for the page and leave the reader free to reject either deduction.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).

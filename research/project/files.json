@@ -115,11 +115,11 @@
     }
   },
   "gaps": {
-    "revision": "f6448bfff76a9cadd906c9bc3e4c4e41b2a40109",
+    "revision": "3135697fd9d49e2ff8ab379fb9bc7f78bef99fd3",
     "premise": "Exchange proof and build instructions",
     "files": {
       "proof/Gaps.lean": "1aa80b078c29638c66f66e49e911686f348e1f2095cf9477dd9b6593053ffc42",
-      "Makefile": "875df48fcaf88e44ce16de09ece7d2230bec30eeaef11d78f4c1acff48ec4bd9"
+      "Makefile": "79e3d790164e8a52c62124f96e955e29377a6a895012d30659cc5a173b7edf44"
     }
   },
   "transfer": {
@@ -130,11 +130,11 @@
     }
   },
   "threshold": {
-    "revision": "f6448bfff76a9cadd906c9bc3e4c4e41b2a40109",
+    "revision": "3135697fd9d49e2ff8ab379fb9bc7f78bef99fd3",
     "premise": "Nested threshold proof and checker",
     "files": {
       "proof/Headcounts.lean": "4b2fb585c770635d1469e61f4ae5eff6f7bb0713a2f10b0eed99f440abcc4ac6",
-      "Makefile": "875df48fcaf88e44ce16de09ece7d2230bec30eeaef11d78f4c1acff48ec4bd9",
+      "Makefile": "79e3d790164e8a52c62124f96e955e29377a6a895012d30659cc5a173b7edf44",
       "experiments/004-cyrus/lake-manifest.json": "556b8e9f22c2f30b67eb19c9daa5ae5d70d6c772f53fa4751bdcf64e8c8a2a94",
       "experiments/004-cyrus/lakefile.toml": "65115e34ad4802e92def509ceb58bbc0b31a6835039f76f2f61949a6ea5313ec",
       "experiments/004-cyrus/lean-toolchain": "5317c8854953eedca0a84a65376b6d17b5e875e6fc51f3086b1631d86d29b29c"
@@ -222,6 +222,38 @@
       "docs/try/app.js": "ef557ea4dc5ea90c7116385a47128ee020c70b5a6c5f80a38fcf71a84f622b18",
       "docs/try/reader.css": "4ebc297f5066fe1ad50cdaf9f8cc83aea5177cd2458b96c71e1351b1dde48dcc",
       "experiments/032-reader/browser.cjs": "f4e492005a8883dc265c2fc9325533039a06a040903b9c412985152ea8c5a35b"
+    }
+  },
+  "interview": {
+    "revision": "3135697fd9d49e2ff8ab379fb9bc7f78bef99fd3",
+    "premise": "Interview proof and finite run evaluator match the tested files",
+    "files": {
+      "proof/Interview.lean": "3454e99509237feaaa386b7a4e7e72acab9f47b9bbe42a933bed4b5648be4b97",
+      "proof/InterviewRun.lean": "c81b25e79023ea10ac0d5da815287ec09cc1d6cfcb835f904831814427efd7d3",
+      "experiments/004-cyrus/lake-manifest.json": "556b8e9f22c2f30b67eb19c9daa5ae5d70d6c772f53fa4751bdcf64e8c8a2a94",
+      "experiments/004-cyrus/lakefile.toml": "65115e34ad4802e92def509ceb58bbc0b31a6835039f76f2f61949a6ea5313ec",
+      "experiments/004-cyrus/lean-toolchain": "5317c8854953eedca0a84a65376b6d17b5e875e6fc51f3086b1631d86d29b29c"
+    }
+  },
+  "whole": {
+    "revision": "3135697fd9d49e2ff8ab379fb9bc7f78bef99fd3",
+    "premise": "Whole count comparison matches the tested file",
+    "files": {
+      "proof/InterviewCounts.lean": "254d26b424fd0d75694e39857548955dee28a5d6b1923ff12fa39bc70f891429"
+    }
+  },
+  "amounts": {
+    "revision": "3135697fd9d49e2ff8ab379fb9bc7f78bef99fd3",
+    "premise": "Real amount comparison matches the tested file",
+    "files": {
+      "proof/InterviewAmounts.lean": "bec51e7f5313215dffdb6aae0d21909e1264d5b8a034f3a43689515f2b72add0"
+    }
+  },
+  "promises": {
+    "revision": "903cc211c6c49207d731717fc0e20e74760ddaed",
+    "premise": "The three interview promises match the version we read",
+    "files": {
+      "research/rounds/011/common.md": "c05f144e4d913a2f2fa336c9698982195cdc4050c239dca31f3f29680115b7a5"
     }
   }
 }

@@ -217,6 +217,41 @@ class History(unittest.TestCase):
                                      "open" if claim in expected else "supported")
         self.assertEqual(p.check(path)["status"], "supported")
 
+    def test_which_interview_argument_can_a_reader_still_use(self):
+        shared = "We checked what counts as a verdict"
+        counts = "We checked the detection bound for integer weights"
+        amounts = "We checked the three error terms for real weights"
+        both = "The three interview promises are incompatible in the stated model"
+        real = "An interview established that someone gives relief absolute priority"
+        by_counts = "Accept the deduction using integer weights"
+        by_amounts = "Accept the deduction using real weights"
+        all_checks = {shared, counts, amounts, both}
+        # Different receipts from the same file are different uses of that file.
+        for file, lost in [
+                ("proof/Interview.lean", all_checks),
+                ("proof/InterviewRun.lean", all_checks),
+                ("experiments/004-cyrus/lean-toolchain", all_checks),
+                ("proof/InterviewCounts.lean", {counts}),
+                ("proof/InterviewAmounts.lean", {amounts}),
+                ("research/rounds/011/common.md", {both})]:
+            with self.subTest(file=file):
+                absent = [v["premise"] for v in p.FILES.values() if file in v["files"]]
+                self.assertTrue(absent)
+                for claim in all_checks:
+                    self.assertEqual(p.check(claim, absent)["status"],
+                                     "open" if claim in lost else "supported", claim)
+        self.assertEqual(p.check(real)["status"], "open")
+        for declined in (by_counts, by_amounts):
+            self.assertEqual(p.check(both, [declined])["status"], "supported")
+        self.assertEqual(ways(p.check(both, [by_counts, by_amounts])),
+                         {frozenset([by_counts]), frozenset([by_amounts])})
+        # One missing file and one rejected deduction on the other route.
+        # Rerunning a proof cannot establish that the deduction is sound.
+        absent = [premise("whole"), by_amounts, premise("interview")]
+        self.assertEqual(ways(p.check(both, absent)),
+                         {frozenset([premise("interview"), premise("whole")]),
+                          frozenset([premise("interview"), by_amounts])})
+
     def test_what_the_reader_shows_and_what_the_engine_returns(self):
         # A visitor can set aside the same evidence on a much smaller page.
         excerpt = p.ROOT / "docs/try/checks.graph"

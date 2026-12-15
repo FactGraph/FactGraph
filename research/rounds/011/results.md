@@ -41,3 +41,5 @@ lake env python3 -B ../../research/rounds/011/edits.py
 The program copies the four files into a fresh directory for each case. It requires the unedited proof and both applications to pass. For a failure it checks where compilation stopped and looks for the expected diagnostic. That makes the exercise sensitive to changes in Lean's error messages. Use the pinned compiler.
 
 The five cases took about 48 seconds of Lean time on one laptop. On the unchanged files the first compilation took 9.36 seconds and the three extra checks took 7.36 seconds together. Subsequent runs started faster. This measures neither the cost of writing the tests nor the time a reader would spend on a diff.
+
+We [repeated the exercise on Linux](cost.md#what-we-paid). [One promise with two proofs](common.md) lets you test the distinction in [the project graph](../../project/#two-reasons-to-doubt-an-interview). Set aside the counts file, then question the step on paper that uses real weights. Either change alone leaves a proof. Together they leave the conclusion open.
