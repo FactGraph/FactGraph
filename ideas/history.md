@@ -30,4 +30,12 @@ Why would those few words matter? Consider an impossible property. Anything foll
 
 That's one reason the old idea still interests us. Even when a calculation can't settle an argument, it can show us where to look.
 
+## Who gets to challenge a calculation?
+
+Leibniz also had a test for the person writing up a dispute. Could readers tell which side the writer was on? His [*On Controversies*](https://www.leibniz-translations.com/controversies) sets out what a fair account might look like.
+
+In 2012 the authors of [*Towards a global participatory platform*](https://link.springer.com/article/10.1140/epjst/e2012-01690-3) proposed giving the people affected by models a place to dispute the conclusions. They also wanted to apply their methods to their own project. We are [trying that second idea](../research/project/).
+
+[Our notebook](../internal-docs/chat/2026-12-15-who-tried-the-whole-thing.md) traces other parts of the proposal to work on emotion, social models and research institutions.
+
 [Back to the ideas](README.md) · [Related work](prior-art.md)

@@ -49,4 +49,6 @@ Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Supp
 
 [One model of humanity](chat/2026-12-15-one-model-of-humanity.md) raises a second question. When someone objects that our calculation is cold, what could be missing? In the concert example we count the seats filled. Which fact would tell us what it meant to the child to have that particular person there?
 
+Two possible objections came out of [the discussion of trust](chat/2026-12-15-who-changes-their-mind.md). How could a reader detect an error even if they trust the speaker? What would tell us the speaker needs to listen instead? For an example of a group reconsidering its own criteria, see [GiveWell’s choice of equal weights](chat/2026-12-15-who-tried-the-whole-thing.md#why-pick-equal-weights).
+
 The chair's job is to keep this record short enough that the next researcher will actually read it. Add a link to a separate investigation when the arithmetic needs more room.
