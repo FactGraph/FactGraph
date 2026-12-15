@@ -255,10 +255,10 @@
     }
   },
   "instructions": {
-    "revision": "1693f2937160f9ad80726b25033187656609aef6",
+    "revision": "b6776f71ffc671fef6bba460b5fed82a0b5ba267",
     "premise": "Makefile from the study target test",
     "files": {
-      "Makefile": "fea04b6ed6888a5014423ac2d8e5d5c1c2505982429956ef285fa8a7973ee4b8"
+      "Makefile": "b7adf8985bc835f06fd95d6c5750d243aa9d66caeb7777dd59ed96765f697004"
     }
   },
   "preamble": {
