@@ -1,10 +1,10 @@
 # Had work reached halfway?
 
-On 30 November 2026 the NSW Reconstruction Authority [reported](https://www.nsw.gov.au/departments-and-agencies/nsw-reconstruction-authority/northern-region/northern-rivers/our-progress) **415 grants approved** and **229 works completed** under Resilient Measures in the Northern Rivers. The authority had raised the target from 420 to 600. Two changes to the question can each reverse the answer.
+On 30 November 2026 the NSW Reconstruction Authority [reported](https://www.nsw.gov.au/departments-and-agencies/nsw-reconstruction-authority/northern-region/northern-rivers/our-progress) **415 grants approved** and **229 works completed** under Resilient Measures in the Northern Rivers. The authority had raised the target from 420 to 600. We count approvals or completed works. These totals don't establish how many distinct homes received work. Two changes to the question can each reverse the answer.
 
-**Had _completed_ work reached half the _revised_ target?** No. Change “completed” to “approved” and the answer is yes. Keep “completed” but go back to the earlier target and it is also yes. [Try all four readings in FactGraph](https://factgraph.org/try/?case=recovery).
+**Did _completions_ reach half the _revised_ target?** No. We set the mark at 300 and the agency reported 229. Change “completions” to “approvals” and the answer is yes. Keep “completions” but go back to the earlier target and it is also yes. [Try all four readings in FactGraph](https://factgraph.org/try/?case=recovery).
 
-We chose the halfway test **after** reading the figures. Our [advance prediction](choice.md) concerned a different date and the full targets. It didn't go nearly as well.
+We chose both the halfway test and the way to compare those units **after** reading the figures. Our [advance prediction](choice.md) concerned a different date and the full targets. It didn't go nearly as well.
 
 ## What we predicted
 

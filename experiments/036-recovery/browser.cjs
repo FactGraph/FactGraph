@@ -15,11 +15,12 @@ async function exercise(fault) {
   const leaves = ["a1", "a2", "a3", "a4", "o1", "o2"].map(id => byId("premise-" + id));
   const labels = ["Count approvals", "Count completions", "Use the earlier target of 420",
     "Use the revised target of 600", "415 grants approved", "229 works completed"];
-  const claims = ["Resilient measures reached at least halfway",
-    "Resilient measures fell short of halfway",
+  const claims = ["The count reached our halfway mark",
+    "The count fell short of our halfway mark",
     "At least half the households that needed a waiver finished the work"];
   if (fault === "percentage") table.rows[3].cells[2].textContent = "69.2%";
-  if (fault === "highlight") table.rows[3].cells[2].classList.remove("active");
+  if (fault === "highlight") table.rows[3].cells[2].style.backgroundColor = "transparent";
+  if (fault === "units") document.querySelector("#judgement .units").hidden = true;
   if (fault === "observation") byId("paths").querySelector(".con li span:last-child").hidden = true;
   check(visible(table) && table.caption.innerText.includes("30 November 2026"), "Missing date");
   check([...table.rows].map(r => r.cells[0].innerText).join("/") ===
@@ -32,6 +33,8 @@ async function exercise(fault) {
       .map(el => [...joint, ...terms(el, "span:not(.and)")].sort().join("|")).sort().join(";");
   }
   function verdict(i, value) {
+    const units = document.querySelector("#judgement .units");
+    if (i < 2) check(visible(units) && units.innerText.includes("distinct homes"), "Missing units");
     for (const selector of ["#judgement", "#compact"]) {
       const root = document.querySelector(selector);
       check(root.querySelector(".badge").textContent === value &&
@@ -63,7 +66,7 @@ async function exercise(fault) {
         const cell = table.rows[2+i].cells[1+j];
         const active = bits[i] && bits[2+j] && bits[4+i];
         check(visible(cell) && cell.innerText === (100 * count / goal).toFixed(1) + "%", "Wrong percentage");
-        check(cell.classList.contains("active") === active &&
+        check((getComputedStyle(cell).backgroundColor !== "rgba(0, 0, 0, 0)") === active &&
           cell.ariaLabel === cell.innerText + (active ? ", in use" : ", set aside"), "Wrong highlight");
         if (active) (2 * count >= goal ? yes : no).push(
           [labels[i], labels[2+j], labels[4+i]].sort().join("|"));
@@ -92,7 +95,7 @@ async function exercise(fault) {
         if (new URL(r.url()).origin !== url.origin || r.method() !== "GET") errors.push(r.url());
       });
       for (const [fault, pattern] of [["percentage", /Wrong percentage/],
-          ["highlight", /Wrong highlight/], ["observation", /Wrong grounds/], [null, null]]) {
+          ["highlight", /Wrong highlight/], ["units", /Missing units/], ["observation", /Wrong grounds/], [null, null]]) {
         await page.goto(url.href);
         await page.waitForSelector("#board:visible", { timeout: 10000 });
         if (fault) await assert.rejects(page.evaluate(exercise, fault), pattern);
@@ -108,7 +111,7 @@ async function exercise(fault) {
       assert.equal(await page.isVisible("#milestones"), false);
       assert.equal(await page.isVisible("#measures"), false);
       assert.deepEqual(errors, []);
-      console.log(engine, width, "three faults caught, 64 settings, three claims and custom edit passed");
+      console.log(engine, width, "four faults caught, 64 settings, three claims and custom edit passed");
       await page.close();
     }
   } finally {

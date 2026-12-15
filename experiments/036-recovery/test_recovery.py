@@ -72,8 +72,8 @@ class Results(unittest.TestCase):
 NAMES = ("Count approvals", "Count completions",
          "Use the earlier target of 420", "Use the revised target of 600",
          "415 grants approved", "229 works completed")
-CLAIMS = ("Resilient measures reached at least halfway",
-          "Resilient measures fell short of halfway",
+CLAIMS = ("The count reached our halfway mark",
+          "The count fell short of our halfway mark",
           "At least half the households that needed a waiver finished the work")
 
 

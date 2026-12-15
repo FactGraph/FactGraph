@@ -12,16 +12,16 @@ assumption | Use the revised target of 600
 observation | 415 grants approved
 observation | 229 works completed
 
-claim | Resilient measures reached at least halfway
-claim | Resilient measures fell short of halfway
+claim | The count reached our halfway mark
+claim | The count fell short of our halfway mark
 claim | At least half the households that needed a waiver finished the work
 
 # Half of 420 is 210. Half of 600 is 300.
-support | Resilient measures reached at least halfway | Count approvals ; Use the earlier target of 420 ; 415 grants approved
-support | Resilient measures reached at least halfway | Count approvals ; Use the revised target of 600 ; 415 grants approved
-support | Resilient measures reached at least halfway | Count completions ; Use the earlier target of 420 ; 229 works completed
-support | Resilient measures fell short of halfway | Count completions ; Use the revised target of 600 ; 229 works completed
-oppose | Different tests give different answers | Resilient measures reached at least halfway | Resilient measures fell short of halfway
+support | The count reached our halfway mark | Count approvals ; Use the earlier target of 420 ; 415 grants approved
+support | The count reached our halfway mark | Count approvals ; Use the revised target of 600 ; 415 grants approved
+support | The count reached our halfway mark | Count completions ; Use the earlier target of 420 ; 229 works completed
+support | The count fell short of our halfway mark | Count completions ; Use the revised target of 600 ; 229 works completed
+oppose | Different tests give different answers | The count reached our halfway mark | The count fell short of our halfway mark
 
 without | Count approvals
 without | Use the earlier target of 420

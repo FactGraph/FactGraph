@@ -7,6 +7,8 @@
 | 415 grants approved | 98.8% | 69.2% |
 | 229 works completed | 54.5% | 38.2% |
 
+These are counts of grants and works. We can't infer how many distinct homes received work.
+
 A reader who counts only completed works against 600 gets **below half**. All three other choices give **at least half**. We chose these tests. They answer questions about recorded outputs. No comparison establishes how many households are safer.
 
 ## The record
@@ -58,7 +60,7 @@ FACTGRAPH_REHEARSAL_GRAPH="${CARGO_TARGET_DIR:-target}/release/examples/rehearsa
   python3 -B -m unittest discover -s experiments/036-recovery
 ```
 
-[The test](test_recovery.py) derives the supports from integer comparisons on all 64 settings. It checks the three claims and the original settings. It trusts our transcription. [The browser check](browser.cjs) tries the same settings at two widths and rejects a wrong percentage, a missing highlight and a missing premise. With Playwright available, serve `docs/` over HTTP and run the following commands.
+[The test](test_recovery.py) derives the supports from integer comparisons on all 64 settings. It checks the three claims and the original settings. It trusts our transcription. [The browser check](browser.cjs) tries the same settings at two widths and rejects a wrong percentage, a missing highlight and a missing premise. It also rejects a verdict without the note on distinct homes. FactGraph Chat spotted that someone could repeat the original verdict as a claim about homes. We moved the caveat beside the verdict and tried hiding it. With Playwright available, serve `docs/` over HTTP and run the following commands.
 
 ```sh
 BROWSER=chromium node experiments/036-recovery/browser.cjs http://127.0.0.1:8000/try/

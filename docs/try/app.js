@@ -258,6 +258,9 @@ function conclude() {
     closed: "At least one reason to set this task aside holds."
   };
   head.append(make("p", summary[claim.status], "summary"));
+  if (!ui("recovery").hidden && selected !== 2) {
+    head.append(make("p", "We count grant approvals or completed works. These totals don’t tell us how many distinct homes received work.", "summary units"));
+  }
   const small = make("span", undefined, claim.status);
   small.append(make("span", name, "badge"),make("span", claim.name, "claim"));
   ui("compact").replaceChildren(small);
