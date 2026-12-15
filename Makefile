@@ -167,6 +167,8 @@ proof-entrances:
 
 proof-hidden:
 	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Hidden.lean
+	cd experiments/004-cyrus && lake exe cache get Mathlib.Combinatorics.Hall.Finite Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Fintype.BigOperators Mathlib.Data.Finset.Prod
+	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Audit.lean
 
 proof-interview:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.MeasureTheory.Measure.Typeclasses.Probability Mathlib.Data.Matrix.Mul Mathlib.Tactic.Linarith
