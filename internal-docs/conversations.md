@@ -73,3 +73,5 @@ He also pointed out the risk of returning in a week to find three researchers de
 In [the follow-up](chat/2026-12-15-research-institute.md#what-would-closing-factgraph-free-up) Nathan distinguished what a project consumes from what closing it would free up. He values the freedom to choose his work. If joining another group were clearly better for others, he would consider doing so. The decision stays with him.
 
 Nathan raised a further possibility in [chat](chat/2026-12-15-objective-values.md). Even the method for choosing values might be open to rational correction. We want to find a case where two criteria pass the same basic tests and recommend different actions. Which extra premise breaks the tie? What reason could someone on the losing side have to accept it?
+
+He also asked whether agents that never feel empathy could learn [why to care](chat/2026-12-15-empathy-engine.md). Someone suffering out of sight has no distressed audience. Would their claim on our help change if a billion people saw what was happening? The sketch separates the audience's distress from what the person needs. It leaves room for the person to dispute what counts as help.

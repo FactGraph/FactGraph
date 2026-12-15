@@ -43,4 +43,8 @@ We changed the invitation too. A call to find faults in named researchers’ wor
 
 We then tried to [recover the unrounded result for one row](../research/rounds/002/results.md). Two readers matched the same review. One suggested the other study might be Pasquier's. The chair found that Fouda's counts reproduced every number after exclusion. Both readers independently recovered 11 and 23 events under two sets of assumptions. A numerical match alone couldn't identify the inputs.
 
+### For the next discussion
+
+Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.
+
 The chair's job is to keep this record short enough that the next researcher will actually read it. Add a link to a separate investigation when the arithmetic needs more room.
