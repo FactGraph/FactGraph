@@ -1,0 +1,122 @@
+.spread { grid-template-columns: 1fr 1fr; gap: 4%; }
+.intro .deck { max-width: 29ch; }
+.poster { padding: 2rem 0 3.5rem; }
+.poster img {
+  width: 98%;
+  margin-left: 1%;
+  transform: rotate(3deg);
+  box-shadow: 0 1rem 2rem #0006;
+}
+[hidden] { display: none !important; }
+#interview, #workbench {
+  margin: 1.65em 0;
+  border-block: 1px solid var(--line);
+  padding: 1.25em 0;
+}
+.prompt {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.prompt legend { font-size: 1.18em; padding: 0; line-height: 1.26; }
+.ask, .fares, .edit {
+  margin-top: .65em;
+  display: grid;
+  gap: .42rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+button {
+  background: transparent;
+  color: #57321a;
+  font: 485 1.08rem/1.28 var(--sans);
+  border: 1px solid #a47c5b;
+  padding: .72rem .5rem;
+  cursor: pointer;
+  min-height: 46px;
+  border-radius: 3px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+button:hover { background: #f4e6ce; }
+button[aria-pressed=true] { background: #823416; border-color: #823416; color: #fff9e9; }
+.ask button { padding: 1rem .4rem; }
+.ask strong { font-weight: 590; }
+#heard:not(:empty), #reply:not(:empty) { margin-top: 1.08em; }
+#second { margin-top: 1.36em; }
+.fares { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.fares button { font: 1.32rem var(--digits); }
+.responses {
+  width: 100%;
+  margin: 1.15em 0 .45em;
+  border-collapse: collapse;
+  font: 1.13rem/1.36 var(--sans);
+}
+.responses :is(td, th) { padding: .45em 0; font-weight: 460; text-align: center; }
+.responses th:first-child { text-align: left; }
+.responses tr { border-bottom: 1px solid #d9d7ce; }
+.responses thead tr { border-color: var(--sub); }
+.responses .wrong {
+  text-decoration: underline solid #923613 2px;
+  text-underline-offset: .2em;
+  color: #842b0b;
+}
+.key {
+  font: 400 1rem/1.45 var(--sans);
+  color: var(--sub);
+}
+#difference { margin: .92em 0 .58em; }
+#reverse, .presets button {
+  background: transparent;
+  color: #6e371a;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  border: 0;
+  padding: .4rem 0;
+}
+#reverse:hover, .presets button:hover { text-decoration-thickness: 2px; }
+.prose .ledger { margin-bottom: .45em; }
+.prose .ledger th:not(:first-child) { font-family: var(--sans); }
+.prose .ledger sup { font-size: .76em; line-height: 0; }
+#workbench summary {
+  font-size: 1.11em;
+  line-height: 1.2;
+  cursor: pointer;
+  text-wrap: pretty;
+}
+#workbench summary::marker { color: #854122; font-size: .7em; }
+#workbench[open] summary { margin-bottom: .78em; }
+#workbench .edit { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.edit button { padding: .6rem .05rem; }
+.edit span, .edit b { display: block; }
+.edit span { margin-bottom: .33em; font: .98rem/1.33 var(--digits); }
+.edit b { font-weight: 560; }
+.edit [data-value=Yes] { background: #d7e9df; color: #174738; border-color: #76988c; }
+.edit [data-value=Yes]:hover { background: #c1decd; }
+.presets { display: flex; justify-content: space-between; gap: 1rem; margin-top: .2em; }
+.presets button { font-size: 1rem; }
+#explain { margin-block: .65em .85em; }
+#explain ul { padding-left: 1.35em; margin: .6em 0; font: 1.1rem/1.6 var(--digits); }
+@media (max-width: 830px) {
+  .spread { grid-template-columns: 1fr; gap: 0; }
+  .poster { max-width: 30rem; margin: auto; padding: .5rem 0 2.7rem; }
+  .poster img { width: 91%; margin-inline: auto; transform: rotate(2deg); }
+}
+@media (max-width: 490px) {
+  .ask button { padding-block: .7rem; }
+  .ask strong { display: block; }
+  .edit, .fares { gap: .25rem; }
+  .responses { font-size: 1rem; }
+  .key { font-size: .94rem; }
+  .prose .ledger th { text-wrap: balance; }
+  .prose .ledger :is(td, th):not(:first-child) { width: 34%; }
+}
+@media (forced-colors: active) {
+  button[aria-pressed=true] { outline: 2px solid Highlight; text-decoration: underline; }
+}
+@media print {
+  .poster { display: none; }
+  .ask, .fares, #reverse, #workbench { display: none; }
+  .spread { display: block; }
+  .prompt legend { display: none; }
+}

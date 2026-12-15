@@ -70,3 +70,15 @@ diff -u experiments/035-rail/orders.json "$tmp/orders.json"
 ```
 
 The normal build runs the proof and the tests on small models. Those tests include every nonempty family of three binary answers and every possible reply sheet. They check that taking out a conflict changes the answer in the six-fare example and reordering the conflicts leaves the answer alone.
+
+## Check the page readers see
+
+[Try six invented fares](https://factgraph.org/blog/the-question-we-skipped/). The last section lets you make up your own answers. FactGraph runs in your browser and checks every minimal way to set aside answers. We test this against all seven patterns that have a single cutoff price.
+
+With Playwright installed, serve `docs` locally and run the [browser check](browser.cjs) in another terminal from the repository root.
+
+```sh
+node experiments/035-rail/browser.cjs http://127.0.0.1:8000/blog/the-question-we-skipped/ --faults
+```
+
+Use `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` for the server. The check tries both first questions and all five follow-ups. It edits all six replies to cover 64 patterns. The `--faults` option tries six deliberate errors in disposable browser tabs. The first version missed two of them. Both 1,328 guesses and 91 mistakes passed in place of 1,329 and 92. The check now compares those sentences and the table with the [saved totals](audits.json). It also checks for a lost answer, a missing list of repairs and missing marks on wrong guesses.

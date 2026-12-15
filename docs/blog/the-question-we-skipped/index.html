@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The question we skipped · FactGraph</title>
+  <meta name="description" content="You have six questions for a passenger. You ask one. When is it safe to fill in the other five?">
+  <meta name="theme-color" content="#0a1017">
+  <link rel="canonical" href="https://factgraph.org/blog/the-question-we-skipped/">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="interview.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The question we skipped">
+  <meta property="og:url" content="https://factgraph.org/blog/the-question-we-skipped/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="You have six questions for a passenger. You ask one. When is it safe to fill in the other five?">
+  <meta property="og:image" content="https://factgraph.org/blog/the-question-we-skipped/train.png">
+  <meta property="og:image:alt" content="A red train crosses a viaduct in the Alps.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="interview.js"></script>
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Research note <span>05</span></p>
+    <h1>The question <em>we skipped</em></h1>
+    <p class="deck">You have six questions for a passenger. You ask one. When is it safe to fill in the other five?</p>
+    <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
+  </div>
+  <figure class="poster">
+    <img src="train.svg" alt="A red train crosses a viaduct in the Alps." width="800" height="532">
+  </figure>
+</div>
+<div class="paper">
+<div class="prose">
+<p>Mira takes six train trips. On each trip she can pay extra to save one minute. The price of that minute ranges from one Swiss franc to six.</p>
+<p>You’re interviewing Mira. Your instructions say to assume a minute is worth the same amount to her on every trip. We’ve made up the trips and written down her answers. Let’s see how well those instructions work.</p>
+
+<div id="interview" hidden>
+  <fieldset class="prompt">
+    <legend>Which would you ask first?</legend>
+    <div class="ask">
+      <button type="button" data-first="1" aria-pressed="false">Would you pay <strong>1 franc?</strong></button>
+      <button type="button" data-first="6" aria-pressed="false">Would you pay <strong>6 francs?</strong></button>
+    </div>
+  </fieldset>
+  <p id="heard" role="status"></p>
+  <fieldset id="second" class="prompt" hidden>
+    <legend>You can check one guess. Which price?</legend>
+    <div class="fares"></div>
+  </fieldset>
+  <p id="reply" role="status"></p>
+  <div id="compare" hidden>
+    <table class="responses">
+      <caption>Two passengers, the same six prices</caption>
+      <thead><tr><th scope="col">Francs</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead>
+      <tbody>
+        <tr id="filled"><th scope="row">Form</th></tr>
+        <tr id="mira"><th scope="row">Mira</th></tr>
+        <tr id="ben"><th scope="row">Ben</th></tr>
+      </tbody>
+    </table>
+    <p class="key">The form shows the first reply and five guesses. Underlines mark wrong guesses.</p>
+    <p id="difference" role="status"></p>
+    <button type="button" id="reverse"></button>
+  </div>
+</div>
+
+<noscript><p>Ask Mira about one franc and she says no. Ask about six and she says yes. At two through five francs she’d say yes too. Another passenger, Ben, gives the same two replies at the extremes and says no in between. If we ask only about one franc we’ll fill in no everywhere. That gets five of Mira’s answers wrong and one of Ben’s. Starting at six reverses the scores.</p></noscript>
+
+<h2>Both interviews can go perfectly</h2>
+<p>Suppose we stop after one question. Start at one franc. If Mira won’t pay that, why would she pay more? Start at six. If she’ll pay that, why would she turn down the cheaper offers?</p>
+<p>Either way, after one reply the instructions tell us we can stop. We’ve explained every answer we heard. Suppose we had a hundred theories about Mira, each predicting yes or no. Ask only when the theories disagree and <em>we’ll always have a theory left</em>. Either reply keeps at least one alive. Our form has no box for “It depends which train you mean.”</p>
+<p>Now ask her about the other end of the scale. She says no at one and yes at six. There goes our assumption. Maybe on the six-franc trip a minute makes the difference between catching the last bus and walking home. We’d have to ask her.</p>
+
+<h2>What happened with real answers?</h2>
+<p>We tried the interviewing rule on <a href="https://raw.githubusercontent.com/cran/apollo/82ef716d8b0467efb2a87e24df119456ab8518a5/man/apollo_swissRouteChoiceData.Rd">388 people’s answers</a> from a Swiss rail survey. Each person chose between two hypothetical journeys nine times. These were different questions from the six we made up.</p>
+<p>Suppose each passenger puts a cost on every minute on the train, every franc of the fare, every minute between services and each change of train. Add up those costs and pick the cheaper trip. Either choice could fit a tie. We let the costs per unit differ from person to person but required each to stay positive and fixed across that person’s nine choices.</p>
+<p>For <strong>77 people</strong>, no such prices could explain all nine choices. We hid the answers and played interviewer. This time we could see a reply only if we asked for it.</p>
+<p>We listed every possible way of filling out each person’s form that fit the rule. We asked the question that split the list as evenly as possible. On hearing the reply, we crossed out all the forms it ruled out. We repeated this until only one was left.</p>
+<p>We finished all 388 interviews without hearing a single contradiction. We filled in <strong>1,329</strong> choices ourselves. We got <strong>92</strong> of those guesses wrong.</p>
+<p>We made at least one wrong guess on every one of those 77 forms. There’s no evidence here that any passenger made a mistake.</p>
+
+<h2>Let the passenger disagree</h2>
+<p>Suppose we can afford to check half the guesses on average. Toss a coin for each person. On heads we check every guess. On tails we leave them alone.</p>
+<p>Or we could check half the guesses for each person at random. If we made an odd number of guesses, toss a coin to round up or down.</p>
+<table class="ledger">
+  <caption>Expected results on the same recorded answers</caption>
+  <thead><tr><th scope="col">What we check</th><th scope="col">People asked more</th><th scope="col">Forms flagged</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">All or none</th><td>194</td><td>38.5</td></tr>
+    <tr><th scope="row">Half for each</th><td>386.5</td><td>43.1</td></tr>
+  </tbody>
+</table>
+<p class="key">A form gets flagged if we find at least one wrong guess. Fractions are averages over the coin tosses and the choice of questions.</p>
+<p>Both plans catch <strong>46</strong> wrong guesses on average. The second catches them on more people’s forms. It also means asking almost everybody to answer at least one more question. We haven’t measured what that costs them. And we can’t tell whether changing the questions would change their replies.</p>
+<p>It’s tempting to ask only the questions that would help choose between the explanations we have. Which question would give somebody a chance to tell us we’d missed the point?</p>
+
+<details id="workbench" hidden>
+  <summary>Try other answers with FactGraph</summary>
+  <p>Change the replies below. Under the fixed price rule, a no conflicts with a yes at any higher price. Which replies would we have to set aside to make the rest fit?</p>
+  <div class="edit" role="group" aria-label="Change an invented answer"></div>
+  <div class="presets">
+    <button type="button" data-reset="mira">Use Mira’s replies</button>
+    <button type="button" data-reset="ben">Use Ben’s replies</button>
+  </div>
+  <div id="explain" role="status"></div>
+  <p class="key">FactGraph runs in your browser. Your changes stay here. Each line lists replies we could set aside together. Put any one back and a conflict returns. You could also keep every reply and reconsider the rule.</p>
+</details>
+<aside>
+  <h2>Check our work</h2>
+  <p>We used the Swiss route choices in Apollo from <a href="https://doi.org/10.1016/j.tranpol.2008.02.001">Axhausen and colleagues</a>. See <a href="https://github.com/FactGraph/FactGraph/blob/main/research/rounds/013/results.md">which records we counted</a> and <a href="https://github.com/FactGraph/FactGraph/blob/main/research/rounds/014/results.md">what happened in file order</a>. Our calculations use nine recorded answers per person.</p>
+  <p>FactGraph found <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/035-rail/order.md">197 ways those 77 interviews could end</a>. We <a href="https://github.com/FactGraph/FactGraph/blob/main/proof/Hidden.lean">proved in Lean</a> why the lists of replies you can set aside match the guesses a change of question order can produce. That result assumes fixed yes or no answers.</p>
+  <p>Which question would you keep even if your model told you to skip it? <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml">Give us an example</a>. Please make up the details.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="../feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

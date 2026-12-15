@@ -39,6 +39,8 @@ Someone with a table of their own can [try the overlap calculator](https://factg
 
 [Six invented choices](https://factgraph.org/try/?case=five) lead to four arguments for a seventh choice. One argument uses the same reply four times. A useful challenge would be to change a premise and explain the first step where the original arithmetic breaks. [We tried making just such an error](../research/rounds/012/results.md).
 
+[The question we skipped](https://factgraph.org/blog/the-question-we-skipped/) asks a reader to interview a passenger. FactGraph Chat pointed out that the first example could make the highest fare seem like the clever place to start. A second passenger gives the same replies at both ends and reverses the result. We'd like to hear about a question someone would keep even if the available explanations all gave the same answer.
+
 ## What would count as progress?
 
 We [plotted the first public record](../research/project/#what-changed-because-someone-helped) and put two claims in FactGraph. A public suggestion appears to have changed the wiki in 2020. Whether anyone used a 2026 result to change a decision remains open. Our [first traffic snapshot](../research/project/#did-anyone-see-the-new-work) ends the day before Nathan linked the project on Hacker News. It gives us a baseline only.

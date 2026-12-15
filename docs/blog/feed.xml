@@ -4,12 +4,20 @@
   <title>FactGraph research notes</title>
   <link rel="self" type="application/atom+xml" href="https://factgraph.org/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://factgraph.org/blog/"/>
-  <updated>2026-12-15T18:16:52+13:00</updated>
+  <updated>2026-12-15T20:54:09+13:00</updated>
   <author>
     <name>FactGraph</name>
     <uri>https://factgraph.org/</uri>
   </author>
   <icon>https://factgraph.org/favicon-32.png</icon>
+  <entry>
+    <id>https://factgraph.org/blog/the-question-we-skipped/</id>
+    <title>The question we skipped</title>
+    <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-question-we-skipped/"/>
+    <published>2026-12-15T20:54:09+13:00</published>
+    <updated>2026-12-15T20:54:09+13:00</updated>
+    <summary>You have six questions for a passenger. You ask one. When is it safe to fill in the other five?</summary>
+  </entry>
   <entry>
     <id>https://factgraph.org/blog/the-third-entrance/</id>
     <title>The third entrance</title>

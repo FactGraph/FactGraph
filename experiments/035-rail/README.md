@@ -1,5 +1,7 @@
 # When eight answers point the wrong way
 
+[Try the interview](https://factgraph.org/blog/the-question-we-skipped/). Two fictional passengers agree on the cheapest and most expensive fares. Where would you start?
+
 Suppose a passenger would pay two francs to arrive a minute earlier. On another journey they'd pay three. Would they pay one?
 
 We'd say yes if the passenger values time and money consistently and nothing else changes. Either earlier answer would be enough. Now imagine they actually said no. We can lose either of our reasons and still get the answer wrong.
