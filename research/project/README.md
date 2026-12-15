@@ -198,6 +198,8 @@ The dates rule out one tempting story. Nathan [linked the project on Hacker News
 
 There’s a small [overlap problem](../../experiments/030-overlap/) here too. Adding the daily unique cloner counts gives 25. The period has 24. If the same identifier defines a unique cloner in both measurements, exactly one identifier appears on two days. Each extra day would use up one unit of the difference. That repeat could have occurred entirely before the 13th. We can't infer that a person came back for a particular result.
 
+At 09:00 UTC on 15 December we checked both reports again. All 14 daily rows and the two period totals were unchanged. The repository still had three stars and one fork. The reports still end on the 13th. This second look adds no evidence about the new work.
+
 ## What to watch next
 
 When a later report includes 14 December, keep the original dates and counts. Compare the observed days with the releases in [the timeline](history.csv). The link, code, film and first two notes were all on the same UTC day. Even a sharp rise would leave us unable to tell their effects apart from these totals.
