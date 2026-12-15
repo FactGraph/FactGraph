@@ -82,6 +82,8 @@ We repeated that test at [`716f30d`](https://github.com/FactGraph/FactGraph/comm
 
 At [`6f73574`](https://github.com/FactGraph/FactGraph/commit/6f7357461e6819d4ccee10b827569c643ad31590) we added the proof about cores to the same target. We repeated both checks on Linux. The overlap exit codes stayed at 0, 2 and 0, with identical previews. The full set-pair target took 81 seconds. The false equality at the end of `PairsAudit.lean` made Make exit with code 2.
 
+At [`99d1ad4`](https://github.com/FactGraph/FactGraph/commit/99d1ad4a0fc2af52484ffbbec9db7b29fe4e3eb8) we added the sphere proof. In a clean export on Linux the overlap tests returned 0, 2 and 0 again. Both previews matched. The expanded `proof-pairs` target took 124 seconds. Make returned 2 when we inserted the false equality at the end of `PairsAudit.lean`. A separate test on a Mac replaced the proof of `Selected.retains` with an axiom. The audit caught that assumption in the final theorem. Renaming a helper in the original proof still passed.
+
 ## A missing reason that left every verdict intact
 
 The first version of [our browser test](https://github.com/FactGraph/FactGraph/blob/a0de80e/experiments/032-reader/browser.cjs) accepted a page that hid the premise shared by three newspapers. All the verdicts were right. The problem was that the page no longer told the reader about the witness. We added a [check of the displayed reasons](../../experiments/032-reader/browser.cjs) and [tried the broken page again](../rounds/007/results.md).
