@@ -19,7 +19,7 @@ def Pays (S : Region) (n : ℕ) (f : Tally) :=
   ∃ L : List Region, L.length = n ∧
     (∀ u ∈ L, Cut u ∧ ∃ p, S p ∧ u p) ∧
     (∀ p, S p → total L p = f p) ∧
-    ∀ p, f p ≤ total L p
+    ∀ p, p.total = 1 → f p ≤ total L p
 
 variable {S : Region} {n m : ℕ} {f g : Tally}
 
@@ -29,11 +29,11 @@ theorem Pays.one {U : Region} (h : Cut U) (active : ∃ p, S p ∧ U p) :
   · simpa using And.intro h active
   · intro p _
     simp [total]
-  intro p
+  intro p _
   simp [total]
 
 theorem Pays.zero : Pays S 0 (fun _ => 0) :=
-  ⟨[],rfl,by simp,by simp [total],fun _ => Nat.zero_le _⟩
+  ⟨[],rfl,by simp,by simp [total],fun _ _ => Nat.zero_le _⟩
 
 theorem Pays.add (F : Pays S n f) (G : Pays S m g) :
     Pays S (n+m) (fun p => f p + g p) := by
@@ -44,9 +44,9 @@ theorem Pays.add (F : Pays S n f) (G : Pays S m g) :
     (List.mem_append.mp hu).elim (a u) (d u),?_,?_⟩
   · intro p hp
     rw [eq,b p hp,e p hp]
-  intro p
+  intro p hp
   rw [eq]
-  exact Nat.add_le_add (c p) (h p)
+  exact Nat.add_le_add (c p hp) (h p hp)
 
 theorem Pays.mul (F : Pays S n f) (r : ℕ) :
     Pays S (r*n) (fun p => r*f p) := by
@@ -73,7 +73,7 @@ theorem Pays.rot (F : Pays S n f) (next : ∀ p, S p → S p.rot) :
   let r := l.map (fun u (p : Pt) => u p.rot)
   have eq (p) : total r p = total l p.rot := by simp [r,total,Function.comp_def]
   refine ⟨r,List.length_map _,?_,fun p hp => (eq p).trans (b _ (next _ hp)),
-    fun p => (c p.rot).trans_eq (eq p).symm⟩
+    fun p hp => (c p.rot (p.total_rot.trans hp)).trans_eq (eq p).symm⟩
   intro u hu
   obtain ⟨v,hv,rfl⟩ := List.mem_map.mp hu
   obtain ⟨cut,p,hp,h⟩ := a v hv
@@ -106,9 +106,15 @@ theorem Pays.single {v : Pt} (fin : (setOf S).Finite) (sv : S v) (h : Exposes S 
       have le := lo ⟨p,hp⟩ (mem_univ _)
       exact hit.not_ge (le.trans_eq (if_neg ne))
     simp only [total,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero,eq]
-  intro p
+  intro p _
   simp only [total,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero]
   exact tick_le fun h => h.symm ▸ yesU
+
+theorem Pays.chart (F : Pays S n f) (unit : ∀ p, S p → p.total = 1)
+    (eq : ∀ p : Pt, p.total = 1 → f p = g p) : Pays S n g := by
+  obtain ⟨l,rfl,a,b,c⟩ := F
+  exact ⟨l,rfl,a,fun p hp => (b _ hp).trans (eq p (unit p hp)),
+    fun p hp => (eq p hp).ge.trans (c p hp)⟩
 
 structure Away (S : Region) (p : Pt) : Prop where
   unit : p.total = 1
@@ -197,7 +203,7 @@ theorem use_ledger {k q} (fin : (setOf S).Finite) (unit : ∀ p, S p → p.total
     rw [Nat.sub_add_cancel hk,count _ (units unit mem)]
     by_cases a : S (Pt.read z)
     · rw [atTest _ a,tight _ a]
-    exact (deep _ (away unit mem a)).trans (offTest _)
+    exact (deep _ (away unit mem a)).trans (offTest _ (units unit mem))
   have nonempty (i) : ∃ j, 0 < row (v j) (g i) := by
     obtain ⟨p,hp,hit⟩ := (items _ (l.get_mem i)).2
     refine ⟨e.symm ⟨p,hp⟩,?_⟩
