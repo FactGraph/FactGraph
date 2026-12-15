@@ -1,7 +1,7 @@
 //! Runs a small text description of a support graph against the engine.
 //! Written for the handoff rehearsal. It changes nothing in the engine.
 //!
-//!     cargo run -q --example rehearsal_graph -- FILE [--without "leaf name"]...
+//!     cargo run -q --example rehearsal_graph -- FILE [--without "leaf name"]... [--json]
 //!     cargo run -q --example rehearsal_graph -- FILE [--without "leaf name"]... --missing TARGET [--allow "leaf name"]... [--json]
 //!
 //!     cargo run -q --example rehearsal_graph -- FILE --compare NEXT TARGET [--grant NAME]... [--vary NAME]... [--json]
@@ -12,6 +12,7 @@
 //!     observation | <name>          a recorded fact, which can be withdrawn
 //!     assumption  | <name>          a premise a reader may decline
 //!     claim       | <name>
+//!     without     | <name>          set aside one earlier observation or assumption
 //!     task        | <name>          a check: closed while supported, else open
 //!     support     | <claim or task> | <a> ; <b> ; ...   all of these together
 //!     oppose      | <name> | <claim> | <claim>          two that exclude each other
@@ -24,6 +25,7 @@
 //! declines one assumption. The program then prints the second reading and
 //! what changed between the two.
 //!
+//! With `--json` alone, print the resulting reading, including opposites.
 //! With `--missing TARGET`, it applies every `--without` first and then runs
 //! read-only `Graph::missing` on TARGET with the listed `--allow` leaves
 //! (preserving order). Pass `--json` to emit the serialized `Missing` struct.
@@ -32,14 +34,9 @@
 //! assumptions given by `--grant`. Start with all observations and see
 //! whether withdrawing any subset of the `--vary` leaves can produce a
 //! different claim status. Other leaves stay fixed in their own file.
-use factgraph::support::{Graph, Kind, Missing, Side, Snapshot, trace};
+use factgraph::document::Document;
+use factgraph::support::{Missing, Side, Snapshot, trace};
 use std::collections::BTreeMap;
-
-struct Document {
-    graph: Graph,
-    kinds: BTreeMap<String, Kind>,
-    assumptions: Vec<String>,
-}
 
 fn compare_files(old: &str, mut args: impl Iterator<Item = String>) -> Result<(), String> {
     let next = args.next().ok_or("--compare needs a second file")?;
@@ -60,8 +57,11 @@ fn compare_files(old: &str, mut args: impl Iterator<Item = String>) -> Result<()
 
     let before = load(old)?;
     let after = load(&next)?;
-    let result = before.graph.withdrawal_diff(
-        &after.graph,
+    if before.has_withdrawals() || after.has_withdrawals() {
+        return Err("--compare starts with all observations. Remove without lines first.".into());
+    }
+    let result = before.graph().withdrawal_diff(
+        after.graph(),
         &granted.iter().map(String::as_str).collect::<Vec<_>>(),
         &target,
         &vary.iter().map(String::as_str).collect::<Vec<_>>(),
@@ -108,48 +108,13 @@ fn compare_files(old: &str, mut args: impl Iterator<Item = String>) -> Result<()
 
 fn load(file: &str) -> Result<Document, String> {
     let text = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
-    let mut g = Graph::new();
-    let mut kinds = BTreeMap::new();
-    let mut assumptions = vec![];
-    for (n, line) in text.lines().enumerate() {
-        let line = line.trim();
-        if line.is_empty() || line.starts_with('#') {
-            continue;
-        }
-        let parts = line.split('|').map(str::trim).collect::<Vec<_>>();
-        fn list(s: &str) -> Vec<&str> {
-            s.split(';').map(str::trim).collect()
-        }
-        let done = match parts[..] {
-            ["observation", name] => {
-                kinds.insert(name.to_string(), Kind::Observation);
-                g.observe(name, 1.)
-            }
-            ["assumption", name] => {
-                kinds.insert(name.to_string(), Kind::Assumption);
-                assumptions.push(name.to_string());
-                g.assume(name)
-            }
-            ["claim", name] => g.claim(name),
-            ["task", name] => g.task(name),
-            ["support", claim, from] => g.support(claim, &list(from)),
-            ["oppose", name, a, b] => g.oppose(name, a, b),
-            ["conflict", name, members] => g.conflict(name, &list(members)),
-            _ => Err("not a statement".into()),
-        };
-        done.map_err(|e| format!("{file}:{}: {e}", n + 1))?;
-    }
-    Ok(Document {
-        graph: g,
-        kinds,
-        assumptions,
-    })
+    Document::parse(&text).map_err(|e| format!("{file}:{e}"))
 }
 
 fn main() -> Result<(), String> {
     let mut args = std::env::args().skip(1);
     let file = args.next().ok_or(
-        "usage: rehearsal_graph FILE [--without NAME]... [--missing TARGET [--allow NAME]... [--json]]\n       rehearsal_graph FILE --compare NEXT TARGET [--grant NAME]... [--vary NAME]... [--json]",
+        "usage: rehearsal_graph FILE [--without NAME]... [--missing TARGET [--allow NAME]...] [--json]\n       rehearsal_graph FILE --compare NEXT TARGET [--grant NAME]... [--vary NAME]... [--json]",
     )?;
     let mut args = args.peekable();
     if args.next_if(|flag| flag == "--compare").is_some() {
@@ -179,37 +144,21 @@ fn main() -> Result<(), String> {
             _ => return Err(format!("unknown argument: {flag}")),
         }
     }
-    if missing_target.is_none() {
-        if !allowed.is_empty() {
-            return Err("--allow requires --missing".into());
-        }
-        if as_json {
-            return Err("--json requires --missing".into());
-        }
+    if missing_target.is_none() && !allowed.is_empty() {
+        return Err("--allow requires --missing".into());
     }
-    let Document {
-        graph: mut g,
-        kinds,
-        assumptions,
-    } = load(&file)?;
-    let all = assumptions.iter().map(String::as_str).collect::<Vec<_>>();
-    // Traces and missing premises use the same view. Only a trace needs a snapshot
-    // before withdrawing the leaves.
-    let apply_withdrawals = |g: &mut Graph| -> Result<_, String> {
-        let mut view = all.clone();
-        for name in &without {
-            match kinds.get(name) {
-                Some(Kind::Assumption) => view.retain(|a| a != name),
-                Some(_) => g.retract(name)?,
-                None => return Err(format!("no observation or assumption named: {name}")),
-            }
-        }
-        Ok(view)
+    let mut doc = load(&file)?;
+    let before = if missing_target.is_none() && !as_json && !without.is_empty() {
+        Some(doc.reading()?.snapshot)
+    } else {
+        None
     };
+    for name in &without {
+        doc.withdraw(name)?;
+    }
     if let Some(target) = missing_target {
-        let view = apply_withdrawals(&mut g)?;
         let allow_refs = allowed.iter().map(String::as_str).collect::<Vec<_>>();
-        let m = g.missing(&view, &target, &allow_refs)?;
+        let m = doc.graph().missing(&doc.view(), &target, &allow_refs)?;
         if as_json {
             let out = serde_json::to_string_pretty(&m).map_err(|e| e.to_string())?;
             println!("{out}");
@@ -218,13 +167,19 @@ fn main() -> Result<(), String> {
         }
         return Ok(());
     }
-    let before = g.snapshot(&all)?;
-    if without.is_empty() {
-        print(&before);
+    let reading = doc.reading()?;
+    if as_json {
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&reading).map_err(|e| e.to_string())?
+        );
         return Ok(());
     }
-    let view = apply_withdrawals(&mut g)?;
-    let after = g.snapshot(&view)?;
+    let after = reading.snapshot;
+    let Some(before) = before else {
+        print(&after);
+        return Ok(());
+    };
     println!("Before");
     print(&before);
     println!("\nWithout: {}", without.join("; "));
@@ -232,7 +187,8 @@ fn main() -> Result<(), String> {
     let t = trace("without", before, after);
     println!("\nChanged: {}", some(&t.changed));
     println!("Checks reopened: {}", some(&t.reopened));
-    let names = g
+    let names = doc
+        .graph()
         .catalogue()
         .into_iter()
         .map(|e| (e.id, e.name))

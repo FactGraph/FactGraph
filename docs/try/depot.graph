@@ -1,0 +1,27 @@
+# The closing bell rings at 21:30 local time.
+# The town is one hour ahead of UTC.
+# Each newspaper quotes the same guard saying the van arrived early.
+
+observation | Courier report
+observation | Herald report
+observation | Wire report
+observation | Gate log at 21:04
+assumption | The guard identified the right van
+assumption | The log uses UTC
+assumption | The log uses local time
+
+claim | The van arrived before the bell
+claim | The van arrived after the bell
+claim | The guard said it arrived early
+
+support | The guard said it arrived early | Courier report
+support | The guard said it arrived early | Herald report
+support | The guard said it arrived early | Wire report
+support | The van arrived before the bell | The guard said it arrived early ; The guard identified the right van
+support | The van arrived before the bell | Gate log at 21:04 ; The log uses local time
+support | The van arrived after the bell | Gate log at 21:04 ; The log uses UTC
+
+oppose | Two arrival times | The van arrived before the bell | The van arrived after the bell
+conflict | Two clock settings | The log uses UTC ; The log uses local time
+
+without | The log uses local time
