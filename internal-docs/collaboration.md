@@ -47,4 +47,6 @@ We then tried to [recover the unrounded result for one row](../research/rounds/0
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.
 
+[One model of humanity](chat/2026-12-15-one-model-of-humanity.md) raises a second question. When someone objects that our calculation is cold, what could be missing? In the concert example we count the seats filled. Which fact would tell us what it meant to the child to have that particular person there?
+
 The chair's job is to keep this record short enough that the next researcher will actually read it. Add a link to a separate investigation when the arithmetic needs more room.
