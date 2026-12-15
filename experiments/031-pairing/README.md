@@ -75,6 +75,10 @@ The number in bracket 6 twice settles the first comparison. The number of exact 
 
 Even if someone sent us **every pair** of brackets without saying which age went with which bracket, we could still get the direction wrong. [Switch three labels](labels.md) and see the result change from 60 against 61 to 61 against 60. Every agreement score in the table stays the same.
 
+## If we can only ask for counts above two cutoffs
+
+One option is to ask for the whole table. [Eight of the 25 possible counts](cuts.md) suffice to settle which age more people placed higher. Thirteen settle all three original questions. We checked that asking one question at a time can't improve either number in the worst case.
+
 ## Check it
 
 Use Python 3.10 or later from the repository root. There are no package dependencies for these checks.

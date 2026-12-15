@@ -49,4 +49,6 @@ This explains why counting steps and counting people can disagree. The sum of th
 
 [Aoki and Takemura, Definition 4 and Theorem 2](https://www.keisu.t.u-tokyo.ac.jp/data/2002/METR02-08.pdf#page=23) describe cycles that preserve exactly these summaries in a test of quasi-symmetry. The diagonal is fixed here and can be put aside. On a complete graph, the triangle test for differences is the local consistency condition in [Jiang, Lim, Yao and Ye](https://doi.org/10.1007/s10107-010-0419-x). We use these ideas to decide what a proposed release of survey counts could tell another researcher.
 
+[Lean checks both directions](../../proof/Paired.lean) for integer scores in `Paired.triangle_iff`. A margin fixes the total of every function of one answer. The unordered pairs fix the total of every symmetric function. These descriptions are equivalent to knowing the corresponding histograms, since we can count a single bracket or pair with a zero-or-one score.
+
 The proof assumes every bracket pair is possible. If some pairs are forbidden, a longer cycle might remain even when there is no triangle to check. And the proof assumes we score each ordered pair the same way for every person. If the score depends on the comparison age, keep that age's tables separate.
