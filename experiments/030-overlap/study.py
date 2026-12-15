@@ -84,19 +84,33 @@ def check_pdf(path, records):
 
 def selections(records):
     d = [name for name, (_, notes, _) in records.items() if "d" in notes]
+    frontal = [name for name, (block, _, _) in records.items() if block == "frontal"]
+    pfc = [name for name in frontal if "a" not in records[name][1]]
     return {
         "superior": ([FRONT], 0),
         "pole": ([POLE], 0),
         "pair": (["G_and_S_cingul-Mid-Ant", "G_front_middle"], 0),
         "d": (d, 0),
         "d-only": ([name for name in d if records[name][1] == "d"], 0),
-        "frontal": ([name for name in records if records[name][0] == "frontal"], 0),
+        "d-plus-one": (d + ["S_front_inf"], 0),
+        "pfc": (pfc, 0),
+        "pfc-without-c": ([name for name in pfc if "c" not in records[name][1]], 0),
+        "frontal": (frontal, 0),
         "posterior": ([name for name in records if records[name][0] == "posterior"], 0),
         "d-deactivation": (d, 4),
+        "d-either": (d, None),
     }
 
 
 def selected_table(records, names, start):
+    if start is None:
+        # Either sign. Nest the smaller group inside the larger in each
+        # cell. These union sizes already allow the entire range here.
+        rows = [records[name][2] for name in names]
+        table = Table(N, [[max(a, b) for a, b in zip(row[:4], row[4:])] for row in rows])
+        if any(pair != (0, N) for pair in table.bounds().values()):
+            raise ArithmeticError("nested signs alone do not establish the full range")
+        return table
     return Table(N, [records[name][2][start:start + 4] for name in names])
 
 
@@ -140,7 +154,14 @@ def synthetic(records, group, rule, high):
         order = sorted(first) + sorted(PEOPLE - first)
         index = {p: i for i, p in enumerate(order)}
         for name, row in zip(names, cells):
-            people[name][offset:offset + 4] = [{index[p] for p in cell} for cell in row]
+            mapped = [{index[p] for p in cell} for cell in row]
+            if offset is None:
+                # Each sign has its own published total. Their union is
+                # exactly the assigned cell since one fills it.
+                people[name] = [set(sorted(cell)[:count]) for cell, count in
+                                zip(mapped * 2, records[name][2])]
+            else:
+                people[name][offset:offset + 4] = mapped
 
     if group == "pole_without_d":
         install("pole", "same", high)
@@ -155,7 +176,12 @@ def synthetic(records, group, rule, high):
     def score(key, criterion):
         names, start = groups[key]
         table = selected_table(records, names, start)
-        return table.evaluate([people[name][start:start + 4] for name in names])[criterion]
+        if start is None:
+            cells = [[row[j] | row[j + 4] for j in range(4)]
+                     for row in (people[name] for name in names)]
+        else:
+            cells = [people[name][start:start + 4] for name in names]
+        return table.evaluate(cells)[criterion]
 
     if group == "pole_without_d":
         answer = score("pole", "same") - score("d", rule)

@@ -8,6 +8,7 @@ import subprocess
 import sys
 import unittest
 
+from gaps import gap
 import study
 
 
@@ -18,6 +19,10 @@ EXPECTED = {
     "pole": ((55, 67), (55, 67), (0, 0)),
     "d": ((0, 50), (0, 65), (0, 65)),
     "d-only": ((0, 40), (0, 46), (0, 46)),
+    "d-plus-one": ((0, 60), (0, 73), (0, 73)),
+    "pfc": ((0, 64), (0, 73), (0, 73)),
+    "pfc-without-c": ((0, 53), (0, 63), (0, 63)),
+    "d-either": ((0, 73), (0, 73), (0, 73)),
     "frontal": ((0, 73), (0, 73), (0, 73)),
     "posterior": ((55, 73), (55, 73), (0, 18)),
     "d-deactivation": ((0, 73), (0, 73), (0, 73)),
@@ -26,8 +31,12 @@ EXPECTED = {
 
 
 def literal(assignment, selected, offset, person):
-    matrix = [[ch[person] == "1" for ch in assignment[name][offset:offset + 4]]
-              for name in selected]
+    def hits(row):
+        if offset is None:
+            return ["1" in (a[person], b[person]) for a, b in zip(row[:4], row[4:])]
+        return [ch[person] == "1" for ch in row[offset:offset + 4]]
+
+    matrix = [hits(assignment[name]) for name in selected]
     same = any(all(row) for row in matrix)
     varying = all(any(row[j] for row in matrix) for j in range(4))
     return {"same": same, "varying": varying, "extra": varying and not same}
@@ -54,6 +63,37 @@ class Study(unittest.TestCase):
         self.assertEqual(tuple(map(sum, zip(*d))), (148, 65, 77, 65))
         self.assertEqual(sum(map(min, d)), 50)
 
+    def test_object_contrast(self):
+        records = study.read_counts()
+        # Objects, two signs in different regions. Keep every other cell
+        # unchanged in one of the full synthetic records.
+        for front, answer in [(set(range(43, 73)), 26), (set(range(30)), 30)]:
+            data = study.synthetic(records, "pole", "same", True)["regions"]
+            data["Pole_occipital"][1] = "1" * 69 + "0" * 4
+            data["G_front_sup"][5] = "".join("1" if i in front else "0" for i in range(73))
+            for name, (_, _, counts) in records.items():
+                self.assertEqual(tuple(bits.count("1") for bits in data[name]), counts)
+            both = sum(a == b == "1" for a, b in
+                       zip(data["Pole_occipital"][1], data["G_front_sup"][5]))
+            self.assertEqual(both, answer)
+
+    def test_when_the_five_can_disappear(self):
+        records = study.read_counts()
+        pole = study.synthetic(records, "pole", "same", False)
+        self.assertEqual(pole["total"], 55)
+        for group in ("d-plus-one", "pfc", "d-either"):
+            full = study.synthetic(records, group, "same", True)
+            # Renumbering the two disjoint selections independently lets
+            # the pole group fit inside the other. Both start at index 0.
+            self.assertLessEqual(set(pole["qualifying_indices"]), set(full["qualifying_indices"]))
+
+    def test_no_missing_interior_count(self):
+        records = study.read_counts()
+        self.assertEqual(sum(min(row[4:]) for _, marks, row in records.values()
+                             if "d" in marks), 167)
+        for names, start in study.selections(records).values():
+            self.assertIsNone(gap(study.selected_table(records, names, start)))
+
     def test_exact_inputs_to_the_lean_theorems(self):
         with (HERE / "counts.csv").open() as f:
             _, *rows = list(csv.reader(f))
@@ -79,9 +119,17 @@ class Study(unittest.TestCase):
             "superior": ["G_front_sup"], "pole": ["Pole_occipital"],
             "pair": ["G_and_S_cingul-Mid-Ant", "G_front_middle"],
             "frontal": [r[1] for r in raw[24:]], "posterior": [r[1] for r in raw[:24]],
+            "d-plus-one": selected_d + ["S_front_inf"],
+            "d-either": selected_d,
+            "pfc": [r[1] for r in raw[24:] if r[2] not in ("a", "abc")],
+            "pfc-without-c": [r[1] for r in raw[24:] if r[2] in ("", "b", "d")],
             "d-only": [r[1] for r in raw if r[2] == "d"],
             "d": selected_d, "d-deactivation": selected_d, "pole_without_d": selected_d,
         }
+        self.assertEqual((len(names["pfc"]), len(names["pfc-without-c"])), (21, 12))
+        self.assertEqual(set(names["pfc"]) - set(selected_d), {
+            "S_front_inf", "G_orbital", "Lat_Fis-ant-Horizont", "Lat_Fis-ant-Vertical",
+        })
         records = study.read_counts()
         results = study.summary(records)
         self.assertEqual({k: tuple(v.values()) for k, v in results.items()}, EXPECTED)
@@ -101,7 +149,7 @@ class Study(unittest.TestCase):
                             self.assertEqual(bits.count("1"), int(count))
                     accepted = []
                     for p in range(73):
-                        sign = 4 if group == "d-deactivation" else 0
+                        sign = {"d-deactivation": 4, "d-either": None}.get(group, 0)
                         ok = literal(matrix, names[group], sign, p)[key]
                         if group == "pole_without_d":
                             ok = not ok and all(s[p] == "1" for s in matrix["Pole_occipital"][:4])

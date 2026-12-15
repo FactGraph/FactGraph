@@ -27,6 +27,14 @@ All 30,276 small tables matched direct enumeration. The separate bounds suffice 
 
 One test expectation was wrong. For the two rows in the example we initially wrote seven for the maximum under the same-region rule. The row minima are one and ten, which can cover eleven distinct people. Seven is the ceiling on those who pass **only** the varying rule.
 
-[The Lean check](../../../experiments/030-overlap/proof.md#what-lean-checks) took about eleven more minutes to develop through the first clean run. It covers both general endpoints and the examples about 65 and five. It uses a different matching argument from the program. A second human or agent hasn't reviewed the argument or the mapping from the paper yet.
+[The Lean check](../../../experiments/030-overlap/proof.md#what-lean-checks) took about eleven more minutes to develop through the first clean run. It covers both general endpoints and the examples about 65 and five. It uses a different matching argument from the program. At that point we had no independent review of the argument or the mapping from the paper.
 
 When we published a calculator, we had to warn readers about missing numbers inside a range. [We tried to predict exactly which ones](gaps.md).
+
+## What the second reader changed
+
+A second agent read the paper, supplement and analysis code after [our first write-up](https://github.com/FactGraph/FactGraph/tree/3ad497f/experiments/030-overlap). We allowed eight minutes. The reply arrived in about five. The reader matched all 384 counts and pointed out two choices we had made too easy to miss. Our five-person bound counts increases only and uses 17 of 21 prefrontal rows. The study also counts decreases within a category.
+
+We checked both objections against the sources and [added the alternatives](../../../experiments/030-overlap/). Adding the inferior frontal sulcus alone increases the ceiling from 50 to 60. Accepting either sign in the original 17 rows raises it to 73. Either change removes the five-person guarantee. We also added a comparison within a single category. At least 26 people have both an increase at the occipital pole and a decrease in the superior frontal gyrus for objects.
+
+A separate agent checked the [argument about gaps](../../../experiments/030-overlap/gaps.md) on paper. The example with six cells on a cycle came from that review. Neither reader reviewed the Lean code or inspected individual scans.
