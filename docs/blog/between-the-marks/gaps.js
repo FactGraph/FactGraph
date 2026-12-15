@@ -73,14 +73,16 @@ function polygon() {
   return {inspect,marks,cuts,original};
 }
 
-function bound(level) {
+function bound(level,extra=0) {
+  if (![0,2,3].includes(extra)) throw RangeError("Unknown group count");
   if (!Number.isInteger(level) || level<1 || level>128) throw RangeError("Choose 1 to 128 levels");
   const L = BigInt(level), n = 2n ** L, q = n*L/2n;
-  const depth = 6n*L*n + (L+2n)*(n+q);
-  const forced = 3n*depth + 3n*L*q;
+  const groups = L+BigInt(extra);
+  const depth = 6n*groups*n + (groups+2n)*(n+q);
+  const forced = 3n*depth + 3n*groups*q;
   const thousandths = ((2000n*forced+depth)/(2n*depth)).toString();
   const ratio = thousandths.slice(0,-3) + "." + thousandths.slice(-3);
-  return {depth,forced,ratio,beatsFive:forced>5n*depth};
+  return {depth,forced,ratio,beatsFive:forced>5n*depth,equal:forced===5n*depth};
 }
 
 if (typeof module !== "undefined") module.exports = {polygon,bound};
@@ -161,26 +163,33 @@ function fillNote() {
       if (i+1 < groups.length) target.append(document.createElement("wbr"));
     });
   }
-  function show(level) {
-    const {depth,forced,ratio,beatsFive} = bound(level);
+  function show(level,extra=0) {
+    const {depth,forced,ratio,beatsFive,equal} = bound(level,extra);
     get("levels").value = level;
     set("level",level);
     set("ratio",ratio);
     showCount("depth",depth);
     showCount("forced",forced);
-    get("needle").style.left = (100*level**2/(level**2+16*level+4))+"%";
-    set("budget",beatsFive ? "This example forces more than five times k." :
+    get("needle").style.left = (100*(level+extra)*level/((level+extra)*(level+14)+2*level+4))+"%";
+    set("budget",equal ? "The lower bound is exactly five times k." :
+      beatsFive ? "This example forces more than five times k." :
       "This bound leaves a budget of five times k open.");
+    for (const b of buttons("extra")) {
+      b.textContent = level+Number(b.dataset.extra);
+      b.setAttribute("aria-label",b.textContent+" groups");
+    }
+    press("extra",extra);
     press("level",level);
   }
 
   for (const b of buttons("stage")) b.onclick = () => { stage=+b.dataset.stage; render(); };
   for (const b of buttons("gap")) b.onclick = () => { gap=+b.dataset.gap; render(); };
   for (const b of buttons("level")) b.onclick = () => show(+b.dataset.level);
+  for (const b of buttons("extra")) b.onclick = () => show(+get("levels").value,+b.dataset.extra);
   get("levels").oninput = () => show(+get("levels").value);
   get("reset").onclick = () => { gap=2; stage=0; render(); };
   render();
-  show(33);
+  show(32);
   for (const id of ["controls","selector","adjust","download"]) get(id).hidden=false;
 }
 

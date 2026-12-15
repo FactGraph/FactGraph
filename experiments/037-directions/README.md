@@ -146,3 +146,15 @@ BROWSER=webkit node experiments/037-directions/crossings-browser.cjs http://127.
 The first check reads the list in the LaTeX source. Starting at corner 2 with five corners gives 30 passes. Change 0127 to 0126 and we get 31 against the same allowance of 30. Changing the order of the tests leaves the answer alone.
 
 Both browsers checked 1,001 distributions of at most ten erasures at widths of 320 and 1,280 pixels. We also tried all 225 arcs and selected each of the 63 distinct crossings. Six faults changed a weight, the verdict, the pass count, a diagonal, the final sum and a test code. Two more checks hid the explanation and the unused allowance. The [Lean proof](../../papers/three-dimensions/) covers arbitrary finite point sets in three dimensions.
+
+## Move one line
+
+In [Between the marks](https://factgraph.org/blog/between-the-marks/) each of 21 marked dots scores 48 hits. Move a single line. Can you break coverage at a crossing while preserving every yes or no answer for the dots? [Page 9](../../papers/six-in-space/paper.pdf#page=9) gives the construction. The independent [Python check](../../papers/six-in-space/check.py) sweeps the arrangement. The browser gets each crossing directly from the two chords with integer coordinates.
+
+```sh
+node --test experiments/037-directions/gaps.test.js
+BROWSER=chromium node experiments/037-directions/gaps-browser.cjs http://127.0.0.1:8000/blog/between-the-marks/ --faults
+BROWSER=webkit node experiments/037-directions/gaps-browser.cjs http://127.0.0.1:8000/blog/between-the-marks/ --faults
+```
+
+At each of four widths we compared all nine combinations of gap and line position with the paper calculation. The test compares every entry in the CSV link and saves a real download in each engine. In the second activity we tried all 384 choices of levels and groups on desktop. At 32 levels, 34 groups on each side give exactly five times the depth. The 35th group on each side takes the ratio above five. Each browser rejected seven deliberate faults. We hid the crossing and separately changed the shading, the number of passing dots, a CSV answer, a subtotal, the hit count and the ratio.

@@ -126,3 +126,7 @@ dd { margin: 0; font: 1.06rem/1.35 var(--digits); text-align: right; overflow-wr
   .spread { display: block; }
   #scale { break-inside: avoid; }
 }
+
+.extra { margin-top: 1em; display: flex; align-items: center; justify-content: space-between; gap: .6em 1em; flex-wrap: wrap; font: 430 1.1rem var(--sans); }
+.extra .presets { flex: 1 1 11em; max-width: 100%; }
+@media (max-width: 500px) { .extra .presets { flex-basis: 100%; } }
