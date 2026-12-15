@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import unittest
-from expand import expand, expression, unique
+from expand import expand, expression, repeated_channel_weights, unique
 
 
 class Expansion(unittest.TestCase):
@@ -22,6 +22,16 @@ class Expansion(unittest.TestCase):
         self.assertEqual(result["params"],model["params"])
         self.assertEqual(result["notes"],model["notes"])
         self.assertEqual(result["mechanisms"][0]["effects"][0]["per_person_nzd"]["op"],"mul")
+
+    def test_channel_weight(self):
+        for channel, name in [("treaty_duty", "treaty_trump_factor"),
+                              ("language", "symbolic_trump_factor")]:
+            effect = {"group": "g", "channel": channel,
+                      "per_person_nzd": expression(f"-v * {name} * share", {"v", name, "share"})}
+            case = {"mechanisms": [{"id": "m", "effects": [effect]}]}
+            self.assertEqual(list(repeated_channel_weights(case)), [("m", "g", name)])
+            effect["per_person_nzd"] = expression("-v * share", {"v", "share"})
+            self.assertEqual(list(repeated_channel_weights(case)), [])
 
     def test_limits(self):
         for bad in ["a.real", "a[1]", "a + x", "a ^ 2", "min(a,1,2)", "1e999", "a()", "1 == a", True, None]:

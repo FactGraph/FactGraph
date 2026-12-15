@@ -39,6 +39,26 @@ def expand(data):
         return x
     return {'case':walk(case),'readings':data['readings']}
 
+def repeated_channel_weights(case):
+    """Find expanded effects that include a weight applied again in channel_factor."""
+    weights = {"treaty_duty": "treaty_trump_factor", "language": "symbolic_trump_factor"}
+
+    def uses(expr, name):
+        if isinstance(expr, list):
+            return any(uses(x, name) for x in expr)
+        if not isinstance(expr, dict):
+            return False
+        if expr.get("op") == "param" and expr.get("name") == name:
+            return True
+        return any(uses(x, name) for x in expr.values())
+
+    for mechanism in case["mechanisms"]:
+        for effect in mechanism["effects"]:
+            name = weights.get(effect["channel"])
+            if name and uses(effect["per_person_nzd"], name):
+                yield mechanism["id"], effect["group"], name
+
+
 def unique(pairs):
     d=dict(pairs)
     if len(d)!=len(pairs):raise ValueError('Duplicate JSON field')

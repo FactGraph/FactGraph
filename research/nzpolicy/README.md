@@ -21,3 +21,5 @@ Run `cargo test --locked --lib nzpolicy` and `cargo run --locked --profile test 
 [Calculation checkpoint](calculation.md) records the first tests and open questions before the graph replay.
 
 [Two graph tests](network.md) caught a reversal and a change in size that the first checks missed.
+
+[How many people would need extra time?](binding.md) examines the first four cases and a weight that could count twice.
