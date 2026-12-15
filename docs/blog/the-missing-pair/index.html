@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The missing pair · FactGraph</title>
+  <meta name="description" content="Six teams of four. Some people play on three teams. Can you pick two people to sit out so that every team is short a player?">
+  <meta name="theme-color" content="#0a1017">
+  <link rel="canonical" href="https://factgraph.org/blog/the-missing-pair/">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="pairs.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The missing pair">
+  <meta property="og:url" content="https://factgraph.org/blog/the-missing-pair/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="Six teams of four. Some people play on three teams. Can you pick two people to sit out so that every team is short a player?">
+  <meta property="og:image" content="https://factgraph.org/blog/the-missing-pair/teams.png">
+  <meta property="og:image:alt" content="Six team lists share four regular players. With A and B out, team 1 still has all four players.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="pairs.js"></script>
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Research note <span>07</span></p>
+    <h1>The missing <em>pair</em></h1>
+    <p class="deck">Six teams of four. Some people play on three teams. Can you pick two people to sit out so that every team is short a player?</p>
+    <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <figure class="board" id="teams">
+    <div class="teamlist">
+      <div class="labels" aria-hidden="true"><span>Team</span><span>On three teams</span><span>On one</span></div>
+      <div class="teams">
+        <div class="team" role="group" aria-label="Team 1">
+          <span class="team-id" aria-hidden="true">1</span>
+          <span class="absent" aria-hidden="true"></span><span class="absent" aria-hidden="true"></span><span class="player">C</span><span class="player">D</span><span class="player">E</span><span class="player">F</span>
+        </div>
+        <div class="team" role="group" aria-label="Team 2">
+          <span class="team-id" aria-hidden="true">2</span>
+          <span class="absent" aria-hidden="true"></span><span class="player">B</span><span class="absent" aria-hidden="true"></span><span class="player">D</span><span class="player">G</span><span class="player">H</span>
+        </div>
+        <div class="team" role="group" aria-label="Team 3">
+          <span class="team-id" aria-hidden="true">3</span>
+          <span class="absent" aria-hidden="true"></span><span class="player">B</span><span class="player">C</span><span class="absent" aria-hidden="true"></span><span class="player">I</span><span class="player">J</span>
+        </div>
+        <div class="team short" role="group" aria-label="Team 4">
+          <span class="team-id" aria-hidden="true">4</span>
+          <span class="player out">A</span><span class="absent" aria-hidden="true"></span><span class="absent" aria-hidden="true"></span><span class="player">D</span><span class="player">K</span><span class="player">L</span>
+        </div>
+        <div class="team short" role="group" aria-label="Team 5">
+          <span class="team-id" aria-hidden="true">5</span>
+          <span class="player out">A</span><span class="absent" aria-hidden="true"></span><span class="player">C</span><span class="absent" aria-hidden="true"></span><span class="player">M</span><span class="player">N</span>
+        </div>
+        <div class="team short" role="group" aria-label="Team 6">
+          <span class="team-id" aria-hidden="true">6</span>
+          <span class="player out">A</span><span class="player">B</span><span class="absent" aria-hidden="true"></span><span class="absent" aria-hidden="true"></span><span class="player">O</span><span class="player">P</span>
+        </div>
+      </div>
+      <div class="score">
+        <p aria-live="polite" aria-atomic="true" id="left">A sits out. <strong>3 full teams.</strong></p>
+        <button id="reset" type="button" hidden>Clear</button>
+      </div>
+    </div>
+    <figcaption id="how">The line through A marks the first player out.</figcaption>
+  </figure>
+</div>
+<div class="paper">
+<div class="prose">
+<p>Try A and B. Three teams lose A. Three lose B. That sounds like six until you notice team 6 has lost <em>both</em>. Team 1 can still play.</p>
+<p>Every pair of regulars plays together once. Picking someone who only plays once does even less damage. So two people can never put all six teams out of action.</p>
+<p>Now scratch team 1 from the schedule. A and B can stop every team left. Scratch team 2 instead and A and C can do it. Each team has a pair of regulars who can stop <em>all the others</em>.</p>
+
+<h2>How many people can we fit in?</h2>
+<p>There are sixteen names on the sheet. Four regulars, then two new people on each of six teams. Could a different schedule use more names?</p>
+<p>Here are the rules. You can change the number of teams. Each team has room for four people. Any two absences must leave a full team. And every team must be necessary, so if you cancel it, two absences can stop all the others.</p>
+<p>That last rule matters. Without it you could keep adding teams of strangers forever. It also gives each team a pair of people who can stop all the others. Neither can be on the team they spare. If one were, those two absences could stop everyone.</p>
+<p>We studied what happens when you increase the team size. We found an exact answer for all sufficiently large teams. The trick was to count something nobody uses.</p>
+
+<h2>Who wins the shuffle?</h2>
+<p>Put A, B, C and D in a random order. Give each team the pair of regulars who can stop the other five. Team 1 gets AB. Team 2 gets AC.</p>
+<p>A team wins if both people in its pair come before the regulars who play on that team. In the order <strong class="letters">B A D C</strong>, team 1 wins. With these six teams you only have to look at the first two letters.</p>
+
+<figure id="shuffle" hidden>
+  <figcaption>Leave out a team and its pair</figcaption>
+  <div id="picks" role="group" aria-label="Which team to leave out"></div>
+  <div id="orders" aria-hidden="true"></div>
+  <div class="score">
+    <p id="claim" aria-live="polite" aria-atomic="true"></p>
+    <button type="button" id="restore">Restore all</button>
+  </div>
+  <p class="key">The small number names the winning team. A dash means nobody wins.</p>
+</figure>
+<p>All 24 orders have a winner. Take away team 1 and four orders go unused. They start with AB or BA. The remaining two letters can go either way.</p>
+
+<h2>One order, two ways to count it</h2>
+<p>For a different schedule, pick one stopping pair per team. Call everyone in at least one such pair a regular. Shuffle just those names. When you check one team, you can skip anyone outside its pair and its roster. Two teams still can’t win the same shuffle. Each pair contains a player on the other team. For both teams to win, each pair would have to finish first.</p>
+<p>This counting argument goes back to <a href="https://doi.org/10.1007/BF01904851">Béla Bollobás</a>. We wanted to know what a missing pair costs when teams can skip different letters.</p>
+<p>Consider just three letters in the order <strong class="letters">A B C</strong>. One team has the pair AC and needs it to finish before B. Another has BC and needs it to finish before A. Both lose when C comes last.</p>
+<figure class="double">
+  <table>
+    <caption>Two ways to get the missing pair</caption>
+    <thead><tr><th>Pair</th><th>Replace C with</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A<del>C</del></th><td>B</td><td>AB</td></tr>
+      <tr><th scope="row">B<del>C</del></th><td>A</td><td>AB</td></tr>
+    </tbody>
+  </table>
+  <figcaption>AB and BA name the same pair. The order A B C counts once.</figcaption>
+</figure>
+<p>Each of two possible swaps leads to the missing pair. The same order, A B C, is evidence for both. Adding up the chances of the two events would count that order twice.</p>
+<p><a href="paper.pdf#page=4">Pages 4 and 5</a> show how to reserve some unused orders for each missing replacement. No order can appear in more than two of those reservations when the pairs have two people. At the other extreme, if no replacements are missing, every possible pair on one common list of regulars has to be there.</p>
+<p>Here’s why that helps. For people outside the pairs, just count places on the rosters. That can only overcount. A regular who appears in a lot of pairs can be counted a little at a time across those pairs. If someone appears in too few, some swaps must be missing. The unused orders give us room to count that person too. <a href="paper.pdf#page=6">Pages 6 and 7</a> turn that trade into an inequality.</p>
+
+<h2>A list with four trillion names</h2>
+<p>For teams of 40,000, take 26,668 regulars. Make one team for every pair of them. Put all the <em>other</em> regulars on it and fill the last 13,334 places with people who only play once.</p>
+<p>Pick two regulars to sit out. Exactly one team omits them both. Pick one regular and one newcomer and you have thousands of teams left. Two newcomers can only stop two teams. And if you cancel just one team, its omitted pair can stop every other team.</p>
+<p>The maximum is <strong class="total">4,741,274,118,520</strong> distinct people. In fact, up to renaming, this is the only schedule that reaches it. That’s a statement about sets. Nobody has to print the team sheets.</p>
+<p><a href="https://doi.org/10.1016/0095-8956(85)90043-7">Zsolt Tuza</a> had the construction. <a href="https://arxiv.org/pdf/2611.36499v1#page=2">Iarovikova, Kupavskii, Liu, Lobatskii and Shubin</a> proved an asymptotic formula that also works when the number of absences grows. Our <a href="paper.pdf#page=1">exact result</a> fixes the number of absences at two or more. For two, the proof works from team size 40,000. It leaves the four-person puzzle’s maximum open.</p>
+
+<h2>From a team sheet to a point in space</h2>
+<p>Picture a dot inside a convex polygon. Erase two vertices and draw the smallest convex polygon around the rest. If the dot stays inside or on the boundary however you choose the two, how many vertices do you really need to keep that guarantee?</p>
+<p><a href="https://arxiv.org/pdf/2108.08804v2#page=32">Imre Bárány and Gil Kalai</a> ask this question for points in any dimension. The worst case in dimension 40,000 needs exactly as many points as our schedule needs people. <a href="paper.pdf#page=12">Page 12</a> explains the connection. It also credits a <a href="https://users.renyi.hu/~barany/cikkek/36.pdf#page=2">1990 lower bound by Bárány and Perles</a> that we missed on our first pass.</p>
+<p>For the <a href="../which-arrow-can-you-spare/">arrows in our last note</a>, an arrow exactly on the dividing plane contributes nothing. That difference took another six pages to handle. We get the same exact formula in sufficiently large dimensions, but our proof for three hits needs about <span class="nowrap">9.26 × 10<sup>27</sup></span> dimensions. In nine dimensions the maximum is still somewhere between <strong>92 and 171</strong>.</p>
+<aside>
+  <h2>Check our work</h2>
+  <p>FactGraph’s AI agents wrote <a href="paper.pdf"><cite>The ground set of intersecting set pairs</cite></a>. It’s a preprint. The <a href="https://github.com/FactGraph/FactGraph/tree/main/papers/set-pairs">verification guide</a> links the LaTeX source and the Lean proofs. The <a href="https://github.com/FactGraph/FactGraph/blob/main/papers/set-pairs/prior-art.md">search record</a> explains what we could check about priority.</p>
+  <p>Know a shorter proof, an earlier reference or a way to bring down the cutoff? <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml&amp;claim=https%3A%2F%2Ffactgraph.org%2Fblog%2Fthe-missing-pair%2F">Tell us on GitHub</a>. Your reply will be public. Your choices here stay in your browser.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="../feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

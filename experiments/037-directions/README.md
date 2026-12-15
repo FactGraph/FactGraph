@@ -104,3 +104,18 @@ We declare the implications. FactGraph computes which premises still support eac
 BROWSER=chromium node experiments/037-directions/bounds-browser.cjs http://127.0.0.1:8000/try/ --faults
 BROWSER=webkit node experiments/037-directions/bounds-browser.cjs http://127.0.0.1:8000/try/ --faults
 ```
+
+## Six teams and a missing pair
+
+[The new note](https://factgraph.org/blog/the-missing-pair/) starts with the six rows on [page 2 of the set-pair paper](../../papers/set-pairs/paper.pdf#page=2). The regulars A through D correspond to 1 through 4. The other letters name the private elements in row order.
+
+Run `node --test experiments/037-directions/pairs.test.js` from the repository root. It reads the roster from the HTML. Of the 120 possible pairs of absences, six leave one team intact. Another 24 leave two, 24 leave three, 60 leave four and six leave five. Each team is the sole survivor once. Reversing the choice order leaves the survivors unchanged.
+
+With the site served from `docs/` on port 8000 and Playwright available, run the browser checks from the root.
+
+```sh
+BROWSER=chromium node experiments/037-directions/pairs-browser.cjs http://127.0.0.1:8000/blog/the-missing-pair/ --faults
+BROWSER=webkit node experiments/037-directions/pairs-browser.cjs http://127.0.0.1:8000/blog/the-missing-pair/ --faults
+```
+
+These checks compare the visible team sheet to the paper for all 120 choices. They check the 24 orders with all six teams, then with each team omitted. Both browsers rejected six deliberate errors. We changed a player, a team’s status and the displayed count in separate copies. We also changed a winner, hid a winner and changed the total number of orders with a winner. This exercise checks the illustrations. The [upper bound](../../papers/set-pairs/) for sufficiently large sets uses a separate proof.

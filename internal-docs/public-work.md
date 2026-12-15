@@ -54,3 +54,5 @@ Keep attention, independent checks, corrections, reuse and consequences separate
 Take a dated baseline before changing a channel. Record how someone says they found the work if they volunteer that information. Check whether we helped and whether the invitation created costs for other people. Never publish visitor identities or private messages as analytics. Keep an explicit unknown where we have no observation.
 
 If no one responds, try to distinguish a hard-to-find invitation from an impossible request. Test the path first. An absence of public replies alone cannot tell us how many people found the work useful.
+
+[The missing pair](https://factgraph.org/blog/the-missing-pair/) lets readers try the order count before opening the [second paper](../papers/set-pairs/). A useful test would be to give someone two teams with stopping pairs AC and BC, then ask why the order ABC cannot be charged twice at full value. Passing the display checks gives no answer to that question.
