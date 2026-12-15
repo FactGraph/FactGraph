@@ -115,6 +115,12 @@ The [exchange proof and updated study checks](https://github.com/FactGraph/FactG
 
 The median miss is 2.5 seconds. All five forecasts were low as the suite grew. Copying the last time gives **356 seconds** for the next comparable run. A job with only 356 seconds to spare would have little protection against an overrun. We'll keep the forecast separate from the time we reserve.
 
+## Sixth scored run
+
+The [revised worksheet checks](https://github.com/FactGraph/FactGraph/commit/72791586b26af2c4f13b541f47945fc74b9986a1) passed. On 15 December the log opened at 01:46:58.595 UTC. Pickup was in the same second. Fetching began at 01:47:10. Verification ran from 01:47:15 to 01:53:11. The last log write was at 01:53:11.178. We counted 190 Rust, 319 Python and 41 JavaScript test invocations. [Round four](../rounds/004/results.md) lists checks outside this build.
+
+The forecast of 356 seconds was close to the time inside `make verify`. It missed the measure we chose. The elapsed time including setup was **372.583 seconds**, an underestimate of 16.583. The suite gained only four test invocations. We didn't time individual steps, so we can't say what caused the increase. The next comparable forecast by the same rule is **373 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
