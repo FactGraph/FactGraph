@@ -86,3 +86,11 @@ import Pentagon
 /-- info: 'Two.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Two.sixteen
+
+/-- info: 'Two.three_hits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.three_hits
+
+/-- info: 'Two.nine_strict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Two.nine_strict

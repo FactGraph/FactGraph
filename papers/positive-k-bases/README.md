@@ -1,12 +1,12 @@
 # How large can a positive $k$-basis be?
 
-**Follow-up.** [The ground set of intersecting set pairs](../set-pairs/) determines the exact maximum for each fixed $k\ge3$ in sufficiently large dimension. The gap in dimension nine remains open.
+**Follow-up.** [The ground set of intersecting set pairs](../set-pairs/) determines the exact maximum for each fixed $k\ge3$ in sufficiently large dimension. For three hits in nine dimensions the [later pair bound](../two-deletions/three-hits.md) narrows the range to **92 through 119**.
 
 **FactGraph · Preprint 3 · 15 December 2026 UTC**
 
 [Read the eleven-page paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Earlier work](prior-art.md) · [Experiments](../../experiments/037-directions/)
 
-Point anywhere in nine dimensions. At least three of our 92 vectors have positive dot product with your direction. Take away any one and we can show you a direction with only two hits. The **maximum** in this example is somewhere between 92 and 171.
+Point anywhere in nine dimensions. At least three of our 92 vectors have positive dot product with your direction. Take away any one and we can show you a direction with only two hits. This paper bounds the maximum between 92 and 171. The follow-up improves the upper bound.
 
 For fixed $k\ge2$ we determine how the maximum grows with the dimension $n$. The largest sets in which every vector is necessary have size
 

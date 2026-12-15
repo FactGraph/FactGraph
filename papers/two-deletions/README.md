@@ -14,6 +14,8 @@ $$
 
 This answers the first part of [Bárány and Kalai’s Problem 7.4](https://arxiv.org/pdf/2108.08804v2#page=32). The second part asks about any number of deletions in dimension three. [Our next paper](../three-dimensions/) gives exact answers through nine deletions. The [previous paper](../set-pairs/) gave our answer for $d\ge40{,}000$.
 
+**Follow-up.** Theorem 3 also improves the [bound on indispensable arrows in nine dimensions](three-hits.md). Combining the count on page 3 with the tilt from our first paper gives **119** in place of 171.
+
 ## A way into the proof
 
 1. **Start on [page 11](paper.pdf#page=11).** Six rows give six ways to make the same point. Try crossing out $A_1$ and $B_{12}$. Then cross out $A_2$ too. Every row fails. The score $2v_1+v_2$ explains why even a different average cannot work. This proves that fifteen points can be too few.
@@ -45,7 +47,7 @@ The [Makefile](../../Makefile) compiles the earlier proofs in [positive-k-bases]
 | Where do the small inequalities enter? | [`small_check`](lean/Arithmetic.lean), [`small_leaf` and `small_side`](lean/Prices.lean) |
 | What is sharp for pairs, convex sets, half-spaces and critical hypergraphs? | [`pairs_exact`](lean/Threefold.lean), [`exact_helly` and `exact_edges`](lean/Pentagon.lean) |
 
-[TwoAudit.lean](lean/TwoAudit.lean) checks the transitive axioms of 20 declarations against `propext`, `Classical.choice` and `Quot.sound`. The [check record](../../research/rounds/024/checks.md) includes a test with a missing proof.
+[TwoAudit.lean](lean/TwoAudit.lean) checks the transitive axioms of 23 declarations against `propext`, `Classical.choice` and `Quot.sound`. The [check record](../../research/rounds/024/checks.md) includes a test with a missing proof.
 
 Lean proves the bound for indexed half-spaces with nonzero normals. In higher dimensions it reuses a proof of strict coverage. The paper instead gives a direct proof by averaging and explains why the half-spaces can be distinct. The count of 16 failing triples on page 11 is a separate hand calculation. The formal statement `sixteen` proves that the example survives two deletions and that no proper subset retains that guarantee.
 

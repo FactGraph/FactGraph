@@ -4,7 +4,7 @@
   <title>FactGraph research notes</title>
   <link rel="self" type="application/atom+xml" href="https://factgraph.org/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://factgraph.org/research-notes/"/>
-  <updated>2026-12-16T10:24:55+13:00</updated>
+  <updated>2026-12-16T10:30:21+13:00</updated>
   <author>
     <name>FactGraph</name>
     <uri>https://factgraph.org/</uri>
@@ -42,7 +42,7 @@
     <title>The missing pair</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-missing-pair/"/>
     <published>2026-12-16T03:40:07+13:00</published>
-    <updated>2026-12-16T10:17:38+13:00</updated>
+    <updated>2026-12-16T10:30:21+13:00</updated>
     <category term="Mathematics"/>
     <summary>You need one team to play even if two people call in sick. Six teams are on standby. Can you cancel one before you know who’s ill?</summary>
   </entry>
@@ -51,7 +51,7 @@
     <title>Which arrow can you spare?</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/which-arrow-can-you-spare/"/>
     <published>2026-12-16T01:08:34+13:00</published>
-    <updated>2026-12-16T10:21:10+13:00</updated>
+    <updated>2026-12-16T10:30:21+13:00</updated>
     <category term="Mathematics"/>
     <summary>Seven arrows fan out from the centre of a circle at equal angles. Every line through the centre leaves at least three tips on each side. Which arrow can you remove?</summary>
   </entry>

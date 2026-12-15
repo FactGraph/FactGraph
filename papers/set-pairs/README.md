@@ -34,7 +34,7 @@ The same expression counts several things. Write $k=b+1$. Each row below gives a
 | Carathéodory number of the $b$-core | Dimension | 40,000 |
 | Size of a positive $k$-basis, counting only strictly positive products | Dimension | 9,255,182,096,249,861,932,675,384,390 |
 
-The thresholds could be much smaller. In dimension nine we still have **92 to 171** for three strictly positive products. Even for set pairs, the formula fails in some small cases. Page 2 gives a counterexample at $n=b=3$.
+The thresholds could be much smaller. In dimension nine this paper leaves the range of 92 to 171 for three strictly positive products. The [later team bound](../two-deletions/three-hits.md) narrows that to **92 to 119**. Even for set pairs, the formula fails in some small cases. Page 2 gives a counterexample at $n=b=3$.
 
 ## Check the proof
 

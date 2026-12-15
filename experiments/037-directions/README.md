@@ -55,6 +55,8 @@ We haven't established priority. A reference with a matching bound or an earlier
 
 At the repository root, `make proof-directions` checks the [Lean proofs](../../papers/positive-k-bases/lean/). `Blocks.construction` gives the second family for all admissible parameters. `Blocks.failure_on_slice` puts each deletion witness on the same plane. For nine dimensions `Blocks.ninety_two` and `Hemisphere.nine` give $92\le M(9,3)\le171$.
 
+[The later proof for teams](../../papers/two-deletions/three-hits.md) gives $M(9,3)\le119$. Run `make proof-two-deletions` for `Two.three_hits` and `Two.nine_strict`.
+
 [Growth.growth](../../papers/positive-k-bases/lean/Growth.lean) proves the estimate for $M$ with integer inequalities. `Growth.floor_max` checks the choice of block size. [Tolerance.growth](../../papers/positive-k-bases/lean/Affine.lean) proves the estimate for $H$ and for the maximum size of an obstruction to Helly's theorem with $k-1$ exceptions. [Audit.lean](../../papers/positive-k-bases/lean/Audit.lean) checks the axioms behind these results. Lean bounds $M$ directly by $P_k(n+2k-2)+kn$. The intermediate comparison $M\le H+kn$ has a [paper proof](upper.md).
 
 To inspect the vectors or try an independent solver, run these commands from this directory.
