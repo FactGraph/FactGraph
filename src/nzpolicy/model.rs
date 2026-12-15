@@ -1484,7 +1484,7 @@ fn keyed_fields(text: &str) -> BTreeMap<String, String> {
     m
 }
 
-fn resolve_params(
+pub(super) fn resolve_params(
     case: &Case,
     cat: &EvidenceCatalogue,
     retracted: &BTreeSet<String>,

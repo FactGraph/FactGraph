@@ -911,6 +911,19 @@ impl Network {
             .iter_mut()
             .find(|r| r.id == evidence_id)
             .ok_or_else(|| bad(format!("unknown evidence {evidence_id}")))?;
+        // A reading can encode a sum, an extraction or a legal interpretation.
+        // Changing a source alone would silently reuse the old interpretation.
+        if let Some(r) = self.readings.iter().find(|r| r.sources.iter().any(|id| id == evidence_id)) {
+            return Err(bad(format!(
+                "{evidence_id} supports reading {}. Rebuild the input with updated readings.",
+                r.id
+            )));
+        }
+        if !matches!(&row.value, EvidenceValue::Num(_)) {
+            return Err(bad(format!(
+                "{evidence_id} is not a single numeric observation. Rebuild the complete row."
+            )));
+        }
         row.value = EvidenceValue::Num(value);
         let prepared = Prepared {
             evidence_sha256: self.evidence_sha256.clone(),
@@ -1569,6 +1582,29 @@ fn assemble(
         }
     }
     Ok(net)
+}
+
+/// Check named parameters with the same field selectors and units used by the
+/// calculator. This runs before scoring and leaves missing evidence untouched.
+/// It cannot establish that a researcher chose the right field or interpretation.
+pub fn check_parameters(prepared: &Prepared) -> Result<(), NetError> {
+    let cat = augmented_catalogue(prepared)?;
+    let mut errors = Vec::new();
+    for case in &prepared.cases {
+        let (values, _, _, missing) =
+            model::resolve_params(case, &cat, &BTreeSet::new(), &BTreeMap::new());
+        for param in &case.params {
+            if !values.get(&param.name).is_some_and(|v| v.is_finite()) {
+                errors.push(format!("{} parameter {}", case.id, param.name));
+            }
+        }
+        errors.extend(missing);
+    }
+    if errors.is_empty() {
+        Ok(())
+    } else {
+        Err(bad(errors.join(", ")))
+    }
 }
 
 fn augmented_catalogue(prepared: &Prepared) -> Result<EvidenceCatalogue, NetError> {
@@ -2271,6 +2307,64 @@ mod tests {
         }
     }
 
+    #[test]
+    fn check_parameters_detects_missing_fields_before_scoring() {
+        let mut observations = rows();
+        observations.push(row(
+            "syn_pay",
+            EvidenceValue::Text("weekly:962; hourly:35.96".into()),
+            "NZD",
+        ));
+        let bytes = serde_json::to_vec(&observations).unwrap();
+        let bind = |field: &str| {
+            let mut c = case("syn_case");
+            c.params.push(model::Param {
+                name: "wage".into(),
+                source: model::ParamSource::Evidence {
+                    id: "syn_pay".into(),
+                    field: Some(field.into()),
+                    index: None,
+                    scale: 1.0,
+                },
+                lo: None,
+                hi: None,
+                reason: "Fixture for checking field selection".into(),
+            });
+            prepare(&bytes, &[c], &[reading()]).unwrap()
+        };
+        check_parameters(&bind("hourly")).unwrap();
+        let err = check_parameters(&bind("annual")).unwrap_err().to_string();
+        assert!(err.contains("syn_case parameter wage"));
+        assert!(err.contains("non_numeric:syn_pay"));
+    }
+
+    #[test]
+    fn check_parameters_uses_reading_units() {
+        let bytes = serde_json::to_vec(&rows()).unwrap();
+        let mut r = reading();
+        r.unit = "thousand NZD".into();
+        r.value = 5.0;
+        let bind = |scale| {
+            let mut c = case("syn_case");
+            c.params.push(model::Param {
+                name: "grant".into(),
+                source: model::ParamSource::Evidence {
+                    id: r.id.clone(),
+                    field: None,
+                    index: None,
+                    scale,
+                },
+                lo: None,
+                hi: None,
+                reason: "Fixture for checking conversions on readings".into(),
+            });
+            prepare(&bytes, &[c], std::slice::from_ref(&r)).unwrap()
+        };
+        check_parameters(&bind(1000.0)).unwrap();
+        let err = check_parameters(&bind(1.0)).unwrap_err().to_string();
+        assert!(err.contains("unit scale mismatch:syn_practice_code"));
+    }
+
     fn open_two() -> Network {
         let bytes = serde_json::to_vec(&rows()).unwrap();
         let prepared = prepare(&bytes, &[case("synthetic_transfer"), case("synthetic_transfer_b")], &[reading()]).unwrap();
@@ -2320,6 +2414,32 @@ mod tests {
         net.restore_record("synthetic_transfer").unwrap();
         assert_eq!(net.record_hash("synthetic_transfer").unwrap(), hash);
         assert_eq!(net.status("synthetic_transfer").unwrap().rule_letter, Letter::D);
+    }
+
+    #[test]
+    fn replacing_a_number_must_not_leave_a_stale_reading() {
+        let mut r = reading();
+        r.sources.push("syn_benefit".into());
+        let bytes = serde_json::to_vec(&rows()).unwrap();
+        let prepared = prepare(&bytes, &[case("syn_case")], &[r]).unwrap();
+        let net = Network::open(prepared).unwrap();
+        let err = net.replaced("syn_benefit", 150.0).err().unwrap();
+        assert!(err.to_string().contains("supports reading syn_practice_code"));
+    }
+
+    #[test]
+    fn replacing_a_number_must_not_erase_other_fields() {
+        let mut obs = rows();
+        obs.push(row(
+            "syn_households",
+            EvidenceValue::Text("renters:100; owners:300".into()),
+            "households",
+        ));
+        let bytes = serde_json::to_vec(&obs).unwrap();
+        let prepared = prepare(&bytes, &[case("syn_case")], &[reading()]).unwrap();
+        let net = Network::open(prepared).unwrap();
+        let err = net.replaced("syn_households", 105.0).err().unwrap();
+        assert!(err.to_string().contains("single numeric observation"));
     }
 
     #[test]

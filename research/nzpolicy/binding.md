@@ -54,3 +54,18 @@ The runner removed the six multiplications from the working formulas. Rust still
 | Observations | `b68702802a477e9e02f32febfe3029e52912463c21c87fcd8c5b4010c392a074` |
 
 The hashes let us compare later work against this checkpoint. The research archive remains private. The public tests use small examples.
+
+## Can the calculator read the number?
+
+A pay record can contain weekly income and hourly wages. A reference to that record passes the first check even if the formula asks for annual income. The runner added `network::check_parameters` to look up each named parameter through the calculator before scoring. The new test asks for an absent field and expects the lookup to fail. A second test catches a missing conversion from thousands of dollars.
+
+A separate problem arises when changing an observation. Suppose we raise one of the four appropriations but keep the old total as the starting point. We could then mistake a bookkeeping error for a policy effect. The runner changed `Network::replaced` to refuse a single-number edit when an interpretation depends on that source. It also refuses to overwrite a record containing multiple fields with one number. To test those changes we need to rebuild the affected records and interpretations together.
+
+The corrected four cases passed the parameter check. All 158 named parameters resolved to finite numbers. This leaves open whether each formula uses the right quantity. For example, asking for weekly income when the formula needs hourly wages would pass both checks.
+
+The Rust run passed 53 library tests and two integration tests. The compiler reported four warnings about unused code. To repeat the public tests, run the following from the repository root.
+
+```sh
+cargo test --locked --lib --test nzpolicy_review
+python3 -B -m unittest discover -s research/nzpolicy -p test_expand.py
+```
