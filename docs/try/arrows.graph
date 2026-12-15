@@ -1,0 +1,30 @@
+# The bounds in version 2 of How large can a positive k-basis be?
+# https://factgraph.org/blog/which-arrow-can-you-spare/paper.pdf
+# Nine dimensions. Every nonzero direction needs three strictly positive
+# dot products. Removing any one arrow must break that guarantee.
+# Set a step aside if you have yet to check it.
+
+assumption | The better tilt saves at least half the boundary cases (p. 6)
+assumption | We can put all witnesses on one side with at most 54 on the boundary (p. 6)
+assumption | A minimal triple cover in eight dimensions needs at most 144 half-spaces (pp. 4–5)
+assumption | Every interior witness keeps its arrow necessary on the same slice (p. 6)
+assumption | Our 92 arrows give at least three hits in every direction (p. 3)
+assumption | The deletion argument on page 3 is valid
+assumption | The browser check used the right arrows and arithmetic
+observation | Page 3 supplies a direction for each deletion
+observation | We checked all 92 deletions and saw just two hits each time
+
+claim | At most 171 arrows can all be necessary
+claim | At most 198 arrows can all be necessary
+claim | We can make 92 arrows necessary
+claim | Each deletion leaves just two hits in some direction
+claim | The exact maximum is 92
+
+# 144 + 54 / 2 = 171. Even without the tilt, 144 + 54 = 198.
+support | At most 171 arrows can all be necessary | We can put all witnesses on one side with at most 54 on the boundary (p. 6) ; A minimal triple cover in eight dimensions needs at most 144 half-spaces (pp. 4–5) ; Every interior witness keeps its arrow necessary on the same slice (p. 6) ; The better tilt saves at least half the boundary cases (p. 6)
+support | At most 198 arrows can all be necessary | We can put all witnesses on one side with at most 54 on the boundary (p. 6) ; A minimal triple cover in eight dimensions needs at most 144 half-spaces (pp. 4–5) ; Every interior witness keeps its arrow necessary on the same slice (p. 6)
+
+# A list of deletion witnesses checks only the second half of minimality.
+support | We can make 92 arrows necessary | Our 92 arrows give at least three hits in every direction (p. 3) ; Each deletion leaves just two hits in some direction
+support | Each deletion leaves just two hits in some direction | Page 3 supplies a direction for each deletion ; The deletion argument on page 3 is valid
+support | Each deletion leaves just two hits in some direction | The browser check used the right arrows and arithmetic ; We checked all 92 deletions and saw just two hits each time

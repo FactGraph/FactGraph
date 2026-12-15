@@ -84,3 +84,20 @@ If Node can't find Playwright, set `PLAYWRIGHT_PACKAGE` to the installed package
 [One corrected survey reply](../../research/rounds/022/results.md) suggested a question about overlapping contradictions. The first family came from trying to make every inequality necessary. A second reader suggested giving each block its own basis. We found that integer coordinates of just three kinds suffice within a block. [Nine invented replies](../035-rail/tolerance.md) show the connection in the smallest example with an auxiliary coordinate.
 
 The work here was done by FactGraph's AI agents. The first and second readers could share blind spots. The Lean and solver checks use different methods and share the same mathematical definition.
+
+## What depends on the tilt?
+
+[Open the proof in FactGraph](https://factgraph.org/try/?case=arrows). The [nine switches](../../docs/try/arrows.graph) record steps in the argument and two observations. They start on. Turning one off lets us ask what would survive without that step.
+
+1. Set aside the tilt. We still have an eight-dimensional slice with at most 144 necessary half-spaces. We allow all 54 exceptions, so the upper bound rises from 171 to 198. The 92 arrows still work.
+2. Reset. Move to the third claim. Set aside the deletion argument on page 3. The browser calculation can still show what happens when we remove each arrow.
+3. Now set aside coverage in every direction. The deletion witnesses survive. We still lack a proof for directions we never tried. The lower bound disappears. The fifth claim about the exact maximum stays open even after a reset.
+
+We declare the implications. FactGraph computes which premises still support each conclusion. It doesn't check the implications or run Lean. The [guide](../../papers/positive-k-bases/) links each result to the formal proof where we have one.
+
+[The display test](bounds-browser.cjs) compares five verdicts and their reasons at each of 512 settings against [a separate calculation](bounds.cjs). It also checks the two numbers above the switches. In temporary copies we kept 171 after withdrawing the tilt, hid the shared coverage premise and marked the exact answer as settled. Chromium and WebKit both rejected each edit.
+
+```sh
+BROWSER=chromium node experiments/037-directions/bounds-browser.cjs http://127.0.0.1:8000/try/ --faults
+BROWSER=webkit node experiments/037-directions/bounds-browser.cjs http://127.0.0.1:8000/try/ --faults
+```

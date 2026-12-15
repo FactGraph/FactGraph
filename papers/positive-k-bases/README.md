@@ -22,6 +22,8 @@ The same estimate holds for the largest minimal $k$-fold covers of affine space 
 * **For the upper bound**, pages 4–6 turn a geometric question into a counting problem about sets. Page 7 shows where the leading constant comes from.
 * **For a puzzle about evidence**, start on page 8. Nine inequalities contradict one another even after excusing any one. Every two contradictions overlap. This example grew out of [a study of rail choices](../../research/rounds/022/results.md). The nine inequalities are invented.
 
+[Try the proof in FactGraph](https://factgraph.org/try/?case=arrows). Set aside the tilt. The reader keeps the older bound of 198. Move to claim 3 and try setting aside coverage in every direction. The deletion witnesses still work, but they can’t prove coverage. [See how we checked the display](../../experiments/037-directions/#what-depends-on-the-tilt).
+
 ## What Lean checks
 
 The paper uses $n$ for the number of coordinates and $k$ for the required hits. Lean often uses $b=k-1$ and $d=n-1$. In `Blocks` the core is a set `C` of $p$ coordinates.

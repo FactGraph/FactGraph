@@ -16,12 +16,13 @@ const hint = ui("hint");
 
 const query = new URLSearchParams(location.search).get("case");
 // Only fetch a published example. Never treat a query parameter as a path.
-const example = ["checks", "five", "recovery"].includes(query) ? query : "depot";
+const example = ["checks", "five", "recovery", "arrows"].includes(query) ? query : "depot";
 const paper = {
   depot: "ideas/design.md",
   checks: "research/project/README.md",
   five: "experiments/034-priority/five.md",
-  recovery: "experiments/036-recovery/README.md"
+  recovery: "experiments/036-recovery/README.md",
+  arrows: "papers/positive-k-bases/README.md"
 };
 const target = "Five L beat H";
 let calculation;
@@ -80,8 +81,9 @@ function linkGuard(text) {
 }
 
 function heading(id) {
-  for (const name of ["depot", "checks", "five", "recovery", "custom"]) ui(name).hidden = name !== id;
+  for (const name of ["depot", "checks", "five", "recovery", "arrows", "custom"]) ui(name).hidden = name !== id;
   ui("explain").hidden = id !== "depot";
+  ui("steps").hidden = id !== "arrows";
   ui("record").hidden = id !== "checks";
   ui("sums").hidden = id !== "five";
   ui("measures").hidden = id !== "recovery";
@@ -103,6 +105,16 @@ function scene(text) {
   heading(id);
   ui("challenge").hidden = id !== "depot" || !isOriginal || !editor.hidden;
   ui("reset").textContent = isOriginal ? "Reset" : "Original case";
+  if (id === "arrows") {
+    const supported = name => reading.snapshot.claims.some(c => c.name === name && c.status === "supported");
+    const upper = supported("At most 171 arrows can all be necessary") ? "171"
+      : supported("At most 198 arrows can all be necessary") ? "198" : "–";
+    const lower = supported("We can make 92 arrows necessary") ? "92" : "–";
+    ui("lower").textContent = lower;
+    ui("upper").textContent = upper;
+    ui("range").hidden = false;
+    return;
+  }
   if (id === "recovery") {
     // The table always shows the four readings of the published figures.
     // Highlight only the comparisons whose three premises are still in.
@@ -233,6 +245,15 @@ const words = {
 function conclude() {
   const { claims, conflicts } = reading.snapshot;
   const claim = claims[selected];
+  if (!ui("arrows").hidden) {
+    const upper = ui("upper").textContent;
+    hint.textContent = selected === 4 ? "Even with every switch on, the two bounds leave a gap."
+      : selected === 3 ? "Try setting aside the deletion argument and then the browser check."
+      : selected === 2 ? "Would checking every deletion prove coverage in every direction?"
+      : upper === "198" ? "Without the tilt we allow all 54 exceptions. Compare claims 1 and 2."
+      : upper === "–" ? "Which steps let us count the exceptions and the arrows we keep?"
+      : "Set aside the tilt on page 6. Which bound changes?";
+  }
   if (!ui("recovery").hidden) {
     hint.textContent = selected === 2
       ? "The totals don’t link completed works to the households that needed a waiver."
@@ -324,9 +345,9 @@ function begin(text) {
 
 function syncHelp() {
   const offer = example === "depot" && model(draft.value) === model(starter);
-  // The table highlights a checked reading, never an unfinished edit.
+  // Keep the figures out of view while a draft is being edited.
   const id = scenario(draft.value);
-  heading(id === "recovery" ? "custom" : id);
+  heading(id === "recovery" || id === "arrows" ? "custom" : id);
   ui("shared").hidden = !offer;
   document.querySelector("#syntax h2").hidden = !offer;
   document.querySelector("#syntax p").hidden = !offer;
@@ -355,7 +376,10 @@ async function check(text, {changed, first = false} = {}) {
   problem.hidden = true;
   // A pending or invalid edit never inherits the last answer.
   ui("working").inert = true;
-  if (changed) document.querySelector(".reason").style.visibility = "hidden";
+  if (changed) {
+    document.querySelector(".reason").style.visibility = "hidden";
+    ui("range").style.visibility = "hidden";
+  }
   status.textContent = "Checking…";
   try {
     const result = await request(text);
@@ -373,6 +397,7 @@ async function check(text, {changed, first = false} = {}) {
     running = false;
     ui("working").inert = false;
     document.querySelector(".reason").style.visibility = "";
+    ui("range").style.visibility = "";
   }
   if (!editor.hidden) { draft.focus({preventScroll:true}); return; }
   if (changed) ui(changed)?.focus({preventScroll:true});

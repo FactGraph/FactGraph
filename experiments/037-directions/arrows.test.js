@@ -88,3 +88,24 @@ test("the article, the finite table and the two Lean statements give the same bo
   assert.ok(source("lean/Blocks.lean").includes("(Fin 9 → ℝ), D.card = " + low + " ∧ minimal 3 D"));
   assert.ok(source("lean/Hemisphere.lean").includes("(h : minimal 3 D) : D.card ≤ " + high + " := by"));
 });
+
+test("the reader keeps coverage separate from 92 successful removals under all 512 settings", () => {
+  const { claims, premises, expected } = require("./bounds.cjs");
+  const site = join(__dirname, "../../docs/try");
+  const { read } = require(join(site, "reader.js"));
+  const program = new WebAssembly.Module(readFileSync(join(site, "reader.wasm")));
+  const graph = readFileSync(join(site, "arrows.graph"), "utf8");
+  for (let mask = 0; mask < 1 << premises.length; mask++) {
+    const want = expected(mask);
+    const doc = graph + premises.flatMap((p,i) => want.on[i] ? [] : ["without | " + p]).join("\n");
+    const { reading, error } = read(program, doc);
+    assert.equal(error, undefined);
+    const result = reading.snapshot;
+    assert.deepEqual(result.leaves.map(l => l.name), premises);
+    assert.deepEqual(result.claims.map(c => c.name), claims);
+    result.claims.forEach((c, i) => {
+      assert.equal(c.status, want.routes[i].length ? "supported" : "open");
+      assert.deepEqual(c.support.map(s => [...s].sort().join("|")).sort(), want.routes[i]);
+    });
+  }
+});

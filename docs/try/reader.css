@@ -80,6 +80,22 @@ h1 em { color: var(--gold); }
 #custom, #checks, #five { grid-template-columns: 1fr; }
 #checks p, #five p { max-width: 38em; }
 #custom p { max-width: 44em; }
+#range {
+  display: flex;
+  justify-content: center;
+  font: 440 1rem/1.35 var(--sans);
+  color: #d9e2ea;
+  text-align: center;
+}
+#range div { width: 48%; }
+#range div + div { border-left: 1px solid #ffffff38; }
+#range strong {
+  display: block;
+  margin-top: .35rem;
+  color: var(--gold);
+  font: 380 clamp(3.5rem, 6.2vw, 5.25rem)/1 var(--text);
+  font-variant-numeric: tabular-nums;
+}
 #milestones { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: clamp(1rem, 1.3vw, 1.15rem); }
 #milestones caption { text-align: left; padding-bottom: .75rem; color: var(--gold); font-weight: 460; }
 #milestones th, #milestones td { border-top: 1px solid #ffffff38; padding: .45rem .35rem; text-align: center; }

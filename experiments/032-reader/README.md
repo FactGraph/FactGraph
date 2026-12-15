@@ -14,6 +14,8 @@ This is a fictional case. We trust the quotations and the guard's memory of the 
 
 For a different question, [try six choices](https://factgraph.org/try/?case=five). Take back answer E. An argument for five Ls still works. Open the addition under it. The numbers tell you how often to use each answer in the sum. This [extra check](../034-priority/five.md) works on that example only.
 
+[How many arrows can all be necessary?](https://factgraph.org/try/?case=arrows) Set aside the tilt on page 6. See [which bound changes and why](../037-directions/#what-depends-on-the-tilt).
+
 ## Write a graph
 
 Choose **Edit text**. Paste this example, then choose **Check argument**. Try turning off the assumption. Can you add a second reason to think the shop is open?
