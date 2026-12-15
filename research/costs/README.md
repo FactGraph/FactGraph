@@ -245,6 +245,12 @@ The run took **484.867 seconds**. Our forecast of 476 was low by 8.867. The Make
 
 The run took **539.587 seconds**. Carrying forward 485 seconds would have missed by 54.587. We allowed another minute for the new proof before starting the run. That forecast of 545 seconds was high by 5.413. The Make trace took 521.096 seconds and spent 104.234 on the combined proof target. The next forecast for a comparable run is **540 seconds**.
 
+## Twenty-sixth scored run
+
+[The two-deletion proof and card table](https://github.com/FactGraph/FactGraph/commit/0672ba1f2b69a1ae1b696d8adde50a933f297349) passed on 15 December. The log opened at 16:14:30.746 UTC. Pickup came at 16:14:31 and fetching began at 16:14:44. Verification ran from 16:14:49 to 16:25:24. The last write was at 16:25:24.342. We counted 196 Rust, 453 Python and 68 JavaScript test invocations.
+
+The run took **653.596 seconds**. Carrying forward 540 seconds would have missed by 113.596. Allowing for the new proof brought the forecast to 604 seconds, still low by 49.596. The Make trace took 634.229 seconds. It spent 190.542 seconds on the new proof target, close to the 188 we allowed for that step. The next forecast for a comparable run is **654 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

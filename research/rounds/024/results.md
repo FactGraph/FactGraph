@@ -19,3 +19,5 @@ The [browser check](../../../experiments/037-directions/cards-browser.cjs) goes 
 ## Build forecast
 
 The last comparable run took about 540 seconds. Standalone runs on Linux of the earlier and current proof targets took about 124 and 188 seconds. Before the full check at `0672ba1` we put aside the extra 64 seconds and predicted **604 seconds**. Compare against copying the last measurement. Exclude a queued run from the score.
+
+[The full run](../../costs/README.md#twenty-sixth-scored-run) passed in 653.596 seconds. The adjustment cut our miss from 113.596 to 49.596 seconds. We were within three seconds on the new proof step alone.
