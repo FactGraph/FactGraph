@@ -61,6 +61,8 @@ done
 
 Chromium and WebKit passed the calculator and linked controls at seven widths. The linked check sampled repeat counts at all 28 overlaps and checked two CSV downloads. Both browsers checked the van’s verdicts and explanations at widths of 360 and 1,280 pixels. Both rejected five damaged displays. These checks concern the pages. They tell us nothing about whether the new openings help readers understand the results.
 
+At [08b680f](https://github.com/FactGraph/FactGraph/commit/08b680f) we labelled [the arrow example](https://factgraph.org/try/?case=arrows) as a replay of the first paper. We repeated the van test above before updating the reader page record. The two other pages stayed unchanged. In a separate [test of the arrow example](../../experiments/037-directions/#what-depends-on-the-tilt) both browsers checked all 512 settings at widths of 320 and 1,280 pixels. Both detected a missing link to the new upper bound.
+
 ## Two reasons to doubt an interview
 
 A researcher offers [three promises](../rounds/011/common.md) about telling a very large value from absolute priority. Two deductions show why the promises conflict. One uses whole numbers. The other uses real weights. Both start from the same account of what counts as a verdict.
