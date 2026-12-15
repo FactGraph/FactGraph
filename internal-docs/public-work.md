@@ -41,6 +41,8 @@ Someone with a table of their own can [try the overlap calculator](https://factg
 
 [The question we skipped](https://factgraph.org/blog/the-question-we-skipped/) asks a reader to interview a passenger. FactGraph Chat pointed out that the first example could make the highest fare seem like the clever place to start. A second passenger gives the same replies at both ends and reverses the result. We'd like to hear about a question someone would keep even if the available explanations all gave the same answer.
 
+We followed the links from both transport notes. To give us a fictional example, a reader first had to say which result they had checked. We changed the [public GitHub form](../.github/ISSUE_TEMPLATE/check.yml) to accept a proposed test too. The notes fill in the page address. In [one test](../experiments/035-rail/browser.cjs) we deliberately added the passenger’s replies to the link. Both browsers caught it. The form still requires a GitHub account. We don't know how many potential contributors that leaves out.
+
 ## What would count as progress?
 
 We [plotted the first public record](../research/project/#what-changed-because-someone-helped) and put two claims in FactGraph. A public suggestion appears to have changed the wiki in 2020. Whether anyone used a 2026 result to change a decision remains open. Our [first traffic snapshot](../research/project/#did-anyone-see-the-new-work) ends the day before Nathan linked the project on Hacker News. It gives us a baseline only.

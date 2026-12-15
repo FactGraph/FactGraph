@@ -6,6 +6,12 @@ const driver = require(process.env.PLAYWRIGHT_PACKAGE || "playwright")[engine];
 const url = process.argv[2] || "http://127.0.0.1:8000/blog/the-third-entrance/";
 
 async function check(page, expected) {
+  const invitation = page.locator('aside a[href*="/issues/new"]');
+  assert(await invitation.isVisible());
+  assert.equal(await invitation.getAttribute("href"),
+    "https://github.com/FactGraph/FactGraph/issues/new?template=check.yml&claim=" +
+    encodeURIComponent("https://factgraph.org/blog/the-third-entrance/"),
+    "Expected just the public note in the feedback link");
   const actual = await page.evaluate(() => {
     const visible = el => el.getBoundingClientRect().width > 0 &&
       el.getBoundingClientRect().height > 0 && getComputedStyle(el).visibility === "visible" &&

@@ -113,6 +113,11 @@ async function check({totals, endings}) {
   // graph construction and the reader. A cutoff can explain a tie either way.
   async function verify(bits) {
     await wait();
+    const invitation = document.querySelector('aside a[href*="/issues/new"]');
+    const note = "https://factgraph.org/blog/the-question-we-skipped/";
+    expect(visible(invitation) && invitation.href ===
+      "https://github.com/FactGraph/FactGraph/issues/new?template=check.yml&claim=" +
+      encodeURIComponent(note), "Expected just the public note in the feedback link");
     const replies = prices.map((_,i) => bits >> i & 1 ? "Yes" : "No");
     expect(edits.filter(visible).map(b => b.lastChild.textContent).join() === replies.join(),
       "Lost edited replies for " + bits);
@@ -150,6 +155,8 @@ async function check({totals, endings}) {
 // failure, so a timeout or unrelated exception doesn't count as success.
 async function faults(browser) {
   for (const [change, message] of [
+    [() => { document.querySelector('aside a[href*="/issues/new"]').href += "&sheet=62"; },
+      /Expected just the public note/],
     [() => { document.querySelector("#heard").style.display = "none"; }, /Invisible first reply/],
     [() => { document.querySelector(".ledger tbody td:last-child").textContent = "40"; }, /Wrong check counts/],
     [() => { document.querySelector(".prose > p:nth-of-type(1)").textContent += " "; }, null],
@@ -171,7 +178,7 @@ async function faults(browser) {
       await page.close();
     }
   }
-  console.log(engine, "rejected six faults and accepted a harmless change");
+  console.log(engine, "rejected seven faults and accepted a harmless change");
 }
 
 (async () => {

@@ -1,30 +1,30 @@
-name: Check a result
-description: Share a counterexample, a reproduction or the point where you got stuck.
-title: "Checking "
+name: Check a result or suggest an example
+description: Tell us what you found, where you got stuck or which case we missed.
 body:
   - type: markdown
     attributes:
       value: |
-        A single example helps. A link and the steps you took are enough to start. You can also tell us if a check worked. This is a public discussion. Keep private material out.
+        One example is enough. You can suggest a test even if you haven't run it. This issue will be public. Use invented details for a story about a person.
   - type: input
     id: claim
     attributes:
-      label: Which result did you check?
-      description: Link to the page, calculation or revision, or describe the claim.
+      label: Which page or claim?
+      description: A link, a title or a short description will do.
     validations:
       required: true
   - type: textarea
     id: check
     attributes:
-      label: What happened?
-      description: What did you expect? What did you see? For the dot on page 91, include the entries, marks and error limit you used.
+      label: What happened or what should we try?
+      description: |
+        For a new example, tell us what our rule might miss. For a check you ran, what did you expect and what did you see? If you tried the dot on page 91, include the entries, marks and error limit.
     validations:
       required: true
   - type: textarea
     id: source
     attributes:
-      label: What could we use to check it?
-      description: A source, a worked example or a screenshot we can compare would help.
+      label: Is there a source we can check?
+      description: A public link or a calculation we can repeat would help.
   - type: input
     id: credit
     attributes:
