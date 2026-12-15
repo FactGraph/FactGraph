@@ -11,3 +11,5 @@ This document records a plan. We will check the resulting code against the plan 
 Run `cargo test --locked --lib nzpolicy` and `cargo run --locked --profile test --example nzpolicy`. The ten tests passed on 15 December. The example printed protocol seal `503e1375f43a14ca79c9361dbe79cf60b1a46903f2e64b0b490384287692e519`. The program refused to score without a separate record that binds the evidence. These tests use a fixture. They establish no policy result.
 
 **Review question.** Clause 15 favours existing policy in a close call. The first implementation of `closer` chooses the letter nearer C. On a quantity scale C means no change. On an agreement scale C is neutral. For example, a law already in force can be the subject of an agreement question. We asked Grok to examine this distinction before deriving any answers.
+
+[Check the competing nominal GDP figures](denominator.md) before calculating the thresholds.
