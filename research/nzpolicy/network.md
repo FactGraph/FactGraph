@@ -36,3 +36,9 @@ These checks give us no policy result. We still need to check actual sources and
 | --- | --- |
 | Graph module | `7fe678e73a09c78313ebf496dad8991319f205d33d3b2c88174b594bb2b15bd7` |
 | Incomplete first case | `6d436499cd88299c616fb24982552935ae4dba2ac084c56b2309675745554039` |
+
+## What if 10% replaces the entire policy?
+
+A further test used the same +40% and +10% moves. This time any nonzero move replaced the policy. Under the [frozen rule](protocol.md), both count as major changes. Both implementations originally checked that condition for the central estimate and skipped it for the sensitivity trial. The test failed at `8827f27`.
+
+The runner applied the existing regime test to each trial in both implementations. The new test passed alongside the two earlier ones. The final run passed 49 library tests and two integration tests. The distinction depends on a judgement in the case file. A researcher must still justify why a particular proposal would replace the policy.

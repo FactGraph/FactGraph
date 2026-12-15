@@ -1792,7 +1792,7 @@ fn pick_move(points: &[(i64, f64)], prefer_close: bool) -> Result<(i64, f64), Ne
     Err(miss("tied optima"))
 }
 
-fn regime_of(case: &Case, mv: i64) -> bool {
+pub(super) fn regime_of(case: &Case, mv: i64) -> bool {
     if mv == 0 {
         return false;
     }
@@ -2568,8 +2568,10 @@ fn run_trials(
     let point_large = point.regime || point.point_move.unwrap_or(0).abs() > i64::from(LOCKED_THRESHOLDS.amount_far_tenths);
     let size_robust = flag != RobustFlag::Unresolved
         && trials.iter().all(|t| {
-            let large = t.move_tenths.unwrap_or(0).abs() > i64::from(LOCKED_THRESHOLDS.amount_far_tenths);
-            large == point_large
+            t.move_tenths.is_some_and(|x| {
+                let large = regime_of(case, x) || x.abs() > i64::from(LOCKED_THRESHOLDS.amount_far_tenths);
+                large == point_large
+            })
         });
     let direction_robust = if case.scale == ItemScale::Agree { true } else { direction_robust && flag != RobustFlag::Unresolved };
     let size_robust = if case.scale == ItemScale::Agree { true } else { size_robust };

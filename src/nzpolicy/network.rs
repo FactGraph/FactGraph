@@ -1220,7 +1220,10 @@ impl Network {
         let direction = known && moves.iter().all(|m| m.is_some_and(|x| x.signum() == point.signum()));
         let far = i64::from(contract::LOCKED_THRESHOLDS.amount_far_tenths);
         let point_large = w.regime || point.abs() > far;
-        let size = known && moves.iter().all(|m| m.is_some_and(|x| (x.abs() > far) == point_large));
+        let case = self.case(case_id)?;
+        let size = known && moves.iter().all(|m| {
+            m.is_some_and(|x| (model::regime_of(case, x) || x.abs() > far) == point_large)
+        });
         Ok((flag, direction, size))
     }
 }
@@ -2390,9 +2393,10 @@ mod tests {
 
     // A quadratic benefit peaks at the candidate move. Vary the candidate
     // without changing the grid or the direction of the transfer.
-    fn change_example(low: f64) -> Network {
+    fn change_example(low: f64, regime: bool) -> Network {
         let mut c = case("move_test");
         c.scale = ItemScale::Amount;
+        c.regime_change_if_nonzero = regime;
         c.status_quo = StatusQuo {
             setting_evidence: Some("syn_headcount".into()),
             ..Default::default()
@@ -2422,7 +2426,7 @@ mod tests {
 
     #[test]
     fn stable_direction_does_not_imply_stable_size() {
-        let net = change_example(100.0);
+        let net = change_example(100.0, false);
         let w = net.witness("move_test").unwrap();
         let (_, direction, size) = net.robust_flag("move_test", net.working_view(), w).unwrap();
         assert_eq!((direction, size), (true, false));
@@ -2431,10 +2435,20 @@ mod tests {
 
     #[test]
     fn stable_size_does_not_imply_stable_direction() {
-        let net = change_example(-400.0);
+        let net = change_example(-400.0, false);
         let w = net.witness("move_test").unwrap();
         let (_, direction, size) = net.robust_flag("move_test", net.working_view(), w).unwrap();
         assert_eq!((direction, size), (false, true));
         assert_eq!(net.status("move_test").unwrap().rule_letter, Letter::X);
+    }
+
+    #[test]
+    fn a_regime_change_is_large_even_for_a_ten_percent_move() {
+        let net = change_example(100.0, true);
+        let w = net.witness("move_test").unwrap();
+        let (_, direction, size) = net.robust_flag("move_test", net.working_view(), w).unwrap();
+        assert_eq!((direction, size), (true, true));
+        assert!(!w.mismatch);
+        assert_eq!(net.status("move_test").unwrap().rule_letter, Letter::E);
     }
 }
