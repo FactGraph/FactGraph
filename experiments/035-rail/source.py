@@ -13,11 +13,11 @@ ATTRIBUTES = ("tt", "tc", "hw", "ch")
 
 
 def panels(path):
-    import rdata
-
     data = Path(path).read_bytes()
     if sha256(data).hexdigest() != SHA256:
         raise ValueError(f"Wrong input. See {SOURCE}")
+    import rdata
+
     release = rdata.read_rda(BytesIO(data))
     table = release["apollo_swissRouteChoiceData"]
     columns = ["choice"] + [field + side for side in "12" for field in ATTRIBUTES]

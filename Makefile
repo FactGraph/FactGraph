@@ -1,4 +1,4 @@
-.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-interview prepare-announcements research
+.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-interview proof-hidden prepare-announcements research
 
 # Rebuild the browser module on a machine with wasm32-unknown-unknown.
 reader:
@@ -31,6 +31,8 @@ check:
 	node --check docs/try/reader.js
 	node --check docs/try/app.js
 	node --check experiments/032-reader/browser.cjs
+	node --input-type=module --check < docs/try/five.js
+	node --check experiments/034-priority/browser.cjs
 	node --test experiments/*/*.test.js
 	$(MAKE) research
 	$(MAKE) check-calibration
@@ -68,6 +70,7 @@ research:
 	python3 -B -m unittest discover -s experiments/031-pairing
 	python3 -B -m unittest discover -s experiments/033-entrances
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" python3 -B -m unittest discover -s experiments/034-priority
+	python3 -B -m unittest discover -s experiments/035-rail
 	python3 -B research/rounds/006/replay.py
 	python3 -B -m unittest discover -s research/rounds/006
 	FACTGRAPH_REHEARSAL_GRAPH="$${CARGO_TARGET_DIR:-target}/release/examples/rehearsal_graph" node experiments/032-reader/compare.cjs
@@ -162,6 +165,9 @@ proof-entrances:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Finset.Lattice.Union Mathlib.Data.Finset.Max Mathlib.Algebra.Order.BigOperators.Group.Finset
 	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Entrances.lean
 
+proof-hidden:
+	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Hidden.lean
+
 proof-interview:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Data.Real.Archimedean Mathlib.MeasureTheory.Measure.Typeclasses.Probability Mathlib.Data.Matrix.Mul Mathlib.Tactic.Linarith
 	cd experiments/004-cyrus && lake env sh -ec '\
@@ -179,7 +185,7 @@ proof-priority: proof-interview
 	  lean -DwarningAsError=true -R ../../proof -o "$$out/Priority.olean" ../../proof/Priority.lean; \
 	  LEAN_PATH="$$out:$$LEAN_PATH" lean -DwarningAsError=true -R ../../proof ../../proof/Certificate.lean'
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority check-galaxy check-recheck
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-hidden check-galaxy check-recheck
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py

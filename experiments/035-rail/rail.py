@@ -44,7 +44,7 @@ def aggregate(dataset):
         if menu.weak & (1 << pattern):
             people["all nine fit"] += 1
         else:
-            people[f"no fit, {counts['wrong']} repairs"] += 1
+            people[f"one-answer repairs: {counts['wrong']}"] += 1
         strict.update(verdict(fit, pattern, j) for j, fit in enumerate(menu.strict))
         count = pattern.bit_count()
         controls = Counter()

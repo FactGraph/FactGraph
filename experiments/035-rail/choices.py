@@ -13,7 +13,7 @@ def det(a, b, c):
 
 
 def corners(rows):
-    """Candidates for a corner of any answer sheet in the positive simplex."""
+    """Candidates for a corner of any answer sheet in the closed simplex."""
     axes = tuple(tuple(int(i == j) for j in range(4)) for i in range(4))
     found = set()
     for planes in combinations(axes + tuple(rows), 3):

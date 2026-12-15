@@ -1,0 +1,147 @@
+{
+  "changes then interval": {
+    "all": {
+      "open": 298,
+      "right": 2536,
+      "wrong": 658
+    },
+    "extra": {
+      "ours right, rival open": 11,
+      "ours right, rival right": 149,
+      "ours right, rival wrong": 31,
+      "ours wrong, rival open": 5,
+      "ours wrong, rival right": 15,
+      "ours wrong, rival wrong": 16,
+      "people ahead": 26,
+      "people behind": 12,
+      "people level": 113
+    },
+    "forced": {
+      "ours right, rival open": 73,
+      "ours right, rival right": 1174,
+      "ours right, rival wrong": 98,
+      "ours wrong, rival open": 19,
+      "ours wrong, rival right": 39,
+      "ours wrong, rival wrong": 63,
+      "people ahead": 57,
+      "people behind": 36,
+      "people level": 286
+    },
+    "robust": {
+      "ours right, rival open": 17,
+      "ours right, rival right": 690,
+      "ours right, rival wrong": 32,
+      "ours wrong, rival open": 1,
+      "ours wrong, rival right": 8,
+      "ours wrong, rival wrong": 18,
+      "people ahead": 21,
+      "people behind": 8,
+      "people level": 295
+    }
+  },
+  "fixed weights": {
+    "all": {
+      "open": 61,
+      "right": 2751,
+      "wrong": 680
+    },
+    "extra": {
+      "ours right, rival open": 4,
+      "ours right, rival right": 154,
+      "ours right, rival wrong": 33,
+      "ours wrong, rival open": 1,
+      "ours wrong, rival right": 19,
+      "ours wrong, rival wrong": 16,
+      "people ahead": 29,
+      "people behind": 12,
+      "people level": 110
+    },
+    "forced": {
+      "ours right, rival open": 14,
+      "ours right, rival right": 1238,
+      "ours right, rival wrong": 93,
+      "ours wrong, rival open": 3,
+      "ours wrong, rival right": 43,
+      "ours wrong, rival wrong": 75,
+      "people ahead": 61,
+      "people behind": 36,
+      "people level": 282
+    },
+    "robust": {
+      "ours right, rival open": 3,
+      "ours right, rival right": 716,
+      "ours right, rival wrong": 20,
+      "ours wrong, rival right": 6,
+      "ours wrong, rival wrong": 21,
+      "people ahead": 15,
+      "people behind": 6,
+      "people level": 303
+    }
+  },
+  "other people, order": {
+    "all": {
+      "right": 2726,
+      "wrong": 766
+    },
+    "extra": {
+      "ours right, rival right": 155,
+      "ours right, rival wrong": 36,
+      "ours wrong, rival right": 18,
+      "ours wrong, rival wrong": 18,
+      "people ahead": 31,
+      "people behind": 12,
+      "people level": 108
+    },
+    "forced": {
+      "ours right, rival right": 1225,
+      "ours right, rival wrong": 120,
+      "ours wrong, rival right": 49,
+      "ours wrong, rival wrong": 72,
+      "people ahead": 74,
+      "people behind": 43,
+      "people level": 262
+    },
+    "robust": {
+      "ours right, rival right": 702,
+      "ours right, rival wrong": 37,
+      "ours wrong, rival right": 9,
+      "ours wrong, rival wrong": 18,
+      "people ahead": 26,
+      "people behind": 9,
+      "people level": 289
+    }
+  },
+  "other people, weights": {
+    "all": {
+      "right": 2762,
+      "wrong": 730
+    },
+    "extra": {
+      "ours right, rival right": 156,
+      "ours right, rival wrong": 35,
+      "ours wrong, rival right": 19,
+      "ours wrong, rival wrong": 17,
+      "people ahead": 28,
+      "people behind": 12,
+      "people level": 111
+    },
+    "forced": {
+      "ours right, rival right": 1239,
+      "ours right, rival wrong": 106,
+      "ours wrong, rival right": 44,
+      "ours wrong, rival wrong": 77,
+      "people ahead": 62,
+      "people behind": 37,
+      "people level": 280
+    },
+    "robust": {
+      "ours right, rival right": 710,
+      "ours right, rival wrong": 29,
+      "ours wrong, rival right": 6,
+      "ours wrong, rival wrong": 21,
+      "people ahead": 23,
+      "people behind": 6,
+      "people level": 295
+    }
+  }
+}
