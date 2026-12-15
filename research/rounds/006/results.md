@@ -31,7 +31,7 @@ The shuffle benchmark can never beat the popular answer on average in this test.
 
 ## What did we learn about the method?
 
-The [threshold calculation](../../../experiments/031-pairing/cuts.md) needed seven joint counts for exact agreement. One of those also settles the second score. Given the two Poor totals, $1,462$ is the only joint count needed for that score. With the full table in hand, adding four cells is easier.
+The [threshold calculation](../../../experiments/031-pairing/cuts.md) needed seven joint counts for exact agreement. One of those also settles the second score. Given the two Poor totals, $1,462$ is the only joint count needed for that score. With the full table in hand, adding four cells is easier. In a follow-up we found that [two percentages suffice to check both wins](short.md), even with every figure rounded to the nearest percent.
 
 Our second reader drew attention to the mistakes. **4,835 people rated the community higher than the country. Just 779 went the other way.** To check those counts, add the cells above and below the diagonal separately. Even a successful guess can miss a systematic difference. We added that comparison after scoring.
 

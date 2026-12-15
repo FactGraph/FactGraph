@@ -60,6 +60,7 @@ research:
 	python3 -B -m unittest discover -s experiments/030-overlap
 	python3 -B -m unittest discover -s experiments/031-pairing
 	python3 -B research/rounds/006/replay.py
+	python3 -B -m unittest discover -s research/rounds/006
 
 proof:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
