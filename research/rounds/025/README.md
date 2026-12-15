@@ -49,3 +49,7 @@ Integration from $-R$ to $R$ gives $m-4$. A chord spanning $q$ steps, $2\le q\le
 ## What would change the next step?
 
 The polygon lemma only has to give inequalities for the open caps. Asking for equality on both sides with no mass on any diagonal is a stronger test. If that stronger statement fails, try placing mass on the lines before abandoning the reduction. A proof that works just for points on a circle would still leave the general question open.
+
+## Can we use just a few fans?
+
+Start all the diagonals carrying mass from a short list of vertices. [Ten vertices that force a choice](fans.md) shows why a fixed limit on that list cannot work. Some polygons admit placements yet require a number of starting vertices proportional to their size.
