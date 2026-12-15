@@ -1,10 +1,12 @@
 # When is one explanation enough?
 
+We hid one recorded answer and showed the model eight others. It made a prediction **46.55% of the time** and got **93.91% of those predictions right**. The eight replies can include later ones. We haven't tested how well eight live questions predict the next answer.
+
 Would you pay one cent to move from an uncomfortable seat to an ordinary one? How about one cent to move from ordinary to comfortable?
 
 Suppose we give each passenger one price for a step up in comfort. We tried to break our predictions by letting passengers name different prices for those two steps. Every prediction survived. **No passenger's record contains both steps.** No answers on these menus could have made that check fail.
 
-Eight replies did tell us something about a ninth. We beat a rule that used other passengers' choices. But a rival that picks just one explanation for the eight answers matched every prediction we made. It even improved our guesses on the questions we left open.
+We beat a rule that used other passengers' choices. A rival that picks just one explanation for the eight replies had to match every call. It even improved our guesses on questions we left open. That doesn't identify anyone's actual prices.
 
 [Original test](README.md) · [Follow-up after seeing the scores](challenge.md) · [Reproduce both](../../../experiments/035-rail/dutch.md)
 
@@ -21,7 +23,7 @@ Of the 235 people, 218 have at least nine recorded choices. That gives us 2,804 
 | We predicted the recorded answer | 1,225.77 |
 | We predicted the other answer | 79.54 |
 
-We made a prediction on **46.55%** of the questions and got **93.91%** of those calls right. We had predicted at least 25% and 85% respectively. A wrong answer here means a mismatch with the recorded letter. Price stability and the list of relevant attributes are our assumptions.
+Both rates in the opening cleared our forecasts of at least 25% coverage and 85% accuracy on calls. A wrong answer here means a mismatch with the recorded letter. Price stability and the list of relevant attributes are our assumptions.
 
 ## How much credit belongs to the eight replies?
 
@@ -59,7 +61,11 @@ On the open questions I expected to do better by keeping the personal rule. **I 
 | Construct one fit when needed, in cents | 79.85% |
 | Same construction, in guilders | 79.78% |
 
-For accuracy we'd take a single fit to a fresh test. Checking all fits tells us when a second explanation could justify the opposite choice. With a different goal, such as avoiding an expensive mistake, we'd need to specify the cost of a pass.
+With the fare expressed in cents, the new rule got **13.47 more answers right out of 2,804** than our calls with the personal fallback. This weighted gain came entirely on open questions. We use the unrounded [scores](../../../experiments/035-rail/one_fit.json) for differences.
+
+FactGraph Chat, a second Codex session, suggested pricing the mistakes. Suppose the average cost of an error we avoided is one. The average cost of an error we introduced would only have to exceed `70,594,495 / 49,970,686 ≈ 1.413` for the switch to hurt. That's the ratio of wins to losses. We have no evidence on those costs.
+
+For accuracy we'd take a single fit to a fresh test. We'd lock the units and rules first, then use earlier replies alone to predict the next choice for new passengers. Checking all fits still tells us when a second explanation could justify the opposite choice.
 
 ## Why the comfort test couldn't fail
 
@@ -81,4 +87,4 @@ The public file has 1,474 A and 1,455 B. The journal's question indices leave 29
 
 Before buying another interview, check whether any possible answers on the proposed menu can distinguish the two explanations. For comfort the first check costs a tally by person. We would spend the next research effort on a decision where the distinction matters to the people affected.
 
-The first exact result came within five minutes of the [plan](https://github.com/FactGraph/FactGraph/commit/6e82a26), inside a 35-minute allowance. The main calculation ran in about 33 seconds. A [second program](../../../experiments/035-rail/recount.py) got the same twelve primary totals from the journal file in about six seconds. It checks fewer claims. We averaged 8,148,663 ways to hide one choice and display eight others. These share 218 people. Counting every possibility removes sampling noise from our choice of which replies to show. It leaves us with the same 218 people.
+The first exact result came within five minutes of the [plan](https://github.com/FactGraph/FactGraph/commit/6e82a26), inside a 35-minute allowance. The main calculation ran in about 33 seconds. A [second program](../../../experiments/035-rail/recount.py) got the same twelve primary totals from the journal file in about six seconds. It checks fewer claims. We averaged 8,148,663 ways to hide one choice and display eight others. Counting every possibility removes sampling noise from our choice of which replies to show. It leaves us with the same 218 people.

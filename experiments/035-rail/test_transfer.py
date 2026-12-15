@@ -180,7 +180,7 @@ class Scoring(unittest.TestCase):
         self.assertEqual(r["called.switched"], 0)
         self.assertEqual(r["open.switched"], r["all.switched"])
         self.assertGreater(r["all.switched"], 0)
-        self.assertGreater(r["single.win"], r["single.loss"])
+        self.assertEqual(r["single.win"] / r["single.loss"], Fraction(70594495, 49970686))
         for data in scores.values():
             self.assertEqual(data["no_fit"], data["split_no_fit"])
             self.assertEqual(data["called"], data["kept"])
