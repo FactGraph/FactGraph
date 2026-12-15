@@ -3,6 +3,7 @@ import Shape
 import Tuza
 import Critical
 import Core
+import Sphere
 
 /-! The build checks the transitive axiom list of each result. -/
 
@@ -109,3 +110,39 @@ import Core
 /-- info: 'Exchanges.Depth.two_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Exchanges.Depth.two_core
+
+/-- info: 'Exchanges.Family.few' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Family.few
+
+/-- info: 'Exchanges.Family.recover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Family.recover
+
+/-- info: 'Exchanges.Chart.Edge.sees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Chart.Edge.sees
+
+/-- info: 'Exchanges.Chart.Tests.normal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Chart.Tests.normal
+
+/-- info: 'Exchanges.Chart.Selected.bounded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Chart.Selected.bounded
+
+/-- info: 'Exchanges.Chart.Selected.retains' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Chart.Selected.retains
+
+/-- info: 'Exchanges.Chart.eventual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Chart.eventual
+
+/-- info: 'Exchanges.Chart.Tests.tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Chart.Tests.tight
+
+/-- info: 'Exchanges.Chart.exact_sphere' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Chart.exact_sphere
