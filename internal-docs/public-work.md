@@ -33,7 +33,7 @@ Someone with a table of their own can [try the overlap calculator](https://factg
 
 ## What would count as progress?
 
-We [plotted the first public record](../research/project/#what-changed-because-someone-helped) and put two claims in FactGraph. A public suggestion appears to have changed the wiki in 2020. Whether anyone used a 2026 result to change a decision remains open.
+We [plotted the first public record](../research/project/#what-changed-because-someone-helped) and put two claims in FactGraph. A public suggestion appears to have changed the wiki in 2020. Whether anyone used a 2026 result to change a decision remains open. Our [first traffic snapshot](../research/project/#did-anyone-see-the-new-work) ends the day before Nathan linked the project on Hacker News. It gives us a baseline only.
 
 Keep attention, independent checks, corrections, reuse and consequences separate. A page view doesn't tell us whether a reader tried the calculation. A correction that saves someone weeks may reach very few people. A project can help a rival finish sooner and lose potential contributors in the process. [Why that can be worth it](priorities.md).
 

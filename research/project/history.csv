@@ -1,4 +1,6 @@
 utc,kind,event,source
+2019-07-19T17:17:55Z,discussion,Nathan describes the project on the Argdown thread,https://news.ycombinator.com/item?id=20480580
+2019-07-19T18:20:29Z,reply,A reader offers to work on it together,https://news.ycombinator.com/item?id=20481157
 2019-07-19T19:41:10Z,project,Repository opened,https://github.com/FactGraph/FactGraph
 2019-07-21,star,First of the three retained at the snapshot,https://github.com/FactGraph/FactGraph/stargazers
 2020-02-05T23:10:21Z,suggestion,Reader mentioned four earlier tools,https://github.com/FactGraph/FactGraph/issues/2
@@ -6,9 +8,14 @@ utc,kind,event,source
 2020-03-31T01:38:16Z,reply,Collaborator acknowledged the update,https://github.com/FactGraph/FactGraph/issues/2#issuecomment-606345866
 2024-12-25,star,Second retained star,https://github.com/FactGraph/FactGraph/stargazers
 2026-12-13,star,Third retained star,https://github.com/FactGraph/FactGraph/stargazers
+2026-12-14T01:27:22Z,discussion,Nathan links the site and repository on Ask HN,https://news.ycombinator.com/item?id=50883832
 2026-12-14T04:35:02Z,commit,Research code,https://github.com/FactGraph/FactGraph/commit/3e955c0
 2026-12-14T09:40:13Z,commit,Film on home page,https://github.com/FactGraph/FactGraph/commit/023eb48
 2026-12-14T21:22:37Z,commit,First research note on main,https://github.com/FactGraph/FactGraph/commit/fd24f70
 2026-12-14T21:45:56Z,snapshot,Three stars and one fork,https://github.com/FactGraph/FactGraph
 2026-12-14T22:58:54Z,commit,Page 91 in the browser,https://github.com/FactGraph/FactGraph/commit/f6c9925bdb0435c9ffa7552869bfb36be9727991
 2026-12-14T23:15:07Z,commit,Trial retractions and a worksheet,https://github.com/FactGraph/FactGraph/commit/3c8fe3fcf92496ca0a97e4dfedc5ac9aaf33298c
+2026-12-14T23:44:36Z,commit,Feed for the notes,https://github.com/FactGraph/FactGraph/commit/44ffad634c465f53a634d3c301a6d3367e35fe17
+2026-12-15T00:39:46Z,commit,Library puzzle and overlap calculator,https://github.com/FactGraph/FactGraph/commit/69618380ab79f57d0139d8f1f57ffe719ae48424
+2026-12-15T01:02:14Z,commit,Downloadable examples,https://github.com/FactGraph/FactGraph/commit/5eaf8fb3a3d1d211e2ec87d3b22cf346452d15d3
+2026-12-15T01:29:12Z,snapshot,Three stars and one fork,https://github.com/FactGraph/FactGraph

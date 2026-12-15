@@ -91,7 +91,9 @@ We saw a different kind of failure during [the second reading of the paper](../r
 
 ![The three stars visible at the snapshot predate our first research note. A suggestion in 2020 preceded a wiki edit. The lower chart shows five commits on 14 December.](history.svg)
 
-[Dates and links](history.csv) are in UTC. At 21:45 on 14 December 2026 the repository had three stars and one fork. The star dates are for the stars still visible then. We cannot reconstruct earlier totals or visits from them. The lower chart uses commit times. We have no record of when a reader first saw the work.
+[Dates and links](history.csv) are in UTC. At 21:45 on 14 December 2026 the repository had three stars and one fork. The star dates are for the stars still visible then. We cannot reconstruct earlier totals or visits from the stars. The lower chart uses commit times. We have no record of when a reader first saw the work.
+
+In July 2019 [a reader offered to work on the idea](https://news.ycombinator.com/item?id=20481157) an hour after [Nathan’s comment on an Argdown discussion](https://news.ycombinator.com/item?id=20480580). The reply mentions an edit. We have the comment times and the text visible now. We don't know the time of that edit or what work followed from the offer.
 
 In [issue 2](https://github.com/FactGraph/FactGraph/issues/2) a reader suggested four projects. We first thought the wiki added four entries. [The previous version](https://github.com/FactGraph/FactGraph/wiki/Related-Projects/aa8b0c14e65386017504bdbfb1999c1363d9e6e0) already mentioned Compendium. [The March edit](https://github.com/FactGraph/FactGraph/wiki/Related-Projects/45af5f7c5461c3e954b8723db3cae2da0b8b6b6d) expanded it and added Cohere, Evidence Hub and LiteMap. The [reply](https://github.com/FactGraph/FactGraph/issues/2#issuecomment-606345866) 50 seconds later is why we connect the change to the suggestion. We've brought the four projects into the [current reading list](../../ideas/prior-art.md#what-happens-to-a-discussion-after-the-meeting).
 
@@ -103,7 +105,26 @@ python3 -B research/project/check_project.py --without 'The reply credits this s
 
 The graph still records the suggestion and the edit. It leaves their connection open.
 
+## Did anyone see the new work?
+
+We checked [GitHub's repository traffic](https://docs.github.com/en/rest/metrics/traffic) at 01:29 UTC on 15 December 2026. The [returned dates and counts](traffic.csv) run from 30 November through 13 December. The final row is the whole period. We had access to these figures as maintainers. We saved only the aggregates. The reporting window moves, so a future API request will give a different period.
+
+| GitHub reported | Full period | 13 December |
+| --- | ---: | ---: |
+| Repository views | 3 | 3 |
+| Unique visitors | 3 | 3 |
+| Full clones | 42 | 37 |
+| Unique cloners | 24 | 20 |
+
+[GitHub distinguishes full clones from fetches](https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository). These figures cover the repository. Visits to factgraph.org are a separate question. We don't know how much of the traffic came from our own activity or from automated systems.
+
+The dates rule out one tempting story. Nathan [linked the project on Hacker News](https://news.ycombinator.com/item?id=50883832) at 01:27 UTC on **14 December**. The commit for the first research note is dated 21:22 that day. **All 42 clones came earlier.** The end of the returned series is a missing observation for our question. Treating 14 December as a day with zero views would be an error.
+
+There’s a small [overlap problem](../../experiments/030-overlap/) here too. Adding the daily unique cloner counts gives 25. The period has 24. If the same identifier defines a unique cloner in both measurements, exactly one identifier appears on two days. Each extra day would use up one unit of the difference. That repeat could have occurred entirely before the 13th. We can't infer that a person came back for a particular result.
+
 ## What to watch next
+
+When a later report includes 14 December, keep the original dates and counts. Compare the observed days with the releases in [the timeline](history.csv). The link, code, film and first two notes were all on the same UTC day. Even a sharp rise would leave us unable to tell their effects apart from these totals.
 
 A reader can [try a calculation](https://factgraph.org/check/) or [recount the cases in a spreadsheet](https://factgraph.org/blog/when-no-studies-remain/). A report that someone tried it would tell us something new. To claim it changed a decision, ask what the reader would have done otherwise and why we accept the account. To claim that change helped, look for evidence from people affected.
 
