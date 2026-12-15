@@ -41,6 +41,8 @@ The evening peak runs from 3 to 7 p.m. In August, the northwest pair lost anothe
 
 Could the east pair be a better fixed choice? It already lost 147 minutes in the morning while the west pair worked. In January's evening peak it lost 96 minutes. The west pair lost only 24 then. Even if all 24 fell inside the 96, the west pair gained at least another 72. That's more than enough to prove that either fixed choice misses at least 156 minutes. [The proof and examples](proof.md) give the tight answers for both corners.
 
+What if the rider reaches the platform elevator two minutes later? [The minimum falls to nine](delay.md) on these hours alone. An extra assumption about how the MTA counts outages brings it back up to 146.
+
 ## A third entrance
 
 [Readings pointed out](../../research/rounds/009/third.md) that someone able to start an avenue west could reach the same platform by EL615, the passageway and EL610. We assumed the passage open. A rider who first learns of a closure at the lift may have no way to get there in time. The two western routes share a lift. We tried giving both people this option.

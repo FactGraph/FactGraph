@@ -23,14 +23,14 @@ DIGEST = "09d1aa2fd0bec52d8fc83dcd2a20a3c4a22980597ee95f5550b979bf5fde655e"
 BASE = "https://data.ny.gov/resource/rc78-7x78.csv"
 
 
-def source_url():
+def source_url(fields=FIELDS):
     units = ",".join(f"'{code}'" for code in CODES)
     where = (
         f"equipment_code in ({units}) AND month >= '2025-01-01T00:00:00' "
         "AND month < '2026-01-01T00:00:00'"
     )
     return (
-        BASE + "?%24select=" + ",".join(FIELDS)
+        BASE + "?%24select=" + ",".join(fields)
         + "&%24where=" + quote(where, safe="()") + "&%24order=month,equipment_code"
     )
 

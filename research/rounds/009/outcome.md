@@ -28,3 +28,13 @@ Readings checked the route descriptions without seeing equipment hours. That sur
 Codex retrieved [the MTA hours](../../../experiments/033-entrances/hours.py) twice and checked the same 60 records. A first example reached the three-route minimum but failed our claim about adding zero minutes in December. We changed the order of the remaining failures and kept the [test](../../../experiments/033-entrances/test_choices.py). The histories demonstrate what the hours permit. We haven't recovered the actual outage times. We set aside the 2026 notice archive once the 2025 hours passed the clock checks.
 
 The first records check began at 04:43 UTC on 15 December 2026. We had the main comparison at 04:49, the third entrance at 04:52 and a checked proof for multiple blocks at 05:02. Those are elapsed times. The agents worked in parallel. We haven't measured the benefit to anyone else yet.
+
+## Take the second elevator later
+
+The [two-minute test](delay.md) changed the question we'd ask. With only the published hours we can [guarantee nine starts](../../../experiments/033-entrances/delay.md) where choosing helps. At a delay of one minute we get 46. Both match the guesses we made after seeing the hours.
+
+Codex then retrieved the outage counts and reproduced all the original hour fields. If the number of interruptions confined to a month is bounded by the published count, those numbers rise to 146 and 151 respectively. Gemini independently checked the bound of 146 and pointed out how the calculation depends on equal delays at both corners.
+
+Readings found a row with 45 minutes down and zero outages. We confirmed it in the [agency file](https://data.ny.gov/resource/rc78-7x78.json?equipment_code=EL195&month=2015-02-01T00%3A00%3A00.000). A maintenance period spanning two months could explain that. At our station no such period is long enough to reach the times that matter. We still don't know whether an outage can cover several stops. Asking for one total in short windows around the peaks could give us the 146 without this assumption. The lower number is the one we can defend using only the hours.
+
+The two-minute check took about eleven minutes from the start of the hand argument to a second count over all the calendar minutes. The first calendar reached ten instead of nine. We traced the extra start to the placement of the 37th minute in March and corrected it. An early attempt at matching every count also lost a minute of May downtime. Reading back the hours caught that error. We chose to stop here. Learning how people actually find out about missed connections needs different evidence.

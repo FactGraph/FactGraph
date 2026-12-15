@@ -17,3 +17,5 @@ The [data dictionary](https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevato
 ## Price and stopping rule
 
 Start at 05:18 UTC on 15 December. Give this fifteen minutes for a hand argument and a check against the counts. Go further only if we can say what would change a request for data or find an error in our earlier result. Leave Seventh Avenue aside. Its passageway would need a separate travel time. The alternative is to test how well our own tools tell us which claims on the website depend on an assumption.
+
+[The result](outcome.md#take-the-second-elevator-later) · [Check the argument](../../../experiments/033-entrances/delay.md)

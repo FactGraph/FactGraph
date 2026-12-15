@@ -11,7 +11,7 @@ Our [first decision](rounds/001/) gave a pencil calculation and a planner the sa
 * We [picked two ways to score the prediction](rounds/006/) before seeing any paired answers. [Our guess failed both ways](rounds/006/results.md).
 * [Round seven](rounds/007/results.md) put the support engine in a web page. We hid a premise in a test copy. Every verdict still passed the first test. [Try the record of our checks](https://factgraph.org/try/?case=checks).
 * [Round eight](rounds/008/results.md) tested two shortcuts on 150 code reviews. One matched the messages every time. The other missed an edit between the approval and the last revision.
-* [Round nine](rounds/009/results.md) follows requests from people who used New York's waterfront. At one meeting the city reported 52% open space and a break in the route through the parks. A [second case](rounds/009/outcome.md) asks how many minutes a choice of subway entrances buys.
+* [Round nine](rounds/009/results.md) follows requests from people who used New York's waterfront. At one meeting the city reported 52% open space and a break in the route through the parks. A [second case](rounds/009/outcome.md) asks how often only one subway entrance worked. [A two-minute delay](../experiments/033-entrances/delay.md) changed the answer.
 * [Run FactGraph on this project](project/). Check what happens to a proof, a worksheet or a claim about a reader’s influence when the evidence changes.
 * [Backtest a cost forecast](costs/). The test uses project history available before each run.
 
