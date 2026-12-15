@@ -1,10 +1,10 @@
 # Two entrances to the L platform
 
-A person arriving at 14th Street and Sixth Avenue in Manhattan can approach the L platform by two pairs of elevators. Suppose they can choose the better pair at any moment. How much would they gain over someone who always takes the same pair? Let the second person pick the better corner in hindsight.
+At 14th Street and Sixth Avenue in Manhattan there are two pairs of elevators to the L platform. How often did one pair work when the other didn't?
 
-**In the morning peak of 2025 the difference comes to 112 minutes.** The MTA reports each lift's hours. We can get that answer without knowing the time of a single outage.
+**For 112 minutes during the morning peaks of 2025, the northwest pair was down and the northeast pair was available.** The reverse held for 147 minutes. We can work out both counts from the MTA's monthly hours without knowing the time of a single outage.
 
-This is a count of minutes with a lift connection under a model. We check both lifts at the same instant. We allow a person to know which lifts work and reach either corner without losing time. The calculation omits the train, the trip home and the effort of crossing Sixth Avenue. It doesn't measure how many people could travel. For current service see the [MTA](https://www.mta.info/).
+These numbers count minutes of availability. We don't know how many riders arrived during those minutes or how much time anyone saved. We check both lifts at the same instant. We allow a person to know which lifts work and reach either corner without losing time. The calculation omits the train, the trip home and the effort of crossing Sixth Avenue. For current service see the [MTA](https://www.mta.info/).
 
 ## Check it by hand
 
@@ -27,6 +27,8 @@ Erase the months and the same annual morning totals allow all 112 minutes to fal
 
 ## Now take the whole year
 
+Compare the time with a connection by either route against the time with a connection by one fixed route. Give the fixed choice the better corner for the year in hindsight. Call the extra minutes with a lift connection the gain.
+
 Our [prediction](../../research/rounds/009/lifts.md) about monthly records failed.
 
 | Information kept from the 2025 hours | At least this much gained | At most |
@@ -41,7 +43,7 @@ Could the east pair be a better fixed choice? It already lost 147 minutes in the
 
 ## A third entrance
 
-[Readings pointed out](../../research/rounds/009/third.md) that someone willing to start an avenue west might reach the same platform by EL615, the passageway and EL610. We assumed the passage open. The two western routes share a lift. We tried giving both people this option.
+[Readings pointed out](../../research/rounds/009/third.md) that someone able to start an avenue west could reach the same platform by EL615, the passageway and EL610. We assumed the passage open. A rider who first learns of a closure at the lift may have no way to get there in time. The two western routes share a lift. We tried giving both people this option.
 
 The minimum rose from 156 to **186**. We had predicted a fall. This still allows a history where the third entrance never helps. [How can both be true?](third.md)
 

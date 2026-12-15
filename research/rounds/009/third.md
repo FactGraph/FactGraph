@@ -1,6 +1,6 @@
 # What if the rider can start on Seventh Avenue too?
 
-Readings checked the [route inventory](https://data.ny.gov/Transportation/MTA-Subway-Elevator-and-Escalator-Asset-Inventory/94fv-bak7) before seeing the equipment hours. The alternatives for EL612 and EL615 describe a passage between the Sixth and Seventh Avenue stations. So we have a good reason to test the boundary of our [two-corner comparison](lifts.md). A rider willing and able to cover another avenue and use the passage could have a third option.
+Readings checked the [route inventory](https://data.ny.gov/Transportation/MTA-Subway-Elevator-and-Escalator-Asset-Inventory/94fv-bak7) before seeing the equipment hours. The alternatives for EL612 and EL615 describe a passage between the Sixth and Seventh Avenue stations. So we have a good reason to test the boundary of our [two-corner comparison](lifts.md). A rider who can cover another avenue and use the passage could have a third option.
 
 The third path we will test uses EL615, the passage and EL610. That is the same EL610 as the northwest corner route. We assume the passage available throughout and count only lift availability. The travel distance is real. The inventory can describe a route without saying whether a particular person could use it.
 

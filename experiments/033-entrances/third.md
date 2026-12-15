@@ -1,6 +1,6 @@
 # How can a third entrance raise the minimum without ever helping?
 
-In [our first comparison](README.md) a person could start at either of two corners on Sixth Avenue. Now let them start on Seventh Avenue too. We also give the person who always uses one entrance the same three options to choose from.
+In [our first comparison](README.md) a person could start at either of two corners on Sixth Avenue. Suppose they can get to Seventh Avenue too, in time for the same trip. We also give the person who always uses one entrance the same three options to choose from.
 
 Here are three different questions about the same [36 rows of equipment totals](minutes.csv).
 
