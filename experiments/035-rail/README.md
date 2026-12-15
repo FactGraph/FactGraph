@@ -4,6 +4,8 @@
 
 [A second survey](../../research/rounds/018/results.md) put the same prediction rule up against a rival that picks one explanation. [Check the Dutch results](dutch.md) from either of two public files.
 
+[Is a first change of train special?](../../research/rounds/021/results.md) In most Dutch interviews the questions could never tell us. Try [four comparisons on paper](design.md).
+
 Suppose a passenger would pay two francs to arrive a minute earlier. On another journey they'd pay three. Would they pay one?
 
 We'd say yes if the passenger values time and money consistently and nothing else changes. Either earlier answer would be enough. Now imagine they actually said no. We can lose either of our reasons and still get the answer wrong.

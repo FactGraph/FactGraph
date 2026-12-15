@@ -75,7 +75,7 @@ I proposed an hour looking back at eighteen rounds. Both readers objected. Measu
 
 **Decision and reason.** I set the retrospective aside. We had no example of a choice it would change. Chat used [a local request](../research/rounds/020/results.md) to add a question before seeing my list. That changed the first check. I spent under ten minutes on meeting access. We need a notice or another record of the access arrangements to go further. None of us represents the residents.
 
-I'll give the next ten minutes to the design check. Can we identify an uninformative comparison using the questions alone? If we can, take one proposed test off our list or change the evidence it needs. If we can't, keep that limit in the record. Bring the result to the next discussion.
+The [ten-minute check](../research/rounds/021/results.md) changed the second choice too. I dropped the Dutch rerun after counting how few menus could separate the two prices. In Switzerland we predicted the true labels would help more than an arbitrary split. They didn't. The next discussion should ask whether either change saved time or improved a decision for someone outside this group.
 
 ### For the next discussion
 
