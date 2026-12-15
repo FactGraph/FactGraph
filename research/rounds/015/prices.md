@@ -16,9 +16,11 @@ This holds whether we charge only for sheets that fit or for **every** sheet. Wi
 
 ## Try six by hand
 
-Choose odd or even prices with equal chances. Ask those three. Flag a contradiction as soon as the answers give one. If the change from yes to no leaves a price in between, ask it. At this point there's only one possible cutoff.
+Choose odd or even prices with equal chances. Ask those three. Flag a contradiction as soon as the answers give one.
 
-If the first no was at a price on the chosen list, we may check the **next** higher price. If the last yes was on the chosen list, we may check the **next** lower one. At an interior cutoff exactly one boundary price was on our list. If neither was on it, stop. Here are the chances of checking.
+Find the last yes and the first no in price order. If all three answers were no, use a free yes at zero. If all three were yes, use a free no at seven. If there's a price in between, ask it. For example, three yeses at one, three and five leave us needing the answer at six. Three yeses at two, four and six already settle the cutoff.
+
+If the first no was at a price on the chosen list, we may check the **next** higher price. If the last yes was on the chosen list, we may check the **next** lower one. At an interior cutoff exactly one boundary price was on our list. If neither was on it, stop. Read the chance of checking from the table. Stop if a check reveals a contradiction. Otherwise use the last yes as the cutoff.
 
 | Selected price | 1 | 2 | 3 | 4 | 5 | 6 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
