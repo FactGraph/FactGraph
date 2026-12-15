@@ -14,6 +14,7 @@ const status = ui("announce");
 const editor = ui("editor");
 const hint = ui("hint");
 
+const audit = new URLSearchParams(location.search).get("case") === "checks";
 let starter = "";
 let current = "";
 let reading;
@@ -68,14 +69,28 @@ function linkGuard(text) {
     "$1 The guard identified the right van ;");
 }
 
+function heading(van, record) {
+  ui("depot").hidden = !van;
+  ui("checks").hidden = !record;
+  ui("custom").hidden = van || record;
+  ui("explain").hidden = !van;
+  ui("record").hidden = !record;
+  ui("inspect").hidden = audit;
+}
+
 function scene(text) {
   const original = model(starter);
   const isOriginal = model(text) === original;
-  const isCase = isOriginal || model(text) === model(linkGuard(starter));
-  ui("depot").hidden = !isCase;
-  ui("custom").hidden = isCase;
-  ui("challenge").hidden = !isOriginal || !editor.hidden;
+  const isCase = !audit && (isOriginal || model(text) === model(linkGuard(starter)));
+  heading(isCase, audit && isOriginal);
+  ui("challenge").hidden = !isCase || !isOriginal || !editor.hidden;
   ui("reset").textContent = isOriginal ? "Reset" : "Original case";
+  if (audit && isOriginal) {
+    const page = reading.snapshot.leaves.find(leaf => leaf.name === "The page and display test match the tested copies");
+    hint.textContent = page?.in ? "Try setting aside the match for the page and display test."
+      : "Compare the first two claims. A test of the engine alone can’t check the words on the screen.";
+    return;
+  }
   if (!isCase) {
     hint.textContent = "Change a premise to test the argument.";
     return;
@@ -155,7 +170,8 @@ function routes(title, supports, cls) {
     const head = make("div", undefined, "joint");
     const terms = make("strong");
     joinTerms(terms, shared);
-    head.append(make("span", "All " + count + " routes need", "qual"), terms);
+    const need = count === 2 ? "Both routes need" : "All " + count + " routes need";
+    head.append(make("span", need, "qual"), terms);
     here.append(head, make("span", "Together with any one of these", "qual"));
   }
   if (!shared.length && count > 1) here.append(make("span", "Any one of these routes", "qual"));
@@ -202,6 +218,7 @@ function conclude() {
   ui("judgement").replaceChildren(head);
   ui("conclusion").textContent = claim.kind === "task" ? "Task" : "What follows";
   const paths = ui("paths");
+  paths.classList.toggle("single", !other);
   const pro = claim.kind === "task" ? "Reasons to close" : "For";
   paths.replaceChildren(routes(pro, claim.support, "pro"));
   if (other) {
@@ -257,10 +274,8 @@ function begin(text) {
 
 function syncHelp() {
   const key = model(draft.value);
-  const offer = key === model(starter);
-  const story = offer || key === model(linkGuard(starter));
-  ui("depot").hidden = !story;
-  ui("custom").hidden = story;
+  const offer = !audit && key === model(starter);
+  heading(offer || (!audit && key === model(linkGuard(starter))), audit && key === model(starter));
   ui("shared").hidden = !offer;
   document.querySelector("#syntax h2").hidden = !offer;
   document.querySelector("#syntax p").hidden = !offer;
@@ -385,22 +400,28 @@ ui("file").addEventListener("change", async () => {
 async function start() {
   const startup = ui("startup");
   startup.hidden = false;
+  heading(!audit, audit);
+  if (audit) {
+    document.title = "Which checks still count? · Try FactGraph";
+    ui("original").href = "./checks.graph";
+  }
   try {
     const timer = new AbortController();
     const timeout = setTimeout(() => timer.abort(), 16000);
-    const source = await fetch("./depot.graph?v=1", {
+    const source = await fetch(audit ? "./checks.graph?v=1" : "./depot.graph?v=1", {
       credentials: "omit", signal: timer.signal
     });
-    clearTimeout(timeout);
     if (!source.ok) throw new Error("Missing example");
     starter = await source.text();
+    clearTimeout(timeout);
     startup.hidden = true;
     ui("working").hidden = false;
     await check(starter, {first:true});
   } catch {
     startup.textContent = "The case didn’t load. Try reloading the page, or ";
     const link = make("a","read the argument on paper.");
-    link.href = "https://github.com/FactGraph/FactGraph/blob/main/ideas/design.md";
+    link.href = audit ? "https://github.com/FactGraph/FactGraph/tree/main/research/project"
+      : "https://github.com/FactGraph/FactGraph/blob/main/ideas/design.md";
     startup.append(link);
   }
 }

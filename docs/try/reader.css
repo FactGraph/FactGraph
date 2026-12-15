@@ -77,7 +77,8 @@ nav a:hover { color: var(--gold); }
 h1 { font: 400 clamp(2.6rem, 5.1vw, 4.5rem)/1 var(--text); letter-spacing: -.042em; }
 h1 em { color: var(--gold); }
 .lead p { font: 380 clamp(1.12rem, 1.55vw, 1.38rem)/1.37 var(--text); color: #e0e5e8; margin-top: .72rem; max-width: 26em; text-wrap: pretty; }
-#custom { grid-template-columns: 1fr; }
+#custom, #checks { grid-template-columns: 1fr; }
+#checks p { max-width: 38em; }
 #custom p { max-width: 44em; }
 .time { width: 100%; display: block; overflow: visible; }
 .time .times { font: 520 19.5px var(--sans); fill: #fffaf4; font-variant-numeric: tabular-nums; }
@@ -159,6 +160,8 @@ legend { margin-bottom: .5rem; color: var(--muted); }
 .open .badge::before { background: none; box-shadow: inset 0 0 0 1.6px; }
 .contested .badge::before { background: linear-gradient(90deg, var(--green) 44%, transparent 44% 55%, var(--red) 55%); }
 #paths { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.3rem, 2.6vw, 3rem); margin-top: 1.4rem; }
+#paths.single { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+#paths.single .note { font-size: .95rem; }
 .route { min-width: 0; --accent: var(--green); border-top: 2px solid var(--accent); padding-top: .7rem; }
 .con { --accent: var(--red); }
 .route h3 { color: var(--accent); margin-bottom: .7rem; }

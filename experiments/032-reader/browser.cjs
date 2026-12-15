@@ -186,6 +186,32 @@ async function exercise(page) {
   }
 }
 
+async function records(page) {
+  await page.goto(new URL("?case=checks", url).href);
+  await verdict(page, "Supported");
+  await fits(page);
+  assert(await page.isVisible("#checks"));
+  assert(!await page.isVisible("#challenge"));
+  assert.equal(await page.locator("#paths .pro li").count(), 2);
+  const display = page.locator("#switches label").filter({ hasText:"The page and display test" });
+  await display.click();
+  await verdict(page, "Supported");
+  assert.equal(await page.locator("#paths .pro li").count(), 1);
+  await page.click("#next");
+  await verdict(page, "Open");
+  await page.click("#next");
+  await verdict(page, "Supported");
+  await page.click("#next");
+  await verdict(page, "Open");
+  await page.click("#reset");
+  await verdict(page, "Supported");
+  await page.click("#premise-o1");
+  await verdict(page, "Open");
+  await page.click("#edit");
+  assert(!await page.isVisible("#shared"));
+  await fits(page);
+}
+
 // Delay the second request inside the worker. The page should stop the
 // worker, show the pending text and allow another check in a new worker.
 async function timeout(page) {
@@ -222,11 +248,12 @@ async function run() {
         if (r.url().startsWith("blob:")) return;
         const location = new URL(r.url());
         if (location.origin !== url.origin || r.method() !== "GET" ||
-            (location.search && !/^\?v=\d+$/.test(location.search))) errors.push(r.url());
+            (location.search && location.search !== "?case=checks" && !/^\?v=\d+$/.test(location.search))) errors.push(r.url());
       });
       await exercise(page);
+      await records(page);
       assert.deepEqual(errors, []);
-      console.log(engine, width, "256 readings and explanations, edits, errors, saved file and reload passed");
+      console.log(engine, width, "256 readings and explanations, edits, errors, saved file, reload and project example passed");
       await page.close();
     }
     const page = await browser.newPage();
