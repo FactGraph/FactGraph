@@ -25,6 +25,10 @@ The pinned Lean compiler reports each transitive list in this order.
 #guard_msgs in
 #print axioms SmallCovers.compress
 
+/-- info: 'Hemisphere.split_ties' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Hemisphere.split_ties
+
 /-- info: 'Hemisphere.upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Hemisphere.upper

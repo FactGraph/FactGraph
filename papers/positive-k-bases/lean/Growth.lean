@@ -72,22 +72,22 @@ private theorem shift (x a b : ℕ) :
   nlinarith
 
 private theorem upper_error {b n : ℕ} (hb : 1 ≤ b) (hn : 1 ≤ n) :
-    scale b * (bound (n+2*b) b + 2*n*(b+1)) ≤ b^b * n^(b+1) +
-      (b^b * (b+1) * (2*b) * (1+2*b)^b + scale b * 2 * (b+1)) * n^b := by
+    scale b * (bound (n+2*b) b + n*(b+1)) ≤ b^b * n^(b+1) +
+      (b^b * (b+1) * (2*b) * (1+2*b)^b + scale b * (b+1)) * n^b := by
   have size : n + 2*b ≤ (1+2*b)*n := by nlinarith
   have h : (n+2*b)^b ≤ (1+2*b)^b * n^b := by
     rw [← mul_pow]
     exact Nat.pow_le_pow_left size _
   have L : n ≤ n^b := by simpa using Nat.pow_le_pow_right hn hb
   calc
-    _ ≤ b^b * (n+2*b)^(b+1) + scale b * (2*n*(b+1)) := by
+    _ ≤ b^b * (n+2*b)^(b+1) + scale b * (n*(b+1)) := by
       rw [mul_add]
       exact Nat.add_le_add_right (peak hb _) _
-    _ ≤ b^b * (n^(b+1) + (b+1)*(2*b)*(n+2*b)^b) + scale b * (2*n*(b+1)) :=
+    _ ≤ b^b * (n^(b+1) + (b+1)*(2*b)*(n+2*b)^b) + scale b * (n*(b+1)) :=
       Nat.add_le_add_right (Nat.mul_le_mul_left _ (shift _ _ _)) _
-    _ ≤ b^b * (n^(b+1) + (b+1)*(2*b)*((1+2*b)^b*n^b)) + scale b * (2*n^b*(b+1)) :=
+    _ ≤ b^b * (n^(b+1) + (b+1)*(2*b)*((1+2*b)^b*n^b)) + scale b * (n^b*(b+1)) :=
       Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.add_le_add_left (Nat.mul_le_mul_left _ h) _))
-        (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ L)))
+        (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ L))
     _ = _ := by ring
 
 /-- Exact location of an integer maximum. Consecutive terms are ordered
@@ -159,7 +159,7 @@ theorem floor_max (N b : ℕ) :
 /-- A finite lower bound, optimized for the private vectors. -/
 def core (n b : ℕ) := n+b - (n+b)/(b+1)
 def lower (n b : ℕ) := core n b + bound (n+b) b
-def high (n b : ℕ) := bound (n+2*b) b + 2*n*(b+1)
+def high (n b : ℕ) := bound (n+2*b) b + n*(b+1)
 
 theorem parameters {b n : ℕ} (hb : 1 ≤ b) (hn : (b+1)^2 ≤ n) :
     b+2 ≤ core n b ∧ core n b ≤ n ∧
@@ -202,7 +202,7 @@ theorem squeeze {b : ℕ} (hb : 1 ≤ b) :
         b^b * n^(b+1) ≤ scale b * m + A * n^b ∧
         scale b * m ≤ b^b * n^(b+1) + A * n^b := by
   let L := b^b * (b+1) * (b+1)
-  let R := b^b * (b+1) * (2*b) * (1+2*b)^b + scale b * 2 * (b+1)
+  let R := b^b * (b+1) * (2*b) * (1+2*b)^b + scale b * (b+1)
   refine ⟨L + R, fun n hn m lo hi => ?_⟩
   have big : b+1 ≤ n := by nlinarith
   obtain ⟨_,_,_,small⟩ := parameters hb hn
