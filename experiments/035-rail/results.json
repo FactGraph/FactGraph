@@ -1,0 +1,63 @@
+{
+  "answers": {
+    "1 needed, right": 1154,
+    "1 needed, wrong": 85,
+    "2 needed, right": 151,
+    "2 needed, wrong": 24,
+    "3 needed, right": 40,
+    "3 needed, wrong": 12,
+    "extra, right": 191,
+    "extra, wrong": 36,
+    "no fit": 572,
+    "open": 1454,
+    "right": 1345,
+    "robust, right": 739,
+    "robust, wrong": 27,
+    "wrong": 121
+  },
+  "people": {
+    "1 needed, right": 311,
+    "1 needed, wrong": 55,
+    "2 needed, right": 116,
+    "2 needed, wrong": 10,
+    "3 needed, right": 36,
+    "3 needed, wrong": 3,
+    "all nine fit": 311,
+    "extra": 151,
+    "extra, right": 138,
+    "extra, wrong": 13,
+    "no fit": 77,
+    "no fit, 0 repairs": 9,
+    "no fit, 1 repairs": 27,
+    "no fit, 2 repairs": 32,
+    "no fit, 3 repairs": 6,
+    "no fit, 4 repairs": 3,
+    "open": 311,
+    "right": 311,
+    "robust, right": 297,
+    "robust, wrong": 27,
+    "wrong": 68
+  },
+  "placement": {
+    "1 needed, right": "14069/84",
+    "1 needed, wrong": "11785/84",
+    "2 needed, right": "313/9",
+    "2 needed, wrong": "1936/63",
+    "3 needed, right": "115/12",
+    "3 needed, wrong": "445/42",
+    "extra, right": "1597/36",
+    "extra, wrong": "5207/126",
+    "no fit": "366631/126",
+    "open": "47567/252",
+    "right": "26693/126",
+    "robust, right": "3203/28",
+    "robust, wrong": "2537/28",
+    "wrong": "45769/252"
+  },
+  "strict": {
+    "no fit": 653,
+    "open": 1309,
+    "right": 1382,
+    "wrong": 148
+  }
+}
