@@ -159,6 +159,12 @@ The [entrance calculation and proof](https://github.com/FactGraph/FactGraph/comm
 
 The forecast of 388 seconds exceeded the elapsed **387.013 seconds** by 0.987. The same rule gives **387 seconds** for the next comparable run.
 
+## Thirteenth scored run
+
+The [two-minute delay](https://github.com/FactGraph/FactGraph/commit/7b6affcbc5d6669e9544239331a39e01ab68c2d4) passed on 15 December. The log opened at 05:29:26.674 UTC. Pickup came at 05:29:27 and fetching began at 05:29:39. Verification ran from 05:29:42 to 05:35:51. The last write was at 05:35:51.516. We counted 196 Rust, 380 Python and 51 JavaScript test invocations. The [live page](https://factgraph.org/blog/the-third-entrance/) and the agency records had separate checks.
+
+The forecast of 387 seconds exceeded **384.842 seconds** by 2.158. That gives **385 seconds** for the next comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
