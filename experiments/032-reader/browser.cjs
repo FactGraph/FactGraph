@@ -36,13 +36,32 @@ async function verdict(page, value) {
 
 // Walk a Gray code starting from the published settings. Each step
 // flips one checkbox. Predict the result directly from those boxes.
-async function allSettings(page) {
-  await page.evaluate(async () => {
+async function allSettings(page, shared = false) {
+  await page.evaluate(async linked => {
     const byId = id => document.getElementById(id);
     const ids = ["o1","o2","o3","o4","a1","a2","a3"];
-    let prev = 63;
-    for (let i = 0; i < 128; i++) {
-      const mask = 63 ^ i ^ (i >> 1);
+    const names = [
+      "Courier report", "Herald report", "Wire report", "Gate log at 21:04",
+      "The guard identified the right van", "The log uses UTC", "The log uses local time"
+    ];
+    // Recover each visible explanation. A list with three papers is
+    // insufficient if the text naming their shared premise has vanished.
+    const visible = el => el.getClientRects().length && getComputedStyle(el).visibility === "visible";
+    function explanations(selector) {
+      const group = document.querySelector("#paths " + selector);
+      const terms = (el, query) => Array.from(el.querySelectorAll(query))
+        .filter(visible).map(x => x.innerText);
+      const common = terms(group, ".joint strong > span:not(.and)");
+      return Array.from(group.querySelectorAll("li")).filter(visible)
+        .map(li => common.concat(terms(li, "span:not(.and)")));
+    }
+    const key = sets => JSON.stringify(sets.map(row => row.slice().sort()).sort());
+    const start = linked ? 47 : 63;
+    let prev = start;
+    // One final step closes the cycle and restores the starting file.
+    for (let i = 0; i <= 128; i++) {
+      const code = i % 128;
+      const mask = start ^ code ^ (code >> 1);
       if (prev !== mask) {
         byId("premise-" + ids[Math.log2(prev ^ mask)]).click();
         while (byId("working").inert) await new Promise(resolve => requestAnimationFrame(resolve));
@@ -51,11 +70,22 @@ async function allSettings(page) {
       const bits = ids.map((id,j) => {
         const box = byId("premise-" + id);
         if (box.checked !== Boolean(mask & (1 << j))) throw Error("Wrong switch " + id);
+        const label = box.nextElementSibling;
+        if (!visible(label) || label.innerText !== names[j]) throw Error("Wrong label " + id);
         return box.checked;
       });
       const [a,b,c,log,guard,utc,local] = bits;
-      const early = ((a || b || c) && guard) || (log && local);
-      const late = log && utc;
+      const counted = log && (!linked || guard);
+      const early = ((a || b || c) && guard) || (counted && local);
+      const late = counted && utc;
+      const papers = guard ? names.slice(0,3).filter((_,n) => bits[n]) : [];
+      const forEarly = papers.map(name => [name, names[4]]);
+      const logNeeds = linked ? [names[3], names[4]] : [names[3]];
+      if (counted && local) forEarly.push([...logNeeds, names[6]]);
+      const forLate = late ? [[...logNeeds, names[5]]] : [];
+      if (key(explanations(".pro")) !== key(forEarly) || key(explanations(".con")) !== key(forLate)) {
+        throw Error("Wrong explanation at setting " + mask);
+      }
       const expected = early ? (late ? "Contested" : "Supported") : (late ? "Refuted" : "Open");
       if (byId("board").hidden || byId("judgement").querySelector(".badge").textContent !== expected ||
           byId("compact").querySelector(".badge").textContent !== expected ||
@@ -63,9 +93,8 @@ async function allSettings(page) {
         throw Error("Wrong conclusion at setting " + mask);
       }
     }
-  });
-  await page.click("#reset");
-  await verdict(page, "Contested");
+  }, shared);
+  await verdict(page, shared ? "Open" : "Contested");
 }
 
 async function exercise(page) {
@@ -75,6 +104,8 @@ async function exercise(page) {
   assert.match(await page.textContent("#hint"), /assuming UTC/);
   assert.equal(await page.locator("#paths .pro li").count(), 3);
   await allSettings(page);
+  await page.click("#reset");
+  await verdict(page, "Contested");
 
   await page.click("#premise-a1");
   await verdict(page, "Refuted");
@@ -96,13 +127,17 @@ async function exercise(page) {
   await page.click("#apply");
   await verdict(page, "Open");
   await fits(page);
+  await allSettings(page, true);
   const download = page.waitForEvent("download");
   await page.click("#save");
   const copy = await download;
   assert.equal(copy.suggestedFilename(), "argument.graph");
   const path = join(scratch, copy.suggestedFilename());
   await copy.saveAs(path);
-  assert.equal(readFileSync(path, "utf8"), edited);
+  const saved = readFileSync(path, "utf8");
+  // Toggling a switch may move its line to the end of the file.
+  const normalize = s => s.split("\n").filter(Boolean).sort();
+  assert.deepEqual(normalize(saved), normalize(edited));
   assert.match(edited, /without \| The guard identified/);
   page.once("dialog", dialog => dialog.accept());
   await page.click("#reset");
@@ -112,7 +147,7 @@ async function exercise(page) {
   const action = page.waitForEvent("filechooser");
   await page.click("#open");
   await (await action).setFiles(path);
-  await page.waitForFunction(text => document.getElementById("source").value === text, edited);
+  await page.waitForFunction(text => document.getElementById("source").value === text, saved);
   await page.click("#apply");
   await verdict(page, "Open");
   assert(!await page.isChecked("#premise-a1"));
@@ -191,7 +226,7 @@ async function run() {
       });
       await exercise(page);
       assert.deepEqual(errors, []);
-      console.log(engine, width, "128 settings, edits, errors, saved file and reload passed");
+      console.log(engine, width, "256 readings and explanations, edits, errors, saved file and reload passed");
       await page.close();
     }
     const page = await browser.newPage();
