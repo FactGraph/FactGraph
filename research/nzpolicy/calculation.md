@@ -36,3 +36,16 @@ Grok's example confirms that a mechanism below the 0.25 threshold contributes no
 | First request | Completed with a progress update | `687d66241f5daf3f5f045d5773ffa80e2dcccad53190b82473e1018e37552db2` |
 | Calculation module | Incomplete at the output limit | `52efd69357f6cd177c517deea27d39377d92b1baeb3d96b9b9f1b702b22afce3` |
 | Author guide and remaining tests | Completed | `310b2437c21bd07bb8be173233e65f69788ad5ba67f0a94ea7dd63833f7d5abb` |
+
+## How much can the excluded risk matter?
+
+We can answer that question by hand for the last part of Grok's synthetic test `floor_opposition_and_separator`. Two of the three mechanisms have positive weight. The income adjustment is 100,000 divided by 110,000 under both.
+
+| Mechanism | Weight | Annual value before adjustment |
+| --- | ---: | ---: |
+| Gain | 0.8 | NZ$53 million |
+| Loss | 0.2 | −NZ$200 million |
+
+The code drops the second row and gives the first row full weight. The adjusted gain is 53 × 10/11, or NZ$48.18 million. Including both gives (0.8 × 53 − 0.2 × 200) × 10/11, or NZ$2.18 million. The fixture's modest threshold is NZ$20 million. The two estimates fall on opposite sides.
+
+This is a sensitivity calculation. We have kept Grok's original rule. The difference matters if readers interpret the weights as probabilities and the central estimate as the expected value across all scenarios.
