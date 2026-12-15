@@ -1,6 +1,6 @@
-import AllDepths
+import Limit
 
-/-! Check the depth intervals and the lower limit. -/
+/-! Check the depth intervals, normalized lower bound and convergence. -/
 
 /-- info: 'Bow.interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -25,3 +25,23 @@ import AllDepths
 /-- info: 'Bow.lower_limit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Bow.lower_limit
+
+/-- info: 'Bow.above' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.above
+
+/-- info: 'Bow.limit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.limit
+
+/-- info: 'Bow.least_needed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.least_needed
+
+/-- info: 'Bow.three_limit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.three_limit
+
+/-- info: 'Bow.beyond_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Bow.beyond_four

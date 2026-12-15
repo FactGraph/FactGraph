@@ -35,7 +35,7 @@ If the simplex example is optimal at $k$, apply the simplex lower bound at $tk+r
 
 Suppose the simplex answer fails after $b$ deletions. Put $k=b+1$. For $K=tk+r$ with $0\le r\le b$, the gain above $(d+1)K$ is at least $t-dr$. In particular the answer fails for every $K\ge(db+1)(b+1)$. This is [eventually_larger](../../../papers/beyond-four/lean/RepeatCover.lean). For $d=3$ and $b=10$ the cutoff is $K=341$, or 340 deletions. The premise for this example remains open.
 
-In fact $F_d(K)/K$ tends to the supremum of the ratios at fixed $d$, possibly infinite. Keep $k$ fixed and divide the propagation inequality by $K$. The remainder stays below $k$, so the lower limit is at least $F_d(k)/k$. This argument for the limit is on paper.
+In fact $F_d(K)/K$ tends to the supremum of the ratios at fixed $d$, possibly infinite. Keep $k$ fixed and divide the propagation inequality by $K$. The remainder stays below $k$, so the lower limit is at least $F_d(k)/k$. Lean now checks [this argument](../../../papers/beyond-four/lean/Limit.lean). In arbitrary dimension the proof assumes a sequence of least sufficient sizes. In dimension three it constructs the sequence using the earlier upper bound. The ratio can converge to a real number or grow without bound.
 
 ## Verification
 
@@ -43,6 +43,6 @@ We compiled the files in this order with Lean 4.25.2 and warnings as errors. Sta
 
 `SeparateMisses CoverBudget Inward ReturnTest RepeatCover ReturnAudit`
 
-The last file checks 15 axiom lists. For a negative control, we changed the price in CoverBudget from the number of hits less one to the number of hits less two in a scratch copy. Lean rejected the incidence inequality in budget. To see why that change matters, use $d=3$, $k=1$ and a regular pentagon. Take all five consecutive pairs. Their cuts cover the polygon, since the five open caps include its centre and each contains the full boundary edge between the two hits. With price zero they would give $5\le4$.
+The last file checks 15 axiom lists. The later limit argument uses `AllDepths` and `ThreeDimensions`. See the full build order in [the Makefile](../../../Makefile). For a negative control, we changed the price in CoverBudget from the number of hits less one to the number of hits less two in a scratch copy. Lean rejected the incidence inequality in budget. To see why that change matters, use $d=3$, $k=1$ and a regular pentagon. Take all five consecutive pairs. Their cuts cover the polygon, since the five open caps include its centre and each contains the full boundary edge between the two hits. With price zero they would give $5\le4$.
 
 Positive rescaling of any individual cover vector leaves both its cut and price unchanged. In the proof [separate_rays](../../../papers/beyond-four/lean/SeparateMisses.lean) uses this invariance to replace arbitrary multiplicities by distinct points.
