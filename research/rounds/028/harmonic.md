@@ -37,6 +37,8 @@ A chord with endpoints in $[a,b]$ cannot put a point strictly above $ab$, by con
 * A left extension is possible only if $a>A$. In that case the $K$ columns dropped at the left are all exterior. At column $i$ this extension requires a chord from at most $a-1$ to at least $i+1$. Thus it requires $U\le1/(i-a+1)$. Summing over retained interior columns gives at most $1/2+1/3+\cdots+1/(m-3)\le K$. There are at most $m-4$ such columns since $a>A\ge1$.
 * A right extension costs at most the $K$ exterior omissions at the right by the reversed calculation. If $b\ge B$ there is no such cost.
 
+Videos observed that with $N=m-3-2K>0$ retained columns, a possible extension leaves at most $N-1$ interior columns. Thus any positive integer $K$ satisfying $K\ge H_N-1$ works too. For example $K=1$ retains two units on seven vertices.
+
 The two sets of omissions are disjoint. We have paid for every strict upper hit. The same upper count works for an edge, with no interior columns.
 
 Finally the vertical chord through internal index $j$ has at most $j-1$ units strictly left and at most $m-3-j$ strictly right. The placement respects every cut by the [chord test](README.md#which-tests-count).

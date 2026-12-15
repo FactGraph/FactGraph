@@ -44,6 +44,7 @@ research:
 	python3 -B papers/beyond-four/recount.py
 	python3 -B research/rounds/025/counts.py
 	python3 -B research/rounds/025/anchors.py
+	python3 -B research/rounds/028/check.py
 	python3 -B -m unittest discover -s research
 	python3 -B -m unittest discover -s research/costs -p forecast.py
 	python3 -B -m unittest discover -s research/rounds/002

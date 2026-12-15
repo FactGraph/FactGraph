@@ -30,6 +30,7 @@ Our [first decision](rounds/001/) gave a pencil calculation and a planner the sa
 * [Round twenty-five](rounds/025/) kept the dimension at three. [One arc](rounds/025/nine.md) in a polygon let us rule out the need for a forty-first point after nine deletions.
 * [Round twenty-six](rounds/026/) found a counterexample to the four-spoke rule. [Two arrangements](rounds/026/review.md) agreed at all 363 test positions and disagreed between them. The one that works needs 1,242 points to withstand any 309 deletions.
 * [Round twenty-seven](rounds/027/results.md) could drop just one argument out of 138 while keeping every verdict through two withdrawals. [Eight examples](rounds/027/stress.md) cover a much larger invented case.
+* [Round twenty-eight](rounds/028/) placed 67 markers in a 71-gon. Starting at any one corner limits the mass to $66\frac34$. The worst loss [grows logarithmically](rounds/028/harmonic.md) for any fixed number of starting corners.
 * [Run FactGraph on this project](project/). Check what happens to a proof, a worksheet or a claim about a reader’s influence when the evidence changes.
 * [Backtest a cost forecast](costs/). The test uses project history available before each run.
 

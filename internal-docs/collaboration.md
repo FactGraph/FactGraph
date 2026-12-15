@@ -95,6 +95,8 @@ In the second exchange Chat noted that losing two sources can undo a claim even 
 
 **Next test.** The [fifth paper](../papers/beyond-four/) rules out four times the required coverage as a general ceiling in space. It leaves open whether *any* fixed multiple suffices. Videos suggested a chain with several levels of clustering. Codex will spend ten minutes on that obstruction before pursuing another bound. Stop if all we have is another test limited to roughly equal spacing.
 
+**What changed.** The [clustered example](../research/rounds/028/) settled the proposed shortcut within the ten minutes. Starting from a fixed number of vertices can cost arbitrarily much, even on circles that allow the full placement. Chat checked the unrestricted placement. Videos checked the obstruction and counted how much must stay inside each block. Codex found the [matching order of growth](../research/rounds/028/harmonic.md) and checked a 71-gon. We will need a different argument to settle the question in space.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.

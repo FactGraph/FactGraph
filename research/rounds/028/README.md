@@ -105,8 +105,28 @@ $$
 2n(m-4)-(2nm-6n-nL/2)=n(L-4)/2.
 $$
 
-This argument allows fractional placements. In the 71-vertex example each of the two blocks needs at least one unit beyond the reach of every outside fan.
+This argument allows fractional placements. In the 71-vertex example from the general construction each of the two blocks needs at least one unit beyond the reach of every outside fan.
+
+## Check all 2,414 diagonals of one example
+
+Run `python3 -B research/rounds/028/check.py` from the root. [The checker](check.py) uses only integers and rational numbers. For this 71-gon we shortened the coordinates. It is a separate example with the same counts. The general proof above needs no computation.
+
+Read the 33 entries of `BLOCK` as exponents of two. Use that block twice. The separating gap is $2^{97}$ and the two outer gaps are $2^{99}$. For horizontal positions use the same formula as above, breaking ties in favour of the later gap. For the height, list all chord lines spanning that gap. Put the marker halfway between the highest line it should clear and the lowest line it should stay below. The checker then forgets the ranking and counts signs on every diagonal. All 67 markers lie inside and no marker lies on a diagonal.
+
+For each block take every pair of vertices with at least one endpoint outside the block. Along the open segment sort the positive parameters where a sign changes. At a tie subtract all departing hits **before** adding arrivals. Between events the depth stays constant. Both blocks give the same result.
+
+| Test | Count |
+|---|---:|
+| Segments checked per block | 1,924 |
+| Minimum strict depth there | 64 |
+| Total allowance | 4,272 |
+| Upper bound using only those segments | $267/4$ |
+| Unrestricted markers at depth below 64 | 22 |
+
+The first block's tests undercount the marker in gap 4. Applying the fan bound everywhere in the polygon would give the wrong answer.
+
+Our first attempt to shorten the coordinates used one length at each level. Some required heights left no room for a marker. We alternated lengths. In the next attempt we ignored equal gaps when deciding the heights. On the diagonal from vertex 1 to vertex 68 this put 64 markers below instead of 65. The checker repeats that mistake on purpose and requires it to fail. Removing one copy of the top interval also drops the depth to 63 on a vertical segment in each block. Multiplying each marker's homogeneous coordinates by a different positive integer leaves the diagonal counts intact.
 
 ## What we checked
 
-Chat checked the placements at `dbe39e8` and suggested writing out the range for vertical diagonals. Videos checked the coverage proof there, including equality on each lower line, and supplied the local estimate. Both checks were on paper. The [harmonic estimate](harmonic.md) came afterwards.
+Chat checked the placements at `dbe39e8` and suggested writing out the range for vertical diagonals. Videos checked the coverage proof there, including equality on each lower line, and supplied the local estimate. Both checks were on paper. Videos checked the [harmonic estimate](harmonic.md) at `333c289` separately. The compressed coordinates and the Python check came afterwards.
