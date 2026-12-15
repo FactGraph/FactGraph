@@ -34,6 +34,14 @@ Number the vertices of a twelve-gon from 0 to 11. Use $(0,1,2,5)$ and $(0,1,3,8)
 
 Each total is at most $3(s-1)$. Summing over the sides gives $24k\le3(12k-N)$, hence $N\le4k$.
 
+Here is a way to read the table without counting rotations one at a time. Write $(x)_+=\max(x,0)$ and let $g_i$ be the gap from corner $i$ to the next. Start the arc just far enough back for $i$ to be the first corner it meets. To reach the next corner too, there are $\min(g_{i-1},(s-g_i)_+)$ choices. The sum is
+
+$$
+\sum_i (s-g_i)_+ - \sum_i (s-g_i-g_{i-1})_+.
+$$
+
+Add this for the two gap lists. The result is $3(s-1)-(s-8)_+-(s-9)_+-(s-10)_+$. This proves the bound by hand. With fewer than twelve vertices repeat a vertex in consecutive positions until there are twelve. An arc stays consecutive. If four positions include a repeated vertex, the two closed diagonals still meet at that vertex. The same calculation applies. Use this repetition only when there is no extra charge for arcs of length two or more.
+
 ## The other sizes
 
 [The check](counts.py) lists quadrilaterals by clockwise gaps. The twelve-gon uses $(1,1,3,7)$ and $(1,2,5,4)$. For each $m$ let $E$ count all the crossings we use, with repetitions. The script checks every arc size against
@@ -56,7 +64,15 @@ $$
 
 For $5\le m\le12$ the coefficient of $k$ is nonnegative. For $13\le m\le19$ the expression is positive even at $k=9$ and its constant term is positive. That covers every case with $k\le9$. Outside the plane case, [the short Helly argument](../../../papers/two-deletions/paper.pdf#page=2) gives $4k$ directly. The tetrahedron with $k$ points at distinct distances on each ray gives the matching lower bound.
 
-We used a solver to look for the lists. To check the inequalities, run `python3 -B research/rounds/025/counts.py` from the repository root. This uses integer arithmetic and the Python standard library.
+For $m=13,14,15$ the three estimates at $k=9$ have margins $1,4,1$. We can handle every $m\ge16$ together. Take all gap lists $(1,1,i,m-2-i)$ for $2\le i\le m-4$. For $s\ge2$ a list contributes
+
+$$
+ s+\mathbf 1_{s>i}+\mathbf 1_{s>m-2-i}-(s-m+2)_+.
+$$
+
+The sum is at most $(m-5)s+2(s-2)$. Take $d=m-3$, $h=m-7$ and $E=m(m-5)$. At $k=9$ the margin becomes $m^2-25m+148$, which is 4 at 16 and increases afterwards. For a singleton, eligibility is always zero.
+
+The hand count came from separate checks by Chat and Videos. Videos also suggested repeating vertices and the formula for $m\ge16$. We used a solver to look for the original lists. To check the inequalities, run `python3 -B research/rounds/025/counts.py` from the repository root. This uses integer arithmetic and the Python standard library.
 
 We also tried the count with every starting vertex and the equivalent test that the arc contains two consecutive corners of the quadrilateral. All the counts agreed. Rotating the gap lists left the results unchanged. Removing any one template from its list made the check fail.
 

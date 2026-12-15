@@ -97,6 +97,10 @@ def cost(m, templates, s):
     )
 
 
+def via_gaps(gaps, s):
+    return sum(min(gaps[i - 1], max(0, s - g)) for i, g in enumerate(gaps))
+
+
 def verify(m, rule):
     d, h, templates = rule
     assert 0 <= h < d and all(t[-1] > 0 for t in templates)
@@ -105,6 +109,7 @@ def verify(m, rule):
         cap = d * (s - 1) + h * (s > 1)
         observed = cost(m, templates, s)
         assert observed <= cap, (m, s, observed, cap)
+        assert observed == sum(w * via_gaps(g, s) for *g, w in templates)
 
     # If the number of sides is >= 4k+1 the surplus of required incidences
     # over the maximum allowed is at least slope*k + intercept.
@@ -155,6 +160,11 @@ def main():
     for m, rule in RULES.items():
         n, slope, intercept = verify(m, rule)
         print(f"{m:2} {n:8} {slope:6} {intercept:10}")
+    for m in range(16, 20):
+        ts = [(1, 1, i, m - 2 - i, 1) for i in range(2, m - 3)]
+        e, slope, intercept = verify(m, (m - 3, m - 7, ts))
+        assert e == m * (m - 5)
+        assert 9 * slope + intercept == m * m - 25 * m + 148
     scores = obstruction()
     print(f"390 arcs at depth 97 pass all {len(scores)} crossing counts.")
 
