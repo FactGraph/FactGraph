@@ -1,0 +1,115 @@
+import Ground
+import Growth
+
+/-!
+Explicit parameters which make the counting argument sharp. The sufficient
+cutoff is deliberately loose. The three tests in Ready also work below it.
+-/
+
+open Finset SmallCovers Growth
+open scoped Classical
+noncomputable section
+namespace Exchanges
+open Family
+
+variable {α ι : Type} [Fintype α] [DecidableEq α] [Fintype ι] {n b : ℕ}
+
+private theorem decline {r N : ℕ} (hr : b ≤ r) (lt : r < N)
+    (after : (b+1)*(N-r) ≤ N) :
+    r+1 + (N-(r+1)) * (r+1).choose b ≤ r + (N-r) * r.choose b := by
+  have v : (N-(r+1))*(r+1) < (N-r)*(r+1-b) := by
+    have e : N-(r+1)+1 = N-r := by omega
+    have h : (N-r)*(r+1-b) + (N-r)*b = (N-(r+1))*(r+1) + (r+1) := by
+      rw [← mul_add, Nat.sub_add_cancel (by omega : b ≤ r+1), ← e, add_mul, one_mul]
+    rw [add_mul, one_mul, mul_comm b] at after
+    omega
+  have t : (N-(r+1)) * (r+1).choose b < (N-r) * r.choose b := by
+    apply Nat.lt_of_mul_lt_mul_right (a := r+1-b)
+    rw [mul_assoc, ← Nat.choose_mul_succ_eq, mul_right_comm (N-r), ← mul_assoc,
+      mul_right_comm (N-(r+1))]
+    exact Nat.mul_lt_mul_of_pos_right v (Nat.choose_pos hr)
+  omega
+
+/-- The same choice of core size maximizes both the private count
+and the total, including the core. -/
+theorem full_peak (hb : 1 ≤ b) (hn : (b+1)^2 ≤ n) (r : ℕ)
+    (_ : b ≤ r) (hr : r ≤ n+b) :
+    r + (n+b-r) * r.choose b ≤ lower n b := by
+  obtain ⟨room,le,val,_⟩ := parameters hb hn
+  rcases le_total r (core n b) with left | right
+  · apply Nat.add_le_add left
+    have t := term (b := b) (show n+b-r ≤ n+b by omega)
+    rwa [Nat.sub_sub_self hr] at t
+  · induction r, right using Nat.le_induction with
+    | base =>
+      rw [val, show n+b-core n b = n-core n b+b by omega]
+    | succ r ge ih =>
+      have num : n+b-r ≤ (n+b)/(b+1) := by unfold core at ge; omega
+      exact (decline (by omega) hr ((Nat.mul_le_mul_left _ num).trans
+        (Nat.mul_div_le _ _))).trans (ih (by omega) (by omega))
+
+private theorem cp (x b : ℕ) : x.choose b ≤ x^b :=
+  calc
+    _ ≤ b.factorial * x.choose b := Nat.le_mul_of_pos_left _ (Nat.factorial_pos _)
+    _ ≤ _ := by rw [← Nat.descFactorial_eq_factorial_mul_choose]; exact Nat.descFactorial_le_pow _ _
+
+def factor (b : ℕ) := 3 * (1 + 2^b)
+def allowance (b : ℕ) := 1 + (factor b)^(b+1)*(b+1)*b*b*scale b
+def cutoff (b : ℕ) :=
+  (b+1)^2 + (b+1) + 3 * scale b * threshold b (allowance b)
+
+theorem initial (h : cutoff b ≤ n) : (b+1)^2 ≤ n := by
+  unfold cutoff at h
+  omega
+
+theorem prepared (hb : 2 ≤ b) (hn : cutoff b ≤ n) :
+    Ready n b (allowance b) (lower n b) := by
+  have start := initial hn
+  have big := (parameters (show 1 ≤ b by omega) start).2.2.2
+  let d := n-(b+1)
+  have high : d^(b+1) ≤ scale b * lower n b :=
+    (Nat.le_mul_of_pos_left _ (by positivity : 0 < b^b)).trans big
+  have size : 1 ≤ d ∧ n+b ≤ 3*d := by
+    dsimp [d]
+    have : 3*(b+1) ≤ n := by nlinarith
+    omega
+  have sc : 0 < scale b := by
+    unfold scale
+    exact Nat.mul_pos (by positivity) (Nat.factorial_pos _)
+  refine ⟨hb, by unfold allowance; omega, full_peak (by omega) start, ?_, ?_⟩
+  · let R := threshold b (allowance b)
+    let c := 3 * scale b
+    have large : c * R ≤ d := by
+      dsimp [c,R,d]
+      unfold cutoff at hn
+      omega
+    have lower_power : c ≤ c^b := by
+      simpa using Nat.pow_le_pow_right (by dsimp [c]; omega : 1 ≤ c) (show 1 ≤ b by omega)
+    apply Nat.le_of_mul_le_mul_left _ sc
+    calc
+      _ ≤ scale b * ((3*d) * R^b) := Nat.mul_le_mul_left _ (Nat.mul_le_mul size.2 (cp _ _))
+      _ = d * (c * R^b) := by unfold c; ring
+      _ ≤ d * (c^b * R^b) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ lower_power)
+      _ ≤ d * d^b := by rw [← mul_pow]; exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_left large _)
+      _ = d^(b+1) := by rw [pow_succ, mul_comm]
+      _ ≤ _ := high
+  · have width_le : width n b ≤ factor b * d := by
+      rw [width, factor, mul_comm 3, mul_assoc]
+      exact Nat.mul_le_mul_left _ size.2
+    have coef := (cp (width n b) (b+1)).trans (Nat.pow_le_pow_left width_le _)
+    rw [mul_pow] at coef
+    calc
+      _ ≤ (factor b)^(b+1)*d^(b+1)*(b+1)*b*b :=
+        Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ coef))
+      _ ≤ (factor b)^(b+1)*(scale b * lower n b)*(b+1)*b*b :=
+        Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _
+          (Nat.mul_le_mul_left _ high)))
+      _ = lower n b * ((factor b)^(b+1)*(b+1)*b*b*scale b) := by ring
+      _ ≤ _ := Nat.mul_le_mul_left _ (Nat.le_add_left _ _)
+
+/-- Fixed short side, sufficiently large long side. -/
+theorem exact_bound (P : Family α ι n b) (hb : 2 ≤ b) (hn : cutoff b ≤ n) :
+    (univ.biUnion P.B ∪ univ.biUnion P.E).card ≤ lower n b :=
+  P.ground (prepared hb hn)
+
+end Exchanges
