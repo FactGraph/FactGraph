@@ -48,10 +48,11 @@ function dots(ids) {
 function strip(even, i) {
   // The chord joining (u,u(4-u)) to its reflection has constant height.
   // A point exactly on that chord misses the open lower side.
-  const d = even ? 14 : 4**i;
-  const a = even ? i : d-1;
-  const top = a*(4*d-a), bottom = d*d;
-  return {u:a/d, z:top/bottom, hit:top>2*bottom, top, bottom};
+  const d = even ? 14n : 4n**BigInt(i);
+  const a = even ? BigInt(i) : d-1n;
+  const top = a*(4n*d-a), bottom = d*d;
+  // Only the plotted positions are rounded to floating point.
+  return {u:Number(a)/Number(d), z:Number(top)/Number(bottom), hit:top>2n*bottom, top, bottom};
 }
 
 function lines(even) {

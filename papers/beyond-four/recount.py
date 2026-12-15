@@ -65,8 +65,8 @@ def products(v, points):
     return [a*x + b*y + c*z for x, y, z in points]
 
 
-def coordinates():
-    tests = polygon(4, 13)
+def coordinates(even=False):
+    tests = polygon(4, 13, even)
     points = []
     for r, (i, j) in enumerate(arcs(4, 13), 1):
         v = normal(tests[j % len(tests)], tests[i % len(tests)])
@@ -143,6 +143,16 @@ def verify(b, n, even=False):
         w = tuple(-x for x in w)
     middle = sum(mult for (i, j), mult in copies.items()
                  if products(normal(points[j], points[i]), [w])[0] > 0)
+    if (b, n) == (4, 13):
+        # The open caps miss by equality. Test this very direction again
+        # after the shift, where a zero would survive as a nonnegative hit.
+        crossing = tuple(t//gcd(*w) for t in w)
+        assert crossing == (21917218111595, 3131031158891, -214)
+        vectors, tests = coordinates(even)
+        assert tests == points
+        scores = products(crossing, vectors)
+        assert 0 not in scores and sum(s > 0 for s in scores) == middle
+        assert sum(s < 0 for s in scores) == (940 if even else 932)
     return m, sum(copies.values()), price, k, least, middle
 
 
