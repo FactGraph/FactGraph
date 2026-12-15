@@ -46,7 +46,10 @@ pub const FIELD_NODES: &[(&str, &str)] = &[
 ];
 
 const MAX_EXPR_DEPTH: u32 = 32;
-const MAX_EXPR_NODES: usize = 128;
+// The original authoring guide requested 128 nodes. An expanded income
+// formula uses 139. Keep its arithmetic intact and bound the tree separately
+// from the depth limit above.
+const MAX_EXPR_NODES: usize = 256;
 const HILS_INCOME_IDS: &[&str] = &[
     "nz_hils_avg_household_income_ye_jun2025",
     "nz_hils_eq_income_by_ethnicity_ye_jun2025",
@@ -3023,6 +3026,20 @@ pub fn sealed_graph_feed(ev: &Evaluation) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn expanded_expression_keeps_size_and_depth_limits() {
+        let sum = |n| Expr::Sum { xs: vec![Expr::Lit { v: 1.0 }; n] };
+        assert_eq!(check_expr(&sum(138), 0).unwrap(), 139);
+        assert_eq!(check_expr(&sum(255), 0).unwrap(), 256);
+        assert!(check_expr(&sum(256), 0).is_err());
+        let mut deep = Expr::Lit { v: 1.0 };
+        for _ in 0..32 {
+            deep = Expr::Neg { a: Box::new(deep) };
+        }
+        assert!(check_expr(&deep, 0).is_ok());
+        assert!(check_expr(&Expr::Neg { a: Box::new(deep) }, 0).is_err());
+    }
 
     fn marked(md: &'static str, name: &str) -> &'static str {
         let tag = format!("<<<EXAMPLE {name}>>>");
