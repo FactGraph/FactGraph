@@ -23,3 +23,13 @@ Nathan proposed computing an agreement over secret preferences, ranges and forec
 My sketch starts with the [54 river drafts](../../experiments/020-packages/). Each delegation keeps its model at home and privately marks the packages it would allow. Agree on a selection rule before submitting anything. Reveal at most one common draft or say none matched. A match would trigger a request for consent.
 
 Test what a coalition could infer. If three delegations submit only draft 17, the result tells them whether the fourth allowed it. The computation can work perfectly and still reveal that fact. How useful can we make the answer while limiting what it gives away? This is a proposal for later work.
+
+## Can private offers converge over several rounds?
+
+Nathan suggests letting a country offer $4 billion twice and then $6 billion if both rounds fail. Other countries could revise their offers at the same time. The system would disclose whether a deal was possible while keeping individual offers private. No delegation has to state its ultimate limit.
+
+My reading is that $4 billion can be an honest authorisation for one round. A failed round tells us the current offers fell short. It leaves open whether a feasible deal exists and who might move next.
+
+For the 54 drafts, one possible rule lets a delegation add acceptable packages while keeping earlier approvals open until a deadline. A package that becomes acceptable to everyone then stays acceptable under the rule. This cannot guarantee that any delegation will move. A second version could let approvals expire.
+
+Compare the two on the same private limits. Who concedes first when the cost of delay differs? How much can each side infer from repeated failures? Does the process reward a party for waiting until the one with the most to lose gives in? These are open design questions.
