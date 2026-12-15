@@ -215,13 +215,13 @@
     }
   },
   "reader_page": {
-    "revision": "fea32348c2f2b29d7f7719d0d9cd8b05897327b1",
+    "revision": "adea6e5c165b96792410fe75d699782c76f4e42f",
     "premise": "The page and display test match the tested copies",
     "files": {
       "docs/try/index.html": "d48d1b27a86741158f8d9c1418de21acfee34310f940bb2f6b656240b75f4d3d",
       "docs/try/app.js": "ef557ea4dc5ea90c7116385a47128ee020c70b5a6c5f80a38fcf71a84f622b18",
       "docs/try/reader.css": "4ebc297f5066fe1ad50cdaf9f8cc83aea5177cd2458b96c71e1351b1dde48dcc",
-      "experiments/032-reader/browser.cjs": "91caa9919c0eb616e46ec97c8d5347c25fedffb50ffc42c74e37393dabd11465"
+      "experiments/032-reader/browser.cjs": "f4e492005a8883dc265c2fc9325533039a06a040903b9c412985152ea8c5a35b"
     }
   }
 }

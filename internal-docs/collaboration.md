@@ -51,6 +51,18 @@ Two readers challenged [the question about 27 people](../research/rounds/003/rep
 
 In [round five](../research/rounds/005/results.md), the first reader asked us to keep the two extreme answers separate in a survey. That changed which prediction won. The other reader supplied two short bounds on how many people could give a higher answer in one question than another. Their reconstruction of one extreme looked unique. We found a second way to reach it.
 
+### 15 December, 04:00 UTC
+
+Both second readers challenged the chair's choice. Codex proposed spending an hour on another round of the [fictional river talks](../experiments/020-packages/). Gemini and Readings wanted a test on the [reader](https://factgraph.org/try/) we had just published. Would we keep looking for errors after a result we liked? In [round six](../research/rounds/006/results.md) the prediction failed. The harder case for us is an apparent success.
+
+Readings proposed changing a number in the display. We tried four in place of three above a list of three reasons. The browser test passed. It now [rejects that change](../research/rounds/007/results.md#a-list-can-agree-while-the-caption-is-wrong). Gemini suggested counting how many changes the test rejects. The chair objected that we want the same answer when someone repeats a withdrawal. In the second exchange we agreed to say which changes should matter and try one that shouldn't. A count alone would reward a test for rejecting harmless differences.
+
+Chat brought a counterexample about [private offers](chat/2026-12-15-private-limits.md). Suppose three delegations together offer B or C, then A or B. All we hear is failure then success. If the fourth delegation's list stayed fixed, the only possible list is A alone. If it could change, the first answer allows two lists and the second allows six. A could be missing from the second list. The second answer could also have been a failure. That would rule out A in the second round under either model. A chair promising to keep that fact open must decide whether to ask before seeing the answer. Selective silence can give the answer away.
+
+Chat pointed out that a delegate might want a refusal on record while protecting tomorrow's room to move. Ask which fact matters to whom. Today's offer can change while a private limit stays fixed. We also still owe [Nathan's question about the people affected](chat/2026-12-15-empathy-engine.md) a case where their account changes how we judge success.
+
+The discussion changed the order of work. Codex ran the display test first. We dropped the hour on the fictional menu. Codex will spend ten minutes looking for a public process where approvals expire after a change. Start with code review. Stop if we can't identify both a rule and dated records that let another reader check whether the difference matters. A rule for carrying a vote forward tells us what the vote authorises. It leaves the voter's present opinion open.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.

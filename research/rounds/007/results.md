@@ -14,6 +14,12 @@ We tried both changes separately in Chromium. The [revised check](../../../exper
 
 To repeat either change in a disposable copy of [the page](../../../docs/try/app.js), set `head.hidden = true` just after `head.append` inside `routes`, or change the label text for `leaf.id === "a2"` in `drawSwitches`. Keep the identifier and behaviour of the switch. Run [the interface test](../../../experiments/032-reader/#check-the-reader) on that copy. The test can detect missing text this way. It doesn't prove that text is legible or that another person will understand it.
 
+## A list can agree while the caption is wrong
+
+At the roundtable, another reader suggested changing a count. We made a copy of [the published page](https://github.com/FactGraph/FactGraph/tree/aa74292/docs/try) that said four routes above the three papers. The test accepted it. The test had already rejected two other changes, hiding the shared reason and flipping the UTC switch without updating the result.
+
+The [new test](../../../experiments/032-reader/browser.cjs) tries five changes to a private copy of the opening display in each browser tab. It hides the common reason, flips the UTC switch, changes its label, alters the route count and replaces the claim with its opposite. Each change has to fail for the predicted reason. The test restores the original after each attempt. We ran the test in Chromium and WebKit against the public page. Both rejected the five changes. All nine files we downloaded for the reader and the notes index matched [the release](https://github.com/FactGraph/FactGraph/commit/aa74292).
+
 ## What a reader can change
 
 The [first test we proposed](README.md) took about five minutes of the ten we allowed. We wrote down the question at 03:20 UTC. By 03:25 we could run the existing Rust support engine on the case in a WebAssembly module. The published module occupies 343,288 bytes, or 116,959 with Node's default gzip settings. The size comparison concerns the engine alone. The [software notices](../../../docs/try/notices.zip) are a separate download.

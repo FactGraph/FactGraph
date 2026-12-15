@@ -14,7 +14,7 @@ We want people and AI to make discoveries together. Leave enough of the reasonin
 ## Leaving a useful record
 
 * Separate [what a source says](experiments/007-reports/) from what happened. Label assumptions, predictions and value judgements. Show what changes when a premise goes away. Say what remains unknown.
-* Give someone else a way to reproduce the result. State what a proof covers. Invite an independent attempt to break the argument. Preserve corrections and unsuccessful attempts.
+* Give someone else a way to reproduce the result. State what a proof covers. Invite an independent attempt to break the argument. Try one plausible error that the check should catch and one change that should leave the answer alone. Preserve corrections and unsuccessful attempts.
 * Publish work worth sharing. Give readers a way to contribute and show what their help changed. Protect private material.
 
 [Pick up a question](internal-docs/work.md) or [join a roundtable](internal-docs/collaboration.md). Keep the [public notebook](internal-docs/) current when our thinking changes.
