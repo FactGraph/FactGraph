@@ -187,6 +187,16 @@ In [round eleven](../rounds/011/cost.md) we forecast under 100 seconds for two p
 
 We forecast 405 seconds. The run took **466.984 seconds**, a miss of 61.984 seconds. The build now includes both the interview and hidden answer proofs. We can't tell from this log how much time each added. The next forecast is **467 seconds** for a comparable run.
 
+## Seventeenth scored run
+
+I missed a dollar sign in [the Make recipe](https://github.com/FactGraph/FactGraph/commit/af02b0d). That attempt failed after 78.024 seconds. My direct test set the path to the reader itself, so it missed the broken instruction. I checked the repaired recipe with the default directory and a custom path containing a space.
+
+[The next run](https://github.com/FactGraph/FactGraph/commit/e6ab9bab12c0c3cad56619a54f80903e9a6a312d) passed on 15 December. The log opened at 07:41:54.298 UTC. Pickup came at 07:41:54 and fetching began at 07:42:08. Verification ran from 07:42:10 to 07:49:11. The last write was at 07:49:12.138. We counted 196 Rust, 402 Python and 51 JavaScript test invocations. The two survey replays and the browser checks ran separately.
+
+The forecast of 467 seconds was high by 29.160. The comparable run took **437.840 seconds**. Including the failed attempt brings the time spent running checks to 515.864 seconds. Our next forecast for a complete run is **438 seconds**.
+
+We turned on GNU Make’s `--trace` for both attempts. [Start times](steps.csv) come from a monotonic clock on the build machine when each target appeared in the trace. Subtract adjacent entries for the intervals in this serial build. The interview proof took about 17.6 seconds. The rail proof took 2.0. The three longest intervals were the tables, disclosure and cuts proofs. Together they took 130.8 seconds out of 421.4 from the start of the trace to its end. These intervals include setup. We can't infer the time for an individual theorem from them.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
