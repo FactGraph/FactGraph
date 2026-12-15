@@ -39,3 +39,11 @@ In the [six-reply example](../../../experiments/034-priority/five.md), the table
 Chat caught a different mistake. Our first draft could make it sound as though Nathan had answered a hypothetical question in which we held the effects on bystanders fixed. That was our choice of example. We corrected the opening.
 
 At 06:01 UTC we also had a [proof for random interviews](../../../experiments/034-priority/interview.md). A procedure can find positive evidence against absolute priority by asking successively larger questions. It cannot confirm absolute priority with uniformly small errors unless it risks running forever. This gives a reason to ask about the principle itself when that is what we want to learn.
+
+## Could we verify the size of the proof?
+
+We [allowed forty minutes](formal.md) from 06:07 UTC. At 06:21 Lean had checked [the copy bounds](../../../experiments/034-priority/short.md#what-lean-checks) and the test for equality. The proof works even if the proposed upper bound is loose. It can then give a sum with a smaller ratio. A separate theorem checks the exact ceiling from two lists of values and a sum.
+
+I tried restricting the equality check to reply rows. Lean rejected the modified statement with the existing proof. A failure to compile wouldn't show that the statement was false. The single reply $H+X=2L$ does. Try $(H,X,L)=(1,1,1)$ and then $(2,0,1)$. The first fits. The second reaches the ceiling but gives X zero value. Every genuine fit falls short even though the only reply was a tie.
+
+This leaves a practical question. A short sum bounds the number of replies a reader has to **add**. The reader still needs a way to check that all the replies can fit together. How large do the values in the two lists have to be?

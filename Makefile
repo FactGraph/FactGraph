@@ -164,8 +164,11 @@ proof-entrances:
 
 proof-priority:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.LinearAlgebra.Matrix.ToLinearEquiv Mathlib.LinearAlgebra.Matrix.NonsingularInverse Mathlib.LinearAlgebra.Basis.VectorSpace Mathlib.Data.Real.Basic Mathlib.Data.Real.Archimedean Mathlib.MeasureTheory.Measure.Typeclasses.Probability Mathlib.Data.Matrix.Mul Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
-	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Priority.lean
-	cd experiments/004-cyrus && lake env lean -DwarningAsError=true ../../proof/Interview.lean
+	cd experiments/004-cyrus && lake env sh -ec '\
+	  out=$$(mktemp -d); cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; \
+	  lean -DwarningAsError=true -R ../../proof -o "$$out/Priority.olean" ../../proof/Priority.lean; \
+	  LEAN_PATH="$$out:$$LEAN_PATH" lean -DwarningAsError=true -R ../../proof ../../proof/Certificate.lean; \
+	  lean -DwarningAsError=true -R ../../proof ../../proof/Interview.lean'
 
 verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority check-galaxy check-recheck
 	cargo build --locked --release

@@ -1,9 +1,9 @@
 # A ceiling someone else can check
 
-Suppose a researcher says the highest possible value of H is 5 in units of L. Ask for three things.
+Suppose a researcher says the least upper bound on H is 5 in units of L. Ask for three things.
 
 1. A list of positive values fitting all the replies.
-2. A list reaching 5 if we allow zeros and turn wins into weak preferences. Keep exact ties.
+2. A list reaching 5 when wins may become ties. Keep exact ties. Set L to one and allow zero for any other item.
 3. A sum of replies proving H cannot be worth more than 5.
 
 The first two lists matter. An inconsistent record could imply anything. A sum proving a limit of 5 would also be valid when the real limit was 3. With L set to one in both lists, moving from the second list even a little towards the first gives a genuine fit. So we can approach 5 as closely as we like.
@@ -26,7 +26,7 @@ Take a single tie $H+X=2L$. We have to add the fact that X has positive value to
 
 ## How long could the calculation be?
 
-Use the [same model](argument.md) of $m$ replies over $n$ types with at most $k$ items on each side. Write $r=\min(m,n-1)$. If the replies have a fit and the least upper bound $R$ is finite, there is a sum at $p/q=R$ with
+Take H and L to be distinct. Use the [same model](argument.md) of $m$ replies over $n$ types with at most $k$ items on each side. Write $r=\min(m,n-1)$. If the replies have a fit and the least upper bound $R$ is finite, there is a sum at $p/q=R$ with
 
 * at most $r$ different replies,
 * at most $k^{r-1}$ copies of each reply, and
@@ -34,7 +34,7 @@ Use the [same model](argument.md) of $m$ replies over $n$ types with at most $k$
 
 These are counts of terms. Copying a reply gives it a larger coefficient in the calculation. It adds no independent evidence.
 
-### Proof
+### A proof on paper
 
 Include both signs of every tie among the rows. Call the matrix of all rows, including the one-item rows, $A$. The weak inequalities are $Ax\ge0$. Impose $x_L=1$. The first list above exists by assumption. By the interpolation argument, the supremum on the weak inequalities is still $R$. A finite optimum of a linear function on a nonempty polyhedron is attained. Call a maximiser $z$.
 
@@ -50,4 +50,13 @@ Apply the [determinant bound](argument.md#why-no-mixture-beats-the-chain) to eac
 
 The chain of ties in the first proof needs $r$ replies and $k^{r-1}$ copies of the last one. It forces numerator $k^r$. Reversing the roles of H and L forces denominator $k^r$. The integers in a certificate needn't be relatively prime. We can halve the fraction $2/2$ even when we can't halve the number of copies of a reply.
 
-This existence argument is on paper. The [Lean file](../../proof/Priority.lean) proves the determinant bound and the stopping rule.
+### What Lean checks
+
+Run `make proof-priority` from the root. [Certificate.lean](../../proof/Certificate.lean) proves the result a second way. Start with **any** valid upper bound. Write $-e_H$ as a sum of reply rows and one-item rows. The negative coefficient on the L row records the price. Among representations that cost no more than the proposed bound, pick one with the fewest rows. A dependence would let us move the coefficients until one row disappeared without raising the price. So the rows are independent. One is the L row. This leaves at most $n-1$ replies. The [determinant argument](../../proof/Priority.lean) makes every coefficient an integer after multiplication by a common denominator.
+
+* `certificate_iff` shows that a bound is valid exactly when a short sum gives that bound or a stronger one.
+* `least_certificate` shows that the sum gives the exact ratio at the least upper bound.
+* `Certificate.attainment` checks the equality test at the ratio in the sum. The L row used to record the price is on the other side of the equation. It doesn't count as an extra item.
+* `check_ceiling` shows that the two lists and a sum suffice to check the least upper bound. A positive L value is essential in the second list.
+
+The first list gives the proof a way to tell wins from ties. Check that list against the actual replies before using the theorem. Lean checks the implication. It doesn't read an interview or search for the lists.

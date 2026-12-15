@@ -282,32 +282,44 @@ lemma width (D : Fin m → Fin n → ℤ) (hb : ∀ i, Budget k (D i)) (t : Fin 
     refine ⟨fun _ => Pi.single j 1, fun _ => ?_, by simp⟩
     exact ⟨Pi.single j 1, 0, Or.inr ⟨j, rfl⟩, Or.inl rfl, (sub_zero _).symm⟩
 
+lemma slots {t : ℕ} (B : Matrix (Fin t) (Fin t) ℤ) (S : Finset (Fin t))
+    (h : ∀ i, Budget (if i ∈ S then k else 1) (B i)) : |B.det| ≤ (k : ℤ) ^ S.card := by
+  refine (det_budget _ _ h).trans ?_
+  simp only [apply_ite (Nat.cast : ℕ → ℤ), Nat.cast_one]
+  rw [← prod_filter (fun a => a ∈ S) (fun _ => (k : ℤ)), prod_const]
+  simp
+
+/-- If one of the distinct rows is a unit row, at most n - 1 rows can be replies. -/
+lemma count_replies {t : ℕ} (p : Fin t → Fin m ⊕ Fin n) (hp : Function.Injective p)
+    (ht : t ≤ n) (i : Fin t) (hi : (p i).isLeft = false) :
+    (univ.filter fun a => (p a).isLeft).card ≤ min m (n - 1) := by
+  let S := univ.filter fun a => (p a).isLeft
+  have hsub : S.image p ⊆ univ.image (@Sum.inl (Fin m) (Fin n)) := by
+    intro t ht
+    obtain ⟨a, ha, rfl⟩ := mem_image.mp ht
+    have h := (mem_filter.mp ha).2
+    cases e : p a with
+    | inl j => exact mem_image.mpr ⟨j, mem_univ _, rfl⟩
+    | inr j => simp [e] at h
+  have hc := card_le_card hsub
+  rw [card_image_of_injective _ hp] at hc
+  have hn : S.card < t := by
+    have hsub : S ⊂ univ := ⟨subset_univ _, fun e => by
+      have h := (mem_filter.mp (e (mem_univ i))).2
+      simp [hi] at h⟩
+    simpa using Finset.card_lt_card hsub
+  exact le_min (hc.trans (card_image_le.trans (by simp))) (Nat.le_pred_of_lt (hn.trans_le ht))
+
 /-- At most m rows are comparisons and at least one row is a coordinate. -/
 theorem count (D : Fin m → Fin n → ℤ) (hb : ∀ i, Budget k (D i)) (hk : 1 ≤ k)
     (p : Fin n → Fin m ⊕ Fin n) (hp : Function.Injective p) (i : Fin n)
     (hi : (p i).isLeft = false) :
     |(Matrix.of fun j => row D (p j)).det| ≤ (k : ℤ) ^ min m (n - 1) := by
   let S := univ.filter fun a => (p a).isLeft
-  have hm : S.card ≤ m := by
-    have hsub : S.image p ⊆ univ.image (@Sum.inl (Fin m) (Fin n)) := by
-      intro t ht
-      obtain ⟨a, ha, rfl⟩ := mem_image.mp ht
-      have h := (mem_filter.mp ha).2
-      cases e : p a with
-      | inl j => exact mem_image.mpr ⟨j, mem_univ _, rfl⟩
-      | inr j => simp [e] at h
-    have hc := card_le_card hsub
-    rw [card_image_of_injective _ hp] at hc
-    exact hc.trans (card_image_le.trans (by simp))
-  have hn : S.card < n := by
-    have hsub : S ⊂ univ := ⟨subset_univ _, fun e => by
-      have h := (mem_filter.mp (e (mem_univ i))).2
-      simp [hi] at h⟩
-    simpa using Finset.card_lt_card hsub
-  refine (det_budget _ _ (fun j => width D hb (p j))).trans ?_
-  simp only [apply_ite (Nat.cast : ℕ → ℤ), Nat.cast_one]
-  rw [← prod_filter (fun a => (p a).isLeft) (fun _ => (k : ℤ)), prod_const]
-  exact pow_le_pow_right₀ (by exact_mod_cast hk) (le_min hm (Nat.le_pred_of_lt hn))
+  apply (slots _ S ?_).trans (pow_le_pow_right₀ (by exact_mod_cast hk)
+    (count_replies p hp le_rfl i hi))
+  intro j
+  simpa [S] using width D hb (p j)
 
 def realRow (c : Fin n → ℤ) : Fin n → ℝ := fun j => (c j : ℝ)
 
