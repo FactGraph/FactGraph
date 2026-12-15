@@ -6,7 +6,8 @@ the vertices strictly between them in forward cyclic order.
 
 from collections import Counter
 from fractions import Fraction
-from math import lcm
+from math import gcd, lcm
+from pathlib import Path
 
 
 def integer_point(point):
@@ -25,7 +26,7 @@ def polygon(b, n, even=False):
     side = [(1, 0, 0)]
     for j in range(b):
         for x in u + [4-y for y in reversed(u)]:
-            t = Fraction(2*j+1,2*b) + sigma*(x-2)
+            t = Fraction(2*j+1, 2*b) + sigma*(x-2)
             h = eps * t * (1-t)
             side.append(integer_point((1-t+h/2, t+h/2, -h)))
     return side + [(z, x, y) for x, y, z in side] + [(y, z, x) for x, y, z in side]
@@ -62,6 +63,20 @@ def normal(x, y):
 def products(v, points):
     a, b, c = v
     return [a*x + b*y + c*z for x, y, z in points]
+
+
+def coordinates():
+    tests = polygon(4, 13)
+    points = []
+    for r, (i, j) in enumerate(arcs(4, 13), 1):
+        v = normal(tests[j % len(tests)], tests[i % len(tests)])
+        d = gcd(*v)
+        points.append(tuple(r * (10**10 * (a//d) - 1) for a in v))
+    return points, tests
+
+
+def csv_text(vectors):
+    return "x,y,z\n" + "".join(f"{x},{y},{z}\n" for x, y, z in vectors)
 
 
 def along(u, v, rows):
@@ -134,6 +149,8 @@ def verify(b, n, even=False):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O to enable the checks.")
+    for name, vectors in zip(("points.csv", "tests.csv"), coordinates()):
+        assert csv_text(vectors) == Path(__file__).with_name(name).read_text(encoding="ascii")
     print("spacing  vertices  cuts  price  vertex-depth  least-on-chords  centre")
     for name, even, expected in (("cluster", False, 310), ("even", True, 302)):
         result = verify(4, 13, even)

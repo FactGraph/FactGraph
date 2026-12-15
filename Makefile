@@ -1,4 +1,4 @@
-.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-interview proof-hidden proof-directions proof-pairs proof-two-deletions proof-three-dimensions prepare-announcements research
+.PHONY: reader serve fetch fetch-hoyt fetch-redshifts prepare-refit check-galaxy check-recheck check check-calibration verify proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-interview proof-hidden proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-beyond-four prepare-announcements research
 
 # Rebuild the browser module on a machine with wasm32-unknown-unknown.
 reader:
@@ -40,6 +40,8 @@ check:
 
 # Build each example once before the independent Python checks.
 research:
+	python3 -B papers/beyond-four/check.py
+	python3 -B papers/beyond-four/recount.py
 	python3 -B research/rounds/025/counts.py
 	python3 -B research/rounds/025/anchors.py
 	python3 -B -m unittest discover -s research
@@ -193,7 +195,7 @@ proof-priority: proof-interview
 	  lean -DwarningAsError=true -R ../../proof -o "$$out/Priority.olean" ../../proof/Priority.lean; \
 	  LEAN_PATH="$$out:$$LEAN_PATH" lean -DwarningAsError=true -R ../../proof ../../proof/Certificate.lean'
 
-proof-directions proof-pairs proof-two-deletions proof-three-dimensions:
+proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-beyond-four:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Analysis.Convex.Radon Mathlib.Data.Fintype.Perm Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.Sum Mathlib.Data.Real.Basic Mathlib.LinearAlgebra.Dimension.Finrank Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
 	@if test "$@" != proof-directions; then cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.Convex.Topology Mathlib.Analysis.LocallyConvex.Separation Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.Data.Nat.Choose.Bounds Mathlib.Tactic.LinearCombination Mathlib.Data.Fin.VecNotation Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity; fi
 	cd experiments/004-cyrus && lake env sh -ec '\
@@ -208,20 +210,26 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions:
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi; \
-	  if test "$@" = proof-two-deletions || test "$@" = proof-three-dimensions; then \
+	  if test "$@" = proof-two-deletions || test "$@" = proof-three-dimensions || test "$@" = proof-beyond-four; then \
 	    src=../../papers/two-deletions/lean; \
 	    for name in Arithmetic Sizes Prices PricesLarge PairsGraph Cut Minimal Leaf Payments Restrictions Finish Orders OrderCount Account Every Threefold Simplex SetCore Weights TwoCore HalfCertificate Pentagon TwoAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi; \
-	  if test "$@" = proof-three-dimensions; then \
+	  if test "$@" = proof-three-dimensions || test "$@" = proof-beyond-four; then \
 	    src=../../papers/three-dimensions/lean; \
 	    for name in Spokes Diagonals Chart TightList Cycle Neighbours Peel Rotations Accounting ShortTable TallTable FixedArc ArcTables LastSizes ThreeDimensions ThreeAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
+	  fi; \
+	  if test "$@" = proof-beyond-four; then \
+	    src=../../papers/beyond-four/lean; \
+	    for name in SeparateMisses CoverBudget Inward ReturnTest RepeatCover ReturnAudit GeometricGaps ChartCuts BowLines BlockChart SwitchPair TwoEnds BowedTests AtBows Midpoints LeftRight AcrossTriangle TestDepth TestOrbits SingleContact ContactLines TightCount FinalCuts CutList BeyondFour BowAudit AllDepths GrowthAudit; do \
+	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
+	    done; \
 	  fi'
 
-verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-hidden proof-three-dimensions check-galaxy check-recheck
+verify: check proof proof-judges proof-tables proof-agreement proof-cuts proof-decisions proof-forecasts proof-packages proof-counts proof-disclosure proof-announcement proof-odds proof-influence proof-ages proof-overlap proof-pairing proof-entrances proof-priority proof-hidden proof-beyond-four check-galaxy check-recheck
 	cargo build --locked --release
 	uv run --no-project --with numpy --with scipy python tests/independent.py
 	FACTGRAPH_FORECASTS="$${CARGO_TARGET_DIR:-target}/release/examples/forecasts" uv run --no-project --with numpy --with scipy python -B experiments/017-forecasts/independent.py

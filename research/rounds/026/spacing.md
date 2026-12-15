@@ -8,7 +8,7 @@ $$
 \liminf_{k\to\infty}\frac{f(3,k-1)}{k}\ge\frac{21}{5}.
 $$
 
-Our [previous example](https://github.com/FactGraph/FactGraph/tree/6a00272/research/rounds/026) needed 592 deletions. We can halve the inward cuts by counting both ends of a block together. Lean checks [the finite bound](lean/BeyondFour.lean) and [the lower limit](lean/AllDepths.lean). We count repeated cuts separately. The points in space are distinct.
+Our [previous example](https://github.com/FactGraph/FactGraph/tree/6a00272/research/rounds/026) needed 592 deletions. We can halve the inward cuts by counting both ends of a block together. Lean checks [the finite bound](../../../papers/beyond-four/lean/BeyondFour.lean) and [the lower limit](../../../papers/beyond-four/lean/AllDepths.lean). We count repeated cuts separately. The points in space are distinct.
 
 ## The construction
 
@@ -89,7 +89,7 @@ At $b=4,n=13$ this is $4\cdot310+2$. For $b=n\to\infty$ the ratio tends to $4+1/
 
 ## Why check the crossings too?
 
-Run `python3 -B recount.py` in this directory. It uses integer determinants and rational comparisons. It needs Python 3.9 or later and no packages.
+Run `python3 -B recount.py` in [the paper directory](../../../papers/beyond-four/). It uses integer determinants and rational comparisons. It needs Python 3.9 or later and no packages.
 
 | Spacing within each half of a block | Hits at every vertex | Fewest on the chords | At the central crossing |
 | --- | ---: | ---: | ---: |
