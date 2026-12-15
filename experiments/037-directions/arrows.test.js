@@ -1,0 +1,74 @@
+"use strict";
+
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { execFileSync } = require("node:child_process");
+const { readFileSync } = require("node:fs");
+const { join } = require("node:path");
+const page = join(__dirname, "../../docs/blog/which-arrow-can-you-spare");
+const { construction, remove, tryDirection } = require(join(page, "arrows.js"));
+const rows = construction();
+const article = readFileSync(join(page, "index.html"), "utf8");
+
+test("arrows 1–92 follow the Python list, down to the coefficient signs", () => {
+  const printed = execFileSync("python3", ["-B", join(__dirname, "vectors.py"), "9", "8", "3", "--list"],
+    {encoding: "utf8"});
+  const vectors = printed.trim().split("\n").map(line => line.split(" ").map(Number));
+  assert.equal(vectors.length, 92);
+  assert.deepEqual(rows.map(row => row.coefficients), vectors);
+});
+
+test("every removal leaves just two positive dot products on the stated plane", () => {
+  const witnesses = new Set();
+  for (let i = 1; i <= 92; ++i) {
+    const {direction, scores, remaining} = remove(rows, i);
+    assert.deepEqual([...direction].sort(), [0,0,0,0,0,0,1,1,2]);
+    const twice = direction.indexOf(2);
+    const [x, y] = direction.flatMap((value, j) => value === 1 ? [j] : []);
+    const expected = rows.map(({coefficients:v}) => v[x] + v[y] + 2 * v[twice]);
+    assert.deepEqual(scores, expected);
+    assert.ok(expected[i-1] > 0);
+    assert.deepEqual(expected.flatMap((value, j) => value > 0 && j+1 !== i ? [j+1] : []), remaining);
+    assert.equal(remaining.length, 2);
+    if (i > 8) witnesses.add(direction.join());
+  }
+  assert.equal(witnesses.size, 84);
+});
+
+test("arrow 11 has the worked scores and exact zeros never count", () => {
+  const {direction, scores, remaining} = remove(rows, 11);
+  assert.deepEqual(direction, [1,1,0,0,0,0,0,0,2]);
+  assert.deepEqual(remaining, [1,2]);
+  assert.deepEqual(scores.slice(8, 11), [0,0,4]);
+  assert.ok(scores.slice(11).every(s => s <= 0));
+  assert.ok(article.includes("(" + direction.join(", ") + ")"));
+  assert.ok(article.includes("−1 − 1 + 6 = 4"));
+  const wrong = [...rows];
+  wrong[10] = {...rows[10], coefficients: rows[10].coefficients.map(x => -x)};
+  assert.throws(() => remove(wrong, 11), /three hits/);
+});
+
+test("readers get the same PDF as the one next to the source and Lean files", () => {
+  const paper = readFileSync(join(__dirname, "../../papers/positive-k-bases/paper.pdf"));
+  assert.equal(paper.subarray(0, 5).toString(), "%PDF-");
+  assert.deepEqual(readFileSync(join(page, "paper.pdf")), paper);
+  for (const link of ["paper.pdf", "paper.pdf#page=3", "paper.pdf#page=4", "paper.pdf#page=8"]) {
+    assert.ok(article.includes('href="' + link + '"'), link);
+  }
+});
+
+test("a reader can try either side, exact ties and the zero-vector exception", () => {
+  const z = tryDirection(rows, "1, 1, 0, 0, 0, 0, 0, 0, 2");
+  assert.deepEqual(z, {hits:[1,2,11], zero:20, negative:69});
+  assert.deepEqual(tryDirection(rows, "499 499 0 0 0 0 0 0 998"), z);
+  const front = tryDirection(rows, "0 0 0 0 0 0 0 0 1");
+  const back = tryDirection(rows, "0,0 0 0,0 0 0 0 −1");
+  assert.equal(front.hits.length, 28);
+  assert.equal(back.hits.length, 56);
+  assert.equal(new Set([...front.hits, ...back.hits]).size, 84);
+  assert.match(tryDirection(rows, "0 0 0 0 0 0 0 0 -0").error, /zero vector/);
+  for (const input of ["1,,0,0,0,0,0,0,1", "0 0 0 1", "0 1 2 3 4 5 6 7 8 9",
+                       "0 1 2 3 4 5 6 7 .5", "0 1 2 3 4 5 6 7 1000"]) {
+    assert.ok(tryDirection(rows, input).error, input);
+  }
+});

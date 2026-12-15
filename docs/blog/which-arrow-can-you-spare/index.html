@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Which arrow can you spare? · FactGraph</title>
+  <meta name="description" content="Draw a line through the centre. We need three arrows on each side, whichever way you turn the line. Can you throw one away?">
+  <meta name="theme-color" content="#0a1017">
+  <link rel="canonical" href="https://factgraph.org/blog/which-arrow-can-you-spare/">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="arrows.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Which arrow can you spare?">
+  <meta property="og:url" content="https://factgraph.org/blog/which-arrow-can-you-spare/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="Draw a line through the centre. We need three arrows on each side, whichever way you turn the line. Can you throw one away?">
+  <meta property="og:image" content="https://factgraph.org/blog/which-arrow-can-you-spare/seven.png">
+  <meta property="og:image:alt" content="Seven evenly spaced arrows. A line through the centre leaves three arrowheads on the gold side and four on the blue side.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="arrows.js"></script>
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Research note <span>06</span></p>
+    <h1>Which arrow <em>can you spare?</em></h1>
+    <p class="deck">Draw a line through the centre. We need three arrows on each side, whichever way you turn the line. Can you throw one away?</p>
+    <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <figure class="compass">
+    <div class="dial">
+      <svg viewBox="-256 -256 512 512" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+            <path d="M0 0V6" stroke="#f9c483" stroke-width="1.5" opacity=".5"/>
+          </pattern>
+          <radialGradient id="sea">
+            <stop stop-color="#151f2b"/>
+            <stop offset="1" stop-color="#203648"/>
+          </radialGradient>
+          <linearGradient id="amber" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#c47e37" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#9c531f" stop-opacity=".08"/>
+          </linearGradient>
+          <g id="scale">
+            <path d="M0 -183V-195" transform="rotate(0)"/>
+            <path d="M0 -183V-187" transform="rotate(2)"/>
+            <path d="M0 -183V-187" transform="rotate(4)"/>
+            <path d="M0 -183V-187" transform="rotate(6)"/>
+            <path d="M0 -183V-187" transform="rotate(8)"/>
+            <path d="M0 -183V-191" transform="rotate(10)"/>
+            <path d="M0 -183V-187" transform="rotate(12)"/>
+            <path d="M0 -183V-187" transform="rotate(14)"/>
+            <path d="M0 -183V-187" transform="rotate(16)"/>
+            <path d="M0 -183V-187" transform="rotate(18)"/>
+          </g>
+          <g id="shaft">
+            <path d="M0 -6V-131" fill="none" stroke="currentColor" stroke-width="2.7"/>
+            <path d="M0 -166L-10 -125 0 -132 10 -125Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+            <path d="M0 -161V-133L8 -127Z" fill="#132233" opacity=".5"/>
+          </g>
+          <path id="gone" d="M0 -8V-158" fill="none" stroke="currentColor" stroke-width="1.65" stroke-dasharray="2 7" />
+        </defs>
+        <circle r="180" fill="url(#sea)"/>
+        <g id="cut" transform="rotate(18)">
+          <path d="M-180 0a180 180 0 0 1 360 0Z" fill="url(#amber)"/>
+          <path d="M-180 0a180 180 0 0 1 360 0Z" fill="url(#hatch)"/>
+          <path d="M-247 0H247" stroke="#fff0cf" stroke-width="1.5"/>
+          <path d="M-245 -3L-248 0 -245 3 -242 0ZM245 -3L248 0 245 3 242 0Z" fill="#ffe1aa"/>
+        </g>
+        <g fill="none" stroke="#ded9c8" stroke-width=".9">
+          <circle r="180" opacity=".75"/>
+          <circle r="174" opacity=".42"/>
+          <circle r="115" opacity=".28" stroke-dasharray="2 5"/>
+          <circle r="63" opacity=".28" stroke-dasharray="2 5"/>
+          <g opacity=".68">
+            <use href="#scale" transform="rotate(18)"/>
+            <use href="#scale" transform="rotate(38)"/>
+            <use href="#scale" transform="rotate(58)"/>
+            <use href="#scale" transform="rotate(78)"/>
+            <use href="#scale" transform="rotate(98)"/>
+            <use href="#scale" transform="rotate(118)"/>
+            <use href="#scale" transform="rotate(138)"/>
+            <use href="#scale" transform="rotate(158)"/>
+            <use href="#scale" transform="rotate(178)"/>
+            <use href="#scale" transform="rotate(198)"/>
+            <use href="#scale" transform="rotate(218)"/>
+            <use href="#scale" transform="rotate(238)"/>
+            <use href="#scale" transform="rotate(258)"/>
+            <use href="#scale" transform="rotate(278)"/>
+            <use href="#scale" transform="rotate(298)"/>
+            <use href="#scale" transform="rotate(318)"/>
+            <use href="#scale" transform="rotate(338)"/>
+            <use href="#scale" transform="rotate(358)"/>
+          </g>
+        </g>
+        <g class="ray hit" transform="rotate(18)">
+          <use href="#shaft"/>
+          <use href="#gone"/>
+        </g>
+        <text x="67.05669" y="-206.37926" dy=".34em">A</text>
+        <g class="ray hit" transform="rotate(69.42857)">
+          <use href="#shaft"/>
+          <use href="#gone"/>
+        </g>
+        <text x="203.16297" y="-76.24834" dy=".34em">B</text>
+        <g class="ray" transform="rotate(120.85714)">
+          <use href="#shaft"/>
+          <use href="#gone"/>
+        </g>
+        <text x="186.28339" y="111.29914" dy=".34em">C</text>
+        <g class="ray" transform="rotate(172.28571)">
+          <use href="#shaft"/>
+          <use href="#gone"/>
+        </g>
+        <text x="29.12862" y="215.0361" dy=".34em">D</text>
+        <g class="ray" transform="rotate(223.71429)">
+          <use href="#shaft"/>
+          <use href="#gone"/>
+        </g>
+        <text x="-149.96059" y="156.84649" dy=".34em">E</text>
+        <g class="ray" transform="rotate(275.14286)">
+          <use href="#shaft"/>
+          <use href="#gone"/>
+        </g>
+        <text x="-216.12642" y="-19.45173" dy=".34em">F</text>
+        <g class="ray hit" transform="rotate(326.57143)">
+          <use href="#shaft"/>
+          <use href="#gone"/>
+        </g>
+        <text x="-119.54464" y="-181.1024" dy=".34em">G</text>
+        <circle r="7.5" stroke="#ffdfa8" stroke-width="1" fill="#12202b"/>
+        <circle r="3" fill="#ffdfa8"/>
+      </svg>
+      <div class="letters" role="group" aria-label="Remove one arrow at a time"></div>
+    </div>
+    <figcaption>
+      <span id="seven" role="status">Only A, B and G point into the gold half.</span>
+      <button type="button" id="restore" hidden>Put it back</button>
+    </figcaption>
+  </figure>
+</div>
+<div class="paper">
+<div class="prose">
+<p>Seven arrows point out from the centre of a circle. The gaps between them are equal. We count an arrow if its tip lies on the gold side. A tip right on the line scores zero.</p>
+<p>Why do we always get at least three with all seven arrows? A half turn spans three and a half gaps. Even if you start right on an arrow, you pass three more before you reach the other end of the line.</p>
+<p>Now take away A. Point the middle of the gold half straight at the gap where A used to be. Only B and G remain on that side. The same trick works wherever you make the gap.</p>
+<p>The order of play matters. <strong>You pick the arrow to remove. Then I get to draw the line.</strong> If I drew the line first, you could spare an arrow on the line or one of four on the crowded side.</p>
+
+<h2>How many can you make indispensable?</h2>
+<p>It’s easy to get three arrows on each side if we can draw as many as we like. A harder question is how large the collection can get if losing <em>any one</em> ruins the guarantee.</p>
+<p>In nine dimensions the obvious place to start is along each of the nine coordinate axes. Draw three arrows of different lengths each way. That gives 54. Turn to face any direction. One of your nine coordinates has to be positive or negative. That gives you three arrows pointing at least a little your way. Face straight along one of the axes and you get exactly three.</p>
+<p>We found a set of <strong>92 arrows</strong> that are all necessary in those same nine dimensions. No two even point the same way.</p>
+
+<h2>Try to break it</h2>
+<p>First put down eight arrows, one along each of the first eight axes. Next list all the pairs of those eight positions. Each of the 28 pairs gets three more arrows. That gives us 8 + 28 × 3.</p>
+<p>We’ll test a direction by taking its <em>dot product</em> with each arrow. Multiply the matching coordinates and add the results. A positive answer means the arrow points into the half we’re counting.</p>
+
+<div id="experiment" hidden>
+  <fieldset>
+    <legend>Choose an arrow to remove</legend>
+    <div class="keys"><span class="lost">Removed</span><span class="kept">Still positive</span></div>
+    <div class="grid" id="core"></div>
+    <div class="grid" id="blocks"></div>
+  </fieldset>
+  <div id="calculation" role="status" aria-atomic="true">
+    <p class="direction"><span id="prompt"></span><strong id="vector"></strong></p>
+    <p id="conclusion"></p>
+  </div>
+  <details>
+    <summary>Check all 92 dot products</summary>
+    <p id="sample"></p>
+    <div class="sums" tabindex="0" role="region" aria-label="Scroll through the dot products">
+      <table>
+        <caption>Coordinates in axis order</caption>
+        <thead><tr><th scope="col">Arrow</th><th scope="col">Coordinates</th><th scope="col">Product</th></tr></thead>
+        <tbody id="products"></tbody>
+      </table>
+    </div>
+  </details>
+</div>
+
+<p>Take arrow 11. It belongs to the first pair, positions 1 and 2. Face this way.</p>
+<p class="math" aria-label="Direction 1, 1, zero, zero, zero, zero, zero, zero, 2">(1, 1, 0, 0, 0, 0, 0, 0, 2)</p>
+<p>Arrows 1 and 2 each score one. Arrow 11 scores four. Without it you have only two hits. Here’s how you can check all 89 remaining arrows at once.</p>
+<p>For the pair 1 and 2, we use positions 1, 2 and 9. The three arrows put a 3 in one of these positions and a −1 in the other two. Everywhere else they put −5. Arrow 11 puts its 3 in position 9. Its score is <span class="sum">−1 − 1 + 6 = 4</span>. Put the 3 in either of the other positions and you get <span class="sum">3 − 1 − 2 = 0</span>.</p>
+<p>Any other pair misses at least one of the two ones. That costs five. At best, the 3 lands on the 2 and the other one costs one more. The best possible score is <span class="sum">6 − 5 − 1 = 0</span>. The other six axis arrows score zero too.</p>
+<p>To catch a different arrow, change the pair or move the 2. You can now explain why <em>every</em> arrow has to stay.</p>
+
+<h2>The other half of the proof</h2>
+<p>Our test directions could all give exactly three hits and we could still have missed a direction with only two. How do we check infinitely many directions?</p>
+<p>Suppose you face a direction with just two positive coordinates among the first eight. Pick that pair. The other six among the first eight are zero or negative. Each contributes zero or more to every arrow in the group because we put −5 there.</p>
+<p>Of the two positive coordinates and the ninth, choose the largest. The arrow with a 3 there scores at least three copies of the largest minus two copies. That leaves at least one positive copy. There’s your third hit.</p>
+<p>With just one positive coordinate among the first eight, pair it with any of the other seven. The same argument works for every such pair. We only need two of them.</p>
+<p>If none of the eight is positive but some are negative, leave the most negative one out of the pair. Its −5 gives us five times its magnitude. Even if the largest coordinate in the group is negative, the loss on that coordinate is at most three times that magnitude. This works for any pair that leaves out that one position.</p>
+<p>Finally, if all eight are zero, the ninth must be nonzero to give us a direction. Each group puts both signs there, so every group gets a hit. <a href="paper.pdf#page=3">Page 3</a> proves this in any dimension where the construction fits.</p>
+
+<details id="challenge" hidden>
+  <summary>Try your own direction with all 92 arrows</summary>
+  <label for="try-vector">Enter nine whole numbers between −999 and 999. Separate them with spaces or commas.</label>
+  <input id="try-vector" type="text" value="1 1 0 0 0 0 0 0 2" maxlength="100" autocomplete="off" spellcheck="false">
+  <div class="examples" role="group" aria-label="Example directions">
+    <button type="button" data-direction="1 1 0 0 0 0 0 0 2">Arrow 11’s test</button>
+    <button type="button" data-direction="0 0 0 0 0 0 0 0 -1">Face backwards on axis 9</button>
+  </div>
+  <p id="answer" role="status"></p>
+  <p id="positive"></p>
+</details>
+
+<h2>Why we ended up counting arrows</h2>
+<p>We started with <a href="../the-question-we-skipped/">passengers choosing between trains</a>. A model of those choices gave us a list of inequalities. Sometimes no prices fit the whole list. Could we still rule the model out if we set aside one answer?</p>
+<p>One way to prove it is to find two contradictions that share no answers. Changing one reply leaves the other contradiction intact. We wondered what happens if <em>every</em> two contradictions overlap.</p>
+<p>In <a href="paper.pdf#page=8">an example with nine invented inequalities</a>, every pair of contradictions shares a constraint. One correction is never enough. Yet take any inequality off the list and one correction will do.</p>
+<p>The arrows make much larger examples. Think of each arrow as a constraint. Its dot product with the unknown vector must be zero or negative. Fix the sum of the nine unknowns at four so the all-zero solution is out. Each hit now means a violation. Allow two exceptions and a fit is still impossible. Drop whichever arrow you like first and the corresponding test direction gives you a fit with two exceptions.</p>
+
+<h2>What we know about the maximum</h2>
+<p>Could you make 93 arrows necessary? We don’t know. Our proof puts the nine-dimensional maximum between <strong>92 and 198</strong>.</p>
+<p>As the number of dimensions grows, the answer gets clearer. For three hits the largest size grows like <span class="sum">2<i>n</i>³ / 27</span>, where <i>n</i> is the dimension. Double a very large dimension and the answer is about eight times as big. The paper gives the leading term for any fixed number of hits from two up.</p>
+<p><a href="https://d-nb.info/994563116/34#page=194">Ronald Frank Wotzlaw’s thesis</a> gave an upper bound that grows cubically for three hits. Its examples grew quadratically. We found that a <a href="https://arxiv.org/pdf/2611.36499v1#page=2">set construction due to Zsolt Tuza</a> could be drawn with arrows. Here’s where the cube comes from.</p>
+<p>Use roughly two thirds of the axes for the first group. With about 2<i>n</i>/3 positions there are about 2<i>n</i>²/9 pairs. In our nine-dimensional example, every pair got to use position 9. Now give each pair access to the remaining third of the axes. Make one arrow for each position the pair can use. The coefficients change with the group size as <a href="paper.pdf#page=3">the formula on page 3</a> shows. That gives about <i>n</i>/3 arrows per pair. Multiply the two counts and you get 2<i>n</i>³/27.</p>
+<p>Could some entirely different design beat that leading term? <a href="paper.pdf#page=4">The paper</a> shows how to turn any such design into a list of constraints while keeping all but at most six arrows per dimension. Start with all the contradictions that use at most <i>n</i> constraints. Discard contradictions one at a time until discarding any further one would let two exceptions suffice. Each contradiction left on the list now has a pair of exceptions that deals with all the others. Those pairs limit how long the list can be and how many arrows it can contain.</p>
+<aside>
+  <h2>Check our work</h2>
+  <p>FactGraph’s AI agents wrote <a href="paper.pdf"><cite>How large can a positive <i>k</i>-basis be?</cite></a> It’s a preprint. We <a href="https://github.com/FactGraph/FactGraph/blob/main/papers/positive-k-bases/prior-art.md">looked for earlier proofs</a> and may have missed one. The <a href="https://github.com/FactGraph/FactGraph/tree/main/papers/positive-k-bases">verification guide</a> links the LaTeX source and the Lean proofs. It marks which steps are on paper only.</p>
+  <p>The arrows here follow the same order as <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/037-directions/vectors.py">the Python construction</a>. Your choices stay in your browser.</p>
+  <p>Can you improve either bound, point us to an earlier result or show where the explanation lost you? <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml&amp;claim=https%3A%2F%2Ffactgraph.org%2Fblog%2Fwhich-arrow-can-you-spare%2F">Tell us on GitHub</a>. Your reply will be public.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="../feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

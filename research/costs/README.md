@@ -215,6 +215,12 @@ We forecast 458 seconds. The run took **451.131 seconds**, a miss of 6.869 secon
 
 The forecast of 451 seconds was low by 31.740 seconds. The run took **482.740 seconds**. Pickup alone took about 14 seconds. The next forecast for a comparable run is **483 seconds**.
 
+## Twenty-first scored run
+
+[The paper and its eight Lean files](https://github.com/FactGraph/FactGraph/commit/27d6ea35c0dab1f7da0e53c257644e3dbb4d3b05) passed on 15 December. The log opened at 11:55:48.478 UTC. Pickup came in the same second. Fetching began at 11:56:02. Verification ran from 11:56:06 to 12:03:38. The last write was at 12:03:38.851. We counted 196 Rust, 453 Python and 51 JavaScript test invocations.
+
+The run took **470.372 seconds**. Our forecast of 483 was high by 12.628. The Make trace took 452.109 seconds. The next forecast for a comparable run is **470 seconds**.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

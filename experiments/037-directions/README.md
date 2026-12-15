@@ -64,6 +64,21 @@ uv run --no-project --with z3-solver==5.5.0 python -B vectors.py 9 8 3 --solver
 
 [The script](vectors.py) takes the dimension, number of core coordinates and required hits in that order. It checks the list of positive products at each of 84 test directions. By themselves those directions establish necessity only. The optional solver looks for any nonzero real direction with fewer than three hits. It finds none. After deleting the last row it finds one, which the script checks using rational arithmetic.
 
+## Check the article
+
+[Which arrow can you spare?](https://factgraph.org/blog/which-arrow-can-you-spare/) lets you remove an arrow and inspect the dot products. A separate box tries a direction of your choice with all 92 arrows. Its whole-number limit keeps the arithmetic exact in the browser. The theorem covers all real directions except zero.
+
+From the repository root, run `node --test experiments/037-directions/arrows.test.js`. It compares the browser's vector list with Python and checks that the PDF on the site matches the copy beside the LaTeX file.
+
+For a check of what readers see, serve `docs` locally with `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs`. In a second shell with Playwright and its browsers installed, run
+
+```sh
+BROWSER=chromium node experiments/037-directions/browser.cjs http://127.0.0.1:8000/blog/which-arrow-can-you-spare/ --faults
+BROWSER=webkit node experiments/037-directions/browser.cjs http://127.0.0.1:8000/blog/which-arrow-can-you-spare/ --faults
+```
+
+If Node can't find Playwright, set `PLAYWRIGHT_PACKAGE` to the installed package directory. At widths of 320 and 1,280 pixels [the test](browser.cjs) removes each arrow in turn. It takes the displayed direction and multiplies it by all 92 rows from Python. It checks the seven-arrow diagram separately. The four deliberate errors turn the dividing line, hide a direction, change a score and report three hits after a deletion. Both browsers rejected each error. As with the 84 hand checks, this tests specific directions. See page 3 for the argument covering every direction.
+
 ## How we got here
 
 [One corrected survey reply](../../research/rounds/022/results.md) suggested a question about overlapping contradictions. The first family came from trying to make every inequality necessary. A second reader suggested giving each block its own basis. We found that integer coordinates of just three kinds suffice within a block. [Nine invented replies](../035-rail/tolerance.md) show the connection in the smallest example with an auxiliary coordinate.
