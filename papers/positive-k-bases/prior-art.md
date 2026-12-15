@@ -1,8 +1,24 @@
 # Which parts were known?
 
-15 December 2026 UTC · [Paper and verification guide](README.md)
+15 December 2026 UTC · Version 3 · [Paper and verification guide](README.md)
 
-The claim we could not find in earlier work is the matching leading term $(1-1/k)^{k-1}n^k/k!$ for the **geometric** problems at fixed $k\ge3$. A search can miss an earlier proof. In particular, several of the ingredients below have gone by different names.
+**Correction to [versions 1 and 2](https://github.com/FactGraph/FactGraph/tree/da037a68be21a7f8a30ca9d61b8cf0583a4b5496/papers/positive-k-bases).** We missed a geometric lower bound with the same leading coefficient. [Bárány and Perles, Theorem 3](https://users.renyi.hu/~barany/cikkek/36.pdf#page=2) gave it in 1990 for the Carathéodory number of the $b$-core. An [update to Question 3.9 in Blum, Hanneke, Pabbaraju and Saless](https://arxiv.org/pdf/2504.08377v4#page=7) led us there. The authors credit Shay Moran in their acknowledgements. The [original scan](https://users.renyi.hu/~barany/cikkek/36.pdf) gives the conventions on printed p. 185 and the construction on pp. 188–189.
+
+## What transfers from the core?
+
+Keep a point in the convex hull of a finite multiset in $\mathbb R^d$ after up to $b$ deletions. Translate that point to the origin. By separation, every nonzero direction must have at least $b+1$ **nonnegative** products. If every entry is necessary, each has a witness direction where it is one of exactly $b+1$ such entries.
+
+Write $k=b+1$. For $d>r>b>0$, Bárány and Perles give an example with
+
+$$
+d+b+(d-r)\binom{r}{b}
+$$
+
+entries. Take $r=\lfloor bd/(b+1)\rfloor$. This choice in their displayed bound gives the coefficient $(1-1/k)^{k-1}/k!$ of $d^k$. Their next display uses a weaker constant to give the order of growth.
+
+[Page 10 of version 3](paper.pdf#page=10) shows how to count only **strictly positive** products in one more dimension. Lift each vector $v$ to $(v,1)$. Test it at $(\lambda y,1)$ for an old witness $y$. The zeros become hits and for large enough $\lambda$ the negatives remain misses. A few more vectors cover the other half of the sphere without hitting any of those witnesses. Every lifted point survives trimming. Since $d=n-1$, this gives the same leading term for a lower bound in dimension $n$.
+
+With the reductions below, the old construction and the recent hypergraph bound give the leading term. The explicit integer coordinates on page 3, the finite bounds on page 1 and the Lean proofs stand on their own. We have no evidence that Bárány and Perles stated the result for positive bases. We make no claim of priority.
 
 ## From directions to sets
 
@@ -19,4 +35,4 @@ We looked for positive spanning and positive independence, Gale diagrams, unneig
 
 We checked the theorem statements and arguments in the sources linked above where accessible. For Nadler we used the publisher's abstract and Kim and Lew. We relied on later accounts for the original set-pair construction and Eckhoff's reduction. We found the abstract of [Kerleau's 2025 thesis](https://doi.org/10.70675/c4c6caf2z4727z4fdaz98ddze6a134622849) and could not check the full text. The search gives no guarantee of priority.
 
-A particularly useful lead would be a geometric lower bound of order $n^3$ for $k=3$, under any of these names. [Send a reference](https://github.com/FactGraph/FactGraph/issues/new) with the parameter convention if you know one.
+[Send a reference](https://github.com/FactGraph/FactGraph/issues/new) if you know of earlier finite bounds in the strict convention or a proof that passes between these questions without increasing the dimension.
