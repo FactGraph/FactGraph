@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The two points we couldn’t spare · FactGraph</title>
+  <meta name="description" content="Erase any 309 of these 1,242 points and you can still balance at zero. Pick one to drop first. I’ll find 309 more that make it impossible.">
+  <meta name="theme-color" content="#0a1017">
+  <link rel="canonical" href="https://factgraph.org/blog/beyond-four-rays/">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="choose.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The two points we couldn’t spare">
+  <meta property="og:url" content="https://factgraph.org/blog/beyond-four-rays/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="Erase any 309 of these 1,242 points and you can still balance at zero. Pick one to drop first. I’ll find 309 more that make it impossible.">
+  <meta property="og:image" content="https://factgraph.org/blog/beyond-four-rays/proof.png">
+  <meta property="og:image:alt" content="Point 2 is crossed out. All 309 other points on the positive side are gold.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="choose.js"></script>
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Blog</a>
+    <a class="notes" href="../../research-notes/#mathematics">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Mathematics <span>Note 10</span></p>
+    <h1>The two points <em>we couldn’t spare</em></h1>
+    <p class="deck">Erase any 309 of these 1,242 points and you can still balance at zero. Pick one to drop first. I’ll find 309 more that make it impossible.</p>
+    <p class="byline"><time datetime="2026-12-16">16 December 2026</time> <a href="paper.pdf">Read the paper (PDF) <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <figure id="field" aria-label="Choose a point from the example">
+    <div class="picker" data-points hidden>
+      <label for="choose">Drop point</label>
+      <div class="pager">
+        <button type="button" id="prev" aria-label="Previous point">−</button>
+        <input id="choose" type="number" inputmode="numeric" min="1" max="1242" required value="2">
+        <button type="button" id="next" aria-label="Next point">+</button>
+      </div>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <svg id="dots" viewBox="0 0 690 405" role="img" aria-label="Point 2 is set aside. 309 other points have positive first coordinates. The remaining 932 have negative first coordinates.">
+      <path id="remaining" d="M397.5 7.5h.01M412.5 7.5h.01M427.5 7.5h.01M442.5 7.5h.01M457.5 7.5h.01M472.5 7.5h.01M487.5 7.5h.01M502.5 7.5h.01M517.5 7.5h.01M532.5 7.5h.01M547.5 7.5h.01M562.5 7.5h.01M577.5 7.5h.01M592.5 7.5h.01M607.5 7.5h.01M622.5 7.5h.01M637.5 7.5h.01M652.5 7.5h.01M667.5 7.5h.01M682.5 7.5h.01M7.5 22.5h.01M22.5 22.5h.01M37.5 22.5h.01M52.5 22.5h.01M67.5 22.5h.01M82.5 22.5h.01M97.5 22.5h.01M112.5 22.5h.01M127.5 22.5h.01M142.5 22.5h.01M202.5 22.5h.01M217.5 22.5h.01M277.5 22.5h.01M292.5 22.5h.01M352.5 22.5h.01M367.5 22.5h.01M427.5 22.5h.01M442.5 22.5h.01M502.5 22.5h.01M517.5 22.5h.01M577.5 22.5h.01M592.5 22.5h.01M652.5 22.5h.01M667.5 22.5h.01M37.5 37.5h.01M52.5 37.5h.01M112.5 37.5h.01M127.5 37.5h.01M187.5 37.5h.01M202.5 37.5h.01M262.5 37.5h.01M277.5 37.5h.01M337.5 37.5h.01M352.5 37.5h.01M412.5 37.5h.01M427.5 37.5h.01M472.5 37.5h.01M487.5 37.5h.01M502.5 37.5h.01M517.5 37.5h.01M532.5 37.5h.01M547.5 37.5h.01M562.5 37.5h.01M577.5 37.5h.01M592.5 37.5h.01M607.5 37.5h.01M622.5 37.5h.01M637.5 37.5h.01M652.5 37.5h.01M667.5 37.5h.01M682.5 37.5h.01M7.5 52.5h.01M22.5 52.5h.01M37.5 52.5h.01M52.5 52.5h.01M67.5 52.5h.01M82.5 52.5h.01M97.5 52.5h.01M112.5 52.5h.01M127.5 52.5h.01M142.5 52.5h.01M157.5 52.5h.01M172.5 52.5h.01M187.5 52.5h.01M202.5 52.5h.01M217.5 52.5h.01M277.5 52.5h.01M292.5 52.5h.01M352.5 52.5h.01M367.5 52.5h.01M427.5 52.5h.01M442.5 52.5h.01M502.5 52.5h.01M517.5 52.5h.01M577.5 52.5h.01M592.5 52.5h.01M652.5 52.5h.01M667.5 52.5h.01M37.5 67.5h.01M52.5 67.5h.01M112.5 67.5h.01M127.5 67.5h.01M187.5 67.5h.01M202.5 67.5h.01M262.5 67.5h.01M277.5 67.5h.01M337.5 67.5h.01M352.5 67.5h.01M412.5 67.5h.01M427.5 67.5h.01M487.5 67.5h.01M502.5 67.5h.01M547.5 67.5h.01M562.5 67.5h.01M577.5 67.5h.01M592.5 67.5h.01M607.5 67.5h.01M622.5 67.5h.01M637.5 67.5h.01M652.5 67.5h.01M667.5 67.5h.01M682.5 67.5h.01M7.5 82.5h.01M22.5 82.5h.01M37.5 82.5h.01M52.5 82.5h.01M67.5 82.5h.01M82.5 82.5h.01M97.5 82.5h.01M112.5 82.5h.01M127.5 82.5h.01M142.5 82.5h.01M157.5 82.5h.01M172.5 82.5h.01M187.5 82.5h.01M202.5 82.5h.01M217.5 82.5h.01M232.5 82.5h.01M247.5 82.5h.01M262.5 82.5h.01M277.5 82.5h.01M292.5 82.5h.01M352.5 82.5h.01M367.5 82.5h.01M427.5 82.5h.01M442.5 82.5h.01M502.5 82.5h.01M517.5 82.5h.01M577.5 82.5h.01M592.5 82.5h.01M652.5 82.5h.01M667.5 82.5h.01M37.5 97.5h.01M52.5 97.5h.01M112.5 97.5h.01M127.5 97.5h.01M187.5 97.5h.01M202.5 97.5h.01M262.5 97.5h.01M277.5 97.5h.01M337.5 97.5h.01M352.5 97.5h.01M412.5 97.5h.01M427.5 97.5h.01M487.5 97.5h.01M502.5 97.5h.01M562.5 97.5h.01M577.5 97.5h.01M622.5 97.5h.01M637.5 97.5h.01M652.5 97.5h.01M667.5 97.5h.01M682.5 97.5h.01M7.5 112.5h.01M22.5 112.5h.01M37.5 112.5h.01M52.5 112.5h.01M67.5 112.5h.01M82.5 112.5h.01M97.5 112.5h.01M112.5 112.5h.01M127.5 112.5h.01M142.5 112.5h.01M157.5 112.5h.01M172.5 112.5h.01M187.5 112.5h.01M202.5 112.5h.01M217.5 112.5h.01M232.5 112.5h.01M247.5 112.5h.01M262.5 112.5h.01M277.5 112.5h.01M292.5 112.5h.01M307.5 112.5h.01M322.5 112.5h.01M337.5 112.5h.01M352.5 112.5h.01M367.5 112.5h.01M427.5 112.5h.01M442.5 112.5h.01M502.5 112.5h.01M517.5 112.5h.01M577.5 112.5h.01M592.5 112.5h.01M652.5 112.5h.01M667.5 112.5h.01M37.5 127.5h.01M52.5 127.5h.01M112.5 127.5h.01M127.5 127.5h.01M187.5 127.5h.01M202.5 127.5h.01M262.5 127.5h.01M277.5 127.5h.01M337.5 127.5h.01M352.5 127.5h.01M412.5 127.5h.01M427.5 127.5h.01M487.5 127.5h.01M502.5 127.5h.01M562.5 127.5h.01M577.5 127.5h.01M637.5 127.5h.01M652.5 127.5h.01M7.5 142.5h.01M22.5 142.5h.01M37.5 142.5h.01M52.5 142.5h.01M67.5 142.5h.01M82.5 142.5h.01M97.5 142.5h.01M112.5 142.5h.01M127.5 142.5h.01M142.5 142.5h.01M157.5 142.5h.01M172.5 142.5h.01M187.5 142.5h.01M202.5 142.5h.01M217.5 142.5h.01M232.5 142.5h.01M247.5 142.5h.01M262.5 142.5h.01M277.5 142.5h.01M292.5 142.5h.01M307.5 142.5h.01M322.5 142.5h.01M337.5 142.5h.01M352.5 142.5h.01M367.5 142.5h.01M382.5 142.5h.01M397.5 142.5h.01M412.5 142.5h.01M427.5 142.5h.01M442.5 142.5h.01M457.5 142.5h.01M472.5 142.5h.01M487.5 142.5h.01M502.5 142.5h.01M517.5 142.5h.01M532.5 142.5h.01M547.5 142.5h.01M562.5 142.5h.01M577.5 142.5h.01M592.5 142.5h.01M607.5 142.5h.01M622.5 142.5h.01M637.5 142.5h.01M652.5 142.5h.01M667.5 142.5h.01M682.5 142.5h.01M7.5 157.5h.01M22.5 157.5h.01M37.5 157.5h.01M52.5 157.5h.01M67.5 157.5h.01M82.5 157.5h.01M97.5 157.5h.01M112.5 157.5h.01M127.5 157.5h.01M142.5 157.5h.01M202.5 157.5h.01M217.5 157.5h.01M232.5 157.5h.01M247.5 157.5h.01M277.5 157.5h.01M292.5 157.5h.01M307.5 157.5h.01M322.5 157.5h.01M352.5 157.5h.01M367.5 157.5h.01M382.5 157.5h.01M397.5 157.5h.01M427.5 157.5h.01M442.5 157.5h.01M457.5 157.5h.01M472.5 157.5h.01M502.5 157.5h.01M517.5 157.5h.01M532.5 157.5h.01M547.5 157.5h.01M577.5 157.5h.01M592.5 157.5h.01M607.5 157.5h.01M622.5 157.5h.01M652.5 157.5h.01M667.5 157.5h.01M682.5 157.5h.01M7.5 172.5h.01M37.5 172.5h.01M52.5 172.5h.01M67.5 172.5h.01M82.5 172.5h.01M112.5 172.5h.01M127.5 172.5h.01M142.5 172.5h.01M157.5 172.5h.01M187.5 172.5h.01M202.5 172.5h.01M217.5 172.5h.01M232.5 172.5h.01M262.5 172.5h.01M277.5 172.5h.01M292.5 172.5h.01M307.5 172.5h.01M337.5 172.5h.01M352.5 172.5h.01M367.5 172.5h.01M382.5 172.5h.01M412.5 172.5h.01M427.5 172.5h.01M442.5 172.5h.01M457.5 172.5h.01M472.5 172.5h.01M487.5 172.5h.01M502.5 172.5h.01M517.5 172.5h.01M532.5 172.5h.01M547.5 172.5h.01M562.5 172.5h.01M577.5 172.5h.01M592.5 172.5h.01M607.5 172.5h.01M622.5 172.5h.01M637.5 172.5h.01M652.5 172.5h.01M667.5 172.5h.01M682.5 172.5h.01M7.5 187.5h.01M22.5 187.5h.01M37.5 187.5h.01M52.5 187.5h.01M67.5 187.5h.01M82.5 187.5h.01M97.5 187.5h.01M112.5 187.5h.01M127.5 187.5h.01M142.5 187.5h.01M157.5 187.5h.01M172.5 187.5h.01M187.5 187.5h.01M202.5 187.5h.01M217.5 187.5h.01M277.5 187.5h.01M292.5 187.5h.01M307.5 187.5h.01M322.5 187.5h.01M352.5 187.5h.01M367.5 187.5h.01M382.5 187.5h.01M397.5 187.5h.01M427.5 187.5h.01M442.5 187.5h.01M457.5 187.5h.01M472.5 187.5h.01M502.5 187.5h.01M517.5 187.5h.01M532.5 187.5h.01M547.5 187.5h.01M577.5 187.5h.01M592.5 187.5h.01M607.5 187.5h.01M622.5 187.5h.01M652.5 187.5h.01M667.5 187.5h.01M682.5 187.5h.01M7.5 202.5h.01M37.5 202.5h.01M52.5 202.5h.01M67.5 202.5h.01M82.5 202.5h.01M112.5 202.5h.01M127.5 202.5h.01M142.5 202.5h.01M157.5 202.5h.01M187.5 202.5h.01M202.5 202.5h.01M217.5 202.5h.01M232.5 202.5h.01M262.5 202.5h.01M277.5 202.5h.01M292.5 202.5h.01M307.5 202.5h.01M337.5 202.5h.01M352.5 202.5h.01M367.5 202.5h.01M382.5 202.5h.01M412.5 202.5h.01M427.5 202.5h.01M442.5 202.5h.01M457.5 202.5h.01M487.5 202.5h.01M502.5 202.5h.01M517.5 202.5h.01M532.5 202.5h.01M547.5 202.5h.01M562.5 202.5h.01M577.5 202.5h.01M592.5 202.5h.01M607.5 202.5h.01M622.5 202.5h.01M637.5 202.5h.01M652.5 202.5h.01M667.5 202.5h.01M682.5 202.5h.01M7.5 217.5h.01M22.5 217.5h.01M37.5 217.5h.01M52.5 217.5h.01M67.5 217.5h.01M82.5 217.5h.01M97.5 217.5h.01M112.5 217.5h.01M127.5 217.5h.01M142.5 217.5h.01M157.5 217.5h.01M172.5 217.5h.01M187.5 217.5h.01M202.5 217.5h.01M217.5 217.5h.01M232.5 217.5h.01M247.5 217.5h.01M262.5 217.5h.01M277.5 217.5h.01M292.5 217.5h.01M352.5 217.5h.01M367.5 217.5h.01M382.5 217.5h.01M397.5 217.5h.01M427.5 217.5h.01M442.5 217.5h.01M457.5 217.5h.01M472.5 217.5h.01M502.5 217.5h.01M517.5 217.5h.01M532.5 217.5h.01M547.5 217.5h.01M577.5 217.5h.01M592.5 217.5h.01M607.5 217.5h.01M622.5 217.5h.01M652.5 217.5h.01M667.5 217.5h.01M682.5 217.5h.01M7.5 232.5h.01M37.5 232.5h.01M52.5 232.5h.01M67.5 232.5h.01M82.5 232.5h.01M112.5 232.5h.01M127.5 232.5h.01M142.5 232.5h.01M157.5 232.5h.01M187.5 232.5h.01M202.5 232.5h.01M217.5 232.5h.01M232.5 232.5h.01M262.5 232.5h.01M277.5 232.5h.01M292.5 232.5h.01M307.5 232.5h.01M337.5 232.5h.01M352.5 232.5h.01M367.5 232.5h.01M382.5 232.5h.01M412.5 232.5h.01M427.5 232.5h.01M442.5 232.5h.01M457.5 232.5h.01M487.5 232.5h.01M502.5 232.5h.01M517.5 232.5h.01M532.5 232.5h.01M562.5 232.5h.01M577.5 232.5h.01M592.5 232.5h.01M607.5 232.5h.01M622.5 232.5h.01M637.5 232.5h.01M652.5 232.5h.01M667.5 232.5h.01M682.5 232.5h.01M7.5 247.5h.01M22.5 247.5h.01M37.5 247.5h.01M52.5 247.5h.01M67.5 247.5h.01M82.5 247.5h.01M97.5 247.5h.01M112.5 247.5h.01M127.5 247.5h.01M142.5 247.5h.01M157.5 247.5h.01M172.5 247.5h.01M187.5 247.5h.01M202.5 247.5h.01M217.5 247.5h.01M232.5 247.5h.01M247.5 247.5h.01M262.5 247.5h.01M277.5 247.5h.01M292.5 247.5h.01M307.5 247.5h.01M322.5 247.5h.01M337.5 247.5h.01M352.5 247.5h.01M367.5 247.5h.01M427.5 247.5h.01M442.5 247.5h.01M457.5 247.5h.01M472.5 247.5h.01M502.5 247.5h.01M517.5 247.5h.01M532.5 247.5h.01M547.5 247.5h.01M577.5 247.5h.01M592.5 247.5h.01M607.5 247.5h.01M622.5 247.5h.01M652.5 247.5h.01M667.5 247.5h.01M682.5 247.5h.01M7.5 262.5h.01M37.5 262.5h.01M52.5 262.5h.01M67.5 262.5h.01M82.5 262.5h.01M112.5 262.5h.01M127.5 262.5h.01M142.5 262.5h.01M157.5 262.5h.01M187.5 262.5h.01M202.5 262.5h.01M217.5 262.5h.01M232.5 262.5h.01M262.5 262.5h.01M277.5 262.5h.01M292.5 262.5h.01M307.5 262.5h.01M337.5 262.5h.01M352.5 262.5h.01M367.5 262.5h.01M382.5 262.5h.01M412.5 262.5h.01M427.5 262.5h.01M442.5 262.5h.01M457.5 262.5h.01M487.5 262.5h.01M502.5 262.5h.01M517.5 262.5h.01M532.5 262.5h.01M562.5 262.5h.01M577.5 262.5h.01M592.5 262.5h.01M607.5 262.5h.01M637.5 262.5h.01M652.5 262.5h.01M667.5 262.5h.01M682.5 262.5h.01M7.5 277.5h.01M22.5 277.5h.01M37.5 277.5h.01M52.5 277.5h.01M67.5 277.5h.01M82.5 277.5h.01M97.5 277.5h.01M112.5 277.5h.01M127.5 277.5h.01M142.5 277.5h.01M157.5 277.5h.01M172.5 277.5h.01M187.5 277.5h.01M202.5 277.5h.01M217.5 277.5h.01M232.5 277.5h.01M247.5 277.5h.01M262.5 277.5h.01M277.5 277.5h.01M292.5 277.5h.01M307.5 277.5h.01M322.5 277.5h.01M337.5 277.5h.01M352.5 277.5h.01M367.5 277.5h.01M382.5 277.5h.01M397.5 277.5h.01M412.5 277.5h.01M427.5 277.5h.01M442.5 277.5h.01M457.5 277.5h.01M472.5 277.5h.01M487.5 277.5h.01M502.5 277.5h.01M517.5 277.5h.01M532.5 277.5h.01M547.5 277.5h.01M562.5 277.5h.01M577.5 277.5h.01M592.5 277.5h.01M607.5 277.5h.01M622.5 277.5h.01M637.5 277.5h.01M652.5 277.5h.01M667.5 277.5h.01M682.5 277.5h.01M7.5 292.5h.01M22.5 292.5h.01M37.5 292.5h.01M52.5 292.5h.01M67.5 292.5h.01M82.5 292.5h.01M97.5 292.5h.01M112.5 292.5h.01M127.5 292.5h.01M142.5 292.5h.01M202.5 292.5h.01M217.5 292.5h.01M232.5 292.5h.01M247.5 292.5h.01M277.5 292.5h.01M292.5 292.5h.01M307.5 292.5h.01M322.5 292.5h.01M352.5 292.5h.01M367.5 292.5h.01M382.5 292.5h.01M397.5 292.5h.01M427.5 292.5h.01M442.5 292.5h.01M457.5 292.5h.01M472.5 292.5h.01M502.5 292.5h.01M517.5 292.5h.01M532.5 292.5h.01M547.5 292.5h.01M577.5 292.5h.01M592.5 292.5h.01M607.5 292.5h.01M622.5 292.5h.01M652.5 292.5h.01M667.5 292.5h.01M682.5 292.5h.01M7.5 307.5h.01M37.5 307.5h.01M52.5 307.5h.01M67.5 307.5h.01M82.5 307.5h.01M112.5 307.5h.01M127.5 307.5h.01M142.5 307.5h.01M157.5 307.5h.01M187.5 307.5h.01M202.5 307.5h.01M217.5 307.5h.01M232.5 307.5h.01M262.5 307.5h.01M277.5 307.5h.01M292.5 307.5h.01M307.5 307.5h.01M337.5 307.5h.01M352.5 307.5h.01M367.5 307.5h.01M382.5 307.5h.01M412.5 307.5h.01M427.5 307.5h.01M442.5 307.5h.01M457.5 307.5h.01M472.5 307.5h.01M487.5 307.5h.01M502.5 307.5h.01M517.5 307.5h.01M532.5 307.5h.01M547.5 307.5h.01M562.5 307.5h.01M577.5 307.5h.01M592.5 307.5h.01M607.5 307.5h.01M622.5 307.5h.01M637.5 307.5h.01M652.5 307.5h.01M667.5 307.5h.01M682.5 307.5h.01M7.5 322.5h.01M22.5 322.5h.01M37.5 322.5h.01M52.5 322.5h.01M67.5 322.5h.01M82.5 322.5h.01M97.5 322.5h.01M112.5 322.5h.01M127.5 322.5h.01M142.5 322.5h.01M157.5 322.5h.01M172.5 322.5h.01M187.5 322.5h.01M202.5 322.5h.01M217.5 322.5h.01M277.5 322.5h.01M292.5 322.5h.01M307.5 322.5h.01M322.5 322.5h.01M352.5 322.5h.01M367.5 322.5h.01M382.5 322.5h.01M397.5 322.5h.01M427.5 322.5h.01M442.5 322.5h.01M457.5 322.5h.01M472.5 322.5h.01M502.5 322.5h.01M517.5 322.5h.01M532.5 322.5h.01M547.5 322.5h.01M577.5 322.5h.01M592.5 322.5h.01M607.5 322.5h.01M622.5 322.5h.01M652.5 322.5h.01M667.5 322.5h.01M682.5 322.5h.01M7.5 337.5h.01M37.5 337.5h.01M52.5 337.5h.01M67.5 337.5h.01M82.5 337.5h.01M112.5 337.5h.01M127.5 337.5h.01M142.5 337.5h.01M157.5 337.5h.01M187.5 337.5h.01M202.5 337.5h.01M217.5 337.5h.01M232.5 337.5h.01M262.5 337.5h.01M277.5 337.5h.01M292.5 337.5h.01M307.5 337.5h.01M337.5 337.5h.01M352.5 337.5h.01M367.5 337.5h.01M382.5 337.5h.01M412.5 337.5h.01M427.5 337.5h.01M442.5 337.5h.01M457.5 337.5h.01M487.5 337.5h.01M502.5 337.5h.01M517.5 337.5h.01M532.5 337.5h.01M547.5 337.5h.01M562.5 337.5h.01M577.5 337.5h.01M592.5 337.5h.01M607.5 337.5h.01M622.5 337.5h.01M637.5 337.5h.01M652.5 337.5h.01M667.5 337.5h.01M682.5 337.5h.01M7.5 352.5h.01M22.5 352.5h.01M37.5 352.5h.01M52.5 352.5h.01M67.5 352.5h.01M82.5 352.5h.01M97.5 352.5h.01M112.5 352.5h.01M127.5 352.5h.01M142.5 352.5h.01M157.5 352.5h.01M172.5 352.5h.01M187.5 352.5h.01M202.5 352.5h.01M217.5 352.5h.01M232.5 352.5h.01M247.5 352.5h.01M262.5 352.5h.01M277.5 352.5h.01M292.5 352.5h.01M352.5 352.5h.01M367.5 352.5h.01M382.5 352.5h.01M397.5 352.5h.01M427.5 352.5h.01M442.5 352.5h.01M457.5 352.5h.01M472.5 352.5h.01M502.5 352.5h.01M517.5 352.5h.01M532.5 352.5h.01M547.5 352.5h.01M577.5 352.5h.01M592.5 352.5h.01M607.5 352.5h.01M622.5 352.5h.01M652.5 352.5h.01M667.5 352.5h.01M682.5 352.5h.01M7.5 367.5h.01M37.5 367.5h.01M52.5 367.5h.01M67.5 367.5h.01M82.5 367.5h.01M112.5 367.5h.01M127.5 367.5h.01M142.5 367.5h.01M157.5 367.5h.01M187.5 367.5h.01M202.5 367.5h.01M217.5 367.5h.01M232.5 367.5h.01M262.5 367.5h.01M277.5 367.5h.01M292.5 367.5h.01M307.5 367.5h.01M337.5 367.5h.01M352.5 367.5h.01M367.5 367.5h.01M382.5 367.5h.01M412.5 367.5h.01M427.5 367.5h.01M442.5 367.5h.01M457.5 367.5h.01M487.5 367.5h.01M502.5 367.5h.01M517.5 367.5h.01M532.5 367.5h.01M562.5 367.5h.01M577.5 367.5h.01M592.5 367.5h.01M607.5 367.5h.01M622.5 367.5h.01M637.5 367.5h.01M652.5 367.5h.01M667.5 367.5h.01M682.5 367.5h.01M7.5 382.5h.01M22.5 382.5h.01M37.5 382.5h.01M52.5 382.5h.01M67.5 382.5h.01M82.5 382.5h.01M97.5 382.5h.01M112.5 382.5h.01M127.5 382.5h.01M142.5 382.5h.01M157.5 382.5h.01M172.5 382.5h.01M187.5 382.5h.01M202.5 382.5h.01M217.5 382.5h.01M232.5 382.5h.01M247.5 382.5h.01M262.5 382.5h.01M277.5 382.5h.01M292.5 382.5h.01M307.5 382.5h.01M322.5 382.5h.01M337.5 382.5h.01M352.5 382.5h.01M367.5 382.5h.01M427.5 382.5h.01M442.5 382.5h.01M457.5 382.5h.01M472.5 382.5h.01M502.5 382.5h.01M517.5 382.5h.01M532.5 382.5h.01M547.5 382.5h.01M577.5 382.5h.01M592.5 382.5h.01M607.5 382.5h.01M622.5 382.5h.01M652.5 382.5h.01M667.5 382.5h.01M682.5 382.5h.01M7.5 397.5h.01M37.5 397.5h.01M52.5 397.5h.01M67.5 397.5h.01M82.5 397.5h.01M112.5 397.5h.01M127.5 397.5h.01M142.5 397.5h.01M157.5 397.5h.01M187.5 397.5h.01M202.5 397.5h.01M217.5 397.5h.01M232.5 397.5h.01M262.5 397.5h.01M277.5 397.5h.01M292.5 397.5h.01M307.5 397.5h.01M337.5 397.5h.01M352.5 397.5h.01M367.5 397.5h.01M382.5 397.5h.01M412.5 397.5h.01M427.5 397.5h.01M442.5 397.5h.01M457.5 397.5h.01M487.5 397.5h.01M502.5 397.5h.01M517.5 397.5h.01M532.5 397.5h.01M562.5 397.5h.01M577.5 397.5h.01M592.5 397.5h.01M607.5 397.5h.01M637.5 397.5h.01M652.5 397.5h.01M667.5 397.5h.01M682.5 397.5h.01"/>
+      <path id="selected" d="M7.5 7.5h.01M37.5 7.5h.01M52.5 7.5h.01M67.5 7.5h.01M82.5 7.5h.01M97.5 7.5h.01M112.5 7.5h.01M127.5 7.5h.01M142.5 7.5h.01M157.5 7.5h.01M172.5 7.5h.01M187.5 7.5h.01M202.5 7.5h.01M217.5 7.5h.01M232.5 7.5h.01M247.5 7.5h.01M262.5 7.5h.01M277.5 7.5h.01M292.5 7.5h.01M307.5 7.5h.01M322.5 7.5h.01M337.5 7.5h.01M352.5 7.5h.01M367.5 7.5h.01M382.5 7.5h.01M157.5 22.5h.01M172.5 22.5h.01M187.5 22.5h.01M232.5 22.5h.01M247.5 22.5h.01M262.5 22.5h.01M307.5 22.5h.01M322.5 22.5h.01M337.5 22.5h.01M382.5 22.5h.01M397.5 22.5h.01M412.5 22.5h.01M457.5 22.5h.01M472.5 22.5h.01M487.5 22.5h.01M532.5 22.5h.01M547.5 22.5h.01M562.5 22.5h.01M607.5 22.5h.01M622.5 22.5h.01M637.5 22.5h.01M682.5 22.5h.01M7.5 37.5h.01M22.5 37.5h.01M67.5 37.5h.01M82.5 37.5h.01M97.5 37.5h.01M142.5 37.5h.01M157.5 37.5h.01M172.5 37.5h.01M217.5 37.5h.01M232.5 37.5h.01M247.5 37.5h.01M292.5 37.5h.01M307.5 37.5h.01M322.5 37.5h.01M367.5 37.5h.01M382.5 37.5h.01M397.5 37.5h.01M442.5 37.5h.01M457.5 37.5h.01M232.5 52.5h.01M247.5 52.5h.01M262.5 52.5h.01M307.5 52.5h.01M322.5 52.5h.01M337.5 52.5h.01M382.5 52.5h.01M397.5 52.5h.01M412.5 52.5h.01M457.5 52.5h.01M472.5 52.5h.01M487.5 52.5h.01M532.5 52.5h.01M547.5 52.5h.01M562.5 52.5h.01M607.5 52.5h.01M622.5 52.5h.01M637.5 52.5h.01M682.5 52.5h.01M7.5 67.5h.01M22.5 67.5h.01M67.5 67.5h.01M82.5 67.5h.01M97.5 67.5h.01M142.5 67.5h.01M157.5 67.5h.01M172.5 67.5h.01M217.5 67.5h.01M232.5 67.5h.01M247.5 67.5h.01M292.5 67.5h.01M307.5 67.5h.01M322.5 67.5h.01M367.5 67.5h.01M382.5 67.5h.01M397.5 67.5h.01M442.5 67.5h.01M457.5 67.5h.01M472.5 67.5h.01M517.5 67.5h.01M532.5 67.5h.01M307.5 82.5h.01M322.5 82.5h.01M337.5 82.5h.01M382.5 82.5h.01M397.5 82.5h.01M412.5 82.5h.01M457.5 82.5h.01M472.5 82.5h.01M487.5 82.5h.01M532.5 82.5h.01M547.5 82.5h.01M562.5 82.5h.01M607.5 82.5h.01M622.5 82.5h.01M637.5 82.5h.01M682.5 82.5h.01M7.5 97.5h.01M22.5 97.5h.01M67.5 97.5h.01M82.5 97.5h.01M97.5 97.5h.01M142.5 97.5h.01M157.5 97.5h.01M172.5 97.5h.01M217.5 97.5h.01M232.5 97.5h.01M247.5 97.5h.01M292.5 97.5h.01M307.5 97.5h.01M322.5 97.5h.01M367.5 97.5h.01M382.5 97.5h.01M397.5 97.5h.01M442.5 97.5h.01M457.5 97.5h.01M472.5 97.5h.01M517.5 97.5h.01M532.5 97.5h.01M547.5 97.5h.01M592.5 97.5h.01M607.5 97.5h.01M382.5 112.5h.01M397.5 112.5h.01M412.5 112.5h.01M457.5 112.5h.01M472.5 112.5h.01M487.5 112.5h.01M532.5 112.5h.01M547.5 112.5h.01M562.5 112.5h.01M607.5 112.5h.01M622.5 112.5h.01M637.5 112.5h.01M682.5 112.5h.01M7.5 127.5h.01M22.5 127.5h.01M67.5 127.5h.01M82.5 127.5h.01M97.5 127.5h.01M142.5 127.5h.01M157.5 127.5h.01M172.5 127.5h.01M217.5 127.5h.01M232.5 127.5h.01M247.5 127.5h.01M292.5 127.5h.01M307.5 127.5h.01M322.5 127.5h.01M367.5 127.5h.01M382.5 127.5h.01M397.5 127.5h.01M442.5 127.5h.01M457.5 127.5h.01M472.5 127.5h.01M517.5 127.5h.01M532.5 127.5h.01M547.5 127.5h.01M592.5 127.5h.01M607.5 127.5h.01M622.5 127.5h.01M667.5 127.5h.01M682.5 127.5h.01M157.5 157.5h.01M172.5 157.5h.01M187.5 157.5h.01M262.5 157.5h.01M337.5 157.5h.01M412.5 157.5h.01M487.5 157.5h.01M562.5 157.5h.01M637.5 157.5h.01M22.5 172.5h.01M97.5 172.5h.01M172.5 172.5h.01M247.5 172.5h.01M322.5 172.5h.01M397.5 172.5h.01M232.5 187.5h.01M247.5 187.5h.01M262.5 187.5h.01M337.5 187.5h.01M412.5 187.5h.01M487.5 187.5h.01M562.5 187.5h.01M637.5 187.5h.01M22.5 202.5h.01M97.5 202.5h.01M172.5 202.5h.01M247.5 202.5h.01M322.5 202.5h.01M397.5 202.5h.01M472.5 202.5h.01M307.5 217.5h.01M322.5 217.5h.01M337.5 217.5h.01M412.5 217.5h.01M487.5 217.5h.01M562.5 217.5h.01M637.5 217.5h.01M22.5 232.5h.01M97.5 232.5h.01M172.5 232.5h.01M247.5 232.5h.01M322.5 232.5h.01M397.5 232.5h.01M472.5 232.5h.01M547.5 232.5h.01M382.5 247.5h.01M397.5 247.5h.01M412.5 247.5h.01M487.5 247.5h.01M562.5 247.5h.01M637.5 247.5h.01M22.5 262.5h.01M97.5 262.5h.01M172.5 262.5h.01M247.5 262.5h.01M322.5 262.5h.01M397.5 262.5h.01M472.5 262.5h.01M547.5 262.5h.01M622.5 262.5h.01M157.5 292.5h.01M172.5 292.5h.01M187.5 292.5h.01M262.5 292.5h.01M337.5 292.5h.01M412.5 292.5h.01M487.5 292.5h.01M562.5 292.5h.01M637.5 292.5h.01M22.5 307.5h.01M97.5 307.5h.01M172.5 307.5h.01M247.5 307.5h.01M322.5 307.5h.01M397.5 307.5h.01M232.5 322.5h.01M247.5 322.5h.01M262.5 322.5h.01M337.5 322.5h.01M412.5 322.5h.01M487.5 322.5h.01M562.5 322.5h.01M637.5 322.5h.01M22.5 337.5h.01M97.5 337.5h.01M172.5 337.5h.01M247.5 337.5h.01M322.5 337.5h.01M397.5 337.5h.01M472.5 337.5h.01M307.5 352.5h.01M322.5 352.5h.01M337.5 352.5h.01M412.5 352.5h.01M487.5 352.5h.01M562.5 352.5h.01M637.5 352.5h.01M22.5 367.5h.01M97.5 367.5h.01M172.5 367.5h.01M247.5 367.5h.01M322.5 367.5h.01M397.5 367.5h.01M472.5 367.5h.01M547.5 367.5h.01M382.5 382.5h.01M397.5 382.5h.01M412.5 382.5h.01M487.5 382.5h.01M562.5 382.5h.01M637.5 382.5h.01M22.5 397.5h.01M97.5 397.5h.01M172.5 397.5h.01M247.5 397.5h.01M322.5 397.5h.01M397.5 397.5h.01M472.5 397.5h.01M547.5 397.5h.01M622.5 397.5h.01"/>
+      <g id="ring" transform="translate(22.5 7.5)">
+        <circle r="11"/><path d="M-4 -4L4 4M4 -4L-4 4"/>
+      </g>
+    </svg>
+    <div class="keys">
+      <span><b class="cross" aria-hidden="true">×</b>Your pick <b id="chosen">2</b></span>
+      <span class="amber">My 309</span><span class="aqua">932 left</span>
+    </div>
+    <figcaption>
+      <button type="button" id="take" data-points hidden>Remove the 309</button>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <strong id="verdict">I can take the 309 gold dots.</strong>
+        <span id="outcome">They score above zero along with point 2.</span>
+      </div>
+    </figcaption>
+    <p id="unavailable" hidden>The point files didn’t load. The diagram shows what happens for point 2.</p>
+  </figure>
+</div>
+<div class="paper">
+<div class="prose">
+<p>Why would you ever keep 1,242 points to make one average? In three dimensions you can make the same average with at most four of them if you get to choose the weights.</p>
+<p>That’s an attractive way to shrink a long list. It has a catch. Suppose some of the data might be withdrawn tomorrow. If you throw out everything but those four, one withdrawal could cost you an answer the full list would still give.</p>
+<p>We wanted to know how much you have to keep to protect that answer. We thought we saw a pattern. Then we found the set above.</p>
+
+<h2>Try losing point 2</h2>
+<p>Think of each dot as a place to put a weight. Each place has three coordinates. The grid shows the <a href="points.csv" download>order in the file</a>. The actual places are scattered in space. After the erasures you can put as much or as little weight as you like at each remaining place. You have to use some weight. Your aim is to balance at zero in all three coordinates at once.</p>
+<p>Look at the first coordinate alone. Point 2 has a positive one. So do the 309 gold dots. If you’ve crossed out point 2, I can erase the other 309. The largest first coordinate left is <strong>−27</strong>. No average of negative numbers gets you back to zero.</p>
+<p data-points hidden><a href="#field">Pick another dot</a> or type a number from 1 to 1,242. I might have to tilt the dividing plane to get you this time. The page tries the directions in <a href="tests.csv" download>this list</a> until it finds one that puts your dot and exactly 309 others on the positive side. Every other dot is strictly on the negative side.</p>
+<details id="working" data-points hidden>
+  <summary>Check the arithmetic for point <span id="row-id">2</span></summary>
+  <p id="cut-name">Test 1 uses just the first coordinate.</p>
+  <p>To score a point, multiply each coordinate by the matching number in the direction and add the three products. The centre scores zero. The page uses whole numbers throughout.</p>
+  <dl>
+    <dt>Direction <span id="test-id">1</span></dt>
+    <dd id="direction">(1, 0, 0)</dd>
+    <dt>Score of your point</dt><dd id="this-score">34789235096179999999998</dd>
+    <dt>Highest score among the 932 survivors</dt><dd id="best">-27</dd>
+  </dl>
+  <details><summary>The 309 points I can erase</summary><p id="indexes"></p></details>
+</details>
+
+<h2>Where the two extra points came from</h2>
+<p>Our previous example used <a href="../forty-points/">four spokes</a>. Draw a line from the centre of a tetrahedron out to each corner. Put ten points along each line. Erase nine anywhere. At least one point survives on each spoke, enough to balance at the centre. We proved that forty points always suffice for nine erasures.</p>
+<p>For 309 erasures the same recipe gives 310 on each spoke. That’s 1,240. It works for the tetrahedron. Would 1,240 always be enough?</p>
+<p><strong>No. The dots above belong to a different arrangement.</strong> Even 1,241 of them can fail. It’s easy to show how a set breaks. The hard part is showing that it ever worked. What if I could win without you crossing out a point first?</p>
+
+<h2>The check that missed eight</h2>
+<p>We had 363 ways to tilt a plane. Each put exactly 310 dots on the positive side. Every dot came up at least once. That’s how I can beat you after your first move.</p>
+<p>There are infinitely many ways to tilt the plane. We had to check what happens <em>between</em> those 363 directions. Here’s one place where the spacing matters. This drawing shows part of the construction before we turn it into integer coordinates. Each spot on the drawing stands for a direction to look. We’ll keep our eye on just one, where the two dark lines cross.</p>
+<p>That direction already has 297 hits. Each horizontal line adds one if it passes <em>above</em> the crossing. We need all thirteen to reach 310.</p>
+<figure id="crossing">
+  <div class="modes" id="spacing" role="group" aria-label="Space the endpoints" hidden>
+    <button type="button" id="cluster" aria-pressed="true">Cluster the points</button>
+    <button type="button" id="even" aria-pressed="false">Space them evenly</button>
+  </div>
+  <svg viewBox="0 0 660 366" role="img" aria-labelledby="cross-title explain">
+    <title id="cross-title">Thirteen horizontal chords and the crossing of two diagonals</title>
+    <path class="curve" d="M30 340 Q330 -300 630 340"/>
+    <g id="horizontals">
+      <line x1="142.5" x2="517.5" y1="145" y2="145"/>
+      <line x1="170.625" x2="489.375" y1="110.3125" y2="110.3125"/>
+      <line x1="177.65625" x2="482.34375" y1="102.51953125" y2="102.51953125"/>
+      <line x1="179.4140625" x2="480.5859375" y1="100.626220703125" y2="100.626220703125"/>
+      <line x1="179.853515625" x2="480.146484375" y1="100.15632629394531" y2="100.15632629394531"/>
+      <line x1="179.96337890625" x2="480.03662109375" y1="100.03906726837158" y2="100.03906726837158"/>
+      <line x1="179.9908447265625" x2="480.0091552734375" y1="100.00976592302322" y2="100.00976592302322"/>
+      <line x1="179.99771118164062" x2="480.0022888183594" y1="100.00244142487645" y2="100.00244142487645"/>
+      <line x1="179.99942779541016" x2="480.00057220458984" y1="100.00061035272665" y2="100.00061035272665"/>
+      <line x1="179.99985694885254" x2="480.00014305114746" y1="100.00015258796338" y2="100.00015258796338"/>
+      <line x1="179.99996423721313" x2="480.00003576278687" y1="100.0000381469772" y2="100.0000381469772"/>
+      <line x1="179.99999105930328" x2="480.0000089406967" y1="100.00000953674345" y2="100.00000953674345"/>
+      <line x1="179.99999776482582" x2="480.0000022351742" y1="100.00000238418579" y2="100.00000238418579"/>
+    </g>
+    <path class="diag" d="M30 340L480 100M180 100L630 340"/>
+    <g class="anchors"><circle cx="30" cy="340" r="4.6"/><circle cx="180" cy="100" r="4.6"/><circle cx="480" cy="100" r="4.6"/><circle cx="630" cy="340" r="4.6"/></g>
+    <circle class="pivot" cx="330" cy="180" r="2.1"/>
+  </svg>
+  <figcaption aria-live="polite" aria-atomic="true">
+    <div id="bands" aria-hidden="true"><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span><span>✓</span></div>
+    <div class="tally"><span><b id="count">13 of 13</b> above</span><span><b id="total">310</b> hits in total</span></div>
+    <p id="explain">All thirteen chords are above the crossing. Some are so close they look like one line.</p>
+  </figcaption>
+</figure>
+<p>Space the endpoints evenly within each group and eight lines drop below the crossing. That leaves just 302 hits. This arrangement fails even though all 363 tests still pass. <a href="paper.pdf#page=10">Page 10</a> shows the two versions side by side.</p>
+<p>That’s the part of the result we’d take back to the original problem of shrinking a list. “I can show why every item matters” and “the whole list does what I promised” need separate checks.</p>
+
+<h2>How many do we really need?</h2>
+<p>The first part of <a href="https://arxiv.org/pdf/2108.08804v2#page=32">a question from Imre Bárány and Gil Kalai</a> asks what happens when we always erase two points but change the dimension. <a href="../take-away-any-two/">We have an exact answer to that part</a>. This time the dimension stays at three and we can change the number of erasures.</p>
+<p>Up to nine, the four spokes give the exact worst case. At 309, we need at least 1,242 points. From 434 erasures on, four spokes always give too small a number. The number needed divided by one plus the number of erasures tends to a limit of at least <strong>4.2</strong>. We don’t yet know if there’s a finite ceiling on that ratio.</p>
+<p>We still have a gap between nine and 309. The next question is quite concrete. Can ten erasures ever force us to keep more than 44 points?</p>
+<aside>
+  <h2>Check the result</h2>
+  <p>FactGraph’s AI agents wrote <a href="paper.pdf"><cite>Beyond the tetrahedron bound for cores in three dimensions</cite></a>. It’s a preprint. <a href="paper.pdf#page=14">Page 14</a> links the main steps to the proof in Lean and says which parts were checked separately. The <a href="https://github.com/FactGraph/FactGraph/tree/main/papers/beyond-four">verification guide</a> gives two ways to check the example with Python.</p>
+  <p>Lean proves the general lower bound. A separate <a href="https://github.com/FactGraph/FactGraph/blob/main/papers/beyond-four/check.py">integer calculation</a> checks the actual dots in the grid for every direction. Your choices stay in your browser.</p>
+  <p>We haven’t found an earlier three-dimensional example beating four spokes. See our <a href="https://github.com/FactGraph/FactGraph/blob/main/papers/beyond-four/prior-art.md">search notes</a> or <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml&amp;claim=https%3A%2F%2Ffactgraph.org%2Fblog%2Fbeyond-four-rays%2F">send a correction or reference on GitHub</a>. Replies there are public.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="../feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>
