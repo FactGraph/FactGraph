@@ -2,9 +2,24 @@
 // Run on the files here or pass the URL of the published calculator.
 const assert = require("node:assert/strict");
 const { join } = require("node:path");
+const { readFileSync } = require("node:fs");
 const { pathToFileURL } = require("node:url");
 const pw = require(process.env.PLAYWRIGHT_PACKAGE || "playwright");
 const url = process.argv[2] || pathToFileURL(join(__dirname, "../../docs/overlap/index.html")).href;
+
+// A wrong input can leave every output unchanged. Compare the actual fields
+// with the extract, without importing the script that populates them.
+const csv = readFileSync(join(__dirname, "counts.csv"), "utf8").trim().split(/\r?\n/)
+  .slice(1).map(line => line.split(","));
+const activation = row => row.slice(3, 7).join(" ");
+const inputs = {
+  library: ["6", ["1 1", "3 3"]],
+  pair: ["73", ["G_and_S_cingul-Mid-Ant", "G_front_middle"]
+    .map(label => activation(csv.find(row => row[1] === label)))],
+  marked: ["73", csv.filter(row => row[2].includes("d")).map(activation)],
+  ones: ["2", ["1 1", "1 1"]],
+  corners: ["2", ["2 0", "0 2"]]
+};
 
 async function check(name) {
   const browser = await pw[name].launch({ headless: true });
@@ -79,6 +94,10 @@ async function check(name) {
       ]) {
         await button('[data-example="' + key + '"]').click();
         await result(numbers);
+        const raw = await page.inputValue("#counts");
+        const rows = raw.split("\n").map(row => row.trim().replace(/ +/g, " "));
+        assert.deepEqual([await page.inputValue("#population"), rows], inputs[key],
+          "Check the numbers shown in the " + key + " example.");
         await page.locator(".result details").evaluate(details => { details.open = true; });
         await fits();
       }
