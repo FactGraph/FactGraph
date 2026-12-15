@@ -193,6 +193,7 @@ proof-priority: proof-interview
 
 proof-directions proof-pairs:
 	cd experiments/004-cyrus && lake exe cache get Mathlib.Algebra.BigOperators.Fin Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Analysis.Convex.Radon Mathlib.Data.Fintype.Perm Mathlib.Data.Fintype.Powerset Mathlib.Data.Fintype.Sum Mathlib.Data.Real.Basic Mathlib.LinearAlgebra.Dimension.Finrank Mathlib.LinearAlgebra.FiniteDimensional.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+	@if test "$@" = proof-pairs; then cd experiments/004-cyrus && lake exe cache get Mathlib.Analysis.Convex.Topology Mathlib.Analysis.LocallyConvex.Separation Mathlib.Analysis.Normed.Module.FiniteDimension Mathlib.Tactic.LinearCombination; fi
 	cd experiments/004-cyrus && lake env sh -ec '\
 	  src=../../papers/positive-k-bases/lean; out=$$(mktemp -d); \
 	  cleanup() { rm -rf -- "$$out"; }; trap cleanup EXIT; export LEAN_PATH="$$out:$$LEAN_PATH"; \
@@ -201,7 +202,7 @@ proof-directions proof-pairs:
 	  done; \
 	  if test "$@" = proof-pairs; then \
 	    src=../../papers/set-pairs/lean; \
-	    for name in Exchange Reserve Star Charge Ground Parameters Shape Tuza Critical Keys PairsAudit; do \
+	    for name in Exchange Reserve Star Charge Ground Parameters Shape Tuza Critical Keys Core PairsAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'

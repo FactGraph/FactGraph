@@ -2,6 +2,7 @@ import Keys
 import Shape
 import Tuza
 import Critical
+import Core
 
 /-! The build checks the transitive axiom list of each result. -/
 
@@ -80,3 +81,31 @@ import Critical
 /-- info: 'Exchanges.Certificate.needed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Exchanges.Certificate.needed
+
+/-- info: 'Exchanges.Depth.depth_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Depth.depth_iff
+
+/-- info: 'Exchanges.Depth.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Depth.dichotomy
+
+/-- info: 'Exchanges.Depth.one_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Depth.one_side
+
+/-- info: 'Exchanges.Depth.move' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Depth.move
+
+/-- info: 'Exchanges.Depth.attain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Depth.attain
+
+/-- info: 'Exchanges.Depth.exact_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Depth.exact_core
+
+/-- info: 'Exchanges.Depth.two_core' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Depth.two_core
