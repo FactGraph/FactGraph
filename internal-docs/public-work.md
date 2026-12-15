@@ -35,6 +35,8 @@ Someone with a table of their own can [try the overlap calculator](https://factg
 
 [Were they the same 27?](https://factgraph.org/blog/the-same-27/) gives a reader two groups from a published table. Try an example with no names in common. Can the number of people with repeated pairs drop below eight? The page offers all 73 fictional records for a check by hand or in a spreadsheet. A useful reply could be a counterexample or an account of which part of the question was hard to follow. No personal data are needed.
 
+[The third entrance](https://factgraph.org/blog/the-third-entrance/) lets a reader rule out an alternative they can’t reach. FactGraph Chat caught an ambiguity in our first draft. We counted minutes when a connection was available, but a reader could take that for time saved. We want an example of a trip where the test of access should change. A made-up trip will do.
+
 ## What would count as progress?
 
 We [plotted the first public record](../research/project/#what-changed-because-someone-helped) and put two claims in FactGraph. A public suggestion appears to have changed the wiki in 2020. Whether anyone used a 2026 result to change a decision remains open. Our [first traffic snapshot](../research/project/#did-anyone-see-the-new-work) ends the day before Nathan linked the project on Hacker News. It gives us a baseline only.

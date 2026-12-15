@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The third entrance · FactGraph</title>
+  <meta name="description" content="A subway elevator in Manhattan was down for 37 minutes. Could another entrance cover 17 of those minutes and add nothing?">
+  <meta name="theme-color" content="#0b1017">
+  <link rel="canonical" href="https://factgraph.org/blog/the-third-entrance/">
+  <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../fonts/newsreader-italic.woff2">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="./entrances.css">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The third entrance">
+  <meta property="og:url" content="https://factgraph.org/blog/the-third-entrance/">
+  <meta property="og:site_name" content="FactGraph">
+  <meta property="og:description" content="A subway elevator in Manhattan was down for 37 minutes. Could another entrance cover 17 of those minutes and add nothing?">
+  <meta property="og:image" content="https://factgraph.org/blog/the-third-entrance/entrances.png">
+  <meta property="og:image:alt" content="Three street elevators lead to two platform elevators at 14th Street. The two western routes share one elevator.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script defer src="entrances.js"></script>
+</head>
+<body>
+<header class="mast">
+  <nav aria-label="Main">
+    <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
+    <a class="notes" href="../">Research notes</a>
+  </nav>
+</header>
+<main>
+<article>
+<div class="spread">
+  <div class="intro">
+    <p class="eyebrow">Research note <span>04</span></p>
+    <h1>The third <em>entrance</em></h1>
+    <p class="deck">A subway elevator in Manhattan was down for 37 minutes. Could another entrance cover 17 of those minutes and add nothing?</p>
+    <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
+  </div>
+  <figure class="scheme">
+    <svg viewBox="0 0 600 400" role="img" aria-labelledby="routeTitle routeDesc">
+      <title id="routeTitle">Minutes down in December 2025, 3 to 7 p.m.</title>
+      <desc id="routeDesc">Three street elevators lead to two platform elevators. Seventh Avenue was down 20 minutes and the northwest corner of Sixth Avenue was down 37. Both connect to EL610. The northeast corner was down 96 minutes and connects to EL609. Both platform elevators reported zero minutes down.</desc>
+      <g text-anchor="middle">
+        <text class="period" x="300" y="30">MINUTES DOWN  ·  DEC 2025  ·  3–7 PM</text>
+        <path class="guide" d="M17 52H583"/>
+        <g class="street">
+          <text x="92" y="93">Seventh Ave</text>
+          <text x="300" y="93">Sixth NW</text>
+          <text x="508" y="93">Sixth NE</text>
+        </g>
+        <g class="minutes">
+          <text id="EL615" x="92" y="164">20</text>
+          <text id="EL612" x="300" y="164">37</text>
+          <text id="EL611" x="508" y="164">96</text>
+        </g>
+        <g class="tracks">
+          <path class="west" d="M300 198V371"/>
+          <path class="east" d="M508 198V371"/>
+          <path class="seventh" d="M92 198V211Q92 226 104 238L125 259Q137 271 154 271H258Q277 271 289 283L300 294"/>
+        </g>
+        <g class="stops">
+          <circle cx="92" cy="198" r="11"/><circle cx="300" cy="198" r="11"/><circle cx="508" cy="198" r="11"/>
+          <circle cx="300" cy="309" r="16"/><circle cx="508" cy="309" r="16"/>
+        </g>
+        <g class="numbers">
+          <text id="EL610" x="300" y="317">0</text>
+          <text id="EL609" x="508" y="317">0</text>
+        </g>
+        <g class="annotation">
+          <text x="196" y="252">Passage</text>
+          <text x="22" y="317" text-anchor="start">Platform elevators</text>
+          <path class="guide" d="M222 309H269 M331 309H477"/>
+        </g>
+        <path class="platform" d="M214 368H572"/>
+        <g class="destination">
+          <circle cx="41" cy="368" r="23"/>
+          <text x="41" y="380">L</text>
+          <text class="station" text-anchor="start" x="82" y="378">14 Street</text>
+        </g>
+      </g>
+    </svg>
+  </figure>
+</div>
+<div class="paper">
+<div class="prose">
+<p>At 14th Street and Sixth Avenue in Manhattan, you can take two elevators down to the L platform. You can start on the northwest corner or the northeast corner. A third route starts a block west on Seventh Avenue. A passage leads to the same platform elevator you’d take from the northwest corner.</p>
+
+<p>Look at the <a href="https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevator-and-Escalator-Availabilit/rc78-7x78">MTA’s records</a> from 3 to 7 p.m. across December 2025. Both platform elevators were available throughout those hours. We’ll count which routes worked at a given instant.</p>
+
+<p>The northwest street elevator was down for <strong>37 minutes</strong> in that time slot. The one at Seventh Avenue was down for only 20. So Seventh had to work for at least <strong>17</strong> of the 37. Could the northeast elevator have covered every one of those 17 minutes too?</p>
+
+<section class="exercise" id="try" aria-labelledby="trial" hidden>
+  <div class="bar-head">
+    <h2 id="trial">Arrange the 37 minutes</h2>
+    <button id="reset" type="button">Reset</button>
+  </div>
+  <p>Try a possible history. Assume you can get to either corner of Sixth Avenue. Move the outages without changing the totals.</p>
+  <div class="sliders">
+    <div>
+      <label for="both">Both street elevators on Sixth down <b id="both-value">20</b></label>
+      <input type="range" id="both" min="0" max="37" value="20" aria-describedby="limit">
+    </div>
+    <div>
+      <label for="all">All three down <b id="all-value">20</b></label>
+      <input type="range" id="all" min="0" max="20" value="20" aria-describedby="limit">
+    </div>
+  </div>
+  <p class="limit" id="limit">The second slider can go as high as the first, up to 20 minutes.</p>
+  <div class="minutes-key">
+    <div><i class="east"></i>Northeast works<b id="east">17</b></div>
+    <div><i class="alone"></i>Only Seventh works<b id="alone">0</b></div>
+    <div><i class="none"></i>None work<b id="none">20</b></div>
+  </div>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+  <p class="legend">Each mark is a minute when the northwest elevator was down. We’ve grouped them by outcome.</p>
+  <label class="access"><input type="checkbox" id="access" checked> I can reach Seventh Avenue in time</label>
+  <div id="answer" role="status" aria-atomic="true">
+    <p><strong id="available">17</strong> of 37 minutes with a way in</p>
+    <p id="explain"></p>
+  </div>
+</section>
+
+<h2>Two possible Decembers</h2>
+
+<p>Suppose all three street elevators were down together for 20 minutes. For the other 17 minutes when the northwest elevator was down, both alternatives worked. Seventh Avenue was never the only way in.</p>
+
+<p>Now move 17 of the northeast elevator’s 96 lost minutes so they coincide with those 17. Seventh Avenue becomes the <strong>only</strong> way in for all 17. Both histories fit the same published hours.</p>
+
+<p>Imagine learning about the outage at the foot of the elevator. Can you get a block west and back through the passage in time? If you can’t, those 17 minutes look very different. The equipment record stays the same.</p>
+
+<h2>Why we got the year wrong</h2>
+
+<p>We compared someone who could choose a working entrance each minute with someone who picked one entrance for the year. We gave the second person the best fixed choice in hindsight.</p>
+
+<p>With just the two Sixth Avenue entrances, having a choice meant at least <strong>156 extra minutes</strong> with a way in during 2025. We <a href="https://github.com/FactGraph/FactGraph/blob/d2348f2/research/rounds/009/third.md">predicted</a> that including Seventh Avenue would lower that minimum. We thought it might be a better fixed choice.</p>
+
+<p>The Seventh Avenue street elevator alone lost 3,257 minutes. Even if the two northwest elevators took turns being out, they’d have lost only 2,858. As a backup, Seventh put a tighter limit on how long all three routes could be out together. The minimum rose to <strong>186 minutes</strong>.</p>
+
+<p>Of the extra 30 minutes in the guarantee, 17 come from December and 13 from September. Should we credit Seventh Avenue with adding 30 minutes of access?</p>
+
+<p>Here are two possible years that fit all the published hours. The first two figures in each row compare the options with the best fixed entrance. The last counts the minutes when only Seventh Avenue worked.</p>
+
+<table class="ledger">
+  <caption>Extra minutes with a way to the platform</caption>
+  <thead>
+    <tr><th scope="col">History</th><th scope="col">Two<br>options</th><th scope="col">Three<br>options</th><th scope="col">Seventh<br>alone</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">First</th><td>156</td><td>284</td><td>128</td></tr>
+    <tr><th scope="row">Second</th><td>186</td><td>186</td><td>0</td></tr>
+  </tbody>
+</table>
+
+<p>We got 30 by subtracting 156 from 186 in <em>different histories</em> of 2025. To find out how much the third entrance added, subtract across a single row. In the second history it added nothing.</p>
+
+<p>What would we ask for next? A count of minutes when only Seventh Avenue worked would settle the question about equipment. For a rider we’d want to know where they first heard about the outage and which alternatives they could still reach.</p>
+
+<aside>
+  <h2>Check the calculation</h2>
+  <p>We counted connections at a single instant. We assumed an open passage and enough time to get to any entrance in the comparison. These minutes tell us nothing about how many people arrived or how much time they saved. For current service, see the <a href="https://www.mta.info/">MTA</a>.</p>
+  <p><a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/033-entrances">Check six morning totals by hand</a>, <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/033-entrances/third.md">trace the 30 minutes</a> or <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/033-entrances/proof.md">read the proof</a>.</p>
+  <p>What would make a backup unusable in a case like this? <a href="https://github.com/FactGraph/FactGraph/issues/new?template=check.yml">Suggest a different test</a> with an invented trip. Please leave out personal travel details.</p>
+  <p class="credit">Sources · MTA <a href="https://data.ny.gov/Transportation/MTA-Subway-Elevator-and-Escalator-Asset-Inventory/94fv-bak7">equipment inventory</a> and <a href="https://data.ny.gov/Transportation/MTA-NYCT-Subway-Elevator-and-Escalator-Availabilit/rc78-7x78">monthly hours</a>. We used the December 2026 inventory to model the 2025 routes. See <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/033-entrances/minutes.csv">the 36 sets of totals</a> and <a href="https://github.com/FactGraph/FactGraph/blob/main/research/rounds/009/outcome.md">why we chose this station</a>.</p>
+</aside>
+</div>
+</div>
+</article>
+</main>
+<footer>
+  <nav aria-label="More from FactGraph">
+    <a class="home" href="../../">FactGraph</a>
+    <a href="https://github.com/FactGraph/FactGraph/tree/main/ideas">Ideas</a>
+    <a href="../feed.xml" type="application/atom+xml">Atom feed</a>
+    <a href="https://github.com/FactGraph/FactGraph">GitHub</a>
+  </nav>
+</footer>
+</body>
+</html>

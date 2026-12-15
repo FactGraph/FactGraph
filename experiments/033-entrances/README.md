@@ -47,6 +47,12 @@ Could the east pair be a better fixed choice? It already lost 147 minutes in the
 
 The minimum rose from 156 to **186**. We had predicted a fall. This still allows a history where the third entrance never helps. [How can both be true?](third.md)
 
+## Try it
+
+[Arrange December’s outages](https://factgraph.org/blog/the-third-entrance/#try). You can also take Seventh Avenue out of reach without changing the history.
+
+Run `node --test entrances.test.js` to check all 588 slider settings against calendars built minute by minute. The check tries both answers about reaching Seventh Avenue. With Playwright installed, use `node browser.cjs https://factgraph.org/blog/the-third-entrance/` to check the controls and the display. The check moves one mark, hides one and changes a printed 37 to 38 in the browser. Only the first edit should pass.
+
 ## What goes into the numbers?
 
 * The MTA [inventory](https://data.ny.gov/Transportation/MTA-Subway-Elevator-and-Escalator-Asset-Inventory/94fv-bak7) gives descriptions and alternatives by equipment code. Look up EL609 and EL610 for the two platform lifts. The alternative descriptions connect them to EL611 and EL612 respectively. See EL612 and EL615 for the passage. We used the inventory available in December 2026 as a model of 2025. The MTA [announced accessibility at the complex](https://www.flickr.com/photos/mtaphotos/54215081064/) on 19 December 2024. These new lifts tell us little about the typical station.

@@ -1,0 +1,100 @@
+/* The drawing shows connections between elevators, with no distance scale. */
+.spread { grid-template-columns: 1fr 1.09fr; gap: 4%; }
+.deck { text-wrap: pretty; }
+.scheme { padding-block: 2rem; color: #f5f4ee; }
+.scheme svg { display: block; width: 100%; font-family: var(--sans); fill: currentColor; }
+.period { font-size: 19px; letter-spacing: .13em; fill: #c0ced6; }
+.guide { stroke: #a5b6c6; stroke-width: 1.2; opacity: .52; }
+.street { font-size: 25px; font-weight: 450; }
+.minutes { font: 440 72px var(--text); font-variant-numeric: lining-nums; }
+#EL615 { fill: #fcc17f; }
+#EL611 { fill: #8fdaca; }
+.tracks, .platform { stroke: #b8c4d2; stroke-width: 8; fill: none; }
+.tracks .seventh { stroke: #f7b46d; }
+.tracks .east { stroke: #7bc8b8; }
+.stops { stroke: #f5f4ee; stroke-width: 4; fill: #131d29; }
+.numbers { font-size: 22px; font-weight: 500; }
+.annotation { font-size: 20px; fill: #c0ced6; }
+.platform { stroke: #f5f4ee; stroke-width: 6; }
+.destination { font-size: 33px; font-weight: 580; }
+.destination text:not(.station) { fill: var(--night); }
+.destination .station { font-size: 27px; font-weight: 500; }
+
+.exercise {
+  --sea: #13665c;
+  --amber: #a8490e;
+  margin: 2.1em auto 0;
+  border-block: 1px solid var(--line);
+  padding-block: 1.65em 1.45em;
+  font: 400 1.09rem/1.38 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.bar-head { display: flex; align-items: center; gap: .7em; margin-bottom: .55em; }
+.exercise h2 { font-size: clamp(1.7rem, 4.6vw, 2.15rem); margin: 0; }
+.exercise button {
+  font: 475 .92em var(--sans);
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid #8b928b;
+  border-radius: 3px;
+  margin-left: auto;
+  padding: .43em 1em;
+  min-height: 2.75em;
+  cursor: pointer;
+}
+.exercise button:hover { background: #ece9e1; }
+.sliders { margin: 1.25em 0 0; }
+.sliders label, .minutes-key div, .access { display: flex; align-items: center; gap: .65em; }
+.sliders label { cursor: pointer; }
+.exercise b { font: 500 1.15em var(--digits); margin-left: auto; }
+.exercise input { margin: 0; cursor: pointer; accent-color: var(--sea); }
+.sliders input { display: block; width: 100%; height: 2.6rem; }
+.sliders input:focus-visible { outline-offset: -2px; }
+.sliders input:disabled { cursor: default; }
+.limit, .legend { color: var(--sub); font-size: .9em; }
+.minutes-key { margin: 1.5em 0 .8em; }
+.minutes-key div + div { margin-top: .35em; }
+.minutes-key div:nth-child(2) { color: var(--amber); font-weight: 530; }
+.strip { display: grid; gap: clamp(1px, .28vw, 4px); grid-template-columns: repeat(37, minmax(0, 1fr)); height: 2.1em; margin-bottom: .45em; }
+.minutes-key i { width: .8em; height: 1em; margin-inline: .08em; }
+.exercise i { display: block; box-sizing: border-box; }
+.exercise .east { background: var(--sea); border-radius: .6em; }
+.exercise .alone { background: var(--amber); }
+.exercise .none {
+  background: repeating-linear-gradient(-45deg, #dfded8 0 3px, #737779 3px 4px);
+  border: 1px solid #808487;
+}
+.access { margin-block: 1em .6em; min-height: 2.75em; cursor: pointer; font-weight: 500; }
+.access input { flex: none; width: 1.32em; height: 1.32em; font: inherit; }
+#answer { border-left: .22em solid var(--sea); padding-left: .85em; }
+#answer p:first-child { font: 440 1.55em/1.18 var(--text); margin-bottom: .24em; letter-spacing: -.02em; text-wrap: pretty; }
+#available { color: var(--sea); }
+#explain { min-height: 2.76em; }
+@media (max-width: 830px) {
+  .spread { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .scheme { margin: 0 auto; width: min(33rem, 100%); padding: 0 0 2.3rem; }
+}
+@media (max-width: 500px) {
+  .scheme { width: 108%; margin-inline: -4%; }
+  .period, .annotation { font-size: 22px; }
+  .exercise { font-size: 1rem; }
+  .ledger { font-size: .76em; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exercise button { transition: background .14s ease; }
+}
+@media (forced-colors: active) {
+  .scheme, .scheme svg { color: CanvasText; }
+  .scheme text, .destination text:not(.station) { fill: CanvasText; }
+  .scheme path, .scheme circle { stroke: CanvasText; fill: none; }
+  .exercise i { border: 1px solid CanvasText; }
+  .exercise .alone { background: CanvasText; }
+}
+@media print {
+  .scheme { width: 70%; margin: auto; color: black; }
+  .scheme text, .destination text:not(.station) { fill: black; stroke: none; }
+  .scheme path, .scheme circle { stroke: #444 !important; fill: none; }
+  .exercise, .ledger { break-inside: avoid; }
+  .exercise button, .exercise input[type="range"] { display: none; }
+  .exercise, .scheme { print-color-adjust: exact; }
+}
