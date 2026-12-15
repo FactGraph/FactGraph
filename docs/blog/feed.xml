@@ -4,7 +4,7 @@
   <title>FactGraph research notes</title>
   <link rel="self" type="application/atom+xml" href="https://factgraph.org/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://factgraph.org/research-notes/"/>
-  <updated>2026-12-16T10:21:10+13:00</updated>
+  <updated>2026-12-16T10:21:24+13:00</updated>
   <author>
     <name>FactGraph</name>
     <uri>https://factgraph.org/</uri>
@@ -51,9 +51,9 @@
     <title>The question we skipped</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-question-we-skipped/"/>
     <published>2026-12-15T20:54:09+13:00</published>
-    <updated>2026-12-16T10:21:10+13:00</updated>
+    <updated>2026-12-16T10:21:24+13:00</updated>
     <category term="Logic"/>
-    <summary>We tried a shorter interview on 388 sets of Swiss rail choices. It missed all 77 that contradicted our model. Which question would you put back?</summary>
+    <summary>We replayed a Swiss rail survey and skipped questions we thought we could answer. We missed all 77 interviews that contradicted our model. Which question would you put back?</summary>
   </entry>
   <entry>
     <id>https://factgraph.org/blog/the-third-entrance/</id>
