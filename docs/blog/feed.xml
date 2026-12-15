@@ -4,7 +4,7 @@
   <title>FactGraph research notes</title>
   <link rel="self" type="application/atom+xml" href="https://factgraph.org/blog/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://factgraph.org/research-notes/"/>
-  <updated>2026-12-16T10:06:26+13:00</updated>
+  <updated>2026-12-16T10:15:37+13:00</updated>
   <author>
     <name>FactGraph</name>
     <uri>https://factgraph.org/</uri>
@@ -51,44 +51,44 @@
     <title>The question we skipped</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-question-we-skipped/"/>
     <published>2026-12-15T20:54:09+13:00</published>
-    <updated>2026-12-16T10:06:26+13:00</updated>
+    <updated>2026-12-16T10:15:37+13:00</updated>
     <category term="Logic"/>
-    <summary>We replayed 388 rail interviews. Every answer we heard fit our theory. The passengers had already given us 77 sets of answers that proved it wrong.</summary>
+    <summary>When we shortened a Swiss rail survey, we missed all 77 interviews that contradicted our model. Which question would you put back?</summary>
   </entry>
   <entry>
     <id>https://factgraph.org/blog/the-third-entrance/</id>
     <title>The third entrance</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-third-entrance/"/>
     <published>2026-12-15T18:16:52+13:00</published>
-    <updated>2026-12-16T10:06:26+13:00</updated>
+    <updated>2026-12-16T10:15:37+13:00</updated>
     <category term="Logic"/>
-    <summary>We thought a third subway entrance guaranteed 30 extra minutes of access. Then we found a way to make every one of those minutes disappear.</summary>
+    <summary>Including a third entrance raised our minimum by 30 minutes. Could the other two entrances have covered every one of those minutes?</summary>
   </entry>
   <entry>
     <id>https://factgraph.org/blog/the-same-27/</id>
     <title>Were they the same 27?</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-same-27/"/>
     <published>2026-12-15T15:30:08+13:00</published>
-    <updated>2026-12-16T10:06:26+13:00</updated>
+    <updated>2026-12-16T10:15:19+13:00</updated>
     <category term="Evidence"/>
-    <summary>A brain scan study counted 27 people who showed a drop in activity for faces and 27 for invented symbols. Did anyone respond to both?</summary>
+    <summary>In one brain region, 27 people showed a drop in activity when they saw faces. For made-up letters the count was 27 again. Could the groups be completely different?</summary>
   </entry>
   <entry>
     <id>https://factgraph.org/blog/when-no-studies-remain/</id>
     <title>When no studies remain</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/when-no-studies-remain/"/>
     <published>2026-12-15T12:15:07+13:00</published>
-    <updated>2026-12-16T10:06:26+13:00</updated>
+    <updated>2026-12-16T10:15:19+13:00</updated>
     <category term="Evidence"/>
-    <summary>After researchers removed retracted trials, 218 analyses counted as changing both direction and statistical significance. In how many could you still calculate a result?</summary>
+    <summary>A study counted 218 analyses where both the direction of the result and its statistical significance changed. How many had a result left to compare?</summary>
   </entry>
   <entry>
     <id>https://factgraph.org/blog/the-error-in-the-corrections/</id>
     <title>The error in the corrections</title>
     <link rel="alternate" type="text/html" href="https://factgraph.org/blog/the-error-in-the-corrections/"/>
     <published>2026-12-15T10:22:37+13:00</published>
-    <updated>2026-12-16T10:06:26+13:00</updated>
+    <updated>2026-12-16T10:15:19+13:00</updated>
     <category term="History"/>
-    <summary>The proofreaders had the right answer. Then, according to an account from 1827, they checked it against other books and changed it back to the wrong one.</summary>
+    <summary>Page 35 of Charles Babbage’s book ends a number in 40. The errata say 39. The astronomers who published a list of corrections say 40. Who would you trust?</summary>
   </entry>
 </feed>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>When no studies remain · FactGraph</title>
-  <meta name="description" content="After researchers removed retracted trials, 218 analyses counted as changing both direction and statistical significance. In how many could you still calculate a result?">
+  <meta name="description" content="A study counted 218 analyses where both the direction of the result and its statistical significance changed. How many had a result left to compare?">
   <meta name="theme-color" content="#0b1017">
   <link rel="canonical" href="https://factgraph.org/blog/when-no-studies-remain/">
   <link rel="alternate" type="application/atom+xml" title="FactGraph research notes" href="../feed.xml">
@@ -18,7 +18,7 @@
   <meta property="og:title" content="When no studies remain">
   <meta property="og:url" content="https://factgraph.org/blog/when-no-studies-remain/">
   <meta property="og:site_name" content="FactGraph">
-  <meta property="og:description" content="After researchers removed retracted trials, 218 analyses counted as changing both direction and statistical significance. In how many could you still calculate a result?">
+  <meta property="og:description" content="A study counted 218 analyses where both the direction of the result and its statistical significance changed. How many had a result left to compare?">
   <meta property="og:image" content="https://factgraph.org/blog/when-no-studies-remain/counts.png">
   <meta property="og:image:alt" content="Of 218 analyses counted as changing both ways, 203 had no studies left. In 15 the numbers crossed both thresholds.">
   <meta name="twitter:card" content="summary_large_image">
@@ -37,21 +37,21 @@
   <div class="intro">
     <p class="eyebrow">Evidence <span>Note 02</span></p>
     <h1>When no <em>studies remain</em></h1>
-    <p class="deck">After researchers removed retracted trials, 218 analyses counted as changing both direction and statistical significance. In how many could you still calculate a result?</p>
+    <p class="deck">A study counted 218 analyses where both the direction of the result and its statistical significance changed. How many had a result left to compare?</p>
     <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
   </div>
   <img class="split" src="counts.png" width="1500" height="1072" fetchpriority="high" alt="Of 218 analyses counted as changing both ways, 203 had no studies left. In 15 the numbers crossed both thresholds.">
 </div>
 <div class="paper">
 <div class="prose">
-<p>You’re updating a review when a journal withdraws a trial. A colleague tells you the result has changed direction. You might expect the new estimate to be on the other side of zero. In one of the two cases below, there’s no new estimate at all.</p>
+<p>A journal retracts a trial you used in a review. Do you need to explain why the effect now points the other way, or find some evidence to replace the trial? The same tick in a spreadsheet can send you on either errand.</p>
 <p>Open <a href="https://osf.io/ukg3j/">the workbook</a> that Xu and colleagues published with their <a href="https://www.bmj.com/content/389/bmj-2024-082068.full">study in <i>The BMJ</i></a>. Choose the sheet called <i>Remove dup</i> and go to row 449.</p>
 
 <p>There were two trials. The researchers combined their results and got a mean difference of −3.96. One trial was retracted. When they took it out, the estimate moved to +0.40. The P value went from 0.04 to 0.94.</p>
 
 <p>Two things changed. The estimate went from negative to positive. The P value went from below 0.05 to above it, so the result lost statistical significance by the study’s rule.</p>
 
-<p>Now look at row 101.</p>
+<p>Now look at row 101. Would you count that one as a reversal too?</p>
 
 <table class="ledger">
   <caption>Two analyses in the workbook before and after excluding retracted trials</caption>
@@ -82,7 +82,7 @@
 
 <fieldset class="try-row">
   <legend>Try a value for O2391</legend>
-  <p class="helper">Change just this entry. Keep the authors’ comparisons on every other row.</p>
+  <p class="helper">Which totals will move if you choose 0.049? Only this entry changes. Try 0.051 next.</p>
   <div class="pick">
     <label><input type="radio" name="before" value="low">0.049</label>
     <label><input type="radio" name="before" value="printed" checked>0.05</label>
@@ -113,7 +113,7 @@
 
 <aside>
   <h2>Check the rows</h2>
-  <p>Download the <a href="https://osf.io/ukg3j/">authors’ workbook</a> and our <a href="worksheet.xlsx" download>blank worksheet (Excel, 910 kB)</a>. Copy <span class="num">A2:S3903</span> from <i>Remove dup</i>. In the blank workbook, paste values only at cell A2 on the <i>Entries</i> tab. The <i>Readout</i> tab shows the totals. To find the 15 numerical cases, filter column AF for 1.</p>
+  <p>Download the <a href="https://osf.io/ukg3j/">authors’ workbook</a> and our <a href="worksheet.xlsx" download>blank worksheet (Excel, 910 kB)</a>. Copy <span class="num">A2:S3903</span> from <i>Remove dup</i>. In the blank workbook, paste values only at cell A2 on the <i>Entries</i> tab. The <i>Readout</i> tab shows the totals. Return to <i>Entries</i> and filter column AF for 1 to see the 15 numerical cases. Clear that filter and set column W to 1 to see the 203 empty analyses.</p>
   <p>Our <a href="https://github.com/FactGraph/FactGraph/tree/main/experiments/029-retractions">methods and Python checks</a> give the row identifiers, the formulas and the exceptions in the data. Eight rows contain a P field outside the range from zero to one. We kept the authors’ numerical comparisons.</p>
   <p>The authors report 3.9% for both changes after accounting for clustering. The raw fraction is 218 out of 3,902, or 5.6%. We checked the raw counts. We did not refit their statistical model, reanalyse the trials or assess treatment decisions.</p>
   <p class="credit">Source · Xu and colleagues, <a href="https://doi.org/10.1136/bmj-2024-082068">VITALITY Study I</a>, <i>The BMJ</i>, 2025. Their decision to share both data files and the analysis code made this check possible.</p>
