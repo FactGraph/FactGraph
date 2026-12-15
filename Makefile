@@ -209,7 +209,7 @@ proof-directions proof-pairs proof-two-deletions:
 	  if test "$@" = proof-two-deletions; then \
 	    src=../../papers/two-deletions/lean; \
 	    for name in Arithmetic Sizes Prices PricesLarge PairsGraph Cut Minimal Leaf Payments Restrictions Finish Orders OrderCount Account Every Threefold Simplex SetCore TwoCore HalfCertificate Pentagon TwoAudit; do \
-	      lean -DwarningAsError=true -R "$src" -o "$out/$name.olean" "$src/$name.lean"; \
+	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'
 
