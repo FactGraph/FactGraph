@@ -47,3 +47,19 @@ We [allowed forty minutes](formal.md) from 06:07 UTC. At 06:21 Lean had checked 
 I tried restricting the equality check to reply rows. Lean rejected the modified statement with the existing proof. A failure to compile wouldn't show that the statement was false. The single reply $H+X=2L$ does. Try $(H,X,L)=(1,1,1)$ and then $(2,0,1)$. The first fits. The second reaches the ceiling but gives X zero value. Every genuine fit falls short even though the only reply was a tie.
 
 This leaves a practical question. A short sum bounds the number of replies a reader has to **add**. The reader still needs a way to check that all the replies can fit together. How large do the values in the two lists have to be?
+
+## How a chain lost
+
+At 06:24 UTC I [predicted](lists.md) that a chain of strict wins might give the largest numbers needed to reproduce a record. A quick enumeration broke it at 06:26. I sorted all basket totals from small integer lists and looked for an ordering missing from the shorter lists. At width three I found one from $(2,5,14)$ on three types. The prediction allowed only 13. Three wins suffice to explain the failure.
+
+$$
+Y>2X,\qquad 3Y>H,\qquad H+X>3Y.
+$$
+
+The last two leave room for an integer strictly between H and H plus X, so X is at least two. Then $H\ge3Y-X+1\ge5X+4\ge14$. Setting $X=2,Y=5,H=14$ works.
+
+Gemini independently found a failure at width two. Use $Y>2X$, $2Y>H$ and $H+X>2Y$. The smallest fit is $(2,5,9)$ against a prediction of seven. My enumeration had stopped at eight on those inputs. I had treated the looser guess as a safe place to stop. It was wrong too. The [two-type example](../../../experiments/034-priority/lists.md) is simpler still.
+
+The mistake was to assume some value could stay at one when every strict gap also had to be at least one. In that case there would be room for only $n-1$ independent tight comparisons. In fact there is room for $n$. The [new bound](../../../experiments/034-priority/lists.md#why-the-extra-comparison-matters) changes by a factor approaching $n$ in the worst case. Gemini checked the construction on paper. I wouldn't spend another hour on improving the last few digits. The result already tells a second researcher how much arithmetic they might be asked to check.
+
+[Replay the search](integers.py) with `python3 -B research/rounds/010/integers.py`. It compares all baskets on distinct increasing positive values. A list matching the full order would have to preserve that order on the single items too. The replay also tests all 576 examples from two through 25 types and widths two through 25. Each margin is one. Reversing the order of the replies preserves the fit. Reducing the largest value by one breaks it. The [paper proof](../../../experiments/034-priority/lists.md) covers other sizes and changes to several values at once.

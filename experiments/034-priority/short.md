@@ -6,7 +6,7 @@ Suppose a researcher says the least upper bound on H is 5 in units of L. Ask for
 2. A list reaching 5 when wins may become ties. Keep exact ties. Set L to one and allow zero for any other item.
 3. A sum of replies proving H cannot be worth more than 5.
 
-The first two lists matter. An inconsistent record could imply anything. A sum proving a limit of 5 would also be valid when the real limit was 3. With L set to one in both lists, moving from the second list even a little towards the first gives a genuine fit. So we can approach 5 as closely as we like.
+Both [lists can use whole numbers](lists.md) if we allow a different unit for each list. The first two lists matter. An inconsistent record could imply anything. A sum proving a limit of 5 would also be valid when the real limit was 3. With L set to one in both lists, moving from the second list even a little towards the first gives a genuine fit. So we can approach 5 as closely as we like.
 
 ## What goes in the sum
 
