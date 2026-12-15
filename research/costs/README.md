@@ -181,6 +181,12 @@ The forecast was 400 seconds. The run took **404.742 seconds**, a miss of 4.742 
 
 In [round eleven](../rounds/011/cost.md) we forecast under 100 seconds for two proof targets on a warm machine. We measured 51.897 seconds. The run took 112.477 seconds from pickup including the other checks and deliberate errors. We left most of the suite out. The forecast for the next complete run stays at **405 seconds**.
 
+## Sixteenth scored run
+
+[The rail calculation and proof](https://github.com/FactGraph/FactGraph/commit/94c90e44aa0982a6a8c6aa161b9e8bf862461af7) passed on 15 December. The log opened at 07:15:52.167 UTC. Pickup came at 07:15:52 and fetching began at 07:16:03. Verification ran from 07:16:08 to 07:23:38. The last write was at 07:23:39.151. We counted 196 Rust, 396 Python and 51 JavaScript test invocations. The [survey replay](../../experiments/035-rail/method.md) ran separately.
+
+We forecast 405 seconds. The run took **466.984 seconds**, a miss of 61.984 seconds. The build now includes both the interview and hidden answer proofs. We can't tell from this log how much time each added. The next forecast is **467 seconds** for a comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.

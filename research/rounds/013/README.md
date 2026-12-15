@@ -25,3 +25,5 @@ I expect at least 350 forced choices beyond the single-answer test. I expect ove
 Spend thirty minutes on a first check. Compare a calculation using small determinants with direct feasibility checks in [Z3](https://theory.stanford.edu/~nikolaj/programmingz3.html). Stop to investigate any disagreement. If the combined reasons help, try to explain a success and a failure using short sums that a survey designer could check by hand. If they rarely help, keep the simpler test. One wrong reconstruction is enough to rule out treating logical necessity under the proposed model as a safe substitute for asking the person. We won't recommend skipping questions on this evidence.
 
 The alternative is to write about [absolute priority](../011/common.md). First see how far our assumptions about comparing two options get us on real choices.
+
+[Read the results](results.md) · [Repeat the test](../../../experiments/035-rail/method.md)

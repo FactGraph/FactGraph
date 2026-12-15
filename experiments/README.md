@@ -62,6 +62,7 @@ Open <http://127.0.0.1:48318/>. The [1795 observation](001-lalande/), [missing r
 - [Were they the same people?](030-overlap/) How many participants showed a response in one region for every category? What changes if each category can use a different region?
 - [Two entrances to the L platform](033-entrances/) How much does having another route help when we can't see when lifts failed together?
 - [Small choices and a billion people](034-priority/) How large a trade-off can follow from a few choices about small groups?
+- [When eight answers point the wrong way](035-rail/) How well do eight choices between trains predict a ninth?
 - [Would knowing one answer help you guess another?](031-pairing/) A prediction can beat a shuffle and still lose to a guess that ignores the person's reply.
 
 ## Check the code

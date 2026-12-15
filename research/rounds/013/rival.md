@@ -14,3 +14,5 @@ For each person use none of their replies to pick either rival. A rival gets to 
 I expect the two stronger rivals to gain at least five percentage points in accuracy just by restricting them to our 1,466. My bet is that the personal prediction still wins over half the disagreements against each on those 1,466. On the 227 extra cases I am less sure. If we lose either comparison there, we have a reason to look for better grounds to combine replies.
 
 We are testing a new explanation after seeing the results. We can't make this an independent validation by hiding an answer a second time. The practical question is whether to recommend studying this method on another survey. The choice of questions to answer uses the person's other replies even when we let a common rule predict the answers.
+
+[Read the results](results.md) · [Repeat the test](../../../experiments/035-rail/method.md)
