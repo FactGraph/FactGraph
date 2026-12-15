@@ -139,6 +139,14 @@ import Sphere
 #guard_msgs in
 #print axioms Exchanges.Chart.eventual
 
+/-- info: 'Exchanges.Chart.count_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Chart.count_example
+
+/-- info: 'Exchanges.Chart.strict_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Exchanges.Chart.strict_example
+
 /-- info: 'Exchanges.Chart.Tests.tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Exchanges.Chart.Tests.tight

@@ -16,15 +16,26 @@ variable {I α ι : Type} [Fintype I] [Fintype α] [DecidableEq α] [Fintype ι]
 
 variable {J : Finset α}
 
-def limit (b d : ℕ) := d * bound (d+2*b) b
+def limit (b d : ℕ) := d * bound (d+2*(b-1)) (b-1)
+
+/-- On the slice where row a is positive, discard it before counting
+the remaining hits. Keep its index so that all the other labels agree. -/
+def dropRow (v : α → V I) (a i : α) : V I := if i = a then 0 else v i
+
+theorem after_drop (v : α → V I) (a : α) (y : V I) :
+    positive (dropRow v a) y = (positive v y).erase a := by
+  ext j
+  by_cases same : j = a
+  · simp [positive,dropRow,same,Hemisphere.flip (0 : V I) y]
+  · simp [positive,dropRow,same]
 
 theorem Selected.detect (s : Selected v w g Y P) (clean : P.clean A Y ∅)
     (hy : y ∈ boundary v g (Y \ (A \ J))) (ne : y ≠ 0) :
-    ∃ a ∈ J, 0 < row (v a) y := by
+    ∃ a ∈ J, a ∈ A ∧ 0 < row (v a) y := by
   have on : y ∈ boundary v g Y :=
     ⟨hy.1,fun l hl => hy.2 l fun h => hl (mem_sdiff.mp h).1⟩
   obtain ⟨a,ha,yes⟩ := (s.signs on ne clean).1
-  refine ⟨a,?_,yes⟩
+  refine ⟨a,?_,ha,yes⟩
   by_contra out
   exact yes.ne' (hy.2 a fun mem => (mem_sdiff.mp mem).2 (mem_sdiff.mpr ⟨ha,out⟩))
 
@@ -37,7 +48,7 @@ theorem Selected.rank (s : Selected v w g Y P) (clean : P.clean A Y ∅) (J : Fi
     apply Subtype.ext
     by_contra diff
     have ne : (x : V I) - (z : V I) ≠ 0 := sub_ne_zero.mpr diff
-    obtain ⟨a,ha,yes⟩ := s.detect clean (W.sub_mem x.property z.property) ne
+    obtain ⟨a,ha,_,yes⟩ := s.detect clean (W.sub_mem x.property z.property) ne
     have same : row (v a) x = row (v a) z := congrFun eq ⟨a,ha⟩
     rw [map_sub,same,sub_self] at yes
     exact lt_irrefl _ yes
@@ -50,26 +61,46 @@ theorem Selected.bounded (s : Selected v w g Y P) (hb : 2 ≤ b) (pre : P.presen
   let W := boundary v g (Y \ (A \ J))
   have clean := Selected.valid hb pre large (few.trans dr)
   have rank := (s.rank clean J).trans few
-  have full (a : α) (y : W) (h : row (-v a) y < 0) : b+1 ≤ (positive v y).card := by
-    apply s.tests.span
-    intro eq
-    simp [eq] at h
-  have compress := fun i => bound_in v (-v i) W rank (full i)
+  have live (a : α) (y : V I) (h : row (-v a) y < 0) : a ∈ positive v y := by
+    rw [Hemisphere.flip,map_neg,Hemisphere.flip] at h
+    exact mem_filter.mpr ⟨mem_univ _,by simpa using h⟩
+  have full (a : α) (y : W) (h : row (-v a) y < 0) :
+      b-1+1 ≤ (positive (dropRow v a) y).card := by
+    rw [after_drop,card_erase_of_mem (live a y h)]
+    have ne : (y : V I) ≠ 0 := by
+      intro eq
+      simp [eq] at h
+    have := s.tests.span y ne
+    omega
+  have compress := fun i => bound_in (dropRow v i) (-v i) W rank (full i)
   let U := fun i => Classical.choose (compress i)
   have data := fun i => Classical.choose_spec (compress i)
   have sub : omitted P ⊆ J.biUnion U := by
     intro l hl
     have hy : w l ∈ W := s.confined hb pre large (few.trans dr) hl
-    obtain ⟨a,ha,live⟩ := s.detect clean hy (s.at_omission hl).2.1
+    obtain ⟨a,ha,inA,yes⟩ := s.detect clean hy (s.at_omission hl).2.1
     have eq : row (-v a) (w l) < 0 := by
       rw [Hemisphere.flip,map_neg,Hemisphere.flip]
-      simpa using live
-    have hit : l ∈ positive v (w l) := mem_filter.mpr ⟨mem_univ _,s.tests.hit l⟩
-    exact mem_biUnion.mpr ⟨a,ha,(data a).2 ⟨w l,hy⟩ eq (s.tests.few l) hit⟩
+      simpa using yes
+    have distinct : l ≠ a := by
+      rintro rfl
+      obtain ⟨i,_,same,_⟩ := clean
+      rw [←same] at inA
+      apply (mem_sdiff.mp hl).2
+      apply mem_union_left
+      rcases mem_union.mp inA with left | right
+      · exact (mem_inter.mp left).2
+      · exact P.inside i right
+    refine mem_biUnion.mpr ⟨a,ha,(data a).2 ⟨w l,hy⟩ eq ?_ ?_⟩
+    · rw [after_drop,card_erase_of_mem (live a _ eq)]
+      have := s.tests.few l
+      omega
+    · rw [after_drop]
+      exact mem_erase.mpr ⟨distinct,mem_filter.mpr ⟨mem_univ _,s.tests.hit l⟩⟩
   calc
     _ ≤ (J.biUnion U).card := card_le_card sub
     _ ≤ ∑ j ∈ J, (U j).card := card_biUnion_le
-    _ ≤ ∑ _ ∈ J, bound (d+2*b) b := sum_le_sum fun i _ => (data i).1
+    _ ≤ ∑ _ ∈ J, bound (d+2*(b-1)) (b-1) := sum_le_sum fun i _ => (data i).1
     _ ≤ _ := by
       rw [sum_const,smul_eq_mul]
       exact Nat.mul_le_mul_right _ few
