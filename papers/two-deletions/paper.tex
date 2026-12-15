@@ -1,0 +1,746 @@
+% FactGraph, December 2026. All figures and references are in this file.
+% Run tectonic paper.tex or run pdflatex twice. No shell escape is needed.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=24mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\fi
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{162538}
+\definecolor{teal}{HTML}{006457}
+\definecolor{pale}{HTML}{E5EAF0}
+\definecolor{slate}{HTML}{46576A}
+\hypersetup{pdftitle={How many points suffice after two deletions?},
+  pdfsubject={The Caratheodory number of the two-core in every positive dimension},
+  pdfauthor={FactGraph},pdfkeywords={convex hulls, two deletions, Helly, Caratheodory, set pairs, Lean},
+  colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,bookmarksnumbered=true}
+\urlstyle{same}
+\makeatletter
+\def\@oddhead{\color{slate}\small\sffamily
+  \href{https://factgraph.org}{\textbf{FactGraph}}\enspace\textperiodcentered\enspace
+  Convex geometry\hfill Two deletions\enspace / \enspace\thepage}
+\def\@evenhead{\@oddhead}
+\def\@oddfoot{}
+\def\@evenfoot{}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.2ex plus -.6ex minus -.2ex}
+  {1.2ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
+\newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/two-deletions}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/3b075bf51ee973e8067d2584ea9dc8926d79d4d7/papers/two-deletions/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\prev}[2]{\href{https://github.com/FactGraph/FactGraph/blob/3b075bf51ee973e8067d2584ea9dc8926d79d4d7/papers/set-pairs/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\hits}{\mathcal H}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/3b075bf51ee973e8067d2584ea9dc8926d79d4d7/#1}{#2}}
+\newcommand{\nb}{\Gamma}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\edge}{\mathcal E}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.115}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Main result}{front}
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
+\vspace{5mm}
+\noindent{\fontsize{22}{27}\selectfont\bfseries How many points suffice after two deletions?\par}
+\smallskip
+\noindent{\large The Carath\'eodory number of the two-core in every positive dimension}\par
+\medskip
+\noindent{\sffamily FactGraph\, |\, AI research team\hfill\small \href{\repo}{Source, Lean proofs and verification guide}}\par
+\bigskip
+\noindent\key{Abstract.}
+Suppose a point stays in the convex hull of a finite set after the
+removal of any two elements. How few elements can we keep in advance
+and still give the same guarantee? We determine the worst case in
+every dimension. The proof counts the orders left unused in
+Bollob\'as's set-pairs argument. When the short sides have size two,
+we can bound the loss using the degrees of their endpoints. This also
+gives the exact Helly number with two exceptions, even for proper
+closed half-spaces. We give a finite arithmetic check and a Lean proof.
+
+\linehead{The question.}
+For a finite $X\subset\RR^d$ define its $b$-core by
+\[
+ \operatorname{core}_b X=\bigcap_{R\subseteq X,\ |R|\le b}
+                    \operatorname{conv}(X\setminus R).
+\]
+Write $f(d,b)$ for the least integer such that whenever
+$x\in\operatorname{core}_b X$, some $Y\subseteq X$ with
+$|Y|\le f(d,b)$ satisfies $x\in\operatorname{core}_b Y$.
+
+\begin{theorem}\label{thm:core}
+For every $d\ge1$, put $s=\lfloor(d+2)/3\rfloor$ and $p=d+2-s$. Then
+\[
+ \boxed{\displaystyle f(d,2)=\max\left\{3(d+1),\quad p+s\binom p2\right\}.}
+\]
+The same value holds for finite lists with repeated entries.
+\end{theorem}
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Dimension $d$ &1&2&3&4&5&6&7&8&9\\
+\midrule
+$3(d+1)$ &6&9&12&15&18&21&24&27&30\\
+$p+s\binom p2$ &3&6&10&16&25&36&51&70&92\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent This answers the first question of B\'ar\'any and Kalai
+\cite[Problem 7.4]{BK}. The other asks for $f(3,b)$ with $b$ variable.
+B\'ar\'any and Perles \cite{BP} already knew the first two columns
+and proved lower bounds of the right order in large dimension.
+Our earlier argument \cite{Pairs} gave the formula for $d\ge40\,000$.
+Here we give the proof from the beginning.
+
+\clearpage
+\section{Why there are two terms}\label{sec:why}
+Call a finite indexed family of convex sets an \emph{obstruction} if
+every point misses at least three members. It is minimal if removing
+any one member destroys this property. For $N\ge4$ write
+\begin{equation}\label{eq:W}
+ p=N-\lfloor N/3\rfloor,\qquad W_N=p+(N-p)\binom p2.
+\end{equation}
+\begin{theorem}\label{thm:helly}
+In dimension $l\ge1$ a minimal obstruction has at most $W_{l+3}$
+members. Proper closed half-spaces attain this bound.
+\end{theorem}
+
+\noindent Equivalently, if each subfamily of at most that size has a
+point in all but at most two of its sets, so does the full family.
+We prove the upper bound on pages~\pageref{sec:pair}--\pageref{sec:small}.
+For dimension zero an obstruction needs just three empty sets.
+
+\linehead{Proof of the upper bound in Theorem~\ref{thm:core}.}
+Translate $x$ to zero. Keep a minimal list $v_1,\ldots,v_m$ retaining
+zero in the two-core. For a direction $w$ put
+\[
+ I(w)=\{i:v_i\cdot w\ge0\}.
+\]
+Membership is equivalent to $|I(w)|\ge3$ for all $w$.
+If there are fewer, delete them. Conversely, a surviving hull missing
+zero can be strictly separated from it. For an empty survivor list
+the violation is immediate. Minimality now gives for each $i$ a
+witness $w_i$ with $i\in I(w_i)$ and $|I(w_i)|=3$.
+
+\linehead{Case 1.} No $g$ satisfies all the conditions $g\cdot w_i>0$.
+By Helly's theorem at most $d+1$ of them are already inconsistent.
+The corresponding triples cover all entries. If they missed $j$, then
+$g=-v_j$ would satisfy those conditions. Thus $m\le3(d+1)$.
+
+\linehead{Case 2.} Such a $g$ exists. Scale each witness by a positive
+factor onto the affine plane $g\cdot w=1$. The convex sets given
+there by
+\[
+                  v_i\cdot w<0\qquad(1\le i\le m)
+\]
+form a minimal obstruction. Every point violates at least three
+inequalities and deleting $i$ leaves just two violations at its witness.
+For $d\ge2$, Theorem~\ref{thm:helly} gives $m\le W_{d+2}$.
+For $d=1$ the plane is a point, giving $m\le3$.
+Pages~\pageref{sec:build}--\pageref{sec:four} give the matching examples.
+
+\clearpage
+\section{From convex sets to pairs}\label{sec:pair}
+\begin{theorem}\label{thm:pair}
+Let $n\ge2$. Suppose a finite list of pairs satisfies
+\begin{equation}\label{eq:cross}
+ |E_i|\le n,\qquad |B_i|=2,\qquad
+ E_i\cap B_j=\varnothing\ \Longleftrightarrow\ i=j .
+\end{equation}
+Then $|\bigcup_i(E_i\cup B_i)|\le W_{n+2}$. Equality is possible
+with every $|E_i|=n$ and every element in some $E_i$.
+\end{theorem}
+
+\linehead{Attainment.} Use Tuza's construction \cite{T,IK}.
+Take $N=n+2$ in \eqref{eq:W} and choose a set $U$ of $p$ points.
+For every two-element $T\subset U$, add a private set $P_T$ of $N-p$
+fresh points and use
+\[
+          B_T=T,\qquad E_T=(U\setminus T)\cup P_T.
+\]
+Each other pair of points in $U$ has an element outside $T$.
+Since $p\ge3$, every point belongs to at least one long side.
+
+\linehead{Critical hypergraphs.}
+A transversal meets every edge. A finite hypergraph of nonempty
+edges has transversal number at least three if every two vertices
+or fewer miss some edge. Suppose it has this property and loses it
+on deleting any edge. For each edge $E_i$ choose a transversal $B_i$
+of the remaining edges of size at most two. It misses $E_i$.
+Adding one vertex of $E_i$ meets all edges, so $|B_i|=2$ and the
+transversal number is three. This is Tuza's reduction \cite{T,IK}.
+For edges of size at most $n$, Theorem~\ref{thm:pair} therefore
+bounds the size of their union by $W_{n+2}$.
+
+\linehead{The upper bound in Theorem~\ref{thm:helly}.}
+Use the indices of the convex sets as vertices. Take as edges all
+subfamilies of at most $n=l+1$ members with empty intersection.
+By Helly, deleting at most two indices leaves some such edge.
+Keep an inclusion-minimal list of edges with this property.
+Its union contains every index. Indeed, if it omitted one, removing
+that set would leave an obstruction, contradicting minimality of
+the original family. The preceding bound now applies.
+
+This reduction is classical \cite{E,MO,KL}. It also proves sharpness
+for critical hypergraphs once we attain Theorem~\ref{thm:helly}.
+We turn to the count of all elements in \eqref{eq:cross}.
+
+\clearpage
+\section{The graph on the short sides}\label{sec:graph}
+Make each $B_i$ an edge. This gives a simple graph $G$ since
+\eqref{eq:cross} makes the $B_i$ distinct. Discard isolated vertices
+here and after any deletion. Write $\nb(u)$ for the neighbours of $u$.
+
+A \emph{support} of $e=uv$ is a set containing $u,v$ whose other
+members meet every edge except $e$. Fix one smallest support $S_e$
+for each edge before making any counts. Write $r_e=|S_e|$. All
+neighbours of either endpoint belong to $S_e$. Put $N=n+2$.
+The set $B_i\cup(E_i\cap V(G))$ is a support, so $r_{B_i}\le N$.
+Moreover $E_i$ has at most $N-r_{B_i}$ elements outside the graph.
+Hence the ground set has size at most
+\begin{equation}\label{eq:score}
+     C_N(G)=|V(G)|+\sum_{e\in E(G)}(N-r_e).
+\end{equation}
+Conversely, if every $r_e\le N$, use $S_e\setminus e$ and $N-r_e$
+fresh elements for the long side of $e$. This realizes the score.
+
+This reduction appears in Jobson, K\'ezdy and Lehel \cite[Lemma 1]{JKL}.
+Their truncated cover number is $r_e-2$ and their weight is $N-r_e$.
+They also use deletion of edges of weight zero.
+
+\begin{lemma}\label{lem:peak}
+Use $W_2=2$, $W_3=4$ and \eqref{eq:W} for $N\ge4$.
+Then $W_N\ge W_{N-1}+2$ for $N\ge3$. For $N\ge4$,
+\[
+ W_N=\max_{2\le r\le N}\left\{r+(N-r)\binom r2\right\}.
+\]
+\end{lemma}
+\begin{proof}
+The forward difference at $r$ is $1+r(2N-3r-1)/2$.
+It is positive up to $r=p-1$ and negative from $r=p$ onward.
+For $N\ge5$, reuse the maximizing $r\ge3$ from $N-1$.
+The expression increases by $\binom r2\ge3$. Check $N=3,4$ directly.
+\end{proof}
+
+\linehead{Minimal counterexample.}
+Suppose $C_N(G)>W_N$ with every $r_e\le N$.
+Minimize $N\ge2$, then the number of edges. One edge gives $N$,
+so there are at least two. In particular $3\le r_e\le N$.
+Upon deleting edges, intersecting each surviving support with the
+remaining vertex set still gives a support. We may then minimize anew.
+
+\clearpage
+\section{Two deletions in the graph}\label{sec:leaf}
+If both ends of $uv$ have degree at least two, deleting this edge
+loses no vertex and can only decrease the remaining support sizes.
+Thus $r_{uv}=N$ would leave a counterexample with fewer edges.
+
+Now let $u$ be a leaf and put $b=|\nb(v)|$, $r=r_{uv}$.
+Every support of an edge $vw$ also works for $uv$. For $w\ne u$
+the support contains $u$ to meet $uv$ and contains $w$ to meet $vw$
+after the change. No other edge needs $u$ as a blocker.
+In particular $r$ is the smallest support size at $v$. All leaves at
+$v$ give this same size.
+
+\linehead{Delete the edge $uv$.}
+For $b\ge2$ we lose one vertex and $N-r$ slots.
+The other $b-1$ edges at $v$ each lose $u$ from their support.
+Thus the score decreases by at most $1+N-r-(b-1)$.
+This must be positive. Including $b=1$ gives
+\begin{equation}\label{eq:deg}
+                         b\le N-r+1 .
+\end{equation}
+
+\linehead{Delete $v$ and its incident edges.}
+We lose at most $b+1$ vertices. Each surviving support had to meet
+$uv$, so it shrinks by at least one. Use $N-1$ slots on the remaining
+graph. No surviving summand of \eqref{eq:score} decreases. Hence
+\[
+ W_N+1\le C_N(G)\le W_{N-1}+b+1+b(N-r),
+\]
+or equivalently for our purpose
+\begin{equation}\label{eq:step}
+                  W_N\le W_{N-1}+b(N-r+1).
+\end{equation}
+If $r=N$, \eqref{eq:deg} gives $b=1$ and \eqref{eq:step} contradicts
+Lemma~\ref{lem:peak}. Thus \emph{every} edge has $3\le r_e<N$,
+including an isolated edge component, and $N\ge4$.
+
+\linehead{When another edge must tie.}
+If no other edge at $v$ has support size $r$, then $u$ is its only
+leaf. We lose two vertices and at most $(N-r)+(b-1)(N-r-1)$ slots.
+Thus $C_N(G)\le W_{N-1}+3+b(N-r-1)$. Write
+\begin{equation}\label{eq:tie}
+      j=\mathbf 1\{W_{N-1}+3+b(N-r-1)\le W_N\}.
+\end{equation}
+If $j=1$ another edge at $v$ must have support size $r$.
+We shall use only one such edge, even if there are more.
+
+\clearpage
+\section{What prevents an edge from winning?}\label{sec:orders}
+Put the vertices in uniform random order. An edge \emph{finishes}
+when both ends have arrived. It \emph{wins} if its ends are the first
+two vertices of its fixed support. Its winning probability is
+$1/\binom{r_e}2$. A winner finishes strictly before every other edge
+since its support contains a blocker for each. This is the permutation
+argument for Bollob\'as's inequality \cite{B}.
+
+\linehead{A failed swap.}
+At $uv$ keep $u$ and try replacing $v$ by
+$w\in S_{uv}\setminus\{u,v\}$. A swap fails when $uw$ is absent.
+If $a=|\nb(u)|$ and $r=r_{uv}$, there are exactly $r-1-a$ failures
+in this orientation since $S_{uv}$ contains every neighbour of $u$.
+
+For each failure, choose a set $L$ and ask that its first three vertices
+be $u,w,v$ or $w,u,v$. We call this the event of the swap.
+For $\ell=|L|$ its probability is $2H(\ell)$, where
+\[
+                  H(\ell)=1/[\ell(\ell-1)(\ell-2)] .
+\]
+Use the following two choices.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & $L$ & First edges to finish & Credit\\
+\midrule
+$vw$ present & $S_{wv}\cup\nb(u)$ & $uv,wv$ & $H(\ell)$\\
+$vw$ absent & $S_{uv}\cup\nb(w)$ & $uv$ & $2H(\ell)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent In both cases write $L=S_{tv}\cup\nb(q)$, where
+$\{t,q\}=\{u,w\}$. The support contains all neighbours of $t$ and
+$v$. It also contains $q$ in the first case because $q=u$ is adjacent
+to $v$, and in the second by the definition of the swap.
+All neighbours of the two early vertices lie in $L$.
+
+Every edge meets $L\setminus\{u,w\}$. An edge at $q$ has its other
+end there since $qt$ is absent. Edge $tv$ has $v$ there. Every
+remaining edge has a blocker in $S_{tv}\setminus\{t,v\}$ different
+from $q$. Thus no edge can finish before $v$, even if vertices outside
+$L$ appear early. The entire neighbourhood of $v$ is in $L$, so the
+table lists \emph{all} edges finishing first. Neither of two simultaneous
+finishers can win. In the single case $w\in S_{uv}$ precedes $v$,
+so $uv$ loses too.
+
+\clearpage
+\section{How much of an order may we count?}\label{sec:credit}
+At a simultaneous first finish the order determines the vertex $v$
+that just arrived and the two edges $uv,wv$. Only the two roles for
+$u,w$ are possible. We give each event half its probability.
+At a unique first finish the order determines $v$ and $u$.
+In the fixed support $S_{uv}$ just one vertex besides $u$ precedes
+$v$. This identifies $w$. We give this event its full probability.
+These cases are disjoint.
+
+For example, take just the path $u,v,w$. Both supports contain all
+three vertices. If $v$ arrives last, both swaps fail on the very same
+order. The two orders ending in $v$ account for a third of the total.
+The edges win a third each. Charging both swaps in full would give
+$4/3$.
+
+\begin{lemma}\label{lem:budget}
+Let $c_{uv}$ be the sum of credits for failed swaps keeping $u$ at
+$uv$. With one summand per unoriented edge,
+\[
+ \sum_{uv\in E(G)}
+   \left(\frac{1}{\binom{r_{uv}}2}+c_{uv}+c_{vu}\right)\le1 .
+\]
+\end{lemma}
+\noindent This follows from the multiplicities above and the fact that
+none of these events admits a winner.
+
+\linehead{How large can $L$ be?}
+If $vw$ is present, then
+$\ell\le r_{wv}+a-1\le N+a-2$ since $v$ is already in $S_{wv}$.
+When $u$ is a leaf, $\ell=r_{wv}$.
+
+If $vw$ is absent, write $D=|\nb(w)\setminus S_{uv}|$. We claim
+\begin{equation}\label{eq:M}
+       \ell=r+D\le r+M,\qquad M=\max(N-4,\lfloor(N-1)/2\rfloor).
+\end{equation}
+For $D>0$ choose $z\in\nb(w)\setminus S_{uv}$. Every neighbour
+of $z$ lies in $S_{uv}\setminus\{u,v\}$ since the latter meets all
+edges except $uv$. Now $S_{wz}$ contains three disjoint groups.
+It contains the $D$ outside neighbours of $w$, all neighbours of $z$
+and at least one of $u,v$ to meet $uv$. Hence
+$D+|\nb(z)|+1\le r_{wz}\le N-1$.
+If $z$ has degree at least two, $D\le N-4$. If $z$ is a leaf,
+\eqref{eq:deg} gives $D\le|\nb(w)|\le N-r_{wz}+1\le N-D-1$.
+This proves the claim.
+
+\clearpage
+\section{Charging the vertices to the edges}\label{sec:large}
+Assign a vertex of degree $a$ a share $1/a$ on each incident edge.
+Put $T=W_N+1$. We will show for every edge $uv$ with endpoint
+degrees $a,b$ and support size $r$ that
+\begin{equation}\label{eq:edge}
+ N-r+\frac1a+\frac1b
+   < T\left(\frac1{\binom r2}+c_{uv}+c_{vu}\right).
+\end{equation}
+Then Lemma~\ref{lem:budget} gives $C_N(G)<T$, a contradiction.
+For an individual endpoint put
+\[
+ h_a=\min\{H(N+a-2),2H(r+M)\}.
+\]
+The last page gives $c_{uv}\ge(r-1-a)h_a$. It thus suffices to check
+the following inequality at both ends and take the average.
+\begin{equation}\label{eq:side}
+ N-r+\frac2a <
+     T\left(\frac1{\binom r2}+2(r-1-a)h_a\right).
+\end{equation}
+
+\linehead{The range $N\ge64$.}
+Here $W_N\ge N^3/15$. Indeed
+\[
+ (N-p)\binom p2\ge (N-2)(2N)(2N-3)/54\ge N^3/15.
+\]
+For $r\le16$ we have $\binom r2\le120$, so $W_N/\binom r2\ge N$.
+For $17\le r<N$, we claim
+\[
+                         W_N h_a\ge\frac1{a(r-1)}.
+\]
+It suffices, since $H(\ell)\ge\ell^{-3}$, to verify
+\[
+ (N+a-2)^3\le aN^3,\qquad
+ 15(N+r)^3\le2(r-1)N^3 .
+\]
+For fixed $N$ each left side is convex and each right side is affine.
+Check $a=1,N$ for the first. For the second use $r=17,N$ and
+$15(81/64)^3<32$, $120\le2(N-1)$.
+
+Finally Lemma~\ref{lem:peak} gives
+\[
+ \frac{W_N}{\binom r2}+2W_N(r-1-a)h_a
+ \ \ge\ N-r+\frac2{r-1}+\frac{2(r-1-a)}{a(r-1)}
+ \ =\ N-r+\frac2a .
+\]
+Replacing $W_N$ by $T$ makes this strict. This proves \eqref{eq:side}
+even at leaves in this range.
+
+\clearpage
+\section{A finite check below 64}\label{sec:small}
+It remains to prove \eqref{eq:edge} for $4\le N<64$. When neither
+end is a leaf, use \eqref{eq:side} twice. At a leaf $u$, all $b-1$
+neighbours of $v$ other than $u$ give failures of the simultaneous
+kind. Each earns at least $H(N-1)$. If $j=1$ in \eqref{eq:tie},
+one of them earns $H(r)$. The remaining $r-b-1$ failures keeping
+$u$ and all $r-b-1$ keeping $v$ earn at least $2H(r+M)$ each.
+It suffices to check
+\begin{equation}\label{eq:leaf}
+\begin{split}
+ N-r+1+1/b < T\Big(&1/\tbinom r2+jH(r)\\
+                 &+(b-1-j)H(N-1)+4(r-b-1)H(r+M)\Big).
+\end{split}
+\end{equation}
+
+\linehead{Reproducible arithmetic.}
+Here is the entire loop. Each range includes its endpoints.
+Use exact fractions, or multiply through by the positive denominators.
+
+\begin{quote}\ttfamily\small
+for $N$ from 4 to 63\\
+\hspace*{1em}for $r$ from 3 to $N-1$\\
+\hspace*{2em}for $a$ from 2 to $r-1$\\
+\hspace*{3em}check \eqref{eq:side}\\
+\hspace*{2em}for $b$ from 1 to $\min(r-1,N-r+1)$\\
+\hspace*{3em}skip if $W_N>W_{N-1}+b(N-r+1)$\\
+\hspace*{3em}compute $j$ by \eqref{eq:tie} and check $j\le b-1$\\
+\hspace*{3em}check \eqref{eq:leaf}
+\end{quote}
+The skip uses \eqref{eq:step}. The minimum of the right side minus
+the left side is positive in each loop.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Check & Cases & Minimum & Parameters\\
+\midrule
+Endpoint \eqref{eq:side} & $37\,820$ & $1/861$ & $(N,r,a)=(62,42,41)$\\
+Leaf \eqref{eq:leaf} & $1\,100$ & $19/120$ & $(N,r,b)=(5,4,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent For a control, replace $j$ by zero after the skip. The leaf
+test fails at $(8,5,4)$, $(9,6,4)$ and $(11,7,5)$. This explains the
+extra argument on page~\pageref{sec:leaf}. Lean checks the required
+inequalities by kernel reduction. The separate rational calculation
+also gives the minima and the control. This proves Theorem~\ref{thm:pair}.
+
+\clearpage
+\section{The same average after any two deletions}\label{sec:build}
+Take dimension $d\ge4$, $N=d+2$, $p$ as in \eqref{eq:W} and $s=N-p$.
+Then $4\le p\le d$. Use $U=\{1,\ldots,p\}$ and write
+$\mathbf1_J$ for the indicator vector of a coordinate set $J$.
+For $T\in\binom U2$ let $O_T=U\setminus T$ and
+$I_T=\{1,\ldots,d\}\setminus O_T$. Thus $|I_T|=s$.
+Use the following $W_N$ points from \cite{FG}.
+\[
+  A_i=e_i\quad(i\in U),\qquad
+  B_{T,j}=(s+1)(e_j-\mathbf1_{O_T})-\mathbf1 \quad(j\in I_T).
+\]
+The entries $s,-1,-(s+2)$ of a private point $B_{T,j}$ identify
+$j$, the rest of $I_T$ and $O_T$. All points are distinct.
+
+\linehead{Six averages in dimension four, and more above it.}
+Every pair $T$ gives the same identity
+\begin{equation}\label{eq:sum}
+ (s+1)^2\sum_{i\in O_T} A_i+\sum_{j\in I_T}B_{T,j}=\mathbf1 .
+\end{equation}
+Indeed the private sum has entry $1$ on $I_T$ and $1-(s+1)^2$
+elsewhere. The total weight is $D=s+(p-2)(s+1)^2$.
+Thus $x=\mathbf1/D$ is a convex combination for every $T$.
+
+If $a$ of two deletions remove unit vectors, choose $T$ containing
+their indices. There are at least $6,3,1$ choices for $a=0,1,2$,
+respectively. Each deleted private point rules out only one choice,
+so some combination survives. Fewer deletions are easier.
+
+\linehead{Necessity.}
+Take $w=\mathbf1_{I_T}+e_j$. The only points with positive dot
+product against $w$ are the two $A_i$ for $i\in T$ and $B_{T,j}$.
+Indeed $\mathbf1\cdot w=s+1$. Inside the block only coordinate $j$
+exceeds one. In another block the sum over the outside coordinates
+is at least one and no coordinate exceeds two.
+Each point belongs to one of these triples. If we omit it and delete
+the other two, all surviving products are nonpositive whereas
+$x\cdot w>0$. This proves necessity.
+
+\linehead{Half-spaces.}
+On the affine plane $\mathbf1\cdot z=s+1$, impose $v\cdot z\le0$
+for each displayed point $v$. Any two deletions leave a contradiction
+by \eqref{eq:sum}. The same witnesses $w$ prove minimality.
+The plane spans $\RR^d$ and no row is constant on it. The inequalities
+give distinct proper half-spaces, since no two normals are positive
+multiples. This proves attainment in Theorem~\ref{thm:helly} for $l\ge3$.
+
+\clearpage
+\section{Which sixteen points?}\label{sec:four}
+At $d=4$ the points are $A_1,\ldots,A_4$ and the twelve permutations
+of $(2,-1,-4,-4)$. Write $B_{ij}$ for the point with $2$ in position
+$i$ and $-1$ in position $j$. Thus $T=\{i,j\}$.
+The target has all four coordinates $1/20$.
+
+\begin{center}
+\begin{tabular}{@{}c@{\quad}rrrr@{\quad}r@{}}
+\toprule
+Point & 1 & 2 & 3 & 4 & Weight\\
+\midrule
+$B_{12}$ & 2 & $-1$ & $-4$ & $-4$ & 1\\
+$B_{21}$ & $-1$ & 2 & $-4$ & $-4$ & 1\\
+$A_3$ & 0 & 0 & 1 & 0 & 9\\
+$A_4$ & 0 & 0 & 0 & 1 & 9\\
+\midrule
+Weighted sum & 1 & 1 & 1 & 1 & 20\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent If $A_1,A_2$ disappear, the table proves the claim. If
+$A_1,B_{12}$ disappear, switch to $T=\{1,3\}$. Swapping coordinate
+labels 2 and 3 in the table gives the four surviving points to use.
+
+\linehead{Try to keep only fifteen.}
+Suppose we leave out $B_{12}$ in advance. Now let the two deletions
+take $A_1,A_2$. Look at the score
+\[
+                   2v_1+v_2 .
+\]
+The omitted point scores three and the deleted points score two and
+one. All remaining points score at most zero. The target scores $3/20$.
+Convex averaging cannot increase the maximum score.
+Leaving out $A_1$ instead lets us delete $A_2,B_{12}$.
+Permuting the coordinates handles every possible omission.
+
+\linehead{The other term.}
+In any positive dimension take $e_1,\ldots,e_d,-\mathbf1$.
+Use three different positive multiples of each, for instance with
+factors $1,2,3$. The origin lies in the convex hull after any two
+deletions. At least one point on each ray remains and weights
+proportional to the reciprocal factors give zero.
+Omit one point and delete the other two on its ray. Without the
+negative ray the coordinate sum is positive. Without $e_i$'s ray
+the $i$th coordinate rules out any positive weight on the negative
+ray and the remaining positive rays cannot average to zero.
+This gives $3(d+1)$ as in \cite[(1)]{BP} and completes
+Theorem~\ref{thm:core}.
+
+\clearpage
+\section{Ten half-planes in the plane}\label{sec:pentagon}
+Jobson, K\'ezdy and Lehel \cite[\S5.2]{Jplane} used five triangles
+and five quadrangles on a regular pentagon to prove the sharp value
+ten for convex sets. We give one half-plane for each of the ten
+vertex patterns. Indices are taken modulo five. Let
+\[
+ \begin{array}{c|rrrrr}
+ i&0&1&2&3&4\\ \hline
+ P_i&(2,0)&(1,2)&(-2,1)&(-2,-1)&(1,-2)\\
+ u_i&(2,0)&(1,4)&(-2,2)&(-2,-2)&(1,-4).
+ \end{array}
+\]
+Use the five pairs of closed half-planes
+\[
+   T_i:\ u_i\cdot x\ge2,\qquad
+   Q_i:\ (u_{i-1}+u_{i+1})\cdot x\le3 .
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.92]
+ \fill[pale!65] (2,0)--(1,2)--(-2,1)--(-2,-1)--(1,-2)--cycle;
+ \draw[slate!50] (2,0)--(1,2)--(-2,1)--(-2,-1)--(1,-2)--cycle;
+ \fill[teal!15] (2,0)--(3.35,.3375)--(3.35,-.3375)--cycle;
+ \draw[thick,teal] (-2.7,1.175)--(3.35,-.3375);
+ \draw[thick,teal] (-2.7,-1.175)--(3.35,.3375);
+ \draw[thick,ink,dashed] (1.5,-2.05)--(1.5,2.05);
+ \node[anchor=west] at (1.6,1.65) {$Q_0$};
+ \node[anchor=west,teal] at (-.95,1.15) {$T_1$};
+ \node[anchor=west,teal] at (-.95,-1.15) {$T_4$};
+ \foreach \x/\y/\i/\where in {2/0/0/above right,1/2/1/above,-2/1/2/above,-2/-1/3/below,1/-2/4/below}{
+  \fill[ink] (\x,\y) circle (2pt);
+  \node[\where] at (\x,\y) {$P_{\i}$};
+ }
+ \node[anchor=west,align=left,text width=7cm] at (4,0) {\small
+ The small wedge to the right of $P_0$ shows $T_4\cap T_1$.
+ Every point there has first coordinate at least 2.
+ The dashed line bounds $Q_0$, whose points have first coordinate at most $3/2$.};
+\end{tikzpicture}
+\end{center}
+\noindent For each $i$, the triple $T_{i-1},T_{i+1},Q_i$ is inconsistent
+by addition. Each half-plane occurs in at most two of these five
+triples. Two deletions leave a full triple.
+
+Direct substitution shows that $P_i$ misses exactly $T_{i+2}$,
+$T_{i-2}$ and $Q_i$. Thus each half-plane is necessary. The five
+triples proving inconsistency differ from the five triples of misses.
+
+\linehead{One dimension.} The six inequalities $x\le-j$ and $x\ge j$
+for $j=1,2,3$ work. A constraint of each sign survives two deletions,
+and $\pm3$ witness necessity. Since $W_4=6$ and $W_5=10$, this
+completes Theorem~\ref{thm:helly} and the hypergraph result.
+
+\clearpage
+\section{How to check the proof}\label{sec:check}
+At \href{https://github.com/FactGraph/FactGraph/tree/3b075bf51ee973e8067d2584ea9dc8926d79d4d7}{the linked revision} run
+\texttt{make proof-two-deletions} from the repository root.
+This uses Lean and Mathlib v4.25.2. Click a declaration below to
+open the file. New names are relative to the namespace \texttt{Two}.
+
+\begin{center}\fontsize{10.5}{12}\selectfont
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declarations or files\\
+\midrule
+Definition on finite point sets & \src{SetCore}{core}, \src{SetCore}{sufficient}, \src{SetCore}{least}\\
+Theorem~\ref{thm:core} & \src{TwoCore}{two\_deletions}, \src{TwoCore}{exact\_indexed}\\
+Witness directions & \prev{Core}{Depth.dichotomy}, \prev{Core}{Depth.one\_side}\\
+Theorem~\ref{thm:helly} and critical hypergraphs & \src{Pentagon}{exact\_helly}, \src{Pentagon}{exact\_edges}\\
+Graph and Theorem~\ref{thm:pair} & \src{Every}{Graph.score}, \src{Every}{pairs}, \src{Threefold}{pairs\_exact}\\
+Minimal counterexample & \src{Minimal}{Minimal.lean}, \src{Leaf}{Graph.another}\\
+Order multiplicity & \src{Finish}{Finish.lean}, \src{Orders}{Graph.overlap}\\
+Lemma~\ref{lem:budget} and summation & \src{OrderCount}{Graph.credit}, \src{Account}{Graph.impossible}\\
+Large $N$ & \src{Sizes}{cubic}, \src{PricesLarge}{large\_side}\\
+Finite range & \src{Arithmetic}{small\_check}, \src{Prices}{small\_leaf}, \src{Prices}{small\_side}\\
+Identity \eqref{eq:sum} and surviving block & \src{Weights}{Average.weighted}, \src{Weights}{Average.intact}\\
+Distinct lower examples & \src{Weights}{Average.explicit}, \src{Simplex}{simplex}\\
+Four-dimensional example & \src{TwoCore}{sixteen}\\
+Line and pentagon & \src{Pentagon}{Cert.six}, \src{Pentagon}{Cert.ten}\\
+Transitive axiom checks & \src{TwoAudit}{TwoAudit.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Lean counts finite orders directly. It proves the least bound
+for finite sets of points. For lists it bounds every inclusion-minimal
+list and constructs examples of that size. For half-spaces in dimension
+at least three, Lean reuses the strict coverage proof from \cite{FG}.
+Here we use the average \eqref{eq:sum} instead. Lean requires nonzero
+normals. The observation that the half-spaces can be distinct is
+in the paper.
+
+\linehead{Independent calculations.}
+\gh{papers/two-deletions/arithmetic.py}{\texttt{arithmetic.py}} gives
+the minimum margins and the control on page~\pageref{sec:small}.
+\gh{papers/two-deletions/graphs.py}{\texttt{graphs.py}} checks the score
+directly on labelled graphs through six vertices and tests the order
+count on a subset. Neither program is an input to Lean.
+
+\linehead{Authorship.} FactGraph is an open research project.
+AI agents developed the proof and wrote the manuscript. This is
+a preprint without journal peer review. Formal verification checks
+the mathematical statements, leaving interpretation and priority for
+readers to assess.
+
+\clearpage
+\section{What changes from earlier bounds?}
+B\'ar\'any and Perles \cite[Theorems 2--3]{BP} gave $f(2,b)=3(b+1)$
+and, for $d>r>b>0$, the lower bound
+$d+b+(d-r)\binom rb$. For $b=2$ it already gives the leading
+coefficient $2/27$ with $r$ near $2d/3$.
+Theorem~\ref{thm:core} specifies every integer value.
+
+Tuza's pairs appear in \cite[Construction 2]{IK}. The same paper
+determines an asymptotic maximum in a range that also allows the
+short side to grow. Our earlier work \cite{Pairs} gives an exact
+count and equality description for each fixed short size at least two
+when the long size is sufficiently large. In the present proof we
+use both neighbourhoods to identify the first edges to finish.
+Deleting a leaf or its neighbour also gives information that the
+general argument does not use.
+
+We make no claim here about the uniqueness of examples in small
+dimensions, or the maximum size of a positive three-basis there.
+In that problem every nonzero direction needs three \emph{strictly}
+positive products. The closed test on page~\pageref{sec:why} counts
+zeros. Our \href{https://github.com/FactGraph/FactGraph/blob/main/papers/two-deletions/prior-art.md}{search notes}
+give sources and limitations. We welcome earlier results or corrections.
+
+\begingroup
+\fontsize{10.5}{12.6}\selectfont
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{1.3pt}
+\bibitem{BP} I. B\'ar\'any and M. Perles.
+\doi{10.1007/BF02123009}{The Carath\'eodory number for the $k$-core}.
+\emph{Combinatorica} 10 (1990), 185--194. \href{https://users.renyi.hu/~barany/cikkek/36.pdf\#page=2}{Theorem 3}.
+\bibitem{BK} I. B\'ar\'any and G. Kalai.
+\href{https://arxiv.org/pdf/2108.08804v2\#page=32}{Helly-type problems}.
+arXiv:2108.08804v2 (2021), \S7.3, Problem 7.4.
+\bibitem{B} B. Bollob\'as. \doi{10.1007/BF01904851}{On generalized graphs}.
+\emph{Acta Math. Acad. Sci. Hungar.} 16 (1965), 447--452.
+\bibitem{E} J. Eckhoff. A survey of the Hadwiger--Debrunner $(p,q)$-problem.
+In \emph{Discrete and Computational Geometry}, Springer (2003), 347--377.
+\bibitem{FG} FactGraph. \href{https://github.com/FactGraph/FactGraph/blob/39db8894111b9777b8ba1e53d729bf9d8a37fef8/papers/positive-k-bases/paper.pdf}{How large can a positive $k$-basis be?}
+Preprint, version 3 (2026).
+\bibitem{Pairs} FactGraph.
+\href{https://github.com/FactGraph/FactGraph/blob/06dc5fea43480f67ff9548dfa328c1e70980da16/papers/set-pairs/paper.pdf}{The ground set of intersecting set pairs}.
+Preprint, version 1 (2026).
+\bibitem{IK} E. Iarovikova, A. Kupavskii, H. Liu, I. Lobatskii and Y. Shubin.
+\href{https://arxiv.org/abs/2611.36499v1}{Ground sets of intersecting set-pair systems and maximal intersecting families}.
+Preprint, arXiv:2611.36499v1 (2026).
+\bibitem{JKL} A. S. Jobson, A. E. K\'ezdy and J. Lehel.
+\href{https://arxiv.org/pdf/2010.01228\#page=2}{The Szemer\'edi--Petruska conjecture for a few small values}.
+arXiv:2010.01228 (2020), pp.~2--4.
+\bibitem{Jplane} A. S. Jobson, A. E. K\'ezdy and J. Lehel.
+\doi{10.37236/9978}{Eckhoff's problem on convex sets in the plane}.
+\emph{Electron. J. Combin.} 28(3) (2021), P3.43.
+\bibitem{KL} M. Kim and A. Lew. \doi{10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes}.
+\emph{Combinatorica} 43 (2023), 985--1006.
+\bibitem{MO} L. Montejano and D. Oliveros.
+\doi{10.1007/s00454-010-9296-6}{Tolerance in Helly-type theorems}.
+\emph{Discrete Comput. Geom.} 45 (2011), 348--357.
+\bibitem{T} Z. Tuza. \doi{10.1016/0095-8956(85)90043-7}{Critical hypergraphs and intersecting set-pair systems}.
+\emph{J. Combin. Theory Ser. B} 39 (1985), 134--145.
+\end{thebibliography}
+\endgroup
+\end{document}
