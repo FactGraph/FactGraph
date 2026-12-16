@@ -1,6 +1,6 @@
 # Join the groups
 
-16 December 2026 UTC · Working argument · [Separate groups](six.md) · [Paper, pp. 4–11](../../../papers/six-in-space/paper.pdf#page=4)
+16 December 2026 UTC · Paper proof and exact examples · [Separate groups](six.md) · [Paper, pp. 4–11](../../../papers/six-in-space/paper.pdf#page=4)
 
 In the [sixth paper](../../../papers/six-in-space/) the coefficient 42 is the best possible for the numerical scores on page 11 and their repetitions. Can we change the scores? Each numbered dot uses two long chords. Join the corresponding dots of successive groups instead. One chord now does two jobs. A point in the space between groups could lose hits. We will check that space first.
 
@@ -10,14 +10,14 @@ $$
 n=2^L,\qquad Q=nL/2,\qquad D=Q+n/2,\qquad V=bQ+n.
 $$
 
-The proposed numbers are
+The new numbers are
 
 $$
 k=3n(b+1)+V+2D=2^{L-1}((L+6)b+2L+10),
 \qquad E=3k+3bQ.
 $$
 
-We claim $F_k\ge E$ for ordinary finite sets in space, with $F_k$ as on page 1. This would give $F_K\ge 6K-(18+o(1))K/\log_2 K$. It says nothing about six being sufficient.
+We get $F_k\ge E$ for ordinary finite sets in space, with $F_k$ as on page 1. For example, $L=13$ and $b=73$ give $k=5{,}828{,}608$ and $E=5k+4096$. To check the comparison, divide $E-5k$ by $2^{L-1}$. We get $(L-12)b-4L-20$. The old formula gives $(L-28)b-4L-8$, so even with as many separate groups as we like we need at least 29 levels. The new formula gives $F_K\ge 6K-(18+o(1))K/\log_2 K$. It says nothing about six being sufficient.
 
 ## Start with one side
 
@@ -40,16 +40,21 @@ $$
 
 In the left group consider all the final intervals of sizes $2,4,\ldots,n$ ending at $p$. If all their lower cuts hit we have $n-1$ copies. The link starting at $p$ ends strictly before $d$, so it gives the last hit even at equality on the right lower cut.
 
-Otherwise take the largest missed final interval of size $r$. Its left outside neighbour is $p-H$ with $H>0$. The missed cut gives $y\ge(x+H)z'$. The larger final intervals already give $n-r$ copies. For each of the last $r$ positions in the left group, the spanning link has left end at distance at most $H^2/100$ from $p$. Its right end is at distance at most $G^2/100$ from $q$. Thus its threshold is at most
+Otherwise take the largest missed final interval of size $r$. Its left outside neighbour is $p-H$ with $H>0$. The missed cut gives $y\ge(x+H)z'$. The larger final intervals already give $n-r$ copies. For each of the last $r$ labels in the left group, consider its link into the next group. Let $\ell,s$ be the distances of its ends from $p,q$ respectively. The gap $w=x+z'$ borders both the final interval on the left and the whole group on the right. Thus
 
 $$
- (x+H^2/100)(z'+G^2/100)
- \le xz'+\frac{Hz'+Gx}{100}+\frac{H^2G^2}{10000}.
+ 100\ell\le\min(H,w)^2,\qquad 100s\le\min(G,w)^2.
 $$
 
-Set $M=\max(Hz',Gx)>0$. Both $H,G\le1/b$ by the equal spacing of the groups. Also $x+z'\ge0.96/b$ since all labels are within $0.02/b$ of their centres. Thus
-$H^2G^2\le\min(H,G)\max(H,G)\le2\min(H,G)(x+z')\le4M$.
-The threshold is strictly less than $xz'+M\le y$. All $r$ links hit. This argument also works if we permute the matching between groups, provided each label is still in one chain.
+All distances are at most one. Hence $\ell s\le\min(H,G)w/10000\le(Hz'+Gx)/10000$. The threshold for the link satisfies
+
+$$
+ (x+\ell)(z'+s)-xz'
+ \le \frac{101}{10000}(Hz'+Gx)
+ <\max(Hz',Gx)\le y-xz'.
+$$
+
+All $r$ links hit. The proof uses no equal spacing of group centres here. We can even permute the matching between groups, provided each label is still in one chain.
 
 ## The gaps we still pay for
 
@@ -57,7 +62,7 @@ Give each internal gap in a group half the size of the smallest partition interv
 
 Inside a group, each link that could miss has one endpoint at its label $u$ in this group. Its threshold is at most $|t-u|$. The [old argument](six.md#price-a-gap-by-the-smallest-interval-spanning-it) therefore applies. Here are the checks to reuse it.
 
-* In an internal gap of weight $w$, if all the nested lower cuts containing both labels hit, their weights give $n-w$ hits. At a label itself the intervals through it supply $n-1$ and its own chain has no miss.
+* In an internal gap of weight $w$, if all the nested lower cuts containing both labels hit, their weights give $n-w$ hits. At a label itself take all intervals containing that label. If all these lower cuts hit we have $n-1$ hits and the chain through the label has no miss.
 * If the largest missed interval among these has size $r$, the larger ones already give $n-r$ hits. Its missed lower cut forces $y\ge g^2$, greater than the width of that interval. This makes all $r$ chains at those labels hit throughout.
 * In an outside gap a missed link forces the nearest whole-group lower cut to hit. The link starts at $a$ and ends before the outside neighbour on the right, or the reflected comparison applies. The loss is at most $n/2$. At an end itself or beyond it no link can miss.
 * A shortfall in a paid gap $(p,q)$ still needs **both** $B>\beta(p)$ and $A>\alpha(q)$, where $\beta(t)=t+\epsilon t(1-t)/2$ and $\alpha(t)=1-t+\epsilon t(1-t)/2$. Indeed failure of the first inequality forces $y>t-p$ and $t-p\le\epsilon$ by page 7. If $p=a$ all links hit. Otherwise the chain at $p$ hits throughout. If all lower cuts through $p$ hit, they give the other $n-1$. For a largest missed interval through $p$ the distance to each outside neighbour is at least $g-\epsilon$. Hence $y\ge(g-\epsilon)^2>g^2/100+\epsilon$. All $r$ chains through its labels hit throughout. Reflect for the second inequality.
@@ -66,9 +71,9 @@ Inside a group, each link that could miss has one endpoint at its label $u$ in t
 
 Use the same parallel cuts as in the paper, with the new weights. At $A$ use $A>\alpha(q)$ for each paid gap $(p,q)$ on $AB$, with its multiplicity. At $B$ the rotated family gives exactly $B>\beta(p)$ by reflection. Also use $D$ copies of each positive coordinate test.
 
-Where $C\le0$ off the marks, the other two coordinates are positive. Every weighted pair supplies at least one hit since $A+B\ge1$ and $\alpha(q)+\beta(p)<1$. A shortfall earns both hits for that gap. No link of either other side can miss. This supplies $3n(b+1)+V+2D=k$.
+Where $C\le0$ off the marks, the other two coordinates are positive. Every weighted pair supplies at least one hit since $A+B\ge1$ and $\alpha(q)+\beta(p)<1$. A shortfall earns both hits for that gap. No link of either other side can miss. For example $C\ge0$ makes every upper cut of $AB$ hit since its threshold is strictly below $t(1-t)$. This supplies $3n(b+1)+V+2D=k$.
 
-Where all coordinates are positive, all links hit. For a coordinate $x$ count groups whose centre measured from that corner is at most $x-0.1/b$. The group centres are $(j+1/2)/b$ for $j=0,\ldots,b-1$. The number is at least $bx-0.6$. Each such group gives its entire $Q$ hits, since its thresholds are within $0.1/b$ of its centre. Across the three coordinates we have at least $b-1$ whole groups by integrality. At least one group was counted since $b\ge2$. At that corner we also get the $n/2$ copies for the nearest outside gap. Thus the shared count is at least $(b-1)Q+n/2=V-D$. Adding $3D$ proves coverage.
+Where all coordinates are positive, all links hit. For a coordinate $x$ count groups whose centre measured from that corner is at most $x-0.1/b$. The group centres are $(j+1/2)/b$ for $j=0,\ldots,b-1$. The number is at least $bx-0.6$. Each such group gives its entire $Q$ hits, since its thresholds are within $0.1/b$ of its centre. Across the three coordinates we have at least $b-1$ whole groups by integrality. At least one group was counted since $b\ge2$. At such a corner the first group also qualifies. The nearest outside gap has the lowest threshold, so its $n/2$ copies count in addition to the internal gaps. Thus the shared count is at least $(b-1)Q+n/2=V-D$. Adding $3D$ proves coverage.
 
 ## At the marks
 
@@ -86,4 +91,31 @@ $$
  6K-F_K\le3h(6b+2L+10)+5(K-k)\le18K/(L+6)+h(11L+60).
 $$
 
-The proposed coefficient follows. This changes the construction. The calculation on page 11 still applies to the original scores.
+Since $hL=O(K/x^3)$ and $L/x\to1$, this proves the coefficient 18. It is the best possible for **these scores and their repetitions**. Indeed
+
+$$
+ 6k-E-\frac{18k}{L+6}=\frac{3h(2L+10)L}{L+6}\ge0.
+$$
+
+For $K=ak+r$ with $a\ge1$ and $r\ge0$, use $L\le\log_2 K$ and $5r\ge18r/(\log_2 K+6)$. This gives $6K-(aE+r)\ge18K/(\log_2 K+6)$. The earlier argument for 42 still applies to the older scores. Neither calculation bounds $F_K$ from above.
+
+## A test at two crossings
+
+Run `python3 -B research/rounds/028/chains.py` from the repository root. [The checker](chains.py) uses exact fractions and the [sixth paper's sign tests](../../../papers/six-in-space/check.py). We predicted that reversing alternate groups in the chains would preserve the minimum. We also tried to fool the marked tests by rotating a lower cut at a gap between groups.
+
+Let $a,f,p$ be the outside neighbour, first label and last label of the left group. Let $q,h,d$ be the first label, last label and outside neighbour of the right group. Try the gap $(p,q)$.
+
+* At the crossing of $aq$ and $pd$ both whole-group lower cuts miss by equality. All $n$ spanning links have to hit. They do, in both pairings.
+* With the labels joined in order, try the crossing of $fq$ and $ph$. Now **all** $n$ spanning links miss. Exactly $n$ lower cuts hit. Rotate one copy of $aq$ about $a$ until its other end on the bow has the parameter of this crossing. Every answer at every mark stays the same. The count at the crossing falls by one.
+
+The checker repeats the rotation separately for each gap between groups. It takes the minimum over the vertices of the entire arrangement inside or on the polygon, including ties. Every strict hit at a vertex of a cell persists throughout the relative interior.
+
+| Groups | Levels | Marks | Cuts | Ordered vertices | Reversed vertices | Both minima | After one rotation |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 1 | 21 | 84 | 237 | 228 | 26 | 25 |
+| 2 | 2 | 33 | 204 | 687 | 657 | 60 | 59 |
+| 3 | 2 | 45 | 264 | 1,074 | 1,014 | 76 | 75 |
+| 4 | 2 | 57 | 324 | 1,488 | 1,398 | 92 | 91 |
+| 2 | 3 | 57 | 480 | 2,256 | 2,154 | 136 | 135 |
+
+Chat and Videos independently checked the argument at `fadb5bd` on paper. Chat asked which outside gap contributes the extra copies. Videos pointed out the condition at a label and supplied the shorter estimate using the common bordering gap. Videos suggested testing the first crossing. The second crossing and the computations came afterwards. The Lean proof in preprint 2 covers the separate groups.

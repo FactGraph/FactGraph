@@ -2,6 +2,8 @@
 
 15 December 2026 UTC · [The fan obstruction](README.md) · [The fifth paper](../../../papers/beyond-four/) · [Sixth paper and proof guide](../../../papers/six-in-space/)
 
+**16 December.** [Joining successive groups](chains.md) keeps the limit estimate and improves the coefficient of the error term from 42 to 18. The calculation below is for the original construction.
+
 The fan argument breaks at points between neighbouring columns. Could we pay for just those missing hits? A gap between two halves of a group of $r$ vertices may cost $r/2$ hits. There are $n/r$ such gaps at that scale. Every scale therefore costs the same. The trick is to buy a hit in **two gaps at once**, on two different sides of a triangle.
 
 Write $F_k=f(3,k-1)$ for the worst number of points one must keep in three dimensions to preserve a target through $k-1$ deletions. We get
