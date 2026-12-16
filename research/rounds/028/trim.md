@@ -50,7 +50,7 @@ $$
 3\cdot89\,c(u)+3665\le69632+4\cdot264\max(u-1,0).
 $$
 
-Each extra group per side increases the initial margin by 4,096 and costs at most $3\cdot429$. So the same 3,665 margin holds at all these widths for every $b\ge89$. At $7{,}307{,}263$ the single link argument gives much more. That calculation is on paper.
+Each extra group per side increases the initial margin by 4,096 and costs at most $3\cdot429$. So the same 3,665 margin holds at all these widths for every $b\ge89$. At $7{,}307{,}263$ removing a single link and two isolators gives a margin of 81,922. [Lean checks that larger margin separately](../../../papers/six-in-space/joined/lean/CornerRemove.lean).
 
 ## Use two surviving labels
 

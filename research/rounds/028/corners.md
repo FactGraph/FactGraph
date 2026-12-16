@@ -70,3 +70,85 @@ The [proof of the removal](../../../papers/six-in-space/joined/lean/CornerRemove
 If the next depth just adds a final triple then removing three cuts brings the score back to where it started. At 4,878,334 both calculations clear five times the depth by ten. One step later we can borrow the first row of the next interval. Removing three cuts then improves the margin from eight to 6,146. Run `python3 -B papers/six-in-space/joined/period.py 4878335` to see the change. The ten rows with removal cover every depth from 4,800,511 onwards.
 
 [Try the same move on the 57 marks](corners.py). For each of the two matchings we removed the link from the original left end to the first label. We also removed the isolator at the left end. Only the first label still had 84 hits. Removing one isolator there left all 57 marks at 83. The minimum over the polygon was also 83. Taking the last isolator from the second label instead also left 279 cuts. That label fell to 82 and the first stayed at 84.
+
+## Can the printed table and the program disagree?
+
+One test starts with the ten rows on [page 29](../../../papers/six-in-space/joined/paper.pdf#page=29). We extracted the rows from the PDF. For a row with levels $i_1,\ldots,i_m$ write $w_j=W_{i_j}$ and $w_0=57{,}344$. The printed reserve must be
+
+$$
+d=\max_{0\le j\le m}\left(w_j-\sum_{\ell=j+1}^m w_\ell\right).
+$$
+
+Each new weight subtracts from every earlier candidate and supplies a new candidate. This gives a way to check the reserve without following the program's sequence of updates. For the first row the candidates are $57{,}344-28{,}672-6{,}144$, $28{,}672-6{,}144$ and $6{,}144$. Reversing the levels leaves $28{,}672$ as the largest.
+
+We compared the rows with [the ten intervals in Lean](../../../papers/six-in-space/joined/lean/CornerPeriod.lean). For the extra levels in each binary row we subtracted the costs on page 29 directly from the printed margin. We checked all 77,824 choices against the program and all 77,824 choices one depth earlier after removal. They agreed. Three separate changes to the first row each failed the check. We raised the margin by one, raised the reserve by one and reversed the order of the two levels.
+
+## How far short do the two rules fall?
+
+At $K=4{,}800{,}511$ [Theorem 9](../../../papers/six-in-space/joined/paper.pdf#page=30) rules out a gain. Can either score at least tie? Here is a separate pencil calculation. It gives the exact deficits. Only the first rule comes with a construction for every spare unit.
+
+Count a spare unit as $3+e$ cuts. The second row grants an extra cut whether we can build it or not. Both rows start at $L=13,b=59$.
+
+| $e$ | Pair levels | Final reserve | Spare units | Best score minus $5K$ |
+| --- | --- | ---: | ---: | ---: |
+| 0 | 12 then 9 down to 1 | 23,553 | 23 | −4,088 |
+| 1 | 12 then 9 down to 5 | 23,632 | 383 | −3,999 |
+
+### Two prices for the remaining levels
+
+Use $(c,q,d)$ on [page 28](../../../papers/six-in-space/joined/paper.pdf#page=28) after any initial part of the list. Sort the levels from largest to smallest first. Swapping neighbours into this order cannot raise the final reserve. Any depth saved can go into spare units. Write
+
+$$
+T=K-c,\qquad r=T-2d,\qquad M=3q-2K .
+$$
+
+Stopping here gives a margin of $M+er$. Adding a pair at level $i$ increases $c$ by $(14+i)2^i$. It increases $c+2d$ by at least $12\cdot 2^i$ because $d$ falls by at most $W_i$. Both costs are positive. Thus a prefix with $r<0$ cannot work.
+
+Suppose all remaining levels are at most $j$ with $j\ge7$. Each pair adds $3i2^i$ to $M$. Dividing by the first cost bounds the gain per unit by $3j/(14+j)$. Dividing by the second bounds it by $j/4$. Each rate is at least one, so either pays for the $e$ on any spare units too. The final margin is at most
+
+$$
+U_j=M+\left\lfloor\min\left(\frac{3jT}{14+j},\frac{jr}{4}\right)\right\rfloor .
+$$
+
+### Eight possible starts
+
+Neither a starting level nor a pair level can reach 18. Even the smallest start at 18 costs more than $K$, as does one pair at 18. For $L\le11$, the original ratio $3q_0/c_0$ is at most $33/17$. Later pairs have ratio at most $51/31$. Thus the shortfall is at least $K/17$. For $L=12$ the original shortfall $2c_0-3q_0$ is already $16H=32{,}768$, and no later ratio reaches two.
+
+For $13\le L\le17$ require $r\ge0$ and $31(M+4088)+51T\ge0$ at the start. These two linear tests on $b$ leave the eight rows below. A first pair at $j$ needs both $12\cdot2^j\le r$ and $(16+2j)2^j\le T$, since its new reserve is at least $W_j$. Use the largest $j$ passing both tests.
+
+| $L$ | $b$ | $T$ | $r$ | $j$ | $U_j$ |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 13 | 56 | 409,599 | 294,911 | 13 | −63,715 |
+| 13 | 57 | 331,775 | 217,087 | 12 | −36,234 |
+| 13 | 58 | 253,951 | 139,263 | 12 | 15,754 |
+| 13 | 59 | 176,127 | 61,439 | 12 | 8,191 |
+| 14 | 25 | 638,975 | 393,215 | 13 | −76,459 |
+| 14 | 26 | 475,135 | 229,375 | 13 | 30,948 |
+| 14 | 27 | 311,295 | 65,535 | 12 | −114,689 |
+| 15 | 12 | 540,671 | 16,383 | 10 | −712,705 |
+
+### Three starts left
+
+At $(14,26)$ a first pair at 13 leaves the same $T$ and $M$ as $(13,58)$ with a larger reserve. The update is monotone in the reserve. We can use the bounds for $(13,58)$ there too.
+
+The next table covers all cases except $(13,59)$ starting with a 12. In each row the prefix lists **all** entries above $j$. For example, with 58 groups and one 12 followed by one 11 there can be at most three 10s. The first three alternatives use the bound from $T$. With three 10s the bound from $r$ is better.
+
+| Start | Prefix | $j$ | Largest $U_j$ for the row |
+| --- | --- | ---: | ---: |
+| $(14,26)$ | Zero to three 12s | 11 | −7,536 |
+| $(13,58)$ | Zero to four 11s | 10 | −7,680 |
+| $(13,58)$ | 12 | 10 | −4,096 |
+| $(13,58)$ | 12, 11, 11 | 10 | −7,169 |
+| $(13,58)$ | 12, 11 then zero to two 10s | 9 | −4,096 |
+| $(13,58)$ | 12, 11 then three 10s | 9 | −5,633 |
+| $(13,59)$ | Empty | 11 | −7,169 |
+
+To check the ranges, $a$ copies at level $i$ need $[a(14+i)+i+2]2^i\le T$ before the copies. For $(13,58)$ two 12s would need 270,336. After one 12 only 147,455 remains. Three 11s would need 180,224. With no 12 and four 11s, $T=49{,}151$, $r=22{,}527$ and $M=-65{,}534$. The two bounds give $-4096$ and $-9217$, so the maximum in that row occurs with three 11s.
+
+### The one remaining prefix
+
+At $(13,59)$ after a 12 we have $M=-28{,}670$, $r=12{,}287$ and $d=28{,}672$. Even at the cheapest possible cost no 10 fits. Allow every level $i\le9$ to cost just $12\cdot2^i$. This gives at most 1,023 units of size 12. Each block of $2^i$ units earns $(3i-12e)2^i$ above the return from spending them as spare units.
+
+Skip nonpositive returns. Two equal blocks below level nine can be replaced by one at the next level for a strict gain. Thus at most one block at each profitable level is needed. All of them together fit. This gives exactly the two lists at the top. The weights of the additional pairs sum to 5,119 and 5,040 respectively. Even the larger sum is below half the available reserve, so every pair receives the full refund used in this calculation. The two margins follow.
+
+These exact shortfalls are a check on the arithmetic in the notebook. [Lean checks the cutoff](../../../papers/six-in-space/joined/lean/CornerExact.lean) without needing either shortfall. The [three-cut removal](../../../papers/six-in-space/joined/lean/CornerRemove.lean) changes the geometry and gives a **positive** margin of 2,050 at that very depth.
