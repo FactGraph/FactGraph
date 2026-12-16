@@ -337,6 +337,12 @@ The [paper with the numerical limit](https://github.com/FactGraph/FactGraph/comm
 
 The run took **1,008.155 seconds**. The forecast of 1,535 was high by 526.845. Make traced 991.985 seconds. Geometry took 588.530 and the rest took 403.455. The preceding run took 890.301 and 624.025 respectively on a different worker. Copying the duration gives **1,008 seconds** for the next comparable run.
 
+## Fortieth run
+
+The [proof of the exact cutoff for the two scores](https://github.com/FactGraph/FactGraph/commit/57c95ec2691f2bc7a9a55d2d19603ff30e2542ae) passed the full Linux check. The log opened at 04:04:42.593 UTC on 16 December. Fetching began at 04:04:57 and verification ran from 04:05:02 to 04:22:04. The last write came at 04:22:04.949. We counted 196 Rust, 453 Python and 78 JavaScript test invocations.
+
+The run took **1,042.357 seconds**. The forecast of 1,008 was low by 34.357. Make traced 1,022.103 seconds. Geometry took 619.387 and the rest took 402.716. The geometry step grew by 30.857 seconds while the rest of the trace fell by 0.739. Copying the duration gives **1,042 seconds** for the next comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
