@@ -116,7 +116,7 @@ their polygon. Each cut must hit at least one mark.
 Suppose the marks include the three coordinate corners and
 $A<1$ at every other mark. Write $f=1-A$.
 How many cuts could we add to raise the depth by one?
-A single test that hits everything works. We can do better.
+A single cut can cover the polygon. We can do better.
 
 \begin{lemma}\label{pad}
 We can add three cuts that hit marks, giving every mark exactly
@@ -264,12 +264,18 @@ and check the spaces between them.
 
 \linehead{A fault invisible at every mark.}
 Use Lemma~\ref{pad} with $u=1/10$ in this example.
-The depth rises to 27. Move the last boundary as on page~2.
-The 21 marks still give exactly the same answers on all 87 cuts.
-At $(9/10,0,1/10)$ the original 84 give 26 hits and the other
-three give none. Indeed all 18 links hit, no lower chord hits and
-only the first corner gives four parallel hits. The two positive
-coordinates give the remaining four. The depth is back to 26.
+Every positive coordinate at a mark is at least $0.24$, and
+$f\le1+\varepsilon/4$. The depth rises to 27. Move the last
+boundary as on page~2. All $21\cdot87$ marked answers stay fixed.
+
+At $X=(9/10,0,1/10)$ none of the three new cuts hits.
+The parameters $t$ on $AB,BC,CA$ are $0.05,0.55,0.9$.
+On $CA$ the opposite coordinate is zero but $t$ exceeds the
+last end $z=0.76$. The other two bows have positive opposite
+coordinates. So all 18 links hit and every lower cut misses.
+No isolator hits. The parallel thresholds lie between $0.24$ and
+$0.77$, leaving only the four at $A$. The two positive coordinates
+give four more hits. The depth is back to 26.
 
 \linehead{To reproduce it.}
 Use the spacing on page~5. For a mark with parameter $s$ isolate
@@ -718,7 +724,8 @@ script drops each candidate in turn to see when the answer changes.
 
 The \gh{research/rounds/028/chains.py}{plane check} also reverses
 the matching in each gap between groups. The minimum stays put.
-Rotating one lower cut instead costs one hit between marks.
+With the original matching, rotating one lower cut costs one hit
+between marks.
 These finite checks, the diagrams and the upper bound from Helly
 in Lemma~\ref{pad} are separate from the formal proof.
 
