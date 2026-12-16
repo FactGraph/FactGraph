@@ -233,7 +233,7 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	  fi; \
 	  if test "$@" = proof-six; then \
 	    src=../../papers/six-in-space/lean; \
-	    for name in SixLedger SixTree SixBuild SixLocal SixLabels SixBonus SixContact SixGaps SixGrid SixSites SixPanels SixParallel SixPairs SixInside SixDeck SixDepth SixTight SixLimit SixRate SixAudit; do \
+	    for name in SixLedger SixTree SixBuild SixLocal SixLabels SixBonus SixContact SixGaps SixGrid SixSites SixPanels SixParallel SixPairs SixInside SixDeck SixDepth SixTight SixLimit SixRate SixCross SixIntersection SixBalance SixWitness SixPull SixProtect SixMove SixAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'

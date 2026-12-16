@@ -1,4 +1,5 @@
 import SixRate
+import SixMove
 
 /-! Verify the axiom dependencies for the main steps. -/
 
@@ -77,3 +78,19 @@ import SixRate
 /-- info: 'Nested.scores_far' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Nested.scores_far
+
+/-- info: 'Nested.Inside.at_cross' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nested.Inside.at_cross
+
+/-- info: 'Nested.list_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nested.list_at
+
+/-- info: 'Nested.gap_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nested.gap_exists
+
+/-- info: 'Nested.move_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nested.move_one
