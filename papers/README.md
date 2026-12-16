@@ -8,9 +8,9 @@ After any $k-1$ deletions your target still lies in the convex hull. Can you alw
 
 ### [When five times the depth falls short](six-in-space/joined/)
 
-16 December 2026 UTC · Companion preprint 1 · [PDF](six-in-space/joined/paper.pdf) · [LaTeX](six-in-space/joined/paper.tex) · [Lean](six-in-space/joined/lean/) · [Try a depth](six-in-space/joined/check.py)
+16 December 2026 UTC · Companion preprint 2 · [PDF](six-in-space/joined/paper.pdf) · [LaTeX](six-in-space/joined/paper.tex) · [Lean](six-in-space/joined/lean/) · [Try a depth](six-in-space/joined/batches.py)
 
-At depth 5,828,608 the new construction beats five times the depth by 4,096. Add 2,048 to the depth and the formula only ties. From 8,630,272 onwards it always wins. Three calculations suffice to find the best score from the formula.
+At depth 5,828,608 the construction beats five times the depth by 4,096. It beats five at every depth from 7,307,264 onwards. One step earlier, the best of three trials falls short by 19. Can a different construction recover 20?
 
 ## [Beyond the tetrahedron bound for cores in three dimensions](beyond-four/)
 

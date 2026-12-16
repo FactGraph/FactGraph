@@ -10,7 +10,7 @@ The tetrahedron gives examples needing $4k$. Our [preceding example](../beyond-f
 
 **No.** Pick any constant below six. For every sufficiently large $k$ there is a finite set in three dimensions that forces you to keep more than that constant times $k$. We don't know whether six suffices, or even whether any fixed constant suffices.
 
-**How large is large enough?** The [companion paper](joined/) joins labels in neighbouring groups. It shows that $5K$ points are too few at every depth from 8,630,272 on. The new formula reduces the coefficient on [page 11](paper.pdf#page=11) from 42 to 18. The limit question stays open.
+**How large is large enough?** The [companion paper](joined/) joins labels in neighbouring groups. [Ten cuts at once](joined/paper.pdf#page=14) fit where separate layers can give only nine. It shows that $5K$ points are too few at every depth from 7,307,264 on. The new formula reduces the coefficient on [page 11](paper.pdf#page=11) from 42 to 18. The limit question stays open.
 
 ## A test you can break
 

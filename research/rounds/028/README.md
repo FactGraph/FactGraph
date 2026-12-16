@@ -16,7 +16,7 @@ vertices on a circle that admits $m-4$ whole markers. Yet any placement on any $
 
 **What the missed points suggest.** A [second calculation](six.md) pays for them with cuts shared between two sides of a triangle. It gives a [Lean-checked lower bound of six](../../../papers/six-in-space/lean/SixLimit.lean) on the limiting ratio in space. The logarithmic statement here concerns the restriction to fans alone.
 
-**Can we connect adjacent groups?** One line now serves two groups. The [gap between them](chains.md) costs no extra cuts. The [companion paper](../../../papers/six-in-space/joined/) finds how soon that improvement forces more than five times the depth. You can check the last gap with three calculations.
+**Can we connect adjacent groups?** One line now serves two groups. The [gap between them](chains.md) costs no extra cuts. The [companion paper](../../../papers/six-in-space/joined/) finds how soon that improvement forces more than five times the depth. You can check the last gap with three calculations. The [ten-cut example](../../../papers/six-in-space/joined/paper.pdf#page=14) shows why paying for the remaining hits one at a time misses part of the answer.
 
 ## Which tests count?
 

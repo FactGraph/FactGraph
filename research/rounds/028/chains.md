@@ -128,4 +128,16 @@ Chat and Videos independently checked the argument at `fadb5bd` on paper. Chat a
 
 Try $u=1/10$ on the 21 marks in the first row. Move the third boundary to $B=uf-u^2$. The answers at the marks stay fixed. At $(9/10,0,1/10)$ the first and third tests tie. The second misses. The exact minimum drops from 27 to 26. This control is part of [the same script](chains.py).
 
-**What that buys.** For $K\ge1536$ we now need just [three candidate levels](../../../papers/six-in-space/joined/paper.pdf#page=10). All three can win. The first gain stays put, but now the last failure of the formula comes at 8,630,271. The new recipe appears in [the calculation](../../../papers/six-in-space/joined/check.py). The upper bound of three from Helly applies to one layer. We have not used it to limit what is possible with several layers at once.
+**What that buys.** For $K\ge1536$ we now need just [three candidate levels](../../../papers/six-in-space/joined/paper.pdf#page=10). All three can win. The first gain stays put, but now the last failure of the formula comes at 8,630,271. The separate-layer recipe appears in [the calculation](../../../papers/six-in-space/joined/check.py). The upper bound of three from Helly applies to one layer. We have not used it to limit what is possible with several layers at once.
+
+## Can a batch do better?
+
+For three extra units, Helly limits three separate layers to nine cuts. This suggested trying the [ten-cut pentagon](../../../papers/two-deletions/paper.pdf#page=12) and the odd-polygon idea Videos had suggested for that example. The catch is that our original 21 marks must keep the same counts as one another. Moving a regular pentagon into one corner would leave the other marks unchecked.
+
+The [two-group construction](../../../papers/six-in-space/joined/paper.pdf#page=14) adds ten cuts on those 21 marks. The [exact check](batches.py) changes one of the ten. It rotates the extra upper line through the crossing of the outer lower lines. We want every marked answer to survive and the minimum to fall by one. We get 29 at every mark and 28 at the crossing. The original list with that line back in place has minimum 29.
+
+With $s$ selected labels per group we can add $4s+2$ cuts for $s+1$ extra hits. Videos checked the full groups and suggested using fewer labels while retaining the outermost two. We can keep the same long upper chord even if we select neither endpoint. For example, the skipped last label meets every ordinary upper and just the final lower. The long upper ties and misses. The script tries all equally sized nonempty selections for two and four labels per group, then tries opposite ends for eight.
+
+**What this changes.** At depth 8,630,271 the previous rule fell short by 8,190. With batches the score beats five times the depth by 69,617. Level 14 now beats level 13 by just four points. The first success stays at 5,828,608. The last failure of [equation (11)](../../../papers/six-in-space/joined/paper.pdf#page=16) is now 7,307,263. The [score check](../../../papers/six-in-space/joined/batches.py) also computes the three trials for any integer depth from 1,536.
+
+**What could fool us?** The proof that a layer buys at most three cuts has the wrong premise once we ask for several hits at once. The new arithmetic has a similar limit. It optimises bundles made with our two-group rule. A different way of spending the same depth could win in cases where it fails.

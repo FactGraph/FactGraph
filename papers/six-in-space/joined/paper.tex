@@ -69,7 +69,8 @@ We give examples where $5K$ points are too few for every
 $K\ge 7{,}307{,}264$. Joining neighbouring groups of marks in
 the plane reduces a logarithmic error coefficient from 42 to 18.
 Adding three units of depth together buys ten cuts where separate
-steps buy nine. To optimise either formula we need only three trials.
+steps buy nine. For $K\ge1536$ three trials suffice to optimise
+either formula.
 
 \section{Where does the first gain go?}
 For $X\subset\RR^3$ finite, let $\core_{K-1} X$ be the intersection of
@@ -93,10 +94,10 @@ As $K\to\infty$, with $x=\log_2 K$, we have
 \end{theorem}
 
 Why give two thresholds? The first example beats $5K$ by 4,096.
-Raise the depth by 4,094 and our best score only ties $5K$.
-Section~\ref{newfive} finds the last gap in the improved formula.
-We do not know when $F_K$ first exceeds $5K$, whether $6K$
-always suffices, or even whether any fixed multiple does.
+Raise the depth by 4,094 and \eqref{bettereq} certifies $5K$.
+The true requirement could still be higher. Section~\ref{newfive}
+finds the last gap in that formula. We do not know when $F_K$
+first exceeds $5K$ or whether any fixed multiple always suffices.
 
 \linehead{The geometric idea.}
 We make a list of cuts in the plane. Each cut will force us to
@@ -719,6 +720,11 @@ Return to the 21 marks on page~4. We want to add three hits at
 each mark and at least three everywhere in the polygon. Three
 uses of Lemma~\ref{pad} give nine cuts. Can we fit a tenth?
 
+Jobson, K\'ezdy and Lehel \cite[\S5.2]{JKL} use ten convex sets
+on a regular pentagon for two exceptions. Our
+\gh{papers/two-deletions/paper.pdf}{earlier example} uses half-planes.
+Here the marks are already fixed. We must keep all 21 counts exact.
+
 \begin{center}
 \begin{tikzpicture}[x=2.15cm,y=1cm,font=\small]
  \fill[mist] (.76,-1.72) rectangle (2.24,1.88);
@@ -787,16 +793,18 @@ We can add $4s+2$ cuts on these marks with depth $s+1$.
 \begin{proof}
 Use upper cuts $p_iq_i$ for $1\le i\le s$, lower cuts $p_iq_{i+1}$
 for $0\le i\le s$, the extra upper $\ell v$ and one isolator per
-selected label. Each cut hits a mark. In particular the first $s$
+selected label. The extra chord always joins the two extreme labels,
+even if neither is selected. Each cut hits a mark. The first $s$
 lowers hit $p_{i+1}$ and the last hits $q_s$.
 
 At $p_i$ there are $s-i$ ordinary upper and $i$ lower hits. At
 $q_i$ there are $i-1$ and $s-i+1$. Add one isolator. For a skipped
 label in either group let $i,j$ count selected left and right labels
 strictly before it. There are $i-j$ missed ordinary uppers and
-$i-j+1$ lower hits. The extra upper misses throughout the two
-groups at the marks, including $\ell,v$. All other marks get
-exactly the $s+1$ upper hits.
+$i-j+1$ lower hits. For example, if we skipped $v$, then $i=j=s$
+and only the last lower hits. The extra upper misses at every mark
+in the two groups, including $\ell,v$. At every mark outside these
+groups all $s+1$ uppers hit and nothing else does.
 
 Elsewhere $y>0$. Write $f_{uv}=(t-u)(v-t)$. A missed ordinary
 upper forces $p_i<t<q_i$ and $y\le f_{p_iq_i}$. Both adjacent
@@ -819,8 +827,9 @@ and $p_s\le p$ can only increase $f_{pd}$ for $t<d$.
 
 \linehead{The shift on page~14.}
 At the crossing $X'$ of $aq_1,p_s d$ the parameter lies between
-$p_s,q_1$. Both outer lowers tie. Thus $y>f_{\ell v}$ by the strict
-comparison above. Every inner chord has threshold at most
+$p_s,q_1$. We can use this whole interval. The outer lowers tie, so
+$y=(t-a)(q_1-t)=(t-p_s)(d-t)\ge\max(f_{aq},f_{pd})>f_{\ell v}$
+by the comparison above. Every inner chord has threshold at most
 $f_{\ell v}$, while $f_{ad}>y$ since $d>q_1$. So only the $s+1$
 uppers hit if the isolators avoid $X'$.
 
@@ -882,8 +891,8 @@ The upper follows from $S_K^+\ge S_K$. The calculation of
 \linehead{Can we drop one of the three trials?}
 At the three depths on page~10 the winning levels are still four,
 five and six respectively. With batches the best scores are
-$6{,}268$, $17{,}088$ and $17{,}664$. Dropping the winner now
-costs $70$, $200$ and $10$ points respectively.
+$6{,}268$, $17{,}088$ and $17{,}664$. The winner beats the better
+of the other two trials by $70$, $200$ and $10$ points respectively.
 \turnpage
 \section{When does the improvement matter?}\label{newfive}
 At $K=5{,}830{,}656$ the old rule used 2,048 single layers
@@ -968,7 +977,8 @@ Single layers & \src{JoinedScore}{repeated}, \src{JoinedWindow}{three\_levels}, 
 Loss estimates & \src{JoinedOrder}{second\_order}, \src{JoinedRate}{joined\_rate}\\
 Extra cuts & \src{BatchSpan}{Span.away}, \src{BatchSpan}{Span.marked}, \src{BatchGroups}{several}\\
 Batch scores & \src{BatchFill}{gain\_best}, \src{BatchFill}{improved}, \src{BatchWindow}{three}\\
-New thresholds & \src{BatchThreshold}{first\_gain}, \src{BatchThreshold}{always\_beats}, \src{BatchThreshold}{above\_five}\\
+First gain and tie & \src{BatchThreshold}{first\_gain}, \src{BatchThreshold}{first\_five}, \src{BatchThreshold}{tie\_after}\\
+Last gap & \src{BatchThreshold}{last\_gap}, \src{BatchThreshold}{always\_beats}, \src{BatchThreshold}{above\_five}\\
 Loss with batches & \src{BatchOrder}{shortfall}, \src{BatchOrder}{second\_order}\\
 \bottomrule
 \end{tabular}
@@ -1002,6 +1012,9 @@ Preprint, version 2 (2026).
 \bibitem{KL} M. Kim and A. Lew.
 \doi{10.1007/s00493-023-00044-5}{Leray numbers of tolerance complexes}.
 \emph{Combinatorica} 43 (2023), 985--1006.
+\bibitem{JKL} A. S. Jobson, A. E. K\'ezdy and J. Lehel.
+\doi{10.37236/9978}{Eckhoff's problem on convex sets in the plane}.
+\emph{Electron. J. Combin.} 28(3) (2021), P3.43.
 \end{thebibliography}
 \endgroup
 \end{document}

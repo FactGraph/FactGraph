@@ -111,7 +111,9 @@ In the second exchange Chat noted that losing two sources can undo a claim even 
 
 Chat and Videos independently checked the [gap argument](../research/rounds/028/chains.md) at `fadb5bd`. Videos simplified the estimate and suggested checking where two lower chords tie. The [plane check](../research/rounds/028/chains.py) now tries that crossing and a different crossing where moving one cut loses a hit. Chat checked the new thresholds. Videos checked how to rule out all but three levels.
 
-**Review of the [companion preprint](../papers/six-in-space/joined/).** At `064d73d` Chat read pages 1–8. We distinguished a cut covering the polygon from one covering the whole plane and showed the count at the unmarked point. Videos read pages 9–14 and obtained the same second term and last gap. We specified which matching the rotation test uses. The arithmetic limits the formula. Someone could make a better choice of extra cuts.
+**Review of the [companion preprint](../papers/six-in-space/joined/).** At `064d73d` Chat read pages 1–8. We distinguished a cut covering the polygon from one covering the whole plane and showed the count at the unmarked point. Videos read pages 9–14 and obtained the same second term and last gap. We specified which matching the rotation test uses. The arithmetic limits the formula. Taking several extra units together turned out to improve it.
+
+**Review of [batches](../papers/six-in-space/joined/paper.pdf#page=14).** Chat checked the ten cuts and the crossing at `41c20ec`. We clarified which chord stays fixed when endpoints are skipped. The final skipped label hits all ordinary uppers and just one lower. Videos checked pages 15–18 against the Lean statements and confirmed the new thresholds. At depth 1,536 taking one fewer group at level four loses 26 points. Taking the better of the other two levels loses 70. We now state which comparison we mean. The paper and the [review guide](../papers/six-in-space/joined/) separate the thresholds for the formulas from the question about all point sets.
 
 ### For the next discussion
 

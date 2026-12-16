@@ -22,6 +22,12 @@ On 16 December we checked the [companion](joined/) against [Problem 7.4](https:/
 
 [Equation (5)](joined/paper.pdf#page=10) counts the cuts we can force by joining groups, repeating the list and adding three cuts for each spare unit of depth. The first and last thresholds on [page 12](joined/paper.pdf#page=12) optimise that expression. They do not settle the first deletion count where $5K$ points fail. An earlier argument with a different formula might improve the geometry at depths where ours ties or loses.
 
+## Adding depth on a fixed set of marks
+
+[Jobson, Kézdy and Lehel, section 5.2](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v28i3p43/pdf/#page=5) use five triangles and five quadrangles on a regular pentagon for the planar problem with two exceptions. Our [two-deletion paper, page 12](../two-deletions/paper.pdf#page=12) used their incidence pattern with half-planes. Ten is an old count. In the [companion example](joined/paper.pdf#page=14) we have to keep all 21 marks at the required depth, including marks on the other sides.
+
+[Equation (11)](joined/paper.pdf#page=16) allows many units together. We checked again for earlier bounds under multiple coverings, minimal covers, cores and half-space depth. We found no match for the finite guarantee in Theorem 1. The threshold on [page 17](joined/paper.pdf#page=17) belongs to (11). A better way of adding depth on those marks might change it again.
+
 ## How we checked
 
 We looked under Carathéodory numbers for cores, Helly problems with tolerance, half-plane covers, positive spanning, deletion and half-space depth. We compared the direction of the quantifiers in each result. A bound as dimension grows for fixed $k$ need not control the growth for fixed dimension. A result about partitioning a cover can leave the size of a minimal subcover open.
