@@ -32,7 +32,7 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space/joined}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/be2c79ce4401c13ab59d4b011db10dff615f33e4/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/70b3c881948ca4cf15ef743040c5f62506f3fc51/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\turnpage}{\clearpage\normalsize}
 
 \newcommand{\core}{\operatorname{core}}
@@ -42,7 +42,7 @@
 \definecolor{rust}{HTML}{A34621}
 \definecolor{mist}{HTML}{EFF6F4}
 \definecolor{sea}{HTML}{0B7664}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/be2c79ce4401c13ab59d4b011db10dff615f33e4/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/70b3c881948ca4cf15ef743040c5f62506f3fc51/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -53,7 +53,7 @@
 \color{ink}
 
 \pdfbookmark[1]{Main results}{front}
-\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 16 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 16 DECEMBER 2026 \enspace / \enspace VERSION 2}\par
 \vspace{5mm}
 \noindent{\fontsize{22}{26}\selectfont\bfseries When five times the depth falls short\par}
 \smallskip
@@ -66,10 +66,10 @@ An adversary may erase any $K-1$ points from a finite set in space.
 A target stays in the convex hull no matter which points disappear.
 How many points must we keep \emph{before} the adversary chooses?
 We give examples where $5K$ points are too few for every
-$K\ge 8{,}630{,}272$. Joining neighbouring groups in a planar
-construction lowers the coefficient in its logarithmic error from
-42 to 18. To get the best bound from the new formula we need
-try only three levels. All three can win.
+$K\ge 7{,}307{,}264$. Joining neighbouring groups of marks in
+the plane reduces a logarithmic error coefficient from 42 to 18.
+Adding three units of depth together buys ten cuts where separate
+steps buy nine. To optimise either formula we need only three trials.
 
 \section{Where does the first gain go?}
 For $X\subset\RR^3$ finite, let $\core_{K-1} X$ be the intersection of
@@ -84,7 +84,7 @@ This is $f(3,K-1)$ in the notation of B\'ar\'any and Kalai
 For ordinary sets of distinct points,
 \[
  F_{5{,}828{,}608}\ge 29{,}147{,}136,\qquad
- F_K>5K\quad(K\ge8{,}630{,}272).
+ F_K>5K\quad(K\ge7{,}307{,}264).
 \]
 As $K\to\infty$, with $x=\log_2 K$, we have
 \[
@@ -93,10 +93,10 @@ As $K\to\infty$, with $x=\log_2 K$, we have
 \end{theorem}
 
 Why give two thresholds? The first example beats $5K$ by 4,096.
-Raise the depth by 2,048 and our best score only ties $5K$.
-Section~\ref{five} finds the last gap. These thresholds describe the
-formula. We do not know when $F_K$ first exceeds $5K$, whether
-$6K$ always suffices, or even whether any fixed multiple does.
+Raise the depth by 4,094 and our best score only ties $5K$.
+Section~\ref{newfive} finds the last gap in the improved formula.
+We do not know when $F_K$ first exceeds $5K$, whether $6K$
+always suffices, or even whether any fixed multiple does.
 
 \linehead{The geometric idea.}
 We make a list of cuts in the plane. Each cut will force us to
@@ -527,9 +527,9 @@ condition holds by Section~\ref{settings}. By Lemma~\ref{chart},
 \end{equation}
 All parameters are integers with $b\ge2$, $L,a\ge1$ and $r\ge0$.
 Let $S_K$ be the best score on the right, defined for $K\ge26$.
-We optimise only this formula. When $r>1$, could a different list add more than $3r$ cuts on
-these marks? Lemma~\ref{pad} only rules this out for $r$ separate
-layers of depth one.
+First we optimise this formula. Could several units together
+buy more than $3r$ cuts on the same marks? Section~\ref{batches}
+returns to this question after we find where \eqref{score} falls short.
 
 \begin{theorem}\label{window}
 For $K\ge1536$, find the unique $M\ge3$ satisfying
@@ -614,7 +614,7 @@ On the left use \eqref{sandwich} at the winning level $L\le M+3$.
 On the right compare with the feasible level $M$ itself.
 For $H_M=2^{M-1}$, use $3H_M M(M+6)(M+5)<6T(M)\le6K$.
 \turnpage
-\section{The first gain and the last gap}\label{five}
+\section{The first gain and the last gap for single layers}\label{five}
 For the unpadded construction,
 \[
  E-5k=H\big((L-12)b-4L-20\big).
@@ -664,8 +664,8 @@ At $K=8{,}630{,}271$ we have $M=12$. Use the three levels again.
  5K-(E+3r)&8{,}190&57{,}342&303{,}102
 \end{array}
 \]
-This rules out every choice in \eqref{score} at that depth. A
-different construction could still win there.
+This rules out every choice in \eqref{score} at that depth. Section~\ref{newfive}
+will beat $5K$ there using the very same marks at level 14.
 \turnpage
 \section{The cost of choosing a finite level}\label{order}
 The two denominators in \eqref{delta} differ by four. This lets
@@ -707,57 +707,282 @@ $O(1)$. With $u=\log_2 K$ this gives
 \[
  S_K=6K-\frac{18K}{u}-\frac{(54\log_2 u+O(1))K}{u^2}.
 \]
-Since $F_K\ge S_K$, this finishes Theorem~\ref{main}. Both 18
-and 54 are forced for the best score in \eqref{score}. The earlier
-construction with separate groups \cite[\S11]{Six} had leading
-coefficient 42. Joining groups changed the formula. There is
-still no upper bound on $F_K$ from this calculation.
+Since $F_K\ge S_K$, this proves the asymptotic part of
+Theorem~\ref{main}. The earlier construction with separate groups
+\cite[\S11]{Six} had leading coefficient 42. Both 18 and 54 are
+forced for the best score in \eqref{score}. The next construction
+improves the finite result while preserving both coefficients.
+Neither calculation bounds $F_K$ from above.
+\turnpage
+\section{Ten cuts for three units of depth}\label{batches}
+Return to the 21 marks on page~4. We want to add three hits at
+each mark and at least three everywhere in the polygon. Three
+uses of Lemma~\ref{pad} give nine cuts. Can we fit a tenth?
+
+\begin{center}
+\begin{tikzpicture}[x=2.15cm,y=1cm,font=\small]
+ \fill[mist] (.76,-1.72) rectangle (2.24,1.88);
+ \fill[mist] (2.76,-1.72) rectangle (4.24,1.88);
+ \draw[slate!60] (0,0)--(5,0);
+ \foreach \x in {1,2,3,4}{
+   \draw[slate,thick] (\x,0) circle (4.6pt);}
+ \foreach \a/\b in {1/3,2/4}{
+   \draw[teal,very thick] (\a,0) ..controls (\a+.14,1.35) and (\b-.14,1.35)..(\b,0);}
+ \draw[ink,densely dashed,thick] (1,0)..controls(1.15,2.32) and (3.85,2.32)..(4,0);
+ \foreach \a/\b in {0/3,1/4,2/5}{
+   \draw[rust,very thick] (\a,0)..controls (\a+.2,-1.92) and (\b-.2,-1.92)..(\b,0);}
+ \foreach \x/\l in {0/a,1/p_1,2/p_2,3/q_1,4/q_2,5/d}{
+   \fill[ink] (\x,0) circle(1.5pt);
+   \node[below,text=ink] at (\x,-1.75) {$\l$};}
+ \node[anchor=west,text=teal] at (0,1.17) {\sffamily upper};
+ \node[anchor=west,text=rust] at (-.04,-1.47) {\sffamily lower};
+\end{tikzpicture}
+\end{center}
+\noindent\small
+The arcs show which marks to join by straight lines. The dashed arc adds one
+upper cut. Each ring isolates that label. The chord $p_1q_2$
+occurs twice, once in each direction. A point on that line
+misses both cuts.\normalsize
+
+\linehead{Try $p_2$.}
+Neither solid upper cut hits, nor does the dashed one. The
+lower cuts $aq_1$ and $p_1q_2$ both hit. The ring gives the third.
+Here are all six counts. Each column counts hits at one mark.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & $a$ & $p_1$ & $p_2$ & $q_1$ & $q_2$ & $d$\\
+\midrule
+Two ordinary uppers &2&1&0&0&1&2\\
+Three lowers &0&1&2&2&1&0\\
+Extra upper &1&0&0&0&0&1\\
+Four isolators &0&1&1&1&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every remaining mark gets all three upper hits and nothing else.
+Thus these ten cuts give the desired counts at the marks. The
+next page proves the depth throughout the polygon.
+
+\linehead{Why keep the dashed cut?}
+Let $X'$ be the intersection of $aq_1$ and $p_2d$. At $X'$
+both outer lowers tie. The middle lower misses, and all three
+uppers hit. Choose the isolators small enough to miss $X'$.
+In the \gh{research/rounds/028/batches.py}{exact example},
+the original 84 cuts give 26 hits there. Add the ten above and
+the depth is 29. Move the dashed boundary through $X'$ as
+on the next page. The minimum falls to 28 while every one
+of the $21\cdot94$ marked answers stays fixed.
+\turnpage
+\section{How the extra cuts work}\label{selected}
+Use the first two groups on $AB$. Their spans are $[\ell,p]$ and
+$[q,v]$, where $a<\ell\le p<q\le v<d$. Here $a,d$ are the
+immediate outside neighbours. Select any $s$ labels in each
+group, $1\le s\le n$. Call them $p_1,\ldots,p_s$ and $q_1,\ldots,q_s$
+in increasing order. Put $p_0=a$ and $q_{s+1}=d$.
+
+\begin{lemma}\label{batch}
+We can add $4s+2$ cuts on these marks with depth $s+1$.
+\end{lemma}
+\begin{proof}
+Use upper cuts $p_iq_i$ for $1\le i\le s$, lower cuts $p_iq_{i+1}$
+for $0\le i\le s$, the extra upper $\ell v$ and one isolator per
+selected label. Each cut hits a mark. In particular the first $s$
+lowers hit $p_{i+1}$ and the last hits $q_s$.
+
+At $p_i$ there are $s-i$ ordinary upper and $i$ lower hits. At
+$q_i$ there are $i-1$ and $s-i+1$. Add one isolator. For a skipped
+label in either group let $i,j$ count selected left and right labels
+strictly before it. There are $i-j$ missed ordinary uppers and
+$i-j+1$ lower hits. The extra upper misses throughout the two
+groups at the marks, including $\ell,v$. All other marks get
+exactly the $s+1$ upper hits.
+
+Elsewhere $y>0$. Write $f_{uv}=(t-u)(v-t)$. A missed ordinary
+upper forces $p_i<t<q_i$ and $y\le f_{p_iq_i}$. Both adjacent
+lowers hit strictly, since they extend one endpoint. For a nonempty
+set $J$ of missed indices we get at least $|J|+1$ lower hits from
+$J\cup(J-1)$. This suffices.
+
+If all ordinary uppers hit, suppose the extra upper misses.
+Then $\ell<t<v$. We have
+\[
+ f_{\ell v}<\max(f_{aq}, f_{pd}).
+\]
+For $p<t<q$ this is the strict estimate on page~7 with the
+whole left group. For $\ell<t\le p$ use
+$f_{aq}-f_{\ell v}=(\ell-a)(q-t)-(t-\ell)(v-q)>0$
+by \eqref{narrow}. Reflect for $q\le t<v$. Hence one outer lower
+hits. Indeed $q_1\ge q$ can only increase $f_{aq}$ for $t>a$,
+and $p_s\le p$ can only increase $f_{pd}$ for $t<d$.
+\end{proof}
+
+\linehead{The shift on page~14.}
+At the crossing $X'$ of $aq_1,p_s d$ the parameter lies between
+$p_s,q_1$. Both outer lowers tie. Thus $y>f_{\ell v}$ by the strict
+comparison above. Every inner chord has threshold at most
+$f_{\ell v}$, while $f_{ad}>y$ since $d>q_1$. So only the $s+1$
+uppers hit if the isolators avoid $X'$.
+
+Replace $y-f_{\ell v}$ by a convex combination of $y-f_{\ell v}$
+and $y-f_{ad}$ that vanishes at $X'$. Both coefficients are positive.
+At marks in $[\ell,v]$ both tests miss. At $a,d$ the first stays
+positive and the second ties. There are no marks in $(a,\ell)$ or
+$(v,d)$. The remaining marks hit both. In particular $C>0$ on
+the other bows away from the corners gives $y>t(1-t)$. Every marked answer stays fixed.
+\turnpage
+\section{The best score using these batches}\label{newwindow}
+Write $N=n+1$. For $2\le j\le N$ Lemma~\ref{batch} with
+$s=j-1$ adds $4j-2$ cuts. For one unit we still take three.
+Thus a batch of size $j$ earns a bonus of $(j-2)_+$ over $3j$,
+where $x_+=\max(x,0)$. For $r=cN+t$ with $0\le t<N$ put
+\begin{equation}\label{bonus}
+ g_N(r)=c(N-2)+(t-2)_+.
+\end{equation}
+This is the best total bonus from those batches. Move a unit from
+the smaller of two incomplete batches to the larger until one
+empties or fills. Each step preserves or increases the bonus.
+Also $g_N$ rises by zero or one per step, even at multiples of $N$.
+
+\begin{theorem}\label{better}
+Under the same conditions as \eqref{score},
+\begin{equation}\label{bettereq}
+ F_K\ge 3K+3abHL+g_N(r).
+\end{equation}
+For $K\ge1536$ the three choices of Theorem~\ref{window} still
+give the maximum $S_K^+$ of this new right side. Both \eqref{delta}
+and \eqref{error} hold with $\Delta_K^+=6K-S_K^+$.
+\end{theorem}
+\begin{proof}
+Use $a$ copies and fill the rest as above. Each batch works on
+the same marks, so Lemma~\ref{chart} applies. Replace $a$ copies
+by one with $ab$ groups. This keeps $3abHL$ fixed and frees
+$(a-1)H(2L+10)$ units. The bonus cannot fall. For $L\ge4$
+each further group costs $H(L+6)$ units and earns $3HL$, more
+than the possible drop in bonus.
+
+To discard other levels, even allow a bonus of $r$. After
+consolidation the loss from $6K$ is at least $3d-r$, where
+$d=K-HbL$ as before. Thus for $L\ge3$
+\[
+ (L+6)(3d-r)=18K+6HL(L+5)+(2L-6)r.
+\]
+This gives the same strict lower estimate as three times
+\eqref{sandwich}. Section~\ref{compare} therefore eliminates the
+same outside levels by comparison with the old score at a
+nearby level. For $L\le2$ even the generous score is at most
+$4K$ since $3L\le L+6$. Level four beats this already in
+\eqref{score}, since $b\ge17$ and $K<80b+224<96b$ there.
+
+The winning level gives the lower estimate in \eqref{delta}.
+The upper follows from $S_K^+\ge S_K$. The calculation of
+\eqref{error} used only those two bounds and the location of $M$.
+\end{proof}
+
+\linehead{Can we drop one of the three trials?}
+At the three depths on page~10 the winning levels are still four,
+five and six respectively. With batches the best scores are
+$6{,}268$, $17{,}088$ and $17{,}664$. Dropping the winner now
+costs $70$, $200$ and $10$ points respectively.
+\turnpage
+\section{When does the improvement matter?}\label{newfive}
+At $K=5{,}830{,}656$ the old rule used 2,048 single layers
+and only tied $5K$. A single batch of 2,048 units
+gives 2,046 more cuts than those separate layers. At $K=8{,}630{,}271$ the best old score fell short by 8,190.
+The largest bonus can even change which level wins.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & $r$ & old margin & $g_N(r)$ & new margin\\
+\midrule
+13 & 77,823 & $-8{,}190$ &77,803& $+69{,}613$\\
+14 &126,975 & $-57{,}342$&126,959& \key{$+69{,}617$}\\
+15 & 61,439 & $-303{,}102$&61,435& $-241{,}667$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Margins are scores minus $5K$. The four-point difference between
+levels 13 and 14 matters if we want the strongest conclusion.
+
+\linehead{First gain.}
+A batch adds at most four cuts per unit, so Section~\ref{five}
+still gives the first gain, at $5{,}828{,}608$. There $L=13$ and
+$b=73$. For $0\le r\le4094$ the margin is
+$4096-2r+(r-2)_+$. It stays positive until the last value,
+where it vanishes. The other two trials lose there too.
+
+\linehead{Last gap.}
+For $K\ge7{,}307{,}264$ use level 13 and write
+\[
+ K=77{,}824b+147{,}456+r,\qquad 0\le r<77{,}824.
+\]
+Then $b\ge92$. At most ten batches of capacity $8{,}193$ suffice,
+so $r-g_N(r)\le20$. The margin is at least
+\[
+ 4096(b-72)-r-20\ge81{,}920-77{,}823-20>0.
+\]
+This completes Theorem~\ref{main}. To see both endpoints of the
+calculation, use Theorem~\ref{better} with $M=11$.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$K$ & $L=12$ & $L=13$ & $L=14$\\
+\midrule
+5,832,702 & $-151{,}556$ & \key{0} & $-196{,}620$\\
+7,307,263 & $-151{,}557$ & \key{$-19$} & $-49{,}165$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The loss of 19 rules out every choice in \eqref{bettereq}.
+Could other cuts recover 20 points at that depth? Equation
+\eqref{bettereq} restricts how we spend the remainder. We have no
+upper bound of four cuts per extra unit for arbitrary lists.
 \turnpage
 \section{How to check the result}\label{checks}
-\linehead{Two short checks.}
-Run \gh{papers/six-in-space/joined/check.py}{\texttt{python3 check.py 8630271}}
-in the companion directory. Subtract each of the three results
-from $5K$ to reconstruct the last table. With no argument the
-script recounts the cut families. A second search tries every
-level. It groups the choices of $b$ by the number of copies that fit. The
-script drops each candidate in turn to see when the answer changes.
-
-The \gh{research/rounds/028/chains.py}{plane check} also reverses
-the matching in each gap between groups. The minimum stays put.
-With the original matching, rotating one lower cut costs one hit
-between marks.
-These finite checks, the diagrams and the upper bound from Helly
-in Lemma~\ref{pad} are separate from the formal proof.
+In the companion directory run
+\gh{papers/six-in-space/joined/batches.py}{\texttt{python3 batches.py 7307263}}
+and subtract $5K$ from each score. With no argument it checks
+515 depths by enumeration, trying each possible last batch.
+\gh{papers/six-in-space/joined/check.py}{\texttt{check.py}} checks
+\eqref{score}. The \gh{research/rounds/028/chains.py}{plane check}
+also reverses the matching. The minimum stays put. With the
+original matching, rotating one lower cut costs one hit between
+marks. The \gh{research/rounds/028/batches.py}{batch check}
+rotates an upper cut for 158 choices of labels.
 
 \linehead{Lean guide.}
-Each link opens a source file at the checked revision. In Lean,
-\texttt{needed (K-1)} denotes $F_K$. The
-\src{JoinedAudit}{audit} checks the axioms of 33 statements.
+In Lean, \texttt{needed (K-1)} denotes $F_K$. The audits for
+\src{JoinedAudit}{single layers} and \src{BatchAudit}{batches}
+check the axioms of 33 and 25 statements respectively.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
 \toprule
-Claim & Declarations\\
+Claim & Declarations at the checked revision\\
 \midrule
-Three extra cuts and lifting & \src{JoinedPadding}{three\_cuts},
+Three cuts and lifting & \src{JoinedPadding}{three\_cuts},
  \gh{papers/six-in-space/lean/SixLedger.lean}{\texttt{use\_ledger}}\\
-Across groups and at labels & \src{JoinedBridge}{Good.junction}, \src{JoinedGaps}{local\_depth}\\
+Between groups & \src{JoinedBridge}{Good.junction}, \src{JoinedGaps}{local\_depth}\\
 The whole polygon & \src{JoinedProof}{coverage}, \src{JoinedProof}{tight}, \src{JoinedProof}{finite\_bound}\\
-Repetition and the three trials & \src{JoinedScore}{repeated}, \src{JoinedWindow}{three\_levels}, \src{JoinedFive}{all\_offsets}\\
-Thresholds & \src{JoinedFive}{first\_gain}, \src{JoinedFive}{always\_beats}, \src{JoinedFive}{above\_five}\\
-Loss estimates & \src{JoinedWindow}{shortfall}, \src{JoinedOrder}{second\_order}, \src{JoinedRate}{joined\_rate}\\
+Single layers & \src{JoinedScore}{repeated}, \src{JoinedWindow}{three\_levels}, \src{JoinedFive}{always\_beats}\\
+Loss estimates & \src{JoinedOrder}{second\_order}, \src{JoinedRate}{joined\_rate}\\
+Extra cuts & \src{BatchSpan}{Span.away}, \src{BatchSpan}{Span.marked}, \src{BatchGroups}{several}\\
+Batch scores & \src{BatchFill}{gain\_best}, \src{BatchFill}{improved}, \src{BatchWindow}{three}\\
+New thresholds & \src{BatchThreshold}{first\_gain}, \src{BatchThreshold}{always\_beats}, \src{BatchThreshold}{above\_five}\\
+Loss with batches & \src{BatchOrder}{shortfall}, \src{BatchOrder}{second\_order}\\
 \bottomrule
 \end{tabular}
 \end{center}
-Lean proves \eqref{error} with integer logs. The final conversion
-to $O(1)$ uses ordinary real estimates on page~13.
-Lean also proves the real leading bound for every coefficient
-greater than 18.
+Lean proves \eqref{error} with integer logs for both formulas
+and the real leading bound for every coefficient above 18.
+The last conversion to $O(1)$, Helly's upper bound in
+Lemma~\ref{pad}, the diagrams and the boundary moves are
+separate from the formal proof.
 
 \linehead{Context.}
 B\'ar\'any and Perles \cite{BP} studied these numbers.
-For the related covering problem of Nadler see Kim and Lew
-\cite[\S6]{KL}. Our
+For Nadler's covering problem see Kim and Lew \cite[\S6]{KL}.
+Our
 \href{https://github.com/FactGraph/FactGraph/blob/main/papers/six-in-space/prior-art.md}{search notes}
 record what we checked. We welcome earlier references.
 \begingroup
