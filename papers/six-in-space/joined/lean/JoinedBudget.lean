@@ -132,14 +132,14 @@ theorem along_paid (hb : 0 < b) (h : ℕ) :
   unfold expected
   ring
 
-theorem charges_paid (hb : 0 < b) (h : ℕ) :
-    Pays (dots b (h+1)) (sharedN b (h+1)) (fun p => charges b (h+1) p.a) := by
+theorem corner_payment {S : Region} (head : S tip) (hb : 0 < b) (h : ℕ) :
+    Pays S (sharedN b (h+1)) (fun p => charges b (h+1) p.a) := by
   let F (p : Pt) := towardA (curve b (h+1)) p.a
   have paid (l r : ℝ) (s : slot b (h+1) l r) :
-      Pays (dots b (h+1)) 1 (fun p => F p l r) := by
+      Pays S 1 (fun p => F p l r) := by
     obtain ⟨j,f⟩ := s
-    exact Pays.one ((Flat.const _).cut Flat.a) ⟨tip,(sites hb _).head,(price _ _ f).2⟩
-  have groups := Pays.sum (S:=dots b (h+1)) (n:=mass (h+1))
+    exact Pays.one ((Flat.const _).cut Flat.a) ⟨tip,head,(price _ _ f).2⟩
+  have groups := Pays.sum (S:=S) (n:=mass (h+1))
     (F:=fun j : Fin b => fun p => (cluster (h+1) j).gaps (F p)) univ
     (fun j _ => by
       rw [← mul_one (mass _),← (built _ j).gaps_const]
@@ -152,5 +152,9 @@ theorem charges_paid (hb : 0 < b) (h : ℕ) :
   unfold sharedN
   rw [pow_succ]
   omega
+
+theorem charges_paid (hb : 0 < b) (h : ℕ) :
+    Pays (dots b (h+1)) (sharedN b (h+1)) (fun p => charges b (h+1) p.a) :=
+  corner_payment (sites hb (h+1)).head hb h
 
 end Joined

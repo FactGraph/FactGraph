@@ -124,11 +124,26 @@ open Hemisphere Exchanges Tolerance Two Depth ReturnMap Bow Nested
 
 variable {b h i j : ℕ} {t y : ℝ}
 
-def num (h : ℕ) (u : Fin b) : Fin (2^h) → ℝ :=
-  Classical.choose (built h u).numbered
+/-- Adjacent lists run in opposite orders. All earlier counts use
+only the bijection. The order also provides links across trimmed ends. -/
+def byRank (h : ℕ) (u : Fin b) : Fin (2^h) ↪o ℝ :=
+  (cluster h u).labels.orderEmbOfFin ((built h u).card.trans (built h u).size)
 
-theorem enumeration (h : ℕ) (u : Fin b) : Lists (cluster h u) (num h u) :=
-  ⟨(Classical.choose_spec (built h u).numbered).1,(Classical.choose_spec (built h u).numbered).2⟩
+def rankAt (h : ℕ) (u : Fin b) : Equiv.Perm (Fin (2^h)) :=
+  if u.val % 2 = 0 then Equiv.refl _ else Fin.revPerm
+
+def num (h : ℕ) (u : Fin b) (j : Fin (2^h)) := byRank h u (rankAt h u j)
+
+theorem byRank_mem (h : ℕ) (u : Fin b) (i : Fin (2^h)) :
+    (cluster h u).has (byRank h u i) :=
+  ((cluster h u).mem_labels _).mp (orderEmbOfFin_mem _ _ _)
+
+theorem enumeration (h : ℕ) (u : Fin b) : Lists (cluster h u) (num h u) := by
+  refine ⟨fun _ => byRank_mem h u _,fun f => ?_⟩
+  let E := (rankAt h u).trans ((cluster h u).labels.orderIsoOfFin
+    ((built h u).card.trans (built h u).size)).toEquiv
+  rw [← Finset.sum_attach (cluster h u).labels]
+  exact Fintype.sum_equiv E _ (fun j => f j.val) fun _ => rfl
 
 def path (b h : ℕ) : ℕ → Fin (2^h) → ℝ
   | 0 => fun _ => west b

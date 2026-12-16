@@ -242,7 +242,8 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	    done; \
 	    src=../../papers/six-in-space/joined/lean; \
 	    for name in JoinedBridge JoinedPaths JoinedCuts JoinedMarks JoinedGaps JoinedCosts JoinedBudget JoinedProof JoinedPadding JoinedScore JoinedWindow JoinedOrder JoinedRate JoinedFive JoinedAudit \
-	      BatchPair BatchWalk BatchSpan BatchSelect BatchGroups BatchFill BatchGain BatchCompare BatchWindow BatchThreshold BatchOrder BatchAudit; do \
+	      BatchPair BatchWalk BatchSpan BatchSelect BatchGroups BatchFill BatchGain BatchCompare BatchWindow BatchThreshold BatchOrder BatchAudit \
+	      TrimLedger TrimLower TrimSites TrimLinks TrimBound TrimFive TrimAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'
