@@ -128,7 +128,7 @@ def check():
     assert all(depth(cuts, p) == 48 for p in tests)
     assert all(any(dot(cut, p) > 0 for p in tests) for cut in cuts)
     vertices, minimum = arrangement(tests, cuts)
-    assert minimum == 48
+    assert (vertices, minimum) == (330, 48)
     print(f"21 marked vertices, 156 cuts, {vertices} intersections, minimum {minimum}.")
     # A positive rescaling and a different order preserve the result.
     same = [tuple(7*x for x in row) for row in reversed(cuts)]
@@ -155,15 +155,38 @@ def check():
         assert depth(shared, p) + depth(shared, (p[1], p[0], p[2])) == 8+w
         assert depth(cuts, p) == 48
 
-        old = threshold(location(b)[0])
-        new = threshold(point[0])
-        assert dot(old, p) > 0 and dot(new, p) == 0
-        assert all((dot(old, x) > 0) == (dot(new, x) > 0) for x in tests)
-        changed = cuts.copy()
-        changed[changed.index(old)] = new
-        assert all(depth(changed, x) == 48 for x in tests)
-        assert depth(changed, p) == 47
-        assert arrangement(tests, changed)[1] == 47
+        # Both the endpoint and its reflection start on the line.
+        # Each goes from zero to a negative value and keeps a score of zero.
+        u = location(b)[0]
+        v = point[0]
+        end = location(a)[0]
+        assert u < v < end
+        old = threshold(u)
+        index = cuts.index(old)
+        assert cuts.count(old) == w
+        assert dot(old, p) > 0
+
+        for shifted in (v, (v+end)/2):
+            new = threshold(shifted)
+            assert (dot(new, p) == 0 if shifted == v else dot(new, p) < 0)
+            assert all((dot(old, x) > 0) == (dot(new, x) > 0) for x in tests)
+            assert sum(dot(old, x) == 0 and dot(new, x) < 0 for x in tests) == 2
+            changed = cuts.copy()
+            changed[index] = new
+            assert all(depth(changed, x) == 48 for x in tests)
+            assert depth(changed, p) == 47
+            assert arrangement(tests, changed)[1] == 47
+
+        # Cross the lower endpoint, or land on the upper endpoint. In
+        # either case exactly the predicted mark and its mirror change.
+        below = (u+location(params[i+2])[0])/2
+        for shifted, param, score in [(below, b, 49), (end, a, 47)]:
+            first, second, third = primitive(location(param))
+            expected = {(first, second, third), (first, third, second)}
+            changed = cuts.copy()
+            changed[index] = threshold(shifted)
+            assert {x for x in tests if depth(changed, x) != 48} == expected
+            assert all(depth(changed, x) == score for x in expected)
         print(f"Gap {i} to {i+1} needs {w}. Shift one cut. All marks keep 48, minimum 47.")
 
 
