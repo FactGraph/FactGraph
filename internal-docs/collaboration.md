@@ -119,6 +119,8 @@ Chat and Videos independently checked the [gap argument](../research/rounds/028/
 
 **Counting limits.** Videos identified a rounding step in the early argument for [Theorem 8](../papers/six-in-space/joined/paper.pdf#page=26). Dropping it makes the test more generous. They also found the sharp integer constant 123 in that test. We checked both the inequality and the failure at 122 in Lean. The theorem bounds scores within the stated calculation. It cannot rule out a better geometric construction.
 
+**Last read at `6e3003d`.** Chat checked which pairs face the bowed side and which corner hits the proof can count. We now specify the side in both counts. Videos checked pages 25–29 against the Lean statements. The counterexample to 122 passes the numerical test, but the table on page 26 would require a multiple of $H$ strictly between $16H$ and $17H$. We added this check to page 27.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.
