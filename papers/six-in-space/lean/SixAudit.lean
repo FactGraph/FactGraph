@@ -67,6 +67,10 @@ import SixMove
 #guard_msgs in
 #print axioms Nested.six_limit
 
+/-- info: 'Nested.scores_near' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nested.scores_near
+
 /-- info: 'Nested.six_rate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Nested.six_rate
@@ -90,6 +94,10 @@ import SixMove
 /-- info: 'Nested.gap_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Nested.gap_exists
+
+/-- info: 'Nested.marked_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nested.marked_range
 
 /-- info: 'Nested.move_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

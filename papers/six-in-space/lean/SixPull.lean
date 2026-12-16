@@ -1,8 +1,8 @@
 import SixWitness
 
 /-!
-Take out exactly one specified parallel cut. Keep its other copies
-and the length and tally of the remaining list.
+Keep the actual list of shared cuts. Each internal gap must still have
+a copy available after the list has been chosen.
 -/
 open Finset Filter Topology
 open scoped Classical
@@ -10,95 +10,118 @@ noncomputable section
 namespace Nested
 open Hemisphere Exchanges Tolerance Two Depth ReturnMap Bow
 
-variable {S U : Region} {n m : ℕ} {f g : Tally}
 
-def Pull (S U : Region) (n : ℕ) (f : Tally) :=
-  ∃ m g, m+1=n ∧ Pays S m g ∧ ∀ w : Pt, tick (U w) + g w = f w
-
-theorem Pull.add (F : Pull S U n f) (G : Pays S m g) :
-    Pull S U (n+m) (fun w => f w + g w) := by
-  obtain ⟨i,h,a,b,c⟩ := F
-  refine ⟨i+m,_,by omega,b.add G,fun w => ?_⟩
-  change tick (U w) + (h w + g w) = _
-  rw [← add_assoc,c]
-
-theorem Pull.after (F : Pull S U n f) (G : Pays S m g) :
-    Pull S U (m+n) (fun w => g w + f w) := by
-  rw [add_comm,show (fun w => g w+f w) = (fun w => f w+g w) by funext;exact add_comm _ _]
-  exact F.add G
-
-theorem Pull.many (hit : Pays S 1 (fun w => tick (U w))) (hn : 0 < n) :
-    Pull S U n (fun w => n*tick (U w)) := by
-  cases n with
-  | zero => contradiction
-  | succ n =>
-    refine ⟨n,_,rfl,hit.many n,fun w => ?_⟩
-    simp only [Nat.succ_mul]
-    omega
-
-variable {u v : Tree} {p q a z : ℝ} {L : ℝ → ℝ → Region}
-
-theorem Tree.pull_gap (inside : u.gap p q)
-    (w : ∀ l r, u.gap l r → Pays S 1 (fun x => tick (L l r x))) :
-    Pull S (L p q) (u.gaps (fun _ _ => 1))
-      (fun x => u.gaps (fun l r => tick (L l r x))) := by
-  induction u with
-  | leaf => contradiction
-  | fork u v i j =>
-    have a (l r) (t : u.gap l r) := w l r (.inl t)
-    have b (l r) (t : v.gap l r) := w l r (.inr (.inl t))
-    have c := w _ _ (.inr (.inr ⟨rfl,rfl⟩))
-    have f := u.pay_gaps (F:=fun x l r => tick (L l r x)) a
-    have g := v.pay_gaps (F:=fun x l r => tick (L l r x)) b
-    simp only [Tree.gaps]
-    rcases inside with t|t|⟨rfl,rfl⟩
-    · exact ((i t a).add g).add (c.mul u.n)
-    · exact ((j t b).after f).add (c.mul u.n)
-    rw [mul_one]
-    exact (Pull.many c u.pos).after (f.add g)
-
-theorem Tree.pull_slot (inside : u.gap p q)
-    (w : ∀ l r, u.slot a z l r → Pays S 1 (fun x => tick (L l r x))) :
-    Pull S (L p q) (u.spans a z (fun _ _ => 1))
-      (fun x => u.spans a z (fun l r => tick (L l r x))) := by
-  have x := Tree.pull_gap (L:=L) inside fun l r f => w l r (.inl f)
-  have y := (w _ _ (.inr (.inl ⟨rfl,rfl⟩))).mul (u.n/2)
-  have t := (w _ _ (.inr (.inr ⟨rfl,rfl⟩))).mul (u.n/2)
-  exact (x.add y).add t
-
-variable {b h : ℕ} {j : Fin b}
+variable {a z p q : ℝ} {u : Tree} {b h : ℕ}
 
 def aboveA (r : ℝ) : Region := fun x => r < x.a
 
-theorem a_paid (head : S tip) (h : ℕ) (j : Fin b) :
-    Pays S (weight (h+1)) (fun x => atA (h+1) j x.a) := by
-  rw [← mul_one (weight (h+1)),← (built (h+1) j).spans]
-  apply Tree.pay_slots (F:=fun x => towardA (curve b (h+1)) x.a)
-  intro u v f
-  exact Pays.one ((Flat.const _).cut Flat.a) ⟨tip,head,(price _ _ f).2⟩
+theorem rep_total (U : Region) (n : ℕ) (x : Pt) :
+    total (List.replicate n U) x = n * tick (U x) := by
+  simp [total]
 
-theorem a_pull (head : S tip) (f : (cluster (h+1) j).gap p q) :
-    Pull S (aboveA (edgeA (curve b (h+1)) q)) (weight (h+1)) (fun x => atA (h+1) j x.a) := by
-  rw [← mul_one (weight (h+1)),← (built (h+1) j).spans]
-  apply Tree.pull_slot (a:=start j) (z:=stop j)
-    (L:=fun _ r => aboveA (edgeA (curve b (h+1)) r)) f
-  intro l r w
-  exact Pays.one ((Flat.const _).cut Flat.a) ⟨tip,head,(price _ _ w).2⟩
+theorem add_total (L R : List Region) (x : Pt) :
+    total (L++R) x = total L x + total R x := by simp [total]
 
-theorem share_pull (head : S tip) (f : (cluster (h+1) j).gap p q) :
-    Pull S (aboveA (edgeA (curve b (h+1)) q)) (b*weight (h+1))
-      (fun x => shared b (h+1) x.a) := by
-  have rest := Pays.sum (F:=fun i : Fin b => fun x => atA (h+1) i x.a)
-    (univ.erase j) (fun i _ => a_paid head h i)
-  have put := (a_pull head f).after rest
-  have len : (univ.erase j).card*weight (h+1)+weight (h+1) = b*weight (h+1) := by
-    rw [← Nat.succ_mul,Nat.succ_eq_add_one,card_erase_add_one (mem_univ j),card_univ,Fintype.card_fin]
-  rw [len] at put
-  have sum : (fun x : Pt => shared b (h+1) x.a) =
-      fun x => (∑ i ∈ univ.erase j, atA (h+1) i x.a) + atA (h+1) j x.a := by
-    funext x
-    exact (sum_erase_add _ _ (mem_univ j)).symm
-  rw [sum]
-  exact put
+variable (F : ℝ → Region)
+
+def Tree.gapCuts : Tree → List Region
+  | .leaf _ => []
+  | .fork u v => u.gapCuts ++ v.gapCuts ++ List.replicate u.n (F v.lo)
+
+def Tree.slotCuts (u : Tree) (z : ℝ) :=
+  u.gapCuts F ++ List.replicate (u.n/2) (F u.lo) ++ List.replicate (u.n/2) (F z)
+
+theorem Tree.gap_len (u : Tree) :
+    (u.gapCuts F).length = u.gaps (fun _ _ => 1) := by
+  induction u <;> simp [gapCuts,gaps,add_assoc, *]
+
+theorem Tree.gap_total (x : Pt) (u : Tree) :
+    total (u.gapCuts F) x = u.gaps (fun _ r => tick (F r x)) := by
+  induction u with
+  | leaf => rfl
+  | fork u v l r => rw [gapCuts,add_total,add_total,l,r,rep_total,gaps]
+
+theorem Tree.in_gap {U : Region} (hi : U ∈ u.gapCuts F) :
+    ∃ l r, u.gap l r ∧ U = F r := by
+  induction u with
+  | leaf => simp [gapCuts] at hi
+  | fork u v l r =>
+    simp only [gapCuts,List.mem_append,List.mem_replicate] at hi
+    rcases hi with (w|w)|⟨_,w⟩
+    · obtain ⟨x,y,m,t⟩ := l w
+      exact ⟨x,y,.inl m,t⟩
+    · obtain ⟨x,y,m,t⟩ := r w
+      exact ⟨x,y,.inr (.inl m),t⟩
+    exact ⟨u.hi,v.lo,.inr (.inr ⟨rfl,rfl⟩),w⟩
+
+theorem Tree.present (g : u.gap p q) : F q ∈ u.gapCuts F := by
+  induction u with
+  | leaf => contradiction
+  | fork u v i j =>
+    simp only [gapCuts,List.mem_append,List.mem_replicate]
+    rcases g with w|w|⟨rfl,rfl⟩
+    · exact .inl (.inl (i w))
+    · exact .inl (.inr (j w))
+    exact .inr ⟨u.pos.ne',rfl⟩
+
+theorem Tree.in_slot {U : Region} (hi : U ∈ u.slotCuts F z) :
+    ∃ l r, u.slot a z l r ∧ U = F r := by
+  simp only [slotCuts,List.mem_append,List.mem_replicate] at hi
+  rcases hi with (w|⟨_,w⟩)|⟨_,w⟩
+  · obtain ⟨x,y,m,t⟩ := in_gap F w
+    exact ⟨x,y,.inl m,t⟩
+  · exact ⟨a,u.lo,.inr (.inl ⟨rfl,rfl⟩),w⟩
+  exact ⟨u.hi,z,.inr (.inr ⟨rfl,rfl⟩),w⟩
+
+variable {j : Fin b}
+def sharedCuts (b h : ℕ) (I : Finset (Fin b)) :=
+  I.toList.flatMap fun i => (cluster h i).slotCuts
+    (fun r => aboveA (edgeA (curve b h) r)) (stop i)
+
+theorem shared_mem (g : (cluster h j).gap p q) :
+    aboveA (edgeA (curve b h) q) ∈ sharedCuts b h univ := by
+  apply List.mem_flatMap.mpr
+  refine ⟨j,by simp,?_⟩
+  exact List.mem_append_left _ (List.mem_append_left _ (Tree.present _ g))
+
+theorem shared_used {U : Region} (w : U ∈ sharedCuts b h univ) :
+    Cut U ∧ U tip := by
+  obtain ⟨i,_,w⟩ := List.mem_flatMap.mp w
+  obtain ⟨l,r,m,rfl⟩ := Tree.in_slot (a:=start i) _ w
+  exact ⟨(Flat.const _).cut Flat.a,(price _ _ m).2⟩
+
+theorem shared_length (b h : ℕ) :
+    (sharedCuts b (h+1) univ).length = b*weight (h+1) := by
+  let G := fun r => aboveA (edgeA (curve b (h+1)) r)
+  have each (i : Fin b) :
+      ((cluster (h+1) i).slotCuts G (stop i)).length = weight (h+1) := by
+    have k := (built (h+1) i).spans 1
+    simpa only [Tree.slotCuts,List.length_append,List.length_replicate,Tree.gap_len,
+      Tree.spans,mul_one] using k
+  have all (l : List (Fin b)) :
+      (l.flatMap (fun i => (cluster (h+1) i).slotCuts G (stop i))).length =
+      l.length*weight (h+1) := by
+    induction l with
+    | nil => simp
+    | cons i l ih =>
+      rw [List.flatMap_cons,List.length_append,each,ih,List.length_cons,Nat.succ_mul,add_comm]
+  simpa only [sharedCuts,G,length_toList,card_univ,Fintype.card_fin] using
+    all (univ : Finset (Fin b)).toList
+
+theorem shared_total (b h : ℕ) (x : Pt) :
+    total (sharedCuts b h univ) x = shared b h x.a := by
+  let G := fun r => aboveA (edgeA (curve b h) r)
+  have each (i : Fin b) :
+      total ((cluster h i).slotCuts G (stop i)) x = atA h i x.a := by
+    rw [Tree.slotCuts,add_total,add_total,Tree.gap_total,rep_total,rep_total]
+    rfl
+  have all (l : List (Fin b)) :
+      total (l.flatMap (fun i => (cluster h i).slotCuts G (stop i))) x =
+        (l.map (fun i => atA h i x.a)).sum := by
+    induction l with
+    | nil => rfl
+    | cons i l ih =>
+      rw [List.flatMap_cons,add_total,each,ih,List.map_cons,List.sum_cons]
+  exact (all univ.toList).trans (Finset.sum_map_toList _ _)
 
 end Nested
