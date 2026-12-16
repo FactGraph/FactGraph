@@ -18,39 +18,6 @@ def penalty : ℕ → ℕ
   | 0 => 46
   | i+1 => penalty i + (24-3*(i+1))*2^(i+1)
 
-theorem digits (p : Possible k Z D) (wide : 2^j ≤ u) (room : phase u j ≤ D)
-    (pos : 0 < K) (lo : k+2*D ≤ K) (hi : K < k+2*D+24*2^j) :
-    5*K+3*Z ≤ needed (K-1)+2*(k+2*D)+penalty j := by
-  induction j generalizing k Z D with
-  | zero =>
-    rw [penalty]
-    rw [pow_zero] at hi
-    have a := p.finish (r:=K-(k+2*D)) pos (by omega)
-    omega
-  | succ j ih =>
-    rw [gap] at room
-    have w := enough wide
-    rw [pow_succ] at wide hi
-    rw [penalty]
-    by_cases low : K < k+2*D+24*2^j
-    · have a := ih p (by omega) (by omega) lo low
-      omega
-    let E := D - Nested.weight (j+1)
-    have fit : phase u j ≤ E := by unfold E; omega
-    have q := next (j:=j) (E:=E) p (by unfold E; omega) (w.trans fit)
-    have paid : k+pairK (j+1)+2*E = k+2*D+24*2^j := by
-      have f : pairK (j+1) = 12*2^(j+1)+2*Nested.weight (j+1) := rfl
-      rw [f,pow_succ]
-      unfold E
-      omega
-    have a := ih q (by omega) fit (by omega) (by omega)
-    rw [paid,pair_gain] at a
-    have fee := Nat.mul_le_mul_right (2^(j+1)) (show
-      24 ≤ 3*(j+1)+(24-3*(j+1)) by omega)
-    rw [Nat.add_mul,Nat.mul_assoc] at fee
-    rw [pow_succ] at a fee ⊢
-    omega
-
 /-- Levels are written as on paper. A zero is an empty entry. -/
 def bill : List ℕ → ℕ
   | [] => 0
@@ -68,6 +35,63 @@ def debt : ℕ → List ℕ → ℕ
   | d, (i+1)::t =>
     let w := (i+3)*2^i
     debt (max (d-w) w) t
+
+theorem concatenate (l t : List ℕ) (d : ℕ) :
+    bill (l++t) = bill l + bill t ∧ reward (l++t) = reward l + reward t ∧
+      debt d (l++t) = debt (debt d l) t := by
+  induction l generalizing d with
+  | nil => simp [bill,reward,debt]
+  | cons x l ih =>
+    cases x with
+    | zero => exact ih d
+    | succ i =>
+      let w := (i+3)*2^i
+      obtain ⟨b',r',d'⟩ := ih (max (d-w) w)
+      rw [List.cons_append,bill,bill,reward,reward,b',r']
+      exact ⟨(add_assoc _ _ _).symm,(add_assoc _ _ _).symm,d'⟩
+
+/-- Record the levels themselves, so we can compare the recipe with
+the numerical bound even at a depth where the bound fails. -/
+theorem digits (wide : 2^j ≤ u) (room : phase u j ≤ D)
+    (lo : k+2*D ≤ K) (hi : K < k+2*D+24*2^j) :
+    ∃ t : List ℕ, k+bill t+2*debt D t ≤ K ∧
+      2*K ≤ 2*(k+2*D)+3*reward t+penalty j := by
+  induction j generalizing k D with
+  | zero =>
+    rw [pow_zero] at hi
+    exact ⟨[],by simp only [bill,reward,debt,penalty]; omega⟩
+  | succ j ih =>
+    rw [gap] at room
+    have w := enough wide
+    rw [pow_succ] at wide hi
+    rw [penalty]
+    by_cases low : K < k+2*D+24*2^j
+    · obtain ⟨t,ht,rt⟩ := ih (by omega) (by omega) lo low
+      exact ⟨t,ht,by omega⟩
+    let E := D - Nested.weight (j+1)
+    have fit : phase u j ≤ E := by unfold E; omega
+    have paid : k+pairK (j+1)+2*E = k+2*D+24*2^j := by
+      have f : pairK (j+1) = 12*2^(j+1)+2*Nested.weight (j+1) := rfl
+      rw [f,pow_succ]
+      unfold E
+      omega
+    obtain ⟨t,ht,rt⟩ := ih (k:=k+pairK (j+1)) (by omega) fit (by omega) (by omega)
+    have de : debt D ((j+1)::t) = debt E t := by
+      rw [debt]
+      have eq : max (D-(j+3)*2^j) ((j+3)*2^j) = E := by
+        rw [← weight_eq]
+        exact max_eq_left (w.trans fit)
+      exact congrArg (fun a => debt a t) eq
+    have fee := Nat.mul_le_mul_right (2^(j+1)) (show
+      24 ≤ 3*(j+1)+(24-3*(j+1)) by omega)
+    rw [Nat.add_mul,Nat.mul_assoc] at fee
+    refine ⟨(j+1)::t,?_,?_⟩
+    · rw [bill,de,← pair_depth]
+      omega
+    · rw [paid] at rt
+      rw [reward,pow_succ]
+      rw [pow_succ] at fee
+      omega
 
 /-- A larger pair before a smaller one never increases the required reserve. -/
 theorem swap_debt {x y : ℕ} (h : y ≤ x) (d : ℕ) :

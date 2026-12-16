@@ -250,7 +250,8 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	      TrimLedger TrimLower TrimSites TrimLinks TrimBound TrimFive TrimAudit \
 	      CornerSites CornerRotate CornerGaps CornerMain CornerStart CornerGroup CornerPair CornerNest \
 	      CornerFinish CornerCount CornerDepth CornerFive CornerGreedy CornerOrder CornerCeiling CornerMatch CornerAudit \
-	      CornerSteps CornerPeriod CornerPeriodAudit; do \
+	      CornerSteps CornerPeriod CornerPeriodAudit \
+	      CornerTail CornerReplace CornerThree CornerProfile CornerBoundary CornerExact CornerExactAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'

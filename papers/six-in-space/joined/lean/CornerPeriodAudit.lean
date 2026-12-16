@@ -29,3 +29,11 @@ import CornerPeriod
 /-- info: 'Joined.Corner.onward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Joined.Corner.onward
+
+/-- info: 'Joined.Corner.make_list' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Joined.Corner.make_list
+
+/-- info: 'Joined.Corner.Makes.force' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Joined.Corner.Makes.force

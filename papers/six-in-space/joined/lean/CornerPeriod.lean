@@ -17,6 +17,19 @@ def floorK (b : ℕ) (l : List ℕ) := 77824*b+32768+bill l+2*debt 57344 l
 
 def valueZ (b : ℕ) (l : List ℕ) := 53248*b + reward l
 
+/-- A concrete untrimmed score using only triples at the end. -/
+def Makes (K m : ℕ) : Prop :=
+  ∃ (b : ℕ) (l : List ℕ), 2 ≤ b ∧ floorK b l ≤ K ∧ 2*K+m ≤ 3*valueZ b l
+
+theorem Makes.force {m : ℕ} (a : Makes K m) (pos : 0 < K) :
+    5*K+m ≤ needed (K-1) := by
+  obtain ⟨b,l,hb,hle,hm⟩ := a
+  have p := install (start13 hb) l
+  unfold floorK at hle
+  unfold valueZ at hm
+  have q := p.finish (K:=K) (r:=K-floorK b l) pos (by unfold floorK; omega)
+  omega
+
 /-- The upper endpoint is excluded. Choose either triples alone
 or a binary selection followed by at most 23 triples. -/
 def CheckRow (b : ℕ) (l : List ℕ) (j lo hi : ℕ) : Prop :=
@@ -31,24 +44,31 @@ instance (b : ℕ) (l : List ℕ) (j lo hi : ℕ) : Decidable (CheckRow b l j lo
 
 theorem interval (b : ℕ) (l : List ℕ) (j lo hi : ℕ) (row : CheckRow b l j lo hi)
     (a : lo ≤ v) (z : v < hi) (eq : K = v+77824*t) :
-    5*K+4096*t+8 ≤ needed (K-1) := by
+    Makes K (4096*t+8) := by
   obtain ⟨hb,e,test⟩ := row
-  have base := install (start13 (b:=b+t) (by omega)) l
   have ep : 77824*(b+t)+32768+bill l+2*debt 57344 l = lo+77824*t := by
     unfold floorK at e
     omega
   have extra : 53248*(b+t)+reward l = valueZ b l + 53248*t := by
     unfold valueZ
     omega
-  rw [extra] at base
   rcases test with fromBelow|⟨wide,top,fee⟩
-  · have h := base.finish (r:=v-lo) (by omega : 0 < K) (by omega)
+  · refine ⟨b+t,l,by omega,?_,?_⟩
+    · unfold floorK
+      omega
+    · unfold valueZ
+      omega
+  obtain ⟨a,hk,hs⟩ := digits (k:=77824*(b+t)+32768+bill l) (K:=K)
+    le_rfl wide (by omega) (by omega)
+  obtain ⟨bc,rc,dc⟩ := concatenate l a 57344
+  refine ⟨b+t,l++a,by omega,?_,?_⟩
+  · unfold floorK
     omega
-  have h := digits base le_rfl wide (by omega : 0 < K) (by omega) (by omega)
-  omega
+  · unfold valueZ
+    omega
 
 theorem period (start : 4800512 ≤ v) (stop : v < 4878336) (eq : K = v+77824*t) :
-    5*K+4096*t+8 ≤ needed (K-1) := by
+    Makes K (4096*t+8) := by
   by_cases h0 : v < 4812800
   · exact interval 59 [12,10] 9 4800512 4812800 (by decide)
       (by omega) (by omega) eq
@@ -79,9 +99,14 @@ theorem period (start : 4800512 ≤ v) (stop : v < 4878336) (eq : K = v+77824*t)
   exact interval 60 [12,9] 8 4872192 4878336 (by decide)
       (by omega) (by omega) eq
 
-theorem onward (start : 4800512 ≤ K) :
-    5*K+4096*((K-4800512)/77824)+8 ≤ needed (K-1) := by
+theorem make_list (start : 4800512 ≤ K) :
+    Makes K (4096*((K-4800512)/77824)+8) := by
   let v := 4800512+(K-4800512)%77824
   exact period (v:=v) (by unfold v; omega) (by unfold v; omega) (by unfold v; omega)
+
+theorem onward (start : 4800512 ≤ K) :
+    5*K+4096*((K-4800512)/77824)+8 ≤ needed (K-1) := by
+  rw [Nat.add_assoc]
+  exact (make_list start).force (by omega)
 
 end Joined.Corner
