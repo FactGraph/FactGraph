@@ -32,7 +32,7 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space/joined}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/409718773c8cc50ebc3e31a482227e1e66882185/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/ae75cf4df4180ed73df4ec6bc64a4d41879f2cb8/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\turnpage}{\clearpage\normalsize}
 
 \newcommand{\core}{\operatorname{core}}
@@ -42,7 +42,7 @@
 \definecolor{rust}{HTML}{A34621}
 \definecolor{mist}{HTML}{EFF6F4}
 \definecolor{sea}{HTML}{0B7664}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/409718773c8cc50ebc3e31a482227e1e66882185/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/ae75cf4df4180ed73df4ec6bc64a4d41879f2cb8/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -65,7 +65,7 @@
 An adversary may erase any $K-1$ points from a finite set in space.
 A target stays in the convex hull no matter which points disappear.
 How many points must we keep \emph{before} the adversary chooses?
-For every $K\ge5{,}537{,}768$ we give an example where $5K$
+For every $K\ge4{,}800{,}512$ we give an example where $5K$
 points are too few. In the construction, open half-planes must
 cover an entire polygon. Groups of cuts near the corners pay
 for a shortage in the middle. Checking only the vertices would
@@ -84,7 +84,7 @@ This is $f(3,K-1)$ in the notation of B\'ar\'any and Kalai
 For ordinary sets of distinct points,
 \[
  F_{4{,}442{,}112}\ge22{,}212{,}096,\qquad
- F_K>5K\quad(K\ge5{,}537{,}768).
+ F_K>5K\quad(K\ge4{,}800{,}512).
 \]
 As $K\to\infty$, with $x=\log_2 K$, we have
 \[
@@ -98,11 +98,13 @@ not know when $F_K$ first exceeds $5K$ or whether any fixed
 multiple always suffices.
 
 \linehead{A route through the proof.}
-Each cut forces us to keep one point in space. For the theorem
-read Sections~\ref{padding}--\ref{global}, then
-Sections~\ref{corners}--\ref{faster}. Sections~\ref{choices}--\ref{trim} explain
-how we recovered a shortfall of 19. Sections~\ref{class}--\ref{barrierproof}
-show why the two coefficients persist across a family of scores.
+Each cut forces us to keep one point in space. Read
+Sections~\ref{padding}--\ref{global} and \ref{corners}--\ref{counts}
+for the construction. Sections~\ref{flex}--\ref{period} cover every
+depth from $4{,}800{,}512$. Section~\ref{faster} proves the
+asymptotic bound. Sections~\ref{choices}--\ref{trim} tell the story of a
+shortfall of 19. Sections~\ref{class}--\ref{barrierproof} explain the
+two coefficients.
 \turnpage
 \section{One more unit of depth}\label{padding}
 Work on the plane $A+B+C=1$. Each test is an open half-plane,
@@ -1227,7 +1229,7 @@ Our rule therefore certifies
 \end{equation}
 We make no claim that this rule maximises the count.
 \turnpage
-\section{All depths from 5,537,768}\label{fromhere}
+\section{The greedy rule works from 5,537,768}\label{fromhere}
 At level 13 the consecutive values of $k_*$ differ by $77{,}824$.
 For $K\ge5{,}537{,}768$ the rule selects $b\ge68$ at this level.
 The initial margin over five is
@@ -1312,7 +1314,7 @@ We obtain
 \end{equation}
 Indeed $18\cdot4+282/16<90$.
 Replacing the integer logarithms by their real values as in
-Section~\ref{order} proves Theorem~\ref{main}.
+Section~\ref{order} gives the asymptotic claim in Theorem~\ref{main}.
 
 \linehead{Could other group counts do better?}
 The first two coefficients in the loss have gone from 18 and
@@ -1418,6 +1420,115 @@ change an assumption in the count. A change would still have
 to be large enough to improve a coefficient. We do not know
 whether any fixed multiple of $K$ suffices in space.
 \turnpage
+\section{Skip a level or repeat it?}\label{flex}
+At $L=13$ the rule on page 23 always starts with a pair at
+level 12 and another at level 11. Try skipping 11 and going straight
+to 10. This lets us reach a smaller depth. We will use this choice
+at the start of an interval of $77{,}824$ consecutive depths.
+
+\linehead{Keep three numbers.}
+Let $c$ count hits per mark before the reserve, $q$ count lower
+cuts per side and $d$ bound the shortage. Sections~\ref{global}
+and~\ref{corners} start us at
+\[
+ (c,q,d)=(77{,}824b+32{,}768,\ 53{,}248b,\ 57{,}344).
+\]
+Take a finite list of positive levels, allowing repetitions.
+For each entry $i$ put a fresh pair of groups closer to the
+corners than all earlier marks on the open bows. By Lemma~\ref{transfer}
+update the numbers by
+\[
+ (c,q,d)\longmapsto
+ \big(c+(i+14)2^i,\ q+i2^i,\ \max(d-W_i,W_i)\big),
+ \qquad W_i=(i+2)2^{i-1}.
+\]
+Finish with $d$ reserve units. The starting depth and the margin
+above five times that depth are
+\[
+              K_0=c+2d,\qquad M=3q-2K_0.
+\]
+For each extra unit Lemma~\ref{pad} gives three cuts, spending
+two points of margin.
+
+\linehead{Why use larger levels first?}
+Two weights $a\ge b'$ leave a shortage bound
+$\max(d-a-b',a-b',b')$. In reverse order the last two terms
+become $b'-a,a$. This can only raise
+the maximum or leave it unchanged. Every later step preserves
+the inequality. Swapping adjacent entries therefore shows that
+descending order minimises the final bound.
+
+\linehead{Try the first row.}
+With $b=59$, level 12 takes $d$ down to $28{,}672$ and level 10
+to $22{,}528$. This gives $K_0=4{,}800{,}512$ and $M=2{,}048$.
+Triples alone would spend that margin in just $1{,}024$ steps.
+The next row starts $12{,}288$ steps away.
+
+\linehead{Try another depth in this row.}
+At $K=4{,}800{,}633$ we want $121$ more units. Write
+$121=24(4+1)+1$. Use level 3 for $96$ units and level 1 for $24$,
+then a triple for the last unit. The calculation on the next page
+shows why this works. We spend only $120+42+2=164$ of the margin.
+
+\linehead{Repeat the interval.}
+Adding one original group per side raises every starting depth
+by $77{,}824$. It increases every margin by
+$3\cdot53{,}248-2\cdot77{,}824=4096$. The shortage calculation
+stays the same. Thus one complete interval will suffice.
+\turnpage
+\section{Cover 77,824 consecutive depths}\label{period}
+Use each row up to but excluding the start of the next.
+Stop the last row just before $4{,}878{,}336$.
+Use $b=59$ until the last row, where $b=60$.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Start $K_0$ & Levels in order & $d$ & $M$ & $j$\\
+\midrule
+4,800,512&12, 10&22,528&2,048&9\\
+4,812,800&12, 11&15,360&14,336&9\\
+4,825,088&12, 11, 10&9,216&20,480&9\\
+\midrule
+4,837,376&12, 11, 10, 9, 9&3,584&23,552&0\\
+4,848,768&12, 11, 10, 9, 9, 8, 8, 7, 7, 6&320&19,584&0\\
+4,858,368&12, 11, 10, 10, 9, 8, 8, 7&704&13,440&0\\
+4,865,024&12, 11, 10, 10, 9, 9, 8, 7&960&7,808&0\\
+4,868,864&12, 11, 10, 10, 9, 9, 8, 7, 7, 6, 6&256&5,120&0\\
+4,870,912&12, 11, 10, 10, 9, 9, 8, 8, 7, 6&448&3,328&0\\
+\midrule
+4,872,192&12, 9&25,856&1,536&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+For $j=0$ use triples alone. Subtract twice the number of triples
+from $M$. At the last depth in each of these six rows we have
+$770,386,130,130,1026,770$ points left respectively.
+
+\linehead{Fill the other four rows in binary.}
+Each has length $24\cdot 2^j$. Write $K-K_0=24u+t$ with
+$0\le t<24$. Express $u$ as a sum of distinct powers of two.
+For each term $2^{i-1}$ add one pair at level $i$. Use decreasing
+order before installing the reserve. Finish with $t$ triples.
+
+In each row $d\ge(j+2)2^j$. Thus when deciding on level $i$
+we still have at least $(i+2)2^i=2W_i$. Indeed even subtracting
+$W_i$ leaves at least $(i+1)2^{i-1}$. So the reserve drops by
+exactly $W_i$ when we take that level. The depth rises by
+$12\cdot2^i$ and the margin changes by $(3i-24)2^i$.
+Even taking every loss costs at most
+\[
+       \sum_{i=1}^7(24-3i)2^i + 2\cdot23=1482+46=1528 .
+\]
+The last row starts with $1536$. At $4{,}878{,}335$ all eight
+levels and 23 triples leave exactly eight. Repeating the interval
+therefore gives, for every $K\ge4{,}800{,}512$,
+\[
+ F_K\ge5K+8+4096\left\lfloor\frac{K-4{,}800{,}512}{77{,}824}\right\rfloor .
+\]
+\turnpage
 \section{How to check the result}\label{checks}
 In the companion directory run
 \gh{papers/six-in-space/joined/batches.py}{\texttt{python3 batches.py 7307263}}
@@ -1470,7 +1581,7 @@ the counts and all the remainders in Section~\ref{fromhere}.
 \turnpage
 \section{What the new proofs cover}\label{formal}
 Use \texttt{make proof-six} from the repository root after
-fetching the dependencies. The two new audits
+fetching the dependencies. The audits
 \src{TrimAudit}{TrimAudit} and \src{CornerAudit}{CornerAudit}
 check the axioms of 17 and 27 statements.
 \begin{center}
@@ -1484,9 +1595,11 @@ Enlarge the hull & \src{CornerSites}{frame}, \src{CornerStart}{main\_groups}\\
 Repay a shortage & \src{CornerPair}{surplus}, \src{CornerNest}{append}, \src{CornerNest}{next}\\
 Reserve and lifting & \src{CornerFinish}{Possible.finish}, \src{CornerCount}{group\_step}\\
 Stop early or repeat & \src{CornerDepth}{general}, \src{CornerDepth}{priced}\\
-The two bounds & \src{CornerFive}{omit\_eight}, \src{CornerFive}{permanent}\\
+Pages 23 and 24 & \src{CornerFive}{omit\_eight}, \src{CornerFive}{permanent}\\
 The correction & \src{CornerGreedy}{loss\_bound}, \src{CornerOrder}{new\_order}\\
 Scores only & \src{CornerCeiling}{ceiling}, \src{CornerCeiling}{worst\_integer}, \src{CornerMatch}{match\_bounds}\\
+Ordering and filling & \src{CornerSteps}{swap\_debt}, \src{CornerSteps}{install}, \src{CornerSteps}{digits}\\
+Every depth from 4,800,512 & \src{CornerPeriod}{interval}, \src{CornerPeriod}{period}, \src{CornerPeriod}{onward}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1500,6 +1613,9 @@ matchings. Lean proves the $57{,}397$ bound needed on page 24
 and both inequalities in \eqref{second} for a score in
 \eqref{relax}. The table entries on page 24, the exact example
 counts and the maximum cost of $55{,}638$ are separate checks.
+\src{CornerPeriodAudit}{CornerPeriodAudit} checks seven more
+axiom lists. Try \mbox{\gh{papers/six-in-space/joined/period.py}{\texttt{python3 period.py 4878335}}}
+to see the eight-point margin on page~\pageref{period}.
 
 \linehead{Context.}
 B\'ar\'any and Perles \cite{BP} studied these numbers.
