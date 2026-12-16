@@ -88,7 +88,7 @@ python3 -B research/rounds/028/corners.py
 * [The original plane check](../../../research/rounds/028/chains.py) uses exact rational coordinates. Reversing the matching keeps the minimum. With the original matching, rotating one lower cut costs one hit.
 * [The batch check](../../../research/rounds/028/batches.py) tries 158 ways to select labels in four examples. It checks the minimum before and after moving an upper cut. It also checks the full 94-cut example above.
 * [The corner calculation](corners.py) chooses a group count at each feasible level. It reports the best of those trials. Without an argument it checks all 77,824 remainders at level 13. The worst costs 55,638 against five per unit. We have no optimality theorem for this rule.
-* [The removal check](../../../research/rounds/028/trim.py) omits labels and counts which cuts can go. [The corner check](../../../research/rounds/028/corners.py) evaluates the 57-mark example at all 1,128 vertices of the line arrangement in the polygon. Reversing the matching gives 1,098 vertices. Both minima are 84. Removing a reserve unit gives 81 in both versions.
+* [The removal check](../../../research/rounds/028/trim.py) omits labels and counts which cuts can go. [The corner check](../../../research/rounds/028/corners.py) evaluates the 57-mark example at all 1,128 vertices of the line arrangement in the polygon. Reversing the matching gives 1,098 vertices. Both minima are 84. Removing a reserve unit gives 81 in both versions. Try removing the three cuts on page 31 instead. All 57 marks fall to 83. Take the last isolator from the next mark along and one mark gets only 82.
 
 ## What the proof checks
 

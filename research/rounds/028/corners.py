@@ -74,6 +74,35 @@ def panels(chains, reverse=False):
     return orbit(side), fixed, layer
 
 
+def removal(chains, tests, cuts, k):
+    """Remove three cuts at the first original link on AB (page 31)."""
+    _, a, groups, _ = chains[0]
+    q, neighbour = groups[0][:2]
+    shorter = cuts.copy()
+    shorter.remove(six.upper(a, q))
+    endpoints = [six.primitive(six.location(t)) for t in (a, q, neighbour)]
+    left, right, wrong = endpoints
+
+    def isolator(mark):
+        # Identify an isolator by its hits at the marks alone.
+        return next(u for u in shorter if six.dot(u, mark) > 0 and
+                    all(p == mark or six.dot(u, p) <= 0 for p in tests))
+
+    shorter.remove(isolator(left))
+    assert all(six.depth(shorter, p) == k-1+(p == right) for p in tests)
+    changed = shorter.copy()
+    changed.remove(isolator(wrong))
+    shorter.remove(isolator(right))
+    assert len(shorter) == len(changed) == len(cuts)-3
+    assert all(six.depth(shorter, p) == k-1 for p in tests)
+    assert six.arrangement(tests, shorter)[1] == k-1
+    # Same number of cuts. Spend the last isolator one mark too far.
+    assert all(six.depth(changed, p) == k-1+(p == right)-(p == wrong) for p in tests)
+    assert six.arrangement(tests, changed)[1] == k-2
+    print(f"  Removing three cuts leaves {k-1} hits at every mark. "
+          f"Using the next mark gives a minimum of {k-2}.", flush=True)
+
+
 def examine(b, level, more, sweep=True, reverse=False):
     n = 2**level
     H = n//2
@@ -98,6 +127,7 @@ def examine(b, level, more, sweep=True, reverse=False):
     if sweep:
         vertices, depth = six.arrangement(tests, cuts)
         assert depth == k and not more
+        removal(chains, tests, cuts, k)
         # Removing a six-cut layer costs two at each mark, three in the interior.
         short = fixed + layer*(reserve-1)
         assert all(six.depth(short, p) == k-2 for p in tests)
