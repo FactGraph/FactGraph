@@ -307,6 +307,12 @@ The [proof with one list for every choice of gap](https://github.com/FactGraph/F
 
 The run took **1,038.932 seconds**. The forecast of 1,054 was high by 15.068. Make traced 1,009.586 seconds. Geometry took 502.711 seconds. The rest of the trace fell by 4.245 seconds. The two runs alone cannot tell us the cost of the stronger statement. Copying this duration gives **1,039 seconds** for the next comparable run.
 
+## Thirty-fifth run
+
+The [first proof for joined groups](https://github.com/FactGraph/FactGraph/commit/8b20077daa611efac62f59f34f2464742cd5515c) passed the full Linux check. The log opened at 01:12:34.170 UTC on 16 December. Fetching began at 01:12:49 and verification ran from 01:12:52 to 01:27:33. The last write came at 01:27:33.309. We counted 196 Rust, 453 Python and 78 JavaScript test invocations.
+
+The run took **899.140 seconds**. The forecast of 1,039 seconds was high by 139.860. Make traced 880.233 seconds. Geometry took 484.573 seconds. The rest of the trace fell by 111.215 seconds. Even with fourteen more Lean files the geometry step took less time. To measure the cost of the new files we would need to time both revisions under comparable conditions. Copying the duration gives **899 seconds** for the next full run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
