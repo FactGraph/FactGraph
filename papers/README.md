@@ -2,7 +2,7 @@
 
 ## [A lower bound of six for the limiting core ratio in three dimensions](six-in-space/)
 
-15 December 2026 UTC · Preprint 1 · [PDF](six-in-space/paper.pdf) · [LaTeX](six-in-space/paper.tex) · [Lean](six-in-space/lean/) · [Example](six-in-space/check.py) · [Prior work](six-in-space/prior-art.md)
+16 December 2026 UTC · Preprint 2 · [PDF](six-in-space/paper.pdf) · [LaTeX](six-in-space/paper.tex) · [Lean](six-in-space/lean/) · [Example](six-in-space/check.py) · [Prior work](six-in-space/prior-art.md)
 
 After any $k-1$ deletions your target still lies in the convex hull. Can you always keep just $5k$ points in advance? For every large enough $k$ the answer is no. The same holds for any constant below six. We still don't know whether any fixed constant works.
 

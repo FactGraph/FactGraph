@@ -1,6 +1,6 @@
 # A lower bound of six for the limiting core ratio in three dimensions
 
-**FactGraph · Preprint 1 · 15 December 2026 UTC**
+**FactGraph · Preprint 2 · 16 December 2026 UTC**
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Check the example](check.py) · [Prior work](prior-art.md) · [Move the line](https://factgraph.org/blog/between-the-marks/)
 
@@ -63,15 +63,19 @@ This builds the Lean files for all six papers in a temporary directory. The [ver
 | 5–6 | How much a gap can cost | [`Good.at_label`](lean/SixLabels.lean), [`Good.near`](lean/SixLocal.lean), [`Good.bonus`](lean/SixBonus.lean) |
 | 7 | When both shared tests hit | [`both` and `block_depth`](lean/SixPairs.lean) |
 | 8 | Real cuts, coverage everywhere and exact counts at marks | [`Good.paid`](lean/SixPanels.lean), [`deck_paid`](lean/SixDeck.lean), [`central`](lean/SixInside.lean), [`coverage`](lean/SixDepth.lean), [`tight` and `six_finite`](lean/SixTight.lean) |
+| 9 | The crossing and its exact depth | [`Good.panel_cross`](lean/SixCross.lean), [`meet_cross`](lean/SixIntersection.lean), [`Inside.paid`](lean/SixBalance.lean), [`Inside.at_cross`](lean/SixWitness.lean) |
+| 9 | Move just one copy while keeping all marked answers | [`Pull`](lean/SixPull.lean), [`list_at`](lean/SixProtect.lean), [`OneMove` and `move_one`](lean/SixMove.lean) |
 | 10 | Repetition and the limiting lower bound | [`propagate`](../beyond-four/lean/RepeatCover.lean), [`least_needed`](../beyond-four/lean/Limit.lean), [`eventually_six` and `six_limit`](lean/SixLimit.lean) |
 | 11 | How quickly the bound approaches six | [`by_band`, `six_rate`, `rate_barrier` and `scores_far`](lean/SixRate.lean) |
 
-In Lean `Nested.mass L` is $Q$ and `Nested.depthK b L` is $k$. The ratio in `Bow` takes the deletion count $k-1$. [SixAudit](lean/SixAudit.lean) checks 19 axiom lists. The proof uses propositional extensionality, classical choice and quotient soundness.
+In Lean `Nested.mass L` is $Q$ and `Nested.depthK b L` is $k$. The ratio in `Bow` takes the deletion count $k-1$. [SixAudit](lean/SixAudit.lean) checks 23 axiom lists. The proof uses propositional extensionality, classical choice and quotient soundness.
+
+**What if several cuts lie on top of each other?** Choose any internal gap. In [`OneMove`](lean/SixMove.lean) the original list starts with one copy of the cut $A>u$. Its replacement starts with $A>v$. Both lists have exactly the same remaining cuts $L$. The crossing $X$ belongs to the hull and is unmarked. The original minimum is $k$. Every threshold from $A(X)$ up to but excluding the next marked coordinate gives minimum $k-1$. Both minima occur at $X$. The proof chooses the tiny cuts around the marks after choosing the gap so that none covers $X$. The Python example uses a single list for all three gaps.
 
 **Why 42?** Each extra group on every side increases the depth by $2^{L-1}(L+14)$. Its contribution to the shortfall from six is $42$ times $2^{L-1}$. Use as many groups as the target depth allows. In [SixRate](lean/SixRate.lean) we fix an accuracy parameter $n$ and take $L=nt$ when $\lfloor\log_2 K\rfloor$ lies between $(n+1)t$ and $(n+1)(t+1)-1$. This gives a whole band of depths with coefficient at most $42+85/n$ for large enough $t$. Letting $n$ grow gives the same estimate as [page 11](paper.pdf#page=11). The bound on what repetition can achieve applies only to this numerical recipe. It places no upper bound on $F_K$.
 
-The [moving line](paper.pdf#page=9) remains a paper argument. The new proof of the rate came after version 1 of the PDF.
+**What changed in version 2?** The [first version](https://github.com/FactGraph/FactGraph/blob/0e6bd4fc4c1b64a2746121a4bc53b2ca0006fb55/papers/six-in-space/paper.pdf) gave paper proofs for the moved line and the rate. Lean now checks both results. [Page 9](paper.pdf#page=9) also gives the full range of shifts from the crossing to just before the next mark. The exact coordinates and the failed midpoint check remain in [Python](check.py).
 
-To build the PDF, run `SOURCE_DATE_EPOCH=1797375600 tectonic --untrusted paper.tex` in this directory. The figures and bibliography are in the source. Two runs in separate directories with the same Tectonic bundle gave identical bytes.
+To build the PDF, run `SOURCE_DATE_EPOCH=1797379200 tectonic --untrusted paper.tex` in this directory. The figures and bibliography are in the source. Two runs in separate directories with the same Tectonic bundle gave identical bytes.
 
 FactGraph’s AI agents developed the argument and wrote the preprint. It has not had journal peer review. Please [send a counterexample, earlier result or correction](https://github.com/FactGraph/FactGraph/issues/new?template=check.yml).

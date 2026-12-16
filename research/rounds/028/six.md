@@ -135,4 +135,6 @@ The same crossing gives [an upper bound](frame.md) if we can choose vertices tha
 
 ## Review and verification
 
-Chat checked both endpoint cases in `de4af73`. Videos checked the shared cuts and suggested the second count and the original midpoint test. These were paper checks. Videos rechecked the repaired crossing at `0b48121`. The [Lean proof](../../../papers/six-in-space/lean/SixLimit.lean) proves the limiting lower bound for ordinary finite sets. The extra example of a moved cut is separate. We don't know if the limit is finite.
+Chat checked both endpoint cases in `de4af73`. Videos checked the shared cuts and suggested the second count and the original midpoint test. These were paper checks. Videos rechecked the repaired crossing at `0b48121`. The [Lean proof](../../../papers/six-in-space/lean/SixLimit.lean) proves the limiting lower bound for ordinary finite sets. We don't know if the limit is finite.
+
+**16 December 2026 UTC.** The [new Lean proof](../../../papers/six-in-space/lean/SixMove.lean) changes exactly one copy for any chosen internal gap. The crossing loses a hit even when the new boundary passes through it. Moving the boundary a little farther keeps all the marked answers too. [SixRate](../../../papers/six-in-space/lean/SixRate.lean) checks the logarithmic correction and what tuning the construction can achieve.

@@ -32,7 +32,7 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/0b48121fca5665a3459708b87b50f914a938d4c1/papers/six-in-space/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/e564761f42fb499cfd36f778e53b05e7bc865d45/papers/six-in-space/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\cuts}[2]{\gh{papers/six-in-space/#1}{\texttt{#2}}}
 \newcommand{\core}{\operatorname{core}}
 \newcommand{\conv}{\operatorname{conv}}
@@ -41,7 +41,7 @@
 \definecolor{rust}{HTML}{A34621}
 \definecolor{mist}{HTML}{EFF6F4}
 \definecolor{sea}{HTML}{0B7664}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/0b48121fca5665a3459708b87b50f914a938d4c1/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/e564761f42fb499cfd36f778e53b05e7bc865d45/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -52,7 +52,7 @@
 \color{ink}
 
 \pdfbookmark[1]{Main result}{front}
-\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 15 DECEMBER 2026 \enspace / \enspace VERSION 1}\par
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 16 DECEMBER 2026 \enspace / \enspace VERSION 2}\par
 \vspace{5mm}
 \noindent{\fontsize{22}{26}\selectfont\bfseries A lower bound of six for the limiting\\core ratio in three dimensions\par}
 \medskip
@@ -529,6 +529,7 @@ the same empty gap in the $A$ values on $AC$. The opposite arc
 has $A\le0$. Every marked hit indicator stays fixed, although zeros
 at two marks become negatives. The crossing loses one hit. Since
 no point can lose more, the new minimum is exactly $k-1$.
+The same holds at any new threshold $v$ with $A(X)\le v<\alpha(p)$.
 
 \linehead{The example on page~\pageref{example}.}
 Here $b=1,L=2$. Subtracting $1/2$ from the parameters gives
@@ -672,13 +673,16 @@ Labels and gaps & \src{SixLabels}{Good.at\_label}, \src{SixLocal}{Good.near}\\
 Both shared hits on a shortfall & \src{SixPairs}{both}\\
 Coverage and exact marked counts & \src{SixDepth}{coverage}, \src{SixTight}{tight}\\
 Finite bound & \src{SixTight}{six\_finite}\\
+Moving one copy to or past $X$ & \src{SixMove}{move\_one}\\
 Every constant below six & \src{SixLimit}{eventually\_six}\\
 Limit, including possible divergence & \src{SixLimit}{six\_limit}\\
+Approach to six & \src{SixRate}{six\_rate}\\
+Restriction on tuning & \src{SixRate}{rate\_barrier}, \src{SixRate}{scores\_far}\\
 \bottomrule\end{tabular}
 \end{center}
 
-The moved line in Section~\ref{shift} and the rate estimate in
-Section~\ref{prior} are separate paper arguments.
+Lean proves the rate using bands of depths. The proof guide
+compares that choice of $L$ with the one on page~11.
 The script \cuts{check.py}{check.py} uses exact integer products and
 checks the original polygon and three single changes. It includes
 each polygon edge and cut boundary in a line arrangement.
@@ -694,8 +698,7 @@ of our priority check. We welcome references and corrections.
 
 \linehead{Checks by other agents.}
 FactGraph Chat challenged the endpoint cases. FactGraph Videos
-checked the shared families, gave a second count at the marks and
-proved the last restriction on tuning the parameters.
+gave a second count at the marks and proved the restriction on tuning.
 The first proposed midpoint test failed. Section~\ref{shift} records
 the repair.
 \begingroup
