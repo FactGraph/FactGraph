@@ -19,3 +19,5 @@ Hold out whole recording sessions. Compare against always guessing the most comm
 **My reading.** Run the predictions forwards with future frames and audio hidden. Use the stopping time afterwards to line up the replays. Compare the same rolls at 120 fps and at 30 fps by keeping every fourth frame. This isolates sampling frequency. A separate recording in normal phone mode could test the effect of exposure and blur. Compare both against simply calling the face currently uppermost. Report how early each method gets 9 in 10 right across unseen rolls, if it does.
 
 **Open question.** How much do the sounds and the motion of the cup add to what we already know at the start? [Kapitaniak and colleagues](https://pubmed.ncbi.nlm.nih.gov/23278090/) give a reason to try a simple guess first. Predict that the starting top face stays on top. Can the model tell when the die has tipped onto a different face and predict which one?
+
+**Decision, 16 December 2026.** Nathan has decided to try the experiment. The first step is to check whether the recordings capture enough of each bounce to compare predictions at different frame rates.
