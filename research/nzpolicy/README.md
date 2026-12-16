@@ -25,3 +25,5 @@ Run `cargo test --locked --lib nzpolicy` and `cargo run --locked --profile test 
 [How many people would need extra time?](binding.md) examines the first four cases and a weight that could count twice.
 
 [Fourteen models use one income figure](shared.md) shows which weights depend on household income assumptions.
+
+[Inputs frozen before the first replay](freeze.md) records the hashes for 26 models and the four questions left without one.

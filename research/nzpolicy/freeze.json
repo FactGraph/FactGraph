@@ -1,0 +1,19 @@
+{
+  "format": "nzpolicy.freeze.v1",
+  "stage": "input",
+  "cutoff": "2026-11-02T20:53:00Z",
+  "protocol_sha256": "910a7fe4a0163f4647cd74678db2431d126187cb1d49e86b986ba57522bb4d29",
+  "thresholds": {
+    "modest_gdp_ppm": 200,
+    "strong_gdp_ppm": 1500,
+    "close_half_modest_ppm": 100,
+    "amount_near_tenths": 50,
+    "amount_far_tenths": 300,
+    "mechanism_weight_thousandths": 250
+  },
+  "values_sha256": "c46cd37fefa63a9ec02a565ec96fbf9e36d8e3509fa657f467b0ae1ba29944ed",
+  "rules_sha256": "6489664a019c604979b6ab137e156269278f4add313570c30a684a8ee35d56da",
+  "protocol_seal": "503e1375f43a14ca79c9361dbe79cf60b1a46903f2e64b0b490384287692e519",
+  "evidence_sha256": "5b38ad7b55f274f9cc8f030966e9bd323dd08049ce18a814814d3845433de29f",
+  "input_seal": "2cf1b4fa10be3c925849233f1bece7b68f975324c52d616c08abd028a0f684c8"
+}
