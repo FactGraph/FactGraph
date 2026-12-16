@@ -43,6 +43,8 @@ research:
 	python3 -B papers/beyond-four/check.py
 	python3 -B papers/beyond-four/recount.py
 	python3 -B papers/six-in-space/check.py
+	python3 -B papers/six-in-space/joined/check.py
+	python3 -B research/rounds/028/chains.py
 	python3 -B research/rounds/025/counts.py
 	python3 -B research/rounds/025/anchors.py
 	python3 -B research/rounds/028/check.py
@@ -234,6 +236,10 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	  if test "$@" = proof-six; then \
 	    src=../../papers/six-in-space/lean; \
 	    for name in SixLedger SixTree SixBuild SixLocal SixLabels SixBonus SixContact SixGaps SixGrid SixSites SixPanels SixParallel SixPairs SixInside SixDeck SixDepth SixTight SixLimit SixRate SixCross SixIntersection SixBalance SixWitness SixPull SixProtect SixMove SixAudit; do \
+	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
+	    done; \
+	    src=../../papers/six-in-space/joined/lean; \
+	    for name in JoinedBridge JoinedPaths JoinedCuts JoinedMarks JoinedGaps JoinedCosts JoinedBudget JoinedProof JoinedScore JoinedWindow JoinedOrder JoinedRate JoinedFive JoinedAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'
