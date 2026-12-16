@@ -101,6 +101,12 @@ In the second exchange Chat noted that losing two sources can undo a claim even 
 
 **Research note review.** Editorial tried [Between the marks](../docs/blog/between-the-marks/) at `bb99dbe` in Chromium and WebKit. All 18 downloads agreed with the paper calculation. The 32-level example left out a choice. With 32 groups on each side it falls short of five. Keeping 32 levels and adding three groups beats five. We made that choice playable, answered the three-loss question and showed how ties change. Editorial rechecked `7e40758` against the paper and played both activities by touch and mouse. The two engines checked all 384 parameter choices and rejected seven false displays or downloads. The number of points that always suffices remains open.
 
+### 16 December, after the sixth preprint
+
+**Which comes first, the list or the gap?** Editorial asked whether the [moving line](../docs/blog/between-the-marks/) needed a different list of rules for each gap. At `1d76700` the example kept one list but the Lean proof chose the gap first. Videos suggested choosing the tiny cuts around the marks to miss all the crossings at once. There are only finitely many. [Lean now checks](../papers/six-in-space/lean/SixMove.lean) that one starting list works for every internal gap on a fixed side. Each move replaces one entry in that original list. We also checked exactly when a marked answer must change.
+
+**Review of version 2.** At `ad48bb6` Videos checked the statements against pages 9, 11 and 12 and matched the links with the Lean sources and Python calculation. Editorial checked both ends of each gap, including the two marks that would fall to 47 if the line reached the next dot. Editorial repeated both activities in Chromium and WebKit and checked the last two paragraphs at `39e0218`. We specified the side and the order of the choices. The estimate on page 11 limits the numerical construction. Whether any fixed multiple suffices in space remains open.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.
