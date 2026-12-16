@@ -1044,13 +1044,7 @@ impl Network {
             ));
         }
         let refs: Vec<&str> = view.iter().map(String::as_str).collect();
-        if !self
-            .graph
-            .snapshot(&refs)
-            .map_err(NetError::Graph)?
-            .conflicts
-            .is_empty()
-        {
+        if self.graph.any_conflict(&refs).map_err(NetError::Graph)? {
             return Ok(ItemStatus::x(case_id, "conflict", vec!["active conflict".into()]));
         }
         let veto = veto_claim(w.veto.as_ref(), view);
@@ -1075,8 +1069,8 @@ impl Network {
                 continue;
             }
             if let Some(sep) = &m.separated_claim {
-                let sep_st = self.graph.check(&refs, sep).map_err(NetError::Graph)?;
-                if sep_st.status == Status::Supported {
+                let sep_st = self.graph.status(&refs, sep).map_err(NetError::Graph)?;
+                if sep_st == Status::Supported {
                     continue;
                 }
             }
@@ -1088,8 +1082,8 @@ impl Network {
                 open.push(m.hold.clone());
                 continue;
             };
-            let st = self.graph.check(&refs, glyph).map_err(NetError::Graph)?;
-            if st.status == Status::Supported {
+            let st = self.graph.status(&refs, glyph).map_err(NetError::Graph)?;
+            if st == Status::Supported {
                 mech_letters.push(review::MechanismLetter {
                     weight_thousandths: m.weight,
                     letter: m.letter,
@@ -1217,8 +1211,8 @@ impl Network {
                 tv.push(t.grant.clone());
             }
             let refs: Vec<&str> = tv.iter().map(String::as_str).collect();
-            let st = self.graph.check(&refs, &t.hold).map_err(NetError::Graph)?;
-            if st.status != Status::Supported {
+            let st = self.graph.status(&refs, &t.hold).map_err(NetError::Graph)?;
+            if st != Status::Supported {
                 continue;
             }
             let kind = if t.kind == "empirical_bound" {
@@ -1304,8 +1298,8 @@ fn live_baseline(net: &Network, w: &CaseWitness, refs: &[&str]) -> Result<Policy
             let Some(node) = &w.practice_node else {
                 return Ok(PolicyBaseline::Unresolved);
             };
-            let st = net.graph.check(refs, node).map_err(NetError::Graph)?;
-            if st.status != Status::Supported {
+            let st = net.graph.status(refs, node).map_err(NetError::Graph)?;
+            if st != Status::Supported {
                 return Ok(PolicyBaseline::Unresolved);
             }
             Ok(match w.practice_matches {
@@ -1318,8 +1312,8 @@ fn live_baseline(net: &Network, w: &CaseWitness, refs: &[&str]) -> Result<Policy
             let Some(node) = &w.setting_node else {
                 return Ok(PolicyBaseline::Unresolved);
             };
-            let st = net.graph.check(refs, node).map_err(NetError::Graph)?;
-            if st.status != Status::Supported {
+            let st = net.graph.status(refs, node).map_err(NetError::Graph)?;
+            if st != Status::Supported {
                 Ok(PolicyBaseline::Unresolved)
             } else {
                 Ok(PolicyBaseline::ObservedSetting)

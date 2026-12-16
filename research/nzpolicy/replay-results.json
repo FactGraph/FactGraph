@@ -1,0 +1,132 @@
+{
+ "citizenship_knowledge_test": [
+  -26171062.610700812,
+  "X",
+  "arithmetic_disagreement"
+ ],
+ "cohort_smoked_tobacco_sale_ban": [
+  -10715571.119956585,
+  "X",
+  "arithmetic_disagreement"
+ ],
+ "conservation_land_extraction_ban": [
+  -72819613.79757316,
+  "X",
+  "arithmetic_disagreement"
+ ],
+ "council_rates_annual_limit": [
+  12308546.149629992,
+  "C",
+  null
+ ],
+ "defence_appropriation_level": [
+  0.0,
+  "X",
+  "mechanisms_undetermined"
+ ],
+ "departmental_headcount_opportunity_cost": [
+  -257525952.80136475,
+  "X",
+  "arithmetic_disagreement"
+ ],
+ "foreign_residential_acquisition": [
+  -43206925.51518539,
+  "X",
+  "arithmetic_disagreement"
+ ],
+ "ghg_marginal_effort": [
+  18314107.42511703,
+  "X",
+  "mechanisms_undetermined"
+ ],
+ "gp_full_public_cover": [
+  -60066676.793211915,
+  "X",
+  "arithmetic_disagreement"
+ ],
+ "high_wealth_tax_paid": [
+  1221481175.8019717,
+  "X",
+  "missing_input"
+ ],
+ "main_benefit_payment_level": [
+  133726270.99968149,
+  "X",
+  "mechanisms_undetermined"
+ ],
+ "maori_roll_abolition": [
+  -120030975.49257687,
+  "X",
+  "missing_input"
+ ],
+ "noncitizen_arrival_volume": [
+  0.0,
+  "X",
+  "mechanisms_undetermined"
+ ],
+ "primary_orientation_lessons": [
+  -83743452.80517457,
+  "X",
+  "missing_input"
+ ],
+ "primary_std_checks": [
+  -83914963.14972574,
+  "X",
+  "mechanisms_undetermined"
+ ],
+ "public_place_leave_power": [
+  -9922859.12277531,
+  "X",
+  "arithmetic_disagreement"
+ ],
+ "reo_support_envelope": [
+  22408607.1795923,
+  "X",
+  "missing_input"
+ ],
+ "school_meal_spend": [
+  0.0,
+  "X",
+  "mechanisms_undetermined"
+ ],
+ "serious_youth_sanction": [
+  -81384600.00924112,
+  "X",
+  "missing_input"
+ ],
+ "sex_eligibility_female_sport": [
+  -6368363.690918034,
+  "X",
+  "arithmetic_disagreement"
+ ],
+ "state_housing_volume": [
+  72596478.54035737,
+  "X",
+  "missing_input"
+ ],
+ "treaty_legal_weight": [
+  40851018.201370254,
+  "X",
+  "mechanisms_undetermined"
+ ],
+ "unconditional_income_floor": [
+  1664468749.7675948,
+  "X",
+  "arithmetic_disagreement"
+ ],
+ "union_workplace_influence": [
+  100673699.1871681,
+  "X",
+  "mechanisms_undetermined"
+ ],
+ "work_visa_english_test": [
+  -79598026.49023996,
+  "X",
+  "missing_input"
+ ],
+ "zero_domestic_tuition": [
+  -542608078.763443,
+  "B",
+  null
+ ]
+}

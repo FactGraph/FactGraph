@@ -802,8 +802,7 @@ impl Graph {
     /// The status of one node in one view, with one witness. It builds no
     /// label, so its cost does not grow with the number of supports or cuts.
     /// Use it when `snapshot` would list more than anyone will read.
-    pub fn check(&self, view: &[&str], name: &str) -> Result<Check, String> {
-        let target = self.find(name)?;
+    fn granted(&self, view: &[&str]) -> Result<Vec<usize>, String> {
         let mut granted = vec![];
         for assumption in view {
             let i = self.find(assumption)?;
@@ -812,6 +811,40 @@ impl Graph {
             }
             granted.push(i);
         }
+        Ok(granted)
+    }
+
+    /// Every node that follows in one view. One forward chaining run.
+    fn on_in(&self, granted: &[usize]) -> Vec<bool> {
+        self.chain(&|i| match self.meta[i].kind {
+            Kind::Assumption => granted.contains(&i),
+            _ => self.nodes[i].stands(&self.db),
+        })
+    }
+
+    /// The status `check` reports, without the witness. `check` reruns the
+    /// chaining once per available leaf to shrink a witness. This runs it once.
+    pub fn status(&self, view: &[&str], name: &str) -> Result<Status, String> {
+        let target = self.find(name)?;
+        let on = self.on_in(&self.granted(view)?);
+        let against = self.meta[target].opposite.is_some_and(|j| on[j]);
+        Ok(if self.nodes[target].leaf(&self.db) {
+            read(Kind::Claim, on[target], false)
+        } else {
+            read(self.meta[target].kind, on[target], against)
+        })
+    }
+
+    /// Whether `snapshot` would list an active conflict in this view. It
+    /// builds no label, so its cost does not grow with the number of supports.
+    pub fn any_conflict(&self, view: &[&str]) -> Result<bool, String> {
+        let on = self.on_in(&self.granted(view)?);
+        Ok((0..self.nodes.len()).any(|i| self.meta[i].kind == Kind::Conflict && on[i]))
+    }
+
+    pub fn check(&self, view: &[&str], name: &str) -> Result<Check, String> {
+        let target = self.find(name)?;
+        let granted = self.granted(view)?;
         let available = |i: usize| match self.meta[i].kind {
             Kind::Assumption => granted.contains(&i),
             _ => self.nodes[i].stands(&self.db),
@@ -1319,5 +1352,36 @@ mod tests {
         );
         assert!(cuts(&[]).is_empty());
         assert!(cuts(&[vec![]]).is_empty());
+    }
+
+    /// `status` and `any_conflict` must agree with `check` and `snapshot`
+    /// in every view of the depot case, with observations in and out.
+    #[test]
+    fn one_pass_reads_agree_with_check_and_snapshot() {
+        let views: [&[&str]; 4] = [&[], &[LOCAL], &[UTC], &[LOCAL, UTC]];
+        let outs: [&[&str]; 4] = [&[], &[LOG], &[RELIABLE], &[LOG, "Courier report", "Herald report", "Wire report"]];
+        let mut compared = 0;
+        for out in outs {
+            let mut g = depot();
+            for name in out {
+                g.retract(name).unwrap();
+            }
+            for view in views {
+                let snap = g.snapshot(view).unwrap();
+                assert_eq!(g.any_conflict(view).unwrap(), !snap.conflicts.is_empty());
+                for entry in g.catalogue() {
+                    let fast = g.status(view, &entry.name).unwrap();
+                    assert_eq!(fast, g.check(view, &entry.name).unwrap().status, "{}", entry.name);
+                    if let Some(row) = snap.claims.iter().chain(&snap.conflicts).find(|c| c.name == entry.name) {
+                        assert_eq!(fast, row.status, "{}", entry.name);
+                        compared += 1;
+                    }
+                }
+            }
+        }
+        assert!(compared > 40);
+        assert!(depot().any_conflict(&[LOCAL, UTC]).unwrap());
+        assert!(!depot().any_conflict(&[LOCAL]).unwrap());
+        assert!(depot().status(&[RELIABLE], BEFORE).is_err());
     }
 }
