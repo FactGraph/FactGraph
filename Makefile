@@ -44,7 +44,9 @@ research:
 	python3 -B papers/beyond-four/recount.py
 	python3 -B papers/six-in-space/check.py
 	python3 -B papers/six-in-space/joined/check.py
+	python3 -B papers/six-in-space/joined/batches.py
 	python3 -B research/rounds/028/chains.py
+	python3 -B research/rounds/028/batches.py
 	python3 -B research/rounds/025/counts.py
 	python3 -B research/rounds/025/anchors.py
 	python3 -B research/rounds/028/check.py
@@ -239,7 +241,8 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	    src=../../papers/six-in-space/joined/lean; \
-	    for name in JoinedBridge JoinedPaths JoinedCuts JoinedMarks JoinedGaps JoinedCosts JoinedBudget JoinedProof JoinedPadding JoinedScore JoinedWindow JoinedOrder JoinedRate JoinedFive JoinedAudit; do \
+	    for name in JoinedBridge JoinedPaths JoinedCuts JoinedMarks JoinedGaps JoinedCosts JoinedBudget JoinedProof JoinedPadding JoinedScore JoinedWindow JoinedOrder JoinedRate JoinedFive JoinedAudit \
+	      BatchPair BatchWalk BatchSpan BatchSelect BatchGroups BatchFill BatchGain BatchCompare BatchWindow BatchThreshold BatchOrder BatchAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'
