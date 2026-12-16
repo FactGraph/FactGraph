@@ -45,8 +45,9 @@ theorem room (hx : 32 ≤ x) (jz : j+2*z+6 = x)
   have c : ((j+7)*2+2*j+36) ≤ 16*x^2 := by nlinarith [Nat.zero_le z]
   nlinarith only [base_eq j 2,p,Nat.mul_le_mul_left (2^j) c]
 
-theorem new_order (xe : x = Nat.log 2 K) (ze : z = Nat.log 2 x) (hx : 32 ≤ x) :
-    x^2*(6*K) ≤ x^2*needed (K-1)+(18*x+36*z+90)*K := by
+theorem attain (xe : x = Nat.log 2 K) (ze : z = Nat.log 2 x) (hx : 32 ≤ x) :
+    ∃ j b, 2 ≤ b ∧ startCost j b ≤ K ∧ pointsAt K j b ≤ needed (K-1) ∧
+      x^2*(6*K) ≤ x^2*pointsAt K j b+(18*x+36*z+90)*K := by
   obtain ⟨_,six,sq,_,hi⟩ := bit_facts hx ze
   have kp : K ≠ 0 := by rintro rfl; simp at xe; omega
   have lo : 2^x ≤ K := by rw [xe]; exact Nat.pow_log_le_self 2 kp
@@ -54,7 +55,8 @@ theorem new_order (xe : x = Nat.log 2 K) (ze : z = Nat.log 2 x) (hx : 32 ≤ x) 
   have jz : j+2*z+6=x := by unfold j; omega
   obtain ⟨p,low⟩ := room hx jz hi lo
   obtain ⟨b,hb,cheap,high⟩ := last_group low
-  have val := loss_bound hb cheap high
+  obtain ⟨pay,val⟩ := loss_bound hb cheap high
+  refine ⟨j,b,hb,cheap,pay,?_⟩
   have denom : x^2 ≤ (x+2*z+4)*(j+7) := by
     nlinarith only [Nat.mul_le_mul_left 4 sq,six,congrArg (fun v => (x+2*z+4)*v) jz]
   have rate := Nat.mul_le_mul_left (x+2*z+4) ((cost_floor j b).trans cheap)
@@ -62,5 +64,10 @@ theorem new_order (xe : x = Nat.log 2 K) (ze : z = Nat.log 2 x) (hx : 32 ≤ x) 
     (Nat.mul_le_mul_right _ denom).trans (by rw [mul_assoc]; exact rate)
   nlinarith only [Nat.mul_le_mul_left (x^2) val,p,t,Nat.zero_le (x^2),
     Nat.zero_le (2^j*x^2)]
+
+theorem new_order (xe : x = Nat.log 2 K) (ze : z = Nat.log 2 x) (hx : 32 ≤ x) :
+    x^2*(6*K) ≤ x^2*needed (K-1)+(18*x+36*z+90)*K := by
+  obtain ⟨_,_,_,_,pay,h⟩ := attain xe ze hx
+  exact h.trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ pay) _)
 
 end Joined.Corner

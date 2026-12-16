@@ -248,7 +248,7 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	      BatchPair BatchWalk BatchSpan BatchSelect BatchGroups BatchFill BatchGain BatchCompare BatchWindow BatchThreshold BatchOrder BatchAudit \
 	      TrimLedger TrimLower TrimSites TrimLinks TrimBound TrimFive TrimAudit \
 	      CornerSites CornerRotate CornerGaps CornerMain CornerStart CornerGroup CornerPair CornerNest \
-	      CornerFinish CornerCount CornerDepth CornerFive CornerGreedy CornerOrder CornerAudit; do \
+	      CornerFinish CornerCount CornerDepth CornerFive CornerGreedy CornerOrder CornerCeiling CornerMatch CornerAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'

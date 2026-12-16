@@ -62,9 +62,13 @@ theorem balance (j b : ℕ) :
   rw [pow_succ] at a c
   nlinarith only [base_eq j b,c,congrArg (fun v => b*v) a]
 
+def pointsAt (K j b : ℕ) :=
+  3*K+3*(b*mass (j+1)+credit j+bonus j (K-startCost j b))
+
 theorem loss_bound (hb : 2 ≤ b) (lo : startCost j b ≤ K)
     (hi : K < startCost j (b+1)) :
-    6*K + 159 ≤ needed (K-1) + 18*(2^j*b) + 282*2^j := by
+    pointsAt K j b ≤ needed (K-1) ∧
+    6*K + 159 ≤ pointsAt K j b + 18*(2^j*b) + 282*2^j := by
   obtain ⟨r,sz⟩ := Nat.exists_eq_add_of_le lo
   have pos : 0 < startCost j b := by unfold startCost cost H; positivity
   have h : r < pairK (j+1) := by
@@ -73,7 +77,8 @@ theorem loss_bound (hb : 2 ≤ b) (lo : startCost j b ≤ K)
       rw [pair_depth,pow_succ]
       nlinarith
     omega
-  have q := priced hb (by omega : 0 < K) sz
+  rw [pointsAt,show K-startCost j b=r by omega]
+  refine ⟨priced hb (by omega : 0 < K) sz,?_⟩
   have a := change_loss h
   have c := balance j b
   omega

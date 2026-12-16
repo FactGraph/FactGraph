@@ -1,7 +1,7 @@
-import CornerOrder
+import CornerMatch
 import CornerFive
 
-/-! Check the axioms used by the corner construction. -/
+/-! Check the axioms used by the corner construction and its numerical bounds. -/
 
 /-- info: 'Joined.Corner.frame' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -86,3 +86,27 @@ import CornerFive
 /-- info: 'Joined.Corner.new_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Joined.Corner.new_order
+
+/-- info: 'Joined.Corner.attain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Joined.Corner.attain
+
+/-- info: 'Joined.Corner.allowed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Joined.Corner.allowed
+
+/-- info: 'Joined.Corner.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Joined.Corner.ceiling
+
+/-- info: 'Joined.Corner.worst_integer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Joined.Corner.worst_integer
+
+/-- info: 'Joined.Corner.member_score' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Joined.Corner.member_score
+
+/-- info: 'Joined.Corner.match_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Joined.Corner.match_bounds
