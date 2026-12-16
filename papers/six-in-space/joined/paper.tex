@@ -32,7 +32,7 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space/joined}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/ae75cf4df4180ed73df4ec6bc64a4d41879f2cb8/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/57c95ec2691f2bc7a9a55d2d19603ff30e2542ae/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\turnpage}{\clearpage\normalsize}
 
 \newcommand{\core}{\operatorname{core}}
@@ -42,7 +42,7 @@
 \definecolor{rust}{HTML}{A34621}
 \definecolor{mist}{HTML}{EFF6F4}
 \definecolor{sea}{HTML}{0B7664}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/ae75cf4df4180ed73df4ec6bc64a4d41879f2cb8/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/57c95ec2691f2bc7a9a55d2d19603ff30e2542ae/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -93,9 +93,11 @@ As $K\to\infty$, with $x=\log_2 K$, we have
 \end{theorem}
 
 The first example clears $5K$ by 1,536. The second result
-covers every depth from a larger threshold onwards. We do
-not know when $F_K$ first exceeds $5K$ or whether any fixed
-multiple always suffices.
+covers every depth from a larger threshold onwards.
+Theorem~\ref{last} locates the last failure of one counting rule.
+Removing three cuts beats $5K$ even there. We do not know
+when $F_K$ first exceeds $5K$ or whether any fixed multiple
+always suffices.
 
 \linehead{A route through the proof.}
 Each cut forces us to keep one point in space. Read
@@ -1534,6 +1536,121 @@ therefore gives, for every $K\ge4{,}800{,}512$,
  F_K\ge5K+8+4096\left\lfloor\frac{K-4{,}800{,}512}{77{,}824}\right\rfloor .
 \]
 \turnpage
+\section{Why stop at 4,800,512?}\label{exact}
+Can some other list of pairs beat $5K$ one step earlier?
+Allow any starting $L\ge1$, $b\ge2$. As on page~\pageref{flex}
+begin with $H=2^{L-1}$ and
+\[
+ c_0=H((L+6)b+8),\qquad q_0=LbH,\qquad d_0=(L+1)H .
+\]
+Update $(c,q,d)$ by any finite list of positive levels. Use
+$r=K-c-2d\ge0$ final units. The score is $3K+3q$.
+For the upper estimate even allow $3K+3q+r$, as if we
+could get four cuts for each final unit.
+
+\begin{theorem}\label{last}
+With either score the least depth from which we can always
+beat $5K$ is $4{,}800{,}512$. This concerns one starting list
+with added pairs. It excludes trimming.
+\end{theorem}
+
+Page~\pageref{period} gives the positive result. Fix
+$K=4{,}800{,}511$ and suppose $3q+r>2K$.
+
+\linehead{Eliminate high levels.}
+Neither $L$ nor a pair level $i$ can reach 18 by cost alone.
+For every pair $3i\le2(i+14)$, so a gain requires $L>12$.
+Replace each pair at $i\ge L$ by $2^i/H$ extra original groups
+per side. The reserve cannot increase. Indeed the original
+$d_0$ bounds all weights below $L$ and is at most $W_i$.
+While reading the list, skip all such high entries. The new
+$d$ stays at most $d_0$ and at most the old $d$ by induction.
+Each replacement adds $(L+6)2^i$ to $c_0$ in place of
+$(i+14)2^i$. This frees at least $(i-L+8)2^i$ units for $r$ and costs
+$3(i-L)2^i$ in $3q$. This pays since $i-L\le4$.
+
+\linehead{Two ways to bound the remaining pairs.}
+Use the new $b$ and sum over the remaining entries. Put
+$A=\sum 2^i+r/21$ and $B=\sum i2^i+r/3$. The fractions count
+the last units at the rate of level 7. Thus
+\[
+ \begin{gathered}
+ B\le(L-1)A,\qquad B>2K/3-q_0,\\
+ c_0+14A+B\le K,\qquad c_0+2d_0+12A\le K.
+ \end{gathered}
+\]
+The first cost ignores the reserve. The second allows each pair
+to save all $W_i$ reserve units. In the first cost take $A\ge B/(L-1)$ and use the
+strict lower bound for $B$. Repeating this in the second gives
+\[
+\begin{aligned}
+ (29-L)K &< 3H((8L+6)b-8(L-1)),\\
+ H((L^2-7L-6)b+2(L-1)(L+5)) &< (L-9)K .
+\end{aligned}
+\]
+For $L=13,\ldots,17$ the resulting integer lower bounds on
+$b$ are $58,26,12,6,3$. The upper bounds are $59,26,10,2,-1$.
+\turnpage
+\section{The last three cases}\label{lastthree}
+Take the smaller cost allowance for $A$ on page~\pageref{exact}.
+Both bounds in the last two columns are strict.
+\begin{center}
+\begin{tabular}{@{}ccrrr@{}}
+\toprule
+$L$ & $b$ & $K-c_0$ & $A$ below & $B$ above\\
+\midrule
+13 &59&176,127&5,120&58,708\\
+13 &58&253,951&10,143&111,956\\
+14 &26&475,135&18,335&218,452\\
+\bottomrule
+\end{tabular}
+\end{center}
+\linehead{Remember the last large pair.}
+If any entry is at least $j$, the last such entry leaves
+$d\ge W_j$. Only smaller entries follow. Even allowing them
+to refund their whole weight, we get
+\begin{equation}\label{lastlarge}
+ 12A+(j+2)2^j+\sum_{i\ge j}(i+2)2^i\ \le\ K-c_0 .
+\end{equation}
+Count every occurrence in the sum. Each pair contributes
+$12\cdot2^i+2W_i$ to $c$. Dropping the $2W_i$ terms for $i<j$
+pays for any fall from $W_j$ in the reserve. Also $12r/21\le r$.
+
+\linehead{59 groups.}
+Without level 12 we have $B\le11A<56{,}320$.
+One 12 leaves less than 1024 in $A$, too little for level 10
+or higher. Thus $B\le9A+3\cdot4096<58{,}368$.
+
+\linehead{58 groups.}
+Without level 12 we get $B\le11A<111{,}573$.
+Two such entries cost at least $12\cdot8192+3\cdot14\cdot4096$
+by \eqref{lastlarge}, too much. With one 12 and at most one 11,
+$B\le10A+2\cdot4096+2048<111{,}670$.
+With two or more 11s we need
+\[
+ 12A+14\cdot4096+3\cdot13\cdot2048\le253{,}951 .
+\]
+So $A<9728$ and $B\le11A+4096<111{,}104$.
+
+\linehead{26 groups.}
+Without level 13 at most four 12s fit. This gives
+$B\le11A+4\cdot4096<218{,}069$. Two 13s violate
+\eqref{lastlarge} at $j=13$. One 13 uses $27\cdot8192$ units
+and earns $13\cdot8192$ in $B$. Subtract these and the 58-group
+bounds apply verbatim, including \eqref{lastlarge} at 11 and 12.
+This proves Theorem~\ref{last}.
+
+\linehead{Now change the geometry.}
+Start with the first row on page~\pageref{period}.
+As on page~\pageref{trim}, remove the link from the original
+$a$ to the first label on $AB$. The added groups lie outside
+that span. Only those two endpoints miss the link. Take away
+one isolator at each. Every mark loses one hit and the proof
+elsewhere loses just one. Thus
+\[
+ F_{4{,}800{,}511}\ge24{,}004{,}608-3=5K+2{,}050.
+\]
+\turnpage
 \section{How to check the result}\label{checks}
 In the companion directory run
 \gh{papers/six-in-space/joined/batches.py}{\texttt{python3 batches.py 7307263}}
@@ -1604,13 +1721,15 @@ Pages 23 and 24 & \src{CornerFive}{omit\_eight}, \src{CornerFive}{permanent}\\
 The correction & \src{CornerGreedy}{loss\_bound}, \src{CornerOrder}{new\_order}\\
 Scores only & \src{CornerCeiling}{ceiling}, \src{CornerCeiling}{worst\_integer}, \src{CornerMatch}{match\_bounds}\\
 Ordering and filling & \src{CornerSteps}{swap\_debt}, \src{CornerSteps}{install}, \src{CornerSteps}{digits}\\
-Every depth from 4,800,512 & \src{CornerPeriod}{interval}, \src{CornerPeriod}{period}, \src{CornerPeriod}{onward}\\
+Every depth from 4,800,512 & \src{CornerPeriod}{make\_list}, \src{CornerPeriod}{Makes.force}, \src{CornerPeriod}{onward}\\
+Eliminate levels & \src{CornerReplace}{replace}, \src{CornerThree}{three}, \src{CornerTail}{tail}\\
+The last failure & \src{CornerBoundary}{last\_failure}, \src{CornerExact}{cutoff}\\
 \bottomrule
 \end{tabular}
 \end{center}
 Lean proves the general trimming estimate by counting labels
 in whole intervals. It checks 48 integer cases for the threshold
-in Section~\ref{trim}. The one-link calculation there is on paper.
+in Section~\ref{trim}. The one-link arguments on pages 18 and 31 are on paper.
 The \gh{research/rounds/028/trim.py}{trimming check} keeps
 all cut lines fixed. The \gh{research/rounds/028/corners.py}{corner check}
 examines the full arrangement for Section~\ref{example} with two
@@ -1619,8 +1738,9 @@ and both inequalities in \eqref{second} for a score in
 \eqref{relax}. The table entries on page 24, the exact example
 counts and the maximum cost of $55{,}638$ are separate checks.
 Lean checks one swap. The sorting argument is on paper.
-\src{CornerPeriodAudit}{CornerPeriodAudit} checks seven more
-axiom lists. Try \mbox{\gh{papers/six-in-space/joined/period.py}{\texttt{python3 period.py 4878335}}}
+\src{CornerPeriodAudit}{CornerPeriodAudit} and
+\src{CornerExactAudit}{CornerExactAudit} check nine and seven
+more axiom lists respectively. Try \mbox{\gh{papers/six-in-space/joined/period.py}{\texttt{python3 period.py 4878335}}}
 to see the eight-point margin on page~\pageref{period}.
 
 \linehead{Context.}
