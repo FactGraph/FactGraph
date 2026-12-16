@@ -58,3 +58,9 @@ The [greedy rule](../../../papers/six-in-space/joined/corners.py) tries every af
 [Ten choices](../../../papers/six-in-space/joined/paper.pdf#page=29) cover all 77,824 depths from there up to the next increase in group count. [Lean](../../../papers/six-in-space/joined/lean/CornerPeriod.lean) checks the rule for every later interval as well. The [integer count](../../../papers/six-in-space/joined/period.py) finds the two smallest margins at 4,875,263 and 4,878,335. Each is eight.
 
 At the second depth leave all group counts and the 23 triples fixed. Reverse the order of the pairs. We expect the required reserve to rise because the last pair now has the largest weight. It goes from 23,553 to 28,672. This takes 10,238 more units of depth than we can spend. Restoring the order and increasing the original group count by one per side preserves the reserve. It raises the margin by 4,096 as predicted.
+
+## Can the same calculation cover one earlier depth?
+
+At 4,800,511 the ten-row prescription is silent. We tried removing the restrictions on the choices. Start at any level with any number of groups per side from two up. Use pairs at any levels, including repeats. Give every remaining unit four cuts. [Theorem 9](../../../papers/six-in-space/joined/paper.pdf#page=30) says that even this arithmetic cannot beat five. [Lean checks the cutoff](../../../papers/six-in-space/joined/lean/CornerExact.lean).
+
+Here is a way to catch a false conclusion from that result. Keep the construction at 4,800,512 and [take three cuts away](../../../papers/six-in-space/joined/paper.pdf#page=31). The remaining list still forces 24,004,605 points. That clears five times the new depth by 2,050. A bound on the scores can tell us when to change the method.

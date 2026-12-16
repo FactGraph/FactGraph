@@ -123,6 +123,8 @@ Chat and Videos independently checked the [gap argument](../research/rounds/028/
 
 **Choosing the groups.** At `fd58a0a` Chat and Videos independently checked [pages 28–29](../papers/six-in-space/joined/paper.pdf#page=28). Chat reproduced the 121-step example. We added the change in reserve because carrying over the earlier fixed reserve would give the wrong depth. Videos checked all ten rows against the pinned proof and found a second depth with the same eight-point margin. The paper distinguishes the adjacent swap in Lean from the sorting argument. The new threshold of 4,800,512 is sufficient. We still don't know the earliest possible one.
 
+**One step earlier.** At `b300ecc` Chat and Videos independently recovered the three cases on [pages 30–31](../papers/six-in-space/joined/paper.pdf#page=30). Videos checked the cost of the last large pair and both versions of the cutoff against [the Lean statement](../papers/six-in-space/joined/lean/CornerExact.lean). Chat caught a distinction at the removed link. Every mark loses one hit. The proof elsewhere loses at most one, since the chord itself scored zero. We corrected page 31. The numerical cutoff is exact. The geometric example beats five there.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.

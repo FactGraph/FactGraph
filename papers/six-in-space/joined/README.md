@@ -16,7 +16,7 @@ You need at least 82 everywhere. How many reserve units would you keep?
 
 Two bring every mark to 82. Count again at $X$. You have just **81**. A third unit brings both counts to 84. [Pages 19–22](paper.pdf#page=19) show why no other point of the polygon scores less. This matters because [Lemma 3](paper.pdf#page=3) needs the whole polygon to turn each cut into a point you must keep in space.
 
-For the shortest route through the theorem, read [pages 2–9](paper.pdf#page=2) and [19–25](paper.pdf#page=19), then [28–29](paper.pdf#page=28). Here is another reason to look at the pages in between. At depth 7,307,263 the best score from [equation (11)](paper.pdf#page=16) misses by 19. [Taking three cuts away](paper.pdf#page=18) from the next example beats five times the depth by 81,922. [Putting smaller groups near the corners](paper.pdf#page=30) raises that margin to 186,670.
+For the shortest route through the theorem, read [pages 2–9](paper.pdf#page=2) and [19–25](paper.pdf#page=19), then [28–29](paper.pdf#page=28). Here is another reason to look at the pages in between. At depth 7,307,263 the best score from [equation (11)](paper.pdf#page=16) misses by 19. [Taking three cuts away](paper.pdf#page=18) from the next example beats five times the depth by 81,922. [Putting smaller groups near the corners](paper.pdf#page=32) raises that margin to 186,670.
 
 ## Can you cover the next 121 depths?
 
@@ -25,6 +25,12 @@ At $K=4{,}800{,}512$ the [greedy rule](paper.pdf#page=23) misses $5K$ by 16,660 
 Adding three cuts at a time spends 242. We can spend 164. Write $121=24(4+1)+1$. Add pairs at levels 3 and 1. They add 166 hits at each mark. Recalculate the reserve and you can leave out 23 units that would have supplied 46 hits. One last triple makes the change $166-46+1=121$.
 
 The [ten rows on page 29](paper.pdf#page=29) cover 77,824 consecutive depths. One more group on each side shifts the entire interval by its length and raises every margin by 4,096. The margin in the first interval is smallest at 4,875,263 and 4,878,335. Both clear five times the depth by eight. We do not claim that this rule gives the largest margin at either depth.
+
+## What about one depth earlier?
+
+At **4,800,511** try changing the starting level or the number of groups. You can add any list of pairs in any order. [Theorem 9](paper.pdf#page=30) rules out a win for that calculation even if we grant a fourth cut for each final unit. [Page 31](paper.pdf#page=31) reduces the question to three cases.
+
+Now start one step higher. The first row needs 24,004,608 points. Remove a link and two isolators before passing from the polygon to space. That leaves **24,004,605**, which beats five times the depth by **2,050**. This is why the cutoff for the calculation cannot be the first depth from which five always fails.
 
 ## Can you fit a tenth cut?
 
@@ -139,11 +145,15 @@ From the repository root run `make proof-six`. This builds the Lean proofs for t
 | 25 | What changes near six? | [`change_loss`, `balance`, `loss_bound`](lean/CornerGreedy.lean), [`new_order`](lean/CornerOrder.lean) |
 | 26–27 | Why can’t these choices improve the two coefficients? | [`allowed`, `ceiling`, `worst_integer`](lean/CornerCeiling.lean) and [`member_score`, `match_bounds`](lean/CornerMatch.lean) |
 | 28 | What if we skip levels or change their order? | [`start13`, `install`, `swap_debt`](lean/CornerSteps.lean) |
-| 29 | Why do ten rows suffice forever? | [`digits`](lean/CornerSteps.lean) and [`interval`, `period`, `onward`](lean/CornerPeriod.lean) |
+| 29 | Why do ten rows suffice forever? | [`digits`](lean/CornerSteps.lean) and [`interval`, `period`, `make_list`, `Makes.force`, `onward`](lean/CornerPeriod.lean) |
+| 30 | Which starting configurations could still work? | [`replace`](lean/CornerReplace.lean) and [`between`, `fewer`, `three`](lean/CornerThree.lean) |
+| 31 | Can any of the three beat five? | [`minimum`, `tail`](lean/CornerTail.lean), [`profile`](lean/CornerProfile.lean), [`last_failure`](lean/CornerBoundary.lean) and [`cutoff`](lean/CornerExact.lean) |
 
-[JoinedAudit](lean/JoinedAudit.lean) checks 33 axiom lists. [BatchAudit](lean/BatchAudit.lean) checks another 25. [TrimAudit](lean/TrimAudit.lean) adds 17 and [CornerAudit](lean/CornerAudit.lean) adds 27. [CornerPeriodAudit](lean/CornerPeriodAudit.lean) checks seven more for a total of 109. Only propositional extensionality, classical choice and quotient soundness occur.
+[JoinedAudit](lean/JoinedAudit.lean) checks 33 axiom lists. [BatchAudit](lean/BatchAudit.lean) checks another 25. [TrimAudit](lean/TrimAudit.lean) adds 17 and [CornerAudit](lean/CornerAudit.lean) adds 27. [CornerPeriodAudit](lean/CornerPeriodAudit.lean) checks nine more. [CornerExactAudit](lean/CornerExactAudit.lean) checks seven. That gives 118 in all. Only propositional extensionality, classical choice and quotient soundness occur.
 
-The `Span` lemmas work for any admissible choice of labels. To prove existence for each size, `select` takes the first labels in each group. Lean proves the explicit integer-log estimate (9) for both scores. It also proves the real leading estimate for every coefficient above 18. For the corner groups, `j` in `startCost` is $L-1$. Lean proves both inequalities in (14) for a score in (15). The upper bound in Theorem 8 applies to those scores, and the example against 122 is purely numerical. The conversions of (9) and (14) to asymptotic notation and the single-layer upper bound by Helly are on paper. The single-link example on page 18 is a pencil calculation. Lean checks the general trimming bound and uses a finer count at the 48 widths. Lean checks a swap of two neighbours and proves the bound from 4,800,512. The sorting argument and exact margins for the rows are on paper. The diagrams, boundary moves and Python runs are independent checks. No numerical result from a script enters Lean.
+The `Span` lemmas work for any admissible choice of labels. To prove existence for each size, `select` takes the first labels in each group. Lean proves the explicit integer-log estimate (9) for both scores. It also proves the real leading estimate for every coefficient above 18. For the corner groups, `j` in `startCost` is $L-1$. Lean proves both inequalities in (14) for a score in (15). The upper bound in Theorem 8 applies to those scores, and the example against 122 is purely numerical. The conversions of (9) and (14) to asymptotic notation and the single-layer upper bound by Helly are on paper. The one-link moves on pages 18 and 31 are pencil calculations. Lean checks the general trimming bound and uses a finer count at the 48 widths. Lean checks a swap of two neighbours and proves the bound from 4,800,512. The sorting argument and exact margins for the rows are on paper.
+
+In Theorem 9 the starting configuration has one level and one group count. It can take any finite sequence of extra pairs. In `Gap.cutoff` the argument `extra` is 0 for triples or 1 for the larger score. The exact threshold applies to each score. Only the triples are needed to build the examples. The diagrams, boundary moves and Python runs are independent checks. No numerical result from a script enters Lean.
 
 To build the PDF run `SOURCE_DATE_EPOCH=1797379200 tectonic --untrusted paper.tex` in this directory. All figures and references are in the source. Two builds with the same Tectonic bundle in separate directories gave identical bytes.
 
