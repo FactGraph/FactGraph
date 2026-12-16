@@ -1,7 +1,7 @@
 """Apply the ten choices in the paper. Only integer arithmetic is needed.
 
-Give a depth of at least 4,800,512 to see a construction. With no argument
-check all 77,824 cases and the change from adding one group per side.
+Give a depth of at least 4,800,511. Try the next depth too and
+remove three cuts. With no argument check both sets of 77,824 cases.
 """
 
 from sys import argv
@@ -61,10 +61,25 @@ def recipe(k):
     return cuts, b+offset, levels, reserve, extra
 
 
+def earlier(k):
+    """Page 31. Remove one link and one isolator at each endpoint."""
+    if k < FIRST-1:
+        raise ValueError(f"Choose a depth of at least {FIRST-1:,}.")
+    cuts, b, levels, reserve, triples = recipe(k+1)
+    cuts -= 3
+    assert cuts >= 5*k+4096*((k+1-FIRST)//STEP)+10
+    return cuts, b, levels, reserve, triples
+
+
 def check():
     margins = [recipe(k)[0]-5*k for k in range(FIRST, FIRST+STEP)]
     assert min(margins) == 8
-    assert margins[-1] == 8
+    assert [FIRST+i for i, m in enumerate(margins) if m == 8] == [4875263, 4878335]
+    shifted = [earlier(k)[0]-5*k for k in range(FIRST-1, FIRST+STEP-1)]
+    assert shifted == [m+2 for m in margins]
+    assert earlier(4800511) == (24004605, 59, (12, 10), 22528, 0)
+    assert earlier(4878335)[0] == 5*4878335+6146
+    assert earlier(4878334)[0] == recipe(4878334)[0] == 5*4878334+10
     assert recipe(4800633) == (24005049, 59, (12, 10, 3, 1), 22505, 1)
     for start, b, _, fixed in PLAN:
         assert count(b, fixed, 0)[0] == start
@@ -78,6 +93,7 @@ def check():
     assert cuts == 5*k+8 and t == 23
     assert count(b, tuple(reversed(plan)), t) == (4888573, 24422397, 28672)
     print(f"Checked {len(margins):,} depths. Smallest margin over five is {min(margins)}.")
+    print(f"One depth earlier, removing three cuts gives a minimum margin of {min(shifted)}.")
     print(f"Reversing the order at {k:,} exceeds the depth budget.")
 
 
@@ -89,11 +105,21 @@ if __name__ == "__main__":
     else:
         try:
             depth = int(argv[1])
-            score, groups, pairs, spare, last = recipe(depth)
+            shifted = earlier(depth)
+            direct = recipe(depth) if depth >= FIRST else None
         except ValueError as exc:
             raise SystemExit(str(exc)) from exc
+        if direct is not None:
+            print(f"The table clears five times the depth by {direct[0]-5*depth:,}.")
+        print(f"Starting one depth higher and removing three cuts clears five times the depth by {shifted[0]-5*depth:,}.")
+        if direct is None or direct[0] < shifted[0]:
+            score, groups, pairs, spare, last = shifted
+            print(f"Start at depth {depth+1:,}. Remove the link from the original left end on AB to the first label.")
+            print("Remove one isolator at each endpoint of that link.")
+        else:
+            score, groups, pairs, spare, last = direct
+            print("Use the table directly.")
         print(f"Depth {depth:,}. This rule forces at least {score:,} points.")
-        print(f"Margin over five times the depth is {score-5*depth:,}.")
         print(f"Use {groups:,} groups per side. The levels in order are {pairs}.")
         unit = "triple" if last == 1 else "triples"
         print(f"Use {spare:,} reserve units and {last:,} {unit}.")

@@ -251,7 +251,8 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	      CornerSites CornerRotate CornerGaps CornerMain CornerStart CornerGroup CornerPair CornerNest \
 	      CornerFinish CornerCount CornerDepth CornerFive CornerGreedy CornerOrder CornerCeiling CornerMatch CornerAudit \
 	      CornerSteps CornerPeriod CornerPeriodAudit \
-	      CornerTail CornerReplace CornerThree CornerProfile CornerBoundary CornerExact CornerExactAudit; do \
+	      CornerTail CornerReplace CornerThree CornerProfile CornerBoundary CornerExact CornerExactAudit \
+	      CornerOmit CornerFirst CornerEndpoints CornerRemove CornerRemoveAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'

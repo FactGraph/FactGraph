@@ -77,13 +77,13 @@ theorem primary (hb : 0 < b) (pe : 0 < e) (le : e ≤ limit b (h+1))
   have := mul_le_mul_of_nonneg_right l y.le
   exact ⟨by linarith,by linarith⟩
 
-theorem main_groups (hb : 2 ≤ b) (h : ℕ) :
-    Possible (3*expected b (h+1)+sharedN b (h+1)) (b*mass (h+1)) (reserve (h+1)) := by
+theorem main_estimate (hb : 2 ≤ b) (pe : 0 < e) (le : e ≤ limit b (h+1))
+    (add : Extends T (mark b (h+1)) (limit b (h+1))) :
+    ∀ p, Away (cloud e T) p → inside p → sharedN b (h+1) ≤
+      fees b (h+1) (towardA e p.a) + fees b (h+1) (towardA e p.b) +
+      fees b (h+1) (towardA e p.c) + reserve (h+1) := by
   have pos : 0 < b := by omega
-  refine ⟨_,_,room_main pos (h+1),?_⟩
-  intro e pe le T add
   have r := primary pos pe le add
-  refine ⟨_,r.fit ?_⟩
   intro p q _
   have f := r.sites
   have c := center hb h q.unit (f.clear (q.rot f.next)).2.2.le
@@ -102,5 +102,13 @@ theorem main_groups (hb : 2 ≤ b) (h : ℕ) :
     linarith
   exact c.trans (Nat.add_le_add (Nat.add_le_add
     (Nat.add_le_add (grow _) (grow _)) (grow _)) le_rfl)
+
+theorem main_groups (hb : 2 ≤ b) (h : ℕ) :
+    Possible (3*expected b (h+1)+sharedN b (h+1)) (b*mass (h+1)) (reserve (h+1)) := by
+  have pos : 0 < b := by omega
+  refine ⟨_,_,room_main pos (h+1),?_⟩
+  intro e pe le T add
+  have r := primary pos pe le add
+  exact ⟨_,r.fit (main_estimate hb pe le add)⟩
 
 end Joined.Corner
