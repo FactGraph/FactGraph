@@ -1,10 +1,10 @@
-import JoinedProof
-import SixLimit
+import JoinedPadding
 
 /-!
 Optimising the numerical lower bounds. H is half the number of labels.
-Cost is the depth needed for one construction. Loss is six times that
-depth minus the number of indispensable points certified.
+Cost is the depth needed for one construction. Three times the loss is the
+amount by which the one-copy score falls short of six times that depth.
+We store four times the band threshold to work over the naturals.
 -/
 open Finset Filter Topology
 open scoped Classical
@@ -16,8 +16,8 @@ variable {L b M K a r δ : ℕ}
 
 def H (L : ℕ) := 2^(L-1)
 def cost (L b : ℕ) := H L*((L+6)*b+2*L+10)
-def loss (L b : ℕ) := H L*(18*b+6*L+30)
-def threshold (L : ℕ) := H L*(L+8)^3
+def loss (L b : ℕ) := H L*(6*b+2*L+10)
+def threshold (L : ℕ) := 3*H L*(L+5)^3
 
 theorem H_pos (L : ℕ) : 0 < H L := by unfold H; positivity
 
@@ -39,7 +39,7 @@ theorem cost_eq (l : 0 < L) (b : ℕ) : depth b L = cost L b := by
   change _ + 2 * (L*H L + H L) = _
   ring
 
-theorem balance (l : 0 < L) (b : ℕ) : score b L + loss L b = 6*cost L b := by
+theorem balance (l : 0 < L) (b : ℕ) : score b L + 3*loss L b = 6*cost L b := by
   have m : mass L = L*H L := by
     have p := twice_mass L
     rw [← twice_H l] at p
@@ -57,16 +57,23 @@ theorem one_score (l : 0 < L) (hb : 2 ≤ b) :
   nlinarith only [bound,congrArg (fun y => b*y) m]
 
 theorem repeated (l : 0 < L) (hb : 2 ≤ b) (ha : 0 < a)
-    (sz : K = a*cost L b+r) : a*score b L+r ≤ needed (K-1) := by
+    (sz : K = a*cost L b+r) : a*score b L+3*r ≤ needed (K-1) := by
   rw [← cost_eq l] at sz
-  have hk := positive b L
-  have big : 0 < K := sz.symm ▸ Nat.add_pos_left (Nat.mul_pos ha hk) _
-  have eq : K-1+1 = a*(depth b L-1+1)+r := by
-    rw [Nat.sub_add_cancel hk,Nat.sub_add_cancel big,sz]
-  exact le_trans
-    (Nat.add_le_add_right (Nat.mul_le_mul_left a
-      (finite_bound hb l (least_needed _).1)) r)
-    (propagate (by decide) ha eq (least_needed _) (least_needed _).1)
+  obtain ⟨h,rfl⟩ := Nat.exists_eq_succ_of_ne_zero l.ne'
+  have pos : 0 < b := by omega
+  have s := sites pos (h+1)
+  have step := three_cuts s
+  have all := ((paid pos h).mul a).add (step.mul r)
+  rw [mul_comm r 3] at all
+  have kt : 0 < K := sz.symm ▸ Nat.add_pos_left (Nat.mul_pos ha (positive _ _)) _
+  refine use_ledger s.fin s.unit all ?_ ?_ kt (least_needed _).1
+  · intro p hp
+    dsimp only
+    rw [tight pos h p hp,mul_one,sz]
+  intro p hp
+  dsimp only
+  rw [mul_one,sz]
+  exact Nat.add_le_add_right (Nat.mul_le_mul_left a (coverage hb h p hp)) _
 
 theorem gain_at_thirteen : 5*5828608 + 4096 ≤ needed (5828608-1) := by
   have m := one_score (show 0 < 13 by decide) (show 2 ≤ 73 by decide)
@@ -77,7 +84,7 @@ def Fits (K L : ℕ) := cost L 2 ≤ K
 
 def groups (K L : ℕ) := ((K / H L) - (2*L+10))/(L+6)
 def rest (K L : ℕ) := K - cost L (groups K L)
-def deficit (K L : ℕ) := loss L (groups K L) + 5*rest K L
+def deficit (K L : ℕ) := loss L (groups K L) + rest K L
 
 theorem fit_iff (p : 0 < b) : cost L b ≤ K ↔ b ≤ groups K L := by
   unfold cost groups
@@ -89,7 +96,7 @@ theorem fit_iff (p : 0 < b) : cost L b ≤ K ↔ b ≤ groups K L := by
 end Joined
 
 /-!
-Measure the shortfall from six times the requested depth. The last incomplete group costs fewer than H (L+6) places.
+The loss d equals K minus the extra term abHL. The actual shortfall is 3d.
 -/
 namespace Joined
 open Hemisphere Exchanges Tolerance Two Depth ReturnMap Bow Nested
@@ -108,26 +115,25 @@ theorem okay (f : Fits K L) :
   omega
 
 theorem loss_identity (sz : K = a*cost L b+r) :
-    (L+6)*(a*loss L b+5*r) = 18*K+6*a*H L*L*(L+5)+(5*L+12)*r := by
+    (L+6)*(a*loss L b+r) = 6*K+2*a*H L*L*(L+5)+L*r := by
   rw [sz]
   unfold cost loss
   ring
 
 theorem lower_loss (ha : 0 < a) (sz : K = a*cost L b+r) :
-    18*K+6*H L*L*(L+5) ≤ (L+6)*(a*loss L b+5*r) := by
+    6*K+2*H L*L*(L+5) ≤ (L+6)*(a*loss L b+r) := by
   rw [loss_identity sz]
-  nlinarith only [Nat.mul_le_mul_right (6*H L*L*(L+5)) (show 1 ≤ a from ha),
-    Nat.zero_le ((5*L+12)*r)]
+  nlinarith only [Nat.mul_le_mul_right (2*H L*L*(L+5)) (show 1 ≤ a from ha),
+    Nat.zero_le (L*r)]
 
-theorem upper_loss (f : Fits K L) :
-    (L+6)*deficit K L < 18*K+H L*(11*L+12)*(L+6) := by
+theorem upper_loss (pl : 0 < L) (f : Fits K L) :
+    (L+6)*deficit K L < 6*K+H L*L*(3*L+16) := by
   obtain ⟨_,sz,rr⟩ := okay f
   have key := loss_identity (a := 1) (by simpa using sz :
     K = 1*cost L (groups K L) + rest K L)
   rw [one_mul,mul_one] at key
   unfold deficit
-  nlinarith only [key,Nat.mul_lt_mul_of_pos_left rr (by omega : 0 < 5*L+12),
-    Nat.zero_le (H L*L)]
+  nlinarith only [key,Nat.mul_lt_mul_of_pos_left rr pl]
 
 theorem cost_mono {j : ℕ} (jl : j ≤ L) (bc : b ≤ a) : cost j b ≤ cost L a := by
   unfold cost H
@@ -144,28 +150,18 @@ theorem threshold_mono {j : ℕ} (jl : j ≤ L) : threshold j ≤ threshold L :=
   gcongr
   norm_num
 
-end Joined
-
-/-!
-Above level seven one copy can absorb any repetitions. For a fixed level the most groups that fit give the best score.
--/
-namespace Joined
-open Hemisphere Exchanges Tolerance Two Depth ReturnMap Bow Nested
-
-variable {L b M K a r δ : ℕ}
-
 theorem most_groups (p : 2 ≤ b) (sz : K = cost L b+r) :
-    deficit K L ≤ loss L b+5*r := by
+    deficit K L ≤ loss L b+r := by
   have small : cost L b ≤ K := by omega
   have growing := (fit_iff (by omega : 0 < b)).mp small
   have f : Fits K L := (cost_mono le_rfl p).trans small
   have room := (okay f).2.1
   unfold deficit loss
   unfold cost at room sz
-  nlinarith only [sz,room,Nat.mul_le_mul_left (H L*(5*L+12)) growing]
+  nlinarith only [sz,room,Nat.mul_le_mul_left (H L*L) growing]
 
-theorem consolidate (lo : 8 ≤ L) (p : 2 ≤ b) (ha : 0 < a) (sz : K = a*cost L b+r) :
-    deficit K L ≤ a*loss L b+5*r := by
+theorem consolidate (p : 2 ≤ b) (ha : 0 < a) (sz : K = a*cost L b+r) :
+    deficit K L ≤ a*loss L b+r := by
   obtain ⟨c,rfl⟩ := Nat.exists_eq_succ_of_ne_zero ha.ne'
   rw [Nat.succ_eq_add_one] at sz ⊢
   have s : K = cost L ((c+1)*b+c) + (r+c*H L*(L+4)) := by
@@ -175,7 +171,7 @@ theorem consolidate (lo : 8 ≤ L) (p : 2 ≤ b) (ha : 0 < a) (sz : K = a*cost L
   have q : 2 ≤ (c+1)*b+c := by nlinarith
   apply (most_groups q s).trans
   unfold loss
-  nlinarith only [Nat.mul_le_mul_left (c*H L) lo]
+  nlinarith only [Nat.zero_le (c*H L*L)]
 
 theorem smaller_level (jl : M ≤ L) (p : 2 ≤ b) (ha : 0 < a)
     (sz : K = a*cost L b+r) : Fits K M := by

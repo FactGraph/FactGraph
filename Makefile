@@ -239,7 +239,7 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	    src=../../papers/six-in-space/joined/lean; \
-	    for name in JoinedBridge JoinedPaths JoinedCuts JoinedMarks JoinedGaps JoinedCosts JoinedBudget JoinedProof JoinedScore JoinedWindow JoinedOrder JoinedRate JoinedFive JoinedAudit; do \
+	    for name in JoinedBridge JoinedPaths JoinedCuts JoinedMarks JoinedGaps JoinedCosts JoinedBudget JoinedProof JoinedPadding JoinedScore JoinedWindow JoinedOrder JoinedRate JoinedFive JoinedAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'

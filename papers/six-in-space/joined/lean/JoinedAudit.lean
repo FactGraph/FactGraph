@@ -54,6 +54,10 @@ import JoinedFive
 #guard_msgs in
 #print axioms Joined.finite_bound
 
+/-- info: 'Joined.three_cuts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Joined.three_cuts
+
 /-- info: 'Joined.one_score' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Joined.one_score
@@ -70,9 +74,9 @@ import JoinedFive
 #guard_msgs in
 #print axioms Joined.consolidate
 
-/-- info: 'Joined.four_levels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Joined.three_levels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
-#print axioms Joined.four_levels
+#print axioms Joined.three_levels
 
 /-- info: 'Joined.find_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in

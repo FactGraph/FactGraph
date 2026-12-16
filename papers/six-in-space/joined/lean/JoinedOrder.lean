@@ -1,7 +1,8 @@
 import JoinedWindow
 
 /-!
-Integer logs locate the four candidate levels to within an additive constant. No real approximation of a logarithm is needed.
+Integer logs locate the three candidate levels to within an additive
+constant. No real approximation of a logarithm is needed.
 -/
 open Finset Filter Topology
 open scoped Classical
@@ -34,44 +35,48 @@ theorem bit_facts {x z : ℕ} (hx : 32 ≤ x) (ze : z = Nat.log 2 x) :
 
 theorem locate {x z : ℕ} (w : Band K M) (xe : x = Nat.log 2 K)
     (ze : z = Nat.log 2 x) (hx : 32 ≤ x) :
-    x ≤ M+3*z+2 ∧ M+3*z ≤ x+4 := by
+    x ≤ M+3*z+2 ∧ M+3*z ≤ x+5 := by
   obtain ⟨p,h,-,lo,hi⟩ := bit_facts hx ze
   have large := w.large
   have pos : 0 < K := by
-    apply lt_of_lt_of_le _ w.room
-    unfold threshold H
-    positivity
+    have low := w.room
+    have g : 0 < threshold M := by unfold threshold H; positivity
+    omega
   have le : 2^x ≤ K := by rw [xe]; exact Nat.pow_log_le_self 2 pos.ne'
   have lt : K < 2^(x+1) := by rw [xe]; exact Nat.lt_pow_succ_log_self (by decide) _
   have lb : x ≤ M+3*z+2 := by
     by_contra! bad
-    have a : M+1+8 ≤ 2^(z+1) := by omega
+    have a : M+1+5 ≤ 2^(z+1) := by omega
     have b : M+3*(z+1) ≤ x := by omega
-    apply w.next.not_ge
-    unfold threshold H
-    rw [Nat.add_sub_cancel]
-    calc
+    have cap : 2^M*(M+1+5)^3 ≤ K := calc
       _ ≤ 2^M*(2^(z+1))^3 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left a _)
       _ = 2^(M+3*(z+1)) := by rw [← pow_mul,mul_comm (z+1),pow_add]
       _ ≤ 2^x := Nat.pow_le_pow_right (by decide) b
       _ ≤ K := le
+    apply w.next.not_ge
+    unfold threshold H
+    rw [Nat.add_sub_cancel,mul_assoc]
+    omega
   refine ⟨lb,?_⟩
   by_contra! bad
-  have a : 2^(z-1) ≤ M+8 := by
+  have a : 2^(z-1) ≤ M+5 := by
     have e : 2^z = 2^(z-1)*2 := by rw [← pow_succ,Nat.sub_add_cancel (by omega : 1 ≤ z)]
     omega
-  have b : x+1 ≤ M-1+3*(z-1) := by omega
-  apply lt.not_ge
-  calc
+  have b : x+2 ≤ M-1+3*(z-1) := by omega
+  have cap : 2^(x+2) ≤ H M*(M+5)^3 := calc
     _ ≤ 2^(M-1+3*(z-1)) := Nat.pow_le_pow_right (by decide) b
     _ = 2^(M-1)*(2^(z-1))^3 := by rw [← pow_mul,mul_comm (z-1),pow_add]
-    _ ≤ threshold M := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left a _)
-    _ ≤ K := w.room
+    _ ≤ H M*(M+5)^3 := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left a _)
+  rw [pow_succ 2 (x+1)] at cap
+  have room := w.room
+  rw [threshold,mul_assoc] at room
+  omega
 
 end Joined
 
 /-!
-Second-order estimate with explicit integer error bars. Here x is the binary logarithm rounded down and z is its binary logarithm rounded down.
+Second-order estimate with explicit integer error bars. Put x = ⌊log₂ K⌋
+and z = ⌊log₂ x⌋.
 -/
 namespace Joined
 open Hemisphere Exchanges Tolerance Two Depth ReturnMap Bow Nested
@@ -88,13 +93,13 @@ private theorem smaller_square {z : ℕ} (p : 5 ≤ z) :
 
 theorem denominators {x z : ℕ} (w : Band K M) (xe : x = Nat.log 2 K)
     (ze : z = Nat.log 2 x) (hx : 32 ≤ x) :
-    18*K+3*z*best K M < (x+14)*best K M ∧
-    (x+3)*best K M < 18*K+3*z*best K M := by
+    18*K+3*z*short K M < (x+14)*short K M ∧
+    (x+3)*short K M < 18*K+3*z*short K M := by
   obtain ⟨ll,uu⟩ := locate w xe ze hx
   obtain ⟨a₁,a₂⟩ := shortfall w
   constructor
-  · nlinarith only [a₁,Nat.mul_le_mul_right (best K M) uu]
-  nlinarith only [a₂,Nat.mul_le_mul_right (best K M) ll]
+  · nlinarith only [a₁,Nat.mul_le_mul_right (short K M) uu]
+  nlinarith only [a₂,Nat.mul_le_mul_right (short K M) ll]
 
 private theorem explicit_error {x z d : ℕ} (p : 5 ≤ z) (s : 6*z ≤ x)
     (sq : 2*z^2+2 ≤ x+4*z) (lo : 18*K+3*z*d < (x+14)*d)
@@ -118,8 +123,8 @@ private theorem explicit_error {x z d : ℕ} (p : 5 ≤ z) (s : 6*z ≤ x)
 
 theorem second_order {x z : ℕ} (w : Band K M) (xe : x = Nat.log 2 K)
     (ze : z = Nat.log 2 x) (hx : 32 ≤ x) :
-    (18*x+54*z)*K < x^2*best K M+252*K ∧
-    x^2*best K M < (18*x+54*z+108)*K := by
+    (18*x+54*z)*K < x^2*short K M+252*K ∧
+    x^2*short K M < (18*x+54*z+108)*K := by
   obtain ⟨p,s,-,l,-⟩ := bit_facts hx ze
   obtain ⟨lo,hi⟩ := denominators w xe ze hx
   exact explicit_error p s ((smaller_square p).trans (Nat.add_le_add_right l _)) lo hi

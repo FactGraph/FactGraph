@@ -1,20 +1,20 @@
-"""Check scores from the joined construction and full-side padding.
+"""Check scores from the joined construction and three-cut padding.
 
-No arguments runs the controls in the paper. With one depth K >= 216000,
-print all four candidates. This computes a lower bound on F_K.
+No arguments runs the controls in the paper. With one depth K >= 1536,
+print all three candidates. This computes a lower bound on F_K.
 """
 
 from sys import argv
 
 
 def threshold(level):
-    return 2**(level-1) * (level+8)**3
+    return 3 * 2**(level-1) * (level+5)**3 // 4
 
 
 def band(k):
-    if k < 216_000:
-        raise ValueError("the four-level theorem starts at depth 216000")
-    low, high = 7, k.bit_length()+1
+    if k < 1_536:
+        raise ValueError("the three-level theorem starts at depth 1536")
+    low, high = 3, k.bit_length()+1
     while high > low+1:
         i = (low+high)//2
         if threshold(i) <= k:
@@ -24,16 +24,16 @@ def band(k):
     return low
 
 
-def four(k):
+def three(k):
     """Yield (score, level, groups, copies, remainder)."""
     m = band(k)
-    for level in range(m+1, m+5):
+    for level in range(m+1, m+4):
         h = 2**(level-1)
         b = (k//h - 2*level - 10)//(level+6)
         used = h*((level+6)*b + 2*level + 10)
         r = k-used
         assert b >= 2 and 0 <= r < h*(level+6)
-        yield 3*used + 3*b*h*level + r, level, b, 1, r
+        yield 3*k + 3*b*h*level, level, b, 1, r
 
 
 def count(level, b):
@@ -50,7 +50,7 @@ def count(level, b):
 
 
 def scan(k):
-    """All levels and all widths, with no use of the four-level theorem.
+    """All levels and all widths, with no use of the three-level theorem.
 
     For each width, the most copies that fit win since a copy scores more
     than its depth. Until that quotient changes, only the last width can
@@ -63,7 +63,7 @@ def scan(k):
         initial, value = count(level, 2)
         third, larger = count(level, 3)
         step = third-initial
-        assert value > initial and larger-value > step > 0
+        assert value > 3*initial and larger-value > 3*step > 0
         b = 2
         while True:
             depth, _ = count(level, b)
@@ -74,7 +74,7 @@ def scan(k):
             depth, value = count(level, b)
             copies, r = divmod(k, depth)
             assert copies == a and k//(depth+step) < a
-            result = a*value+r
+            result = a*value+3*r
             if result > top:
                 top = result
                 winners.clear()
@@ -96,7 +96,7 @@ def brute(k):
                 break
             for a in range(1, k//depth+1):
                 r = k-a*depth
-                result = a*value+r
+                result = a*value+3*r
                 if result > top:
                     top = result
                     winners.clear()
@@ -109,41 +109,36 @@ def brute(k):
 def checks():
     if not __debug__:
         raise RuntimeError("the checks require Python assertions")
-    # An exact local tie. Absorbing an extra copy at L=8 leaves the same
-    # score. Here a different level gives a better score than either.
-    k, e = count(8, 2)
-    m, f = count(8, 5)
-    assert 2*e == f+(2*k-m) == 53760
-    assert max(scan(2*k))[0] == 60928
-    for k in [26, 59, 60, 76, 136, 1024, 13824, 216000]:
+    # Count each choice of level, group count and repetition at small depths.
+    for k in [*range(26, 1537), 4016, 4160, 216000]:
         assert scan(k) == brute(k)
-    print("The two counts agree at eight depths including 216000.")
+    print("The counts agree for 26 through 1536 and three larger examples.")
 
-    # A failed shortcut. Each of the four possible omissions loses a
+    # A failed shortcut. Each of the three possible omissions loses a
     # different depth even in the first band.
     for k, level, b, r, value in [
-            (226000, 8, 124, 464, 1058000), (326000, 9, 83, 112, 1551472),
-            (483000, 10, 57, 696, 2323128), (521000, 11, 28, 808, 2507560)]:
-        actual = list(four(k))
-        assert band(k) == 7
+            (1536, 4, 17, 32, 6240), (4016, 5, 21, 0, 17088),
+            (4160, 6, 9, 0, 17664)]:
+        actual = list(three(k))
+        assert band(k) == 3
         assert scan(k) == {(value, level, b, 1, r)} == {max(actual)}
         second = max(v for v, i, *_ in actual if i != level)
         assert second < value
         print(f"K={k}  L={level}  b={b}  r={r}  score={value}  omission loses {value-second}")
 
-    for k, extra in [(5828607, -172028), (5828608, 4096), (5829631, 4),
-                     (5829632, 0), (11587583, -8188), (11587584, 307200)]:
-        row = max(four(k))
+    for k, extra in [(5828607, -155646), (5828608, 4096), (5830655, 2),
+                     (5830656, 0), (8630271, -8190), (8630272, 151552)]:
+        row = max(three(k))
         assert row in scan(k) and row[0] == 5*k+extra, (k, row)
         print(f"K={k}  best score minus 5K = {extra:+d}")
 
-    for m in [7, 8, 13, 18, 20, 21]:
+    for m in [3, 7, 11, 12, 16, 20, 21]:
         for k in [threshold(m), threshold(m)+1, threshold(m+1)-1]:
             assert band(k) == m
-            row = max(four(k))
+            row = max(three(k))
             assert row in scan(k)
             d = 6*k-row[0]
-            assert (m+5)*d < 18*k < (m+10)*d
+            assert (m+5)*d < 18*k < (m+9)*d
             x = k.bit_length()-1
             z = x.bit_length()-1
             if x >= 32:
@@ -154,12 +149,12 @@ def checks():
 if __name__ == "__main__":
     if len(argv) == 1:
         checks()
-    elif len(argv) == 2 and argv[1].isdecimal() and int(argv[1]) >= 216000:
+    elif len(argv) == 2 and argv[1].isdecimal() and int(argv[1]) >= 1536:
         k = int(argv[1])
-        rows = list(four(k))
-        print(f"Depth {k}. Band {band(k)}. One copy and full-side padding.")
+        rows = list(three(k))
+        print(f"Depth {k}. Band {band(k)}. One copy and three-cut padding.")
         for value, level, b, a, r in rows:
             print(f"L={level}  b={b}  r={r}  score={value}")
         print(f"The construction gives F_{k} >= {max(rows)[0]}.")
     else:
-        raise SystemExit("Usage: python3 -B check.py [integer depth of at least 216000]")
+        raise SystemExit("Usage: python3 -B check.py [integer depth of at least 1536]")

@@ -86,11 +86,35 @@ def crossing(tests, u, p, q, v):
     return t, x
 
 
+def layer(tests, cuts, k):
+    """Three more cuts raise the depth by one. Check a shift invisible at the marks."""
+    # All three coordinates of each marked direction sum to a positive integer.
+    # f = 1-A is (B+C) in normalized coordinates.
+    marks = [(F(b+c, a+b+c), F(b, a+b+c)) for a, b, c in tests[1:]]
+    e = F(1, 10)
+    assert all(f > e and (b <= 0 or b > e*f) for f, b in marks)
+    x = six.primitive((1-e, 0, e))
+    u = six.primitive((e, e-1, e-1))
+    v = six.primitive((-e*e/2, 1-e*e/2, -e*e/2))
+    w = six.primitive((0, e-1, e))
+    shifted = six.primitive((-e**2, e-1-e**2, e-e**2))
+    assert all(six.depth([u, v, w], p) == 1 for p in tests)
+    assert all((six.dot(w, p)>0) == (six.dot(shifted, p)>0) for p in tests)
+    assert six.depth(cuts, x) == k
+    assert six.dot(u, x) == six.dot(shifted, x) == 0
+    assert six.dot(v, x) < 0 < six.dot(w, x)
+    assert six.arrangement(tests, cuts+[u, v, w])[1] == k+1
+    assert six.arrangement(tests, cuts+[u, v, shifted])[1] == k
+    print(f"Three new cuts give minimum {k+1}. The shift lowers it to {k}.")
+
+
 def check(b, level, twist):
     n = 2**level
     tests, cuts, k, params, up, lower = trial(b, level, twist)
     vertices, result = six.arrangement(tests, cuts)
     assert result == k
+    if (b, level, twist) == (2, 1, False):
+        layer(tests, cuts, k)
     for j in range(1, b):
         a, first = params[(j-1)*n:(j-1)*n+2]
         p, q = params[j*n:j*n+2]
