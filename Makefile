@@ -45,8 +45,11 @@ research:
 	python3 -B papers/six-in-space/check.py
 	python3 -B papers/six-in-space/joined/check.py
 	python3 -B papers/six-in-space/joined/batches.py
+	python3 -B papers/six-in-space/joined/corners.py
 	python3 -B research/rounds/028/chains.py
 	python3 -B research/rounds/028/batches.py
+	python3 -B research/rounds/028/trim.py
+	python3 -B research/rounds/028/corners.py
 	python3 -B research/rounds/025/counts.py
 	python3 -B research/rounds/025/anchors.py
 	python3 -B research/rounds/028/check.py
