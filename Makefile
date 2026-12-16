@@ -46,6 +46,7 @@ research:
 	python3 -B papers/six-in-space/joined/check.py
 	python3 -B papers/six-in-space/joined/batches.py
 	python3 -B papers/six-in-space/joined/corners.py
+	python3 -B papers/six-in-space/joined/period.py
 	python3 -B research/rounds/028/chains.py
 	python3 -B research/rounds/028/batches.py
 	python3 -B research/rounds/028/trim.py
@@ -248,7 +249,8 @@ proof-directions proof-pairs proof-two-deletions proof-three-dimensions proof-be
 	      BatchPair BatchWalk BatchSpan BatchSelect BatchGroups BatchFill BatchGain BatchCompare BatchWindow BatchThreshold BatchOrder BatchAudit \
 	      TrimLedger TrimLower TrimSites TrimLinks TrimBound TrimFive TrimAudit \
 	      CornerSites CornerRotate CornerGaps CornerMain CornerStart CornerGroup CornerPair CornerNest \
-	      CornerFinish CornerCount CornerDepth CornerFive CornerGreedy CornerOrder CornerCeiling CornerMatch CornerAudit; do \
+	      CornerFinish CornerCount CornerDepth CornerFive CornerGreedy CornerOrder CornerCeiling CornerMatch CornerAudit \
+	      CornerSteps CornerPeriod CornerPeriodAudit; do \
 	      lean -DwarningAsError=true -R "$$src" -o "$$out/$$name.olean" "$$src/$$name.lean"; \
 	    done; \
 	  fi'
