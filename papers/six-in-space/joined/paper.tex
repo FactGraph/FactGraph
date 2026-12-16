@@ -1467,8 +1467,11 @@ The next row starts $12{,}288$ steps away.
 \linehead{Try another depth in this row.}
 At $K=4{,}800{,}633$ we want $121$ more units. Write
 $121=24(4+1)+1$. Use level 3 for $96$ units and level 1 for $24$,
-then a triple for the last unit. The calculation on the next page
-shows why this works. We spend only $120+42+2=164$ of the margin.
+then a triple for the last unit. Recalculate the reserve first.
+The pairs add $136+30$ hits per mark, but save $20+3$ reserve
+units. Thus $d$ falls from $22{,}528$ to $22{,}505$. The increase in
+depth is $166-46+1=121$. We spend $120+42+2=164$ of the
+margin as explained on the next page. That leaves $1{,}884$.
 
 \linehead{Repeat the interval.}
 Adding one original group per side raises every starting depth
@@ -1523,7 +1526,9 @@ Even taking every loss costs at most
        \sum_{i=1}^7(24-3i)2^i + 2\cdot23=1482+46=1528 .
 \]
 The last row starts with $1536$. At $4{,}878{,}335$ all eight
-levels and 23 triples leave exactly eight. Repeating the interval
+levels and 23 triples leave exactly eight. Skipping level 8 saves
+$3072$ units of depth at no change in margin, so $4{,}875{,}263$
+has the same eight-point margin. Repeating the interval
 therefore gives, for every $K\ge4{,}800{,}512$,
 \[
  F_K\ge5K+8+4096\left\lfloor\frac{K-4{,}800{,}512}{77{,}824}\right\rfloor .
@@ -1613,6 +1618,7 @@ matchings. Lean proves the $57{,}397$ bound needed on page 24
 and both inequalities in \eqref{second} for a score in
 \eqref{relax}. The table entries on page 24, the exact example
 counts and the maximum cost of $55{,}638$ are separate checks.
+Lean checks one swap. The sorting argument is on paper.
 \src{CornerPeriodAudit}{CornerPeriodAudit} checks seven more
 axiom lists. Try \mbox{\gh{papers/six-in-space/joined/period.py}{\texttt{python3 period.py 4878335}}}
 to see the eight-point margin on page~\pageref{period}.

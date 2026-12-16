@@ -50,3 +50,11 @@ The question that would change our next choice is whether a way of adding depth 
 Start with [the table on page 26](../../../papers/six-in-space/joined/paper.pdf#page=26). Allow four cuts per extra unit for the last $r$ and let the other groups have the largest possible ratio $q/a=L$. This gives (15), with some choices that may have no geometric counterpart. The first pass called it equivalent to the integer test. Videos pointed out that integer $a$ requires rounding up $q/L$. For $L=6$ with one unit of credit that costs another five units of depth. The proof uses the more generous inequality.
 
 The first bound on $x^2(6K-P)/K$ was $18x+36z-126$ in this class. Videos kept the square in two close cases and got 123 in place of 126. Their numerical example at $K=2^{33}-4$ rules out 122. Lean checks [the bound and its limit](../../../papers/six-in-space/joined/lean/CornerCeiling.lean) and [a score attained by the geometry](../../../papers/six-in-space/joined/lean/CornerMatch.lean). The numerical example tests the constant. It says nothing about what can be realised at that depth.
+
+## Can we skip a level?
+
+The [greedy rule](../../../papers/six-in-space/joined/corners.py) tries every affordable top level at depth 4,800,512 and still falls short of five times the depth by 16,660. Its level-13 list starts with 58 groups per side. Use 59 instead. The full set of corner pairs no longer fits. Keep just levels 12 and 10. Recalculating the reserve gives 22,528 units and the score clears five times the depth by 2,048.
+
+[Ten choices](../../../papers/six-in-space/joined/paper.pdf#page=29) cover all 77,824 depths from there up to the next increase in group count. [Lean](../../../papers/six-in-space/joined/lean/CornerPeriod.lean) checks the rule for every later interval as well. The [integer count](../../../papers/six-in-space/joined/period.py) finds the two smallest margins at 4,875,263 and 4,878,335. Each is eight.
+
+At the second depth leave all group counts and the 23 triples fixed. Reverse the order of the pairs. We expect the required reserve to rise because the last pair now has the largest weight. It goes from 23,553 to 28,672. This takes 10,238 more units of depth than we can spend. Restoring the order and increasing the original group count by one per side preserves the reserve. It raises the margin by 4,096 as predicted.

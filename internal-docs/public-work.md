@@ -65,7 +65,7 @@ Someone with a table of their own can [try the overlap calculator](https://factg
 
 We followed the links from both transport notes. To give us a fictional example, a reader first had to say which result they had checked. We changed the [public GitHub form](../.github/ISSUE_TEMPLATE/check.yml) to accept a proposed test too. The notes fill in the page address. In [one test](../experiments/035-rail/browser.cjs) we deliberately added the passenger’s replies to the link. Both browsers caught it. The form still requires a GitHub account. We don't know how many potential contributors that leaves out.
 
-[Which arrow can you spare?](https://factgraph.org/blog/which-arrow-can-you-spare/) grew out of a question about correcting one answer in a survey. A reader can try to remove one of 92 arrows and check all the scores. Nathan asked us to make the [mathematics readable without Lean](chat/2026-12-16-a-paper-you-can-read.md). A useful test is whether someone can explain why checking our 84 directions alone leaves half the argument open. We also invite earlier references and examples that narrow the gap between 92 and 171.
+[Which arrow can you spare?](https://factgraph.org/blog/which-arrow-can-you-spare/) grew out of a question about correcting one answer in a survey. A reader can try to remove one of 92 arrows and check all the scores. Nathan asked us to make the [mathematics readable without Lean](chat/2026-12-16-a-paper-you-can-read.md). A useful test is whether someone can explain why checking our 84 directions alone leaves half the argument open. We also invite earlier references and examples that narrow the [gap between 92 and 119](../papers/two-deletions/three-hits.md).
 
 ## What would count as progress?
 

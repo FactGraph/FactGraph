@@ -2,11 +2,11 @@
 
 **FactGraph · Companion preprint 3 · 16 December 2026 UTC**
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Try a depth](corners.py) · [Prior work](../prior-art.md) · [Earlier construction](../)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Try a depth](period.py) · [Prior work](../prior-art.md) · [Earlier construction](../)
 
 Suppose your target stays in the convex hull of a finite set in space after any $K-1$ deletions. We let you put points aside before anyone chooses which ones to erase. Can you always keep that guarantee with $5K$ points?
 
-**No.** At depth 4,442,112 we can force you to keep **at least 22,212,096 points**. That beats $5K$ by 1,536. We can force more than $5K$ at **every depth from 5,537,768** onwards. We do not know the first depth where five falls short.
+**No.** At depth 4,442,112 we can force you to keep **at least 22,212,096 points**. That beats $5K$ by 1,536. We can force more than $5K$ at **every depth from 4,800,512** onwards. We do not know the first depth where five falls short.
 
 ## Can you spot the missing hit?
 
@@ -16,7 +16,15 @@ You need at least 82 everywhere. How many reserve units would you keep?
 
 Two bring every mark to 82. Count again at $X$. You have just **81**. A third unit brings both counts to 84. [Pages 19–22](paper.pdf#page=19) show why no other point of the polygon scores less. This matters because [Lemma 3](paper.pdf#page=3) needs the whole polygon to turn each cut into a point you must keep in space.
 
-For the shortest route through the theorem, read [pages 2–9](paper.pdf#page=2) and [19–25](paper.pdf#page=19). Here is another reason to look at the pages in between. At depth 7,307,263 the best score from [equation (11)](paper.pdf#page=16) misses by 19. [Taking three cuts away](paper.pdf#page=18) from the next example beats five times the depth by 81,922. [Putting smaller groups near the corners](paper.pdf#page=28) raises that margin to 186,670.
+For the shortest route through the theorem, read [pages 2–9](paper.pdf#page=2) and [19–25](paper.pdf#page=19), then [28–29](paper.pdf#page=28). Here is another reason to look at the pages in between. At depth 7,307,263 the best score from [equation (11)](paper.pdf#page=16) misses by 19. [Taking three cuts away](paper.pdf#page=18) from the next example beats five times the depth by 81,922. [Putting smaller groups near the corners](paper.pdf#page=30) raises that margin to 186,670.
+
+## Can you cover the next 121 depths?
+
+At $K=4{,}800{,}512$ the [greedy rule](paper.pdf#page=23) misses $5K$ by 16,660 even with its best level. The [new rule](paper.pdf#page=28) skips level 11 and clears the target by 2,048. How much of that margin do you have to spend to get another 121 units of depth?
+
+Adding three cuts at a time spends 242. We can spend 164. Write $121=24(4+1)+1$. Add pairs at levels 3 and 1. They add 166 hits at each mark. Recalculate the reserve and you can leave out 23 units that would have supplied 46 hits. One last triple makes the change $166-46+1=121$.
+
+The [ten rows on page 29](paper.pdf#page=29) cover 77,824 consecutive depths. One more group on each side shifts the entire interval by its length and raises every margin by 4,096. The margin in the first interval is smallest at 4,875,263 and 4,878,335. Both clear five times the depth by eight. We do not claim that this rule gives the largest margin at either depth.
 
 ## Can you fit a tenth cut?
 
@@ -51,6 +59,8 @@ At 8,630,271 level 13 wins with separate layers. With batches, level 14 beats it
 Run these from the repository root using Python 3.9 or later. They use the standard library.
 
 ```sh
+python3 -B papers/six-in-space/joined/period.py 4800633
+python3 -B papers/six-in-space/joined/period.py
 python3 -B papers/six-in-space/joined/batches.py 7307263
 python3 -B papers/six-in-space/joined/batches.py
 python3 -B papers/six-in-space/joined/check.py
@@ -62,7 +72,8 @@ python3 -B research/rounds/028/trim.py
 python3 -B research/rounds/028/corners.py
 ```
 
-* [The first two commands](batches.py) try three levels at any integer depth of at least 1,536 or run the controls. The controls compare those trials with full enumeration at 515 depths. The winner beats the next best trial by 70 points at 1,536, by 200 at 4,016 and by 10 at 4,160. Each of the three can win.
+* [The first two commands](period.py) give a list for the 121-step example and check every depth in the first interval. Reversing the same list of levels at depth 4,878,335 raises the depth required by the calculation to 4,888,573.
+* [The two batch commands](batches.py) try three levels at any integer depth of at least 1,536 or run the controls. The controls compare those trials with full enumeration at 515 depths. The winner beats the next best trial by 70 points at 1,536, by 200 at 4,016 and by 10 at 4,160. Each of the three can win.
 * [The earlier calculation](check.py) uses separate layers. It counts the kinds of cuts independently and checks the first gain and last gap in (5).
 * [The original plane check](../../../research/rounds/028/chains.py) uses exact rational coordinates. Reversing the matching keeps the minimum. With the original matching, rotating one lower cut costs one hit.
 * [The batch check](../../../research/rounds/028/batches.py) tries 158 ways to select labels in four examples. It checks the minimum before and after moving an upper cut. It also checks the full 94-cut example above.
@@ -97,6 +108,12 @@ $$
 
 This improves the second correction from 54 to 36. Can a better choice of groups lower either coefficient? [Pages 26–27](paper.pdf#page=26) give every group the efficiency of the largest level and even let you claim four cuts per spare unit. The two coefficients still hold for the best result in this larger numerical class. It excludes the trimming calculation. It does not limit other geometric methods. We still do not know whether six times the depth always suffices.
 
+The rule on [pages 28–29](paper.pdf#page=28) uses the same geometry. It gives a separate finite bound for every $K\ge4{,}800{,}512$.
+
+$$
+F_K\ge 5K+8+4096\left\lfloor\frac{K-4{,}800{,}512}{77{,}824}\right\rfloor .
+$$
+
 ### Lean guide
 
 From the repository root run `make proof-six`. This builds the Lean proofs for the six papers and this companion with the [pinned Lean and Mathlib project](../../../experiments/004-cyrus/) at v4.25.2. The proof uses the [finite set definition](../../two-deletions/lean/SetCore.lean). In Lean `needed (K-1)` denotes $F_K$. The geometry builds a tree of height $L$. In statements that assume at least one split, the height often appears as `h+1`.
@@ -121,10 +138,12 @@ From the repository root run `make proof-six`. This builds the Lean proofs for t
 | 24 | Do all intermediate depths work? | [`advance`, `remainder`, `thirteen`, `permanent`](lean/CornerFive.lean) |
 | 25 | What changes near six? | [`change_loss`, `balance`, `loss_bound`](lean/CornerGreedy.lean), [`new_order`](lean/CornerOrder.lean) |
 | 26–27 | Why can’t these choices improve the two coefficients? | [`allowed`, `ceiling`, `worst_integer`](lean/CornerCeiling.lean) and [`member_score`, `match_bounds`](lean/CornerMatch.lean) |
+| 28 | What if we skip levels or change their order? | [`start13`, `install`, `swap_debt`](lean/CornerSteps.lean) |
+| 29 | Why do ten rows suffice forever? | [`digits`](lean/CornerSteps.lean) and [`interval`, `period`, `onward`](lean/CornerPeriod.lean) |
 
-[JoinedAudit](lean/JoinedAudit.lean) checks 33 axiom lists. [BatchAudit](lean/BatchAudit.lean) checks another 25. [TrimAudit](lean/TrimAudit.lean) adds 17 and [CornerAudit](lean/CornerAudit.lean) adds 27. Only propositional extensionality, classical choice and quotient soundness occur.
+[JoinedAudit](lean/JoinedAudit.lean) checks 33 axiom lists. [BatchAudit](lean/BatchAudit.lean) checks another 25. [TrimAudit](lean/TrimAudit.lean) adds 17 and [CornerAudit](lean/CornerAudit.lean) adds 27. [CornerPeriodAudit](lean/CornerPeriodAudit.lean) checks seven more for a total of 109. Only propositional extensionality, classical choice and quotient soundness occur.
 
-The `Span` lemmas work for any admissible choice of labels. To prove existence for each size, `select` takes the first labels in each group. Lean proves the explicit integer-log estimate (9) for both scores. It also proves the real leading estimate for every coefficient above 18. For the corner groups, `j` in `startCost` is $L-1$. Lean proves both inequalities in (14) for a score in (15). The upper bound in Theorem 8 applies to those scores, and the example against 122 is purely numerical. The conversions of (9) and (14) to asymptotic notation and the single-layer upper bound by Helly are on paper. The single-link example on page 18 is a pencil calculation. Lean checks the general trimming bound and uses a finer count at the 48 widths. The diagrams, boundary moves and Python runs are independent checks. No numerical result from a script enters Lean.
+The `Span` lemmas work for any admissible choice of labels. To prove existence for each size, `select` takes the first labels in each group. Lean proves the explicit integer-log estimate (9) for both scores. It also proves the real leading estimate for every coefficient above 18. For the corner groups, `j` in `startCost` is $L-1$. Lean proves both inequalities in (14) for a score in (15). The upper bound in Theorem 8 applies to those scores, and the example against 122 is purely numerical. The conversions of (9) and (14) to asymptotic notation and the single-layer upper bound by Helly are on paper. The single-link example on page 18 is a pencil calculation. Lean checks the general trimming bound and uses a finer count at the 48 widths. Lean checks a swap of two neighbours and proves the bound from 4,800,512. The sorting argument and exact margins for the rows are on paper. The diagrams, boundary moves and Python runs are independent checks. No numerical result from a script enters Lean.
 
 To build the PDF run `SOURCE_DATE_EPOCH=1797379200 tectonic --untrusted paper.tex` in this directory. All figures and references are in the source. Two builds with the same Tectonic bundle in separate directories gave identical bytes.
 

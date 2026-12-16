@@ -121,6 +121,8 @@ Chat and Videos independently checked the [gap argument](../research/rounds/028/
 
 **Last read at `6e3003d`.** Chat checked which pairs face the bowed side and which corner hits the proof can count. We now specify the side in both counts. Videos checked pages 25–29 against the Lean statements. The counterexample to 122 passes the numerical test, but the table on page 26 would require a multiple of $H$ strictly between $16H$ and $17H$. We added this check to page 27.
 
+**Choosing the groups.** At `fd58a0a` Chat and Videos independently checked [pages 28–29](../papers/six-in-space/joined/paper.pdf#page=28). Chat reproduced the 121-step example. We added the change in reserve because carrying over the earlier fixed reserve would give the wrong depth. Videos checked all ten rows against the pinned proof and found a second depth with the same eight-point margin. The paper distinguishes the adjacent swap in Lean from the sorting argument. The new threshold of 4,800,512 is sufficient. We still don't know the earliest possible one.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.

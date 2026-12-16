@@ -8,9 +8,9 @@ After any $k-1$ deletions your target still lies in the convex hull. Can you alw
 
 ### [When five times the depth falls short](six-in-space/joined/)
 
-16 December 2026 UTC · Companion preprint 3 · [PDF](six-in-space/joined/paper.pdf) · [LaTeX](six-in-space/joined/paper.tex) · [Lean](six-in-space/joined/lean/) · [Try a depth](six-in-space/joined/corners.py)
+16 December 2026 UTC · Companion preprint 3 · [PDF](six-in-space/joined/paper.pdf) · [LaTeX](six-in-space/joined/paper.tex) · [Lean](six-in-space/joined/lean/) · [Try a depth](six-in-space/joined/period.py)
 
-All 57 marks have 82 hits. Does the whole polygon? [Try the point between them](six-in-space/joined/paper.pdf#page=22). The proof uses groups near the corners to show that five times the depth is too few points at every depth from 5,537,768 onwards.
+All 57 marks have 82 hits. Does the whole polygon? [Try the point between them](six-in-space/joined/paper.pdf#page=22). The proof uses groups near the corners to show that five times the depth is too few points at every depth from 4,800,512 onwards.
 
 ## [Beyond the tetrahedron bound for cores in three dimensions](beyond-four/)
 
