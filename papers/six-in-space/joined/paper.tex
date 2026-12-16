@@ -32,7 +32,7 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space/joined}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/57c95ec2691f2bc7a9a55d2d19603ff30e2542ae/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/d547093a44fe01d069f8f4b4da0b58d3ef6e3bf0/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\turnpage}{\clearpage\normalsize}
 
 \newcommand{\core}{\operatorname{core}}
@@ -42,7 +42,7 @@
 \definecolor{rust}{HTML}{A34621}
 \definecolor{mist}{HTML}{EFF6F4}
 \definecolor{sea}{HTML}{0B7664}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/57c95ec2691f2bc7a9a55d2d19603ff30e2542ae/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/d547093a44fe01d069f8f4b4da0b58d3ef6e3bf0/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -65,7 +65,7 @@
 An adversary may erase any $K-1$ points from a finite set in space.
 A target stays in the convex hull no matter which points disappear.
 How many points must we keep \emph{before} the adversary chooses?
-For every $K\ge4{,}800{,}512$ we give an example where $5K$
+For every $K\ge4{,}800{,}511$ we give an example where $5K$
 points are too few. In the construction, open half-planes must
 cover an entire polygon. Groups of cuts near the corners pay
 for a shortage in the middle. Checking only the vertices would
@@ -84,7 +84,7 @@ This is $f(3,K-1)$ in the notation of B\'ar\'any and Kalai
 For ordinary sets of distinct points,
 \[
  F_{4{,}442{,}112}\ge22{,}212{,}096,\qquad
- F_K>5K\quad(K\ge4{,}800{,}512).
+ F_K>5K\quad(K\ge4{,}800{,}511).
 \]
 As $K\to\infty$, with $x=\log_2 K$, we have
 \[
@@ -102,11 +102,11 @@ always suffices.
 \linehead{A route through the proof.}
 Each cut forces us to keep one point in space. Read
 Sections~\ref{padding}--\ref{global} and \ref{corners}--\ref{counts}
-for the construction. Sections~\ref{flex}--\ref{period} cover every
-depth from $4{,}800{,}512$. Section~\ref{faster} proves the
-asymptotic bound. Sections~\ref{choices}--\ref{trim} tell the story of a
-shortfall of 19. Sections~\ref{class}--\ref{barrierproof} explain the
-two coefficients.
+for the construction. Sections~\ref{flex}--\ref{period} start at
+$4{,}800{,}512$. Section~\ref{lastthree} takes us back one step.
+Section~\ref{faster} proves the asymptotic bound.
+Sections~\ref{choices}--\ref{trim} explain a shortfall of 19.
+Sections~\ref{class}--\ref{barrierproof} explain the two coefficients.
 \turnpage
 \section{One more unit of depth}\label{padding}
 Work on the plane $A+B+C=1$. Each test is an open half-plane,
@@ -1651,6 +1651,13 @@ either isolator. Thus
 \[
  F_{4{,}800{,}511}\ge24{,}004{,}608-3=5K+2{,}050.
 \]
+This works for every row. We can add any final triples after
+the removal. Use the table at $K+1$ and subtract three cuts.
+For every $K\ge4{,}800{,}511$ this gives
+\[
+ F_K\ge5K+10+4096\left\lfloor\frac{K-4{,}800{,}511}{77{,}824}\right\rfloor .
+\]
+At $4{,}878{,}335$ the margin rises from eight to $6{,}146$.
 \turnpage
 \section{How to check the result}\label{checks}
 In the companion directory run
@@ -1725,12 +1732,13 @@ Ordering and filling & \src{CornerSteps}{swap\_debt}, \src{CornerSteps}{install}
 Every depth from 4,800,512 & \src{CornerPeriod}{make\_list}, \src{CornerPeriod}{Makes.force}, \src{CornerPeriod}{onward}\\
 Eliminate levels & \src{CornerReplace}{replace}, \src{CornerThree}{three}, \src{CornerTail}{tail}\\
 The last failure & \src{CornerBoundary}{last\_failure}, \src{CornerExact}{cutoff}\\
+Pages 18 and 31 & \src{CornerRemove}{one\_less}, \src{CornerRemove}{at\_batch\_gap}, \src{CornerRemove}{at\_corner\_gap}, \src{CornerRemove}{earlier}\\
 \bottomrule
 \end{tabular}
 \end{center}
 Lean proves the general trimming estimate by counting labels
 in whole intervals. It checks 48 integer cases for the threshold
-in Section~\ref{trim}. The one-link arguments on pages 18 and 31 are on paper.
+in Section~\ref{trim}. Lean also checks both three-cut moves.
 The \gh{research/rounds/028/trim.py}{trimming check} keeps
 all cut lines fixed. The \gh{research/rounds/028/corners.py}{corner check}
 examines the full arrangement for Section~\ref{example} with two
@@ -1739,10 +1747,11 @@ and both inequalities in \eqref{second} for a score in
 \eqref{relax}. The table entries on page 24, the exact example
 counts and the maximum cost of $55{,}638$ are separate checks.
 Lean checks one swap. The sorting argument is on paper.
-\src{CornerPeriodAudit}{CornerPeriodAudit} and
-\src{CornerExactAudit}{CornerExactAudit} check nine and seven
-more axiom lists respectively. Try \mbox{\gh{papers/six-in-space/joined/period.py}{\texttt{python3 period.py 4878335}}}
-to see the eight-point margin on page~\pageref{period}.
+\src{CornerPeriodAudit}{CornerPeriodAudit},
+\src{CornerExactAudit}{CornerExactAudit} and
+\src{CornerRemoveAudit}{CornerRemoveAudit} check nine, seven and
+seven more axiom lists. Try \mbox{\gh{papers/six-in-space/joined/period.py}{\texttt{python3 period.py 4878335}}}
+to compare the margins of eight and $6{,}146$.
 
 \linehead{Context.}
 B\'ar\'any and Perles \cite{BP} studied these numbers.
