@@ -1,4 +1,4 @@
-"""Check counts with extra corner groups. Run without -O.
+"""Check the greedy rule on page 23. For pages 28–29 use period.py. Run without -O.
 
 An integer argument K prints the best result among a few choices.
 This is a lower bound. We have no optimality theorem for these choices.
@@ -110,6 +110,8 @@ if __name__ == "__main__":
         if depth < start(1, 2):
             raise SystemExit(f"Choose a depth of at least {start(1, 2)}.")
         score, level, b, extras = max(trials(depth))
-        print(f"Depth {depth}, lower bound {score}, margin over five {score-5*depth}")
+        print(f"The greedy rule gives {score} at depth {depth}. Margin over five is {score-5*depth}.")
+        if depth >= 4800512 and score <= 5*depth:
+            print(f"For the stronger guarantee run python3 period.py {depth}.")
         print(f"L={level} b={b}. Unused depth filled by triples: {extras.pop(0)}.")
         print(f"Additional pairs by level {extras}")

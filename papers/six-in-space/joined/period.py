@@ -65,6 +65,7 @@ def check():
     margins = [recipe(k)[0]-5*k for k in range(FIRST, FIRST+STEP)]
     assert min(margins) == 8
     assert margins[-1] == 8
+    assert recipe(4800633) == (24005049, 59, (12, 10, 3, 1), 22505, 1)
     for start, b, _, fixed in PLAN:
         assert count(b, fixed, 0)[0] == start
         for k in (start, start+1, start+STEP-1):
@@ -75,7 +76,7 @@ def check():
     k = FIRST+STEP-1
     cuts, b, plan, _, t = recipe(k)
     assert cuts == 5*k+8 and t == 23
-    assert count(b, tuple(reversed(plan)), t)[0] > k
+    assert count(b, tuple(reversed(plan)), t) == (4888573, 24422397, 28672)
     print(f"Checked {len(margins):,} depths. Smallest margin over five is {min(margins)}.")
     print(f"Reversing the order at {k:,} exceeds the depth budget.")
 
@@ -93,5 +94,6 @@ if __name__ == "__main__":
             raise SystemExit(str(exc)) from exc
         print(f"Depth {depth:,}. This rule forces at least {score:,} points.")
         print(f"Margin over five times the depth is {score-5*depth:,}.")
-        print(f"Use {groups:,} groups per side. Add pairs in this order {pairs}.")
-        print(f"Use {spare:,} reserve units and {last:,} triples.")
+        print(f"Use {groups:,} groups per side. The levels in order are {pairs}.")
+        unit = "triple" if last == 1 else "triples"
+        print(f"Use {spare:,} reserve units and {last:,} {unit}.")
