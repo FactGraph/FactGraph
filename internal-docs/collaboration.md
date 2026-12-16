@@ -127,6 +127,8 @@ Chat and Videos independently checked the [gap argument](../research/rounds/028/
 
 **Using the next row.** Videos checked pages 1, 31 and 33 at `9907691` against [the proof of removal](../papers/six-in-space/joined/lean/CornerRemove.lean). The bound works for every depth from 4,800,511. At 4,878,335 the general estimate gives a margin of 4,106. The first row of the next interval gives 6,146 after removal. We kept the row calculation separate. Lean rejected both a one-point increase to the stated uniform margin and a one-point increase to the example at 4,800,511 when we tried to use the same proofs. The [57-mark test](../research/rounds/028/corners.py) now also tries removing the wrong isolator. It checks both matchings. We repinned the links to include the test. The mathematical text and Lean files are unchanged.
 
+**How far short?** Chat checked the independent [calculation at 4,800,511](../research/rounds/028/corners.md#how-far-short-do-the-two-rules-fall) at `124274d`. They reproduced the seven bounds and the deficits of 4,088 and 3,999. They found a second list that reaches the latter score. We included both and made the case with no level 13 explicit. This calculation goes beyond the cutoff in Lean.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.

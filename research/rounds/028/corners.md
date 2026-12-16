@@ -85,9 +85,9 @@ We compared the rows with [the ten intervals in Lean](../../../papers/six-in-spa
 
 ## How far short do the two rules fall?
 
-At $K=4{,}800{,}511$ [Theorem 9](../../../papers/six-in-space/joined/paper.pdf#page=30) rules out a gain. Can either score at least tie? Here is a separate pencil calculation. It gives the exact deficits. Only the first rule comes with a construction for every spare unit.
+At $K=4{,}800{,}511$ [Theorem 9](../../../papers/six-in-space/joined/paper.pdf#page=30) rules out a gain. Can either score at least tie? Here is a separate pencil calculation of the exact deficits.
 
-Count a spare unit as $3+e$ cuts. The second row grants an extra cut whether we can build it or not. Both rows start at $L=13,b=59$.
+Count a spare unit as $3+e$ cuts. The second rule grants an extra cut whether we can build it or not. Here is one attaining list for each score. Both start at $L=13,b=59$.
 
 | $e$ | Pair levels | Final reserve | Spare units | Best score minus $5K$ |
 | --- | --- | ---: | ---: | ---: |
@@ -135,7 +135,7 @@ The next table covers all cases except $(13,59)$ starting with a 12. In each row
 
 | Start | Prefix | $j$ | Largest $U_j$ for the row |
 | --- | --- | ---: | ---: |
-| $(14,26)$ | Zero to three 12s | 11 | −7,536 |
+| $(14,26)$ | No 13 and zero to three 12s | 11 | −7,536 |
 | $(13,58)$ | Zero to four 11s | 10 | −7,680 |
 | $(13,58)$ | 12 | 10 | −4,096 |
 | $(13,58)$ | 12, 11, 11 | 10 | −7,169 |
@@ -149,6 +149,6 @@ To check the ranges, $a$ copies at level $i$ need $[a(14+i)+i+2]2^i\le T$ before
 
 At $(13,59)$ after a 12 we have $M=-28{,}670$, $r=12{,}287$ and $d=28{,}672$. Even at the cheapest possible cost no 10 fits. Allow every level $i\le9$ to cost just $12\cdot2^i$. This gives at most 1,023 units of size 12. Each block of $2^i$ units earns $(3i-12e)2^i$ above the return from spending them as spare units.
 
-Skip nonpositive returns. Two equal blocks below level nine can be replaced by one at the next level for a strict gain. Thus at most one block at each profitable level is needed. All of them together fit. This gives exactly the two lists at the top. The weights of the additional pairs sum to 5,119 and 5,040 respectively. Even the larger sum is below half the available reserve, so every pair receives the full refund used in this calculation. The two margins follow.
+Skip nonpositive returns. Two equal blocks below level nine can be replaced by one at the next level for a strict gain. Thus at most one block at each profitable level is needed. All of them together fit. This gives exactly the two lists at the top. The weights of the additional pairs sum to 5,119 and 5,040 respectively. Even the larger sum is below half the available reserve, so every pair receives the full refund used in this calculation. The two margins follow. At $e=1$ an extra level 4 also fits. The reserve falls to 23,584 and 191 units remain. The margin stays at $-3999$.
 
 These exact shortfalls are a check on the arithmetic in the notebook. [Lean checks the cutoff](../../../papers/six-in-space/joined/lean/CornerExact.lean) without needing either shortfall. The [three-cut removal](../../../papers/six-in-space/joined/lean/CornerRemove.lean) changes the geometry and gives a **positive** margin of 2,050 at that very depth.
