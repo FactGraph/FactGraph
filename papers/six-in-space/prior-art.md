@@ -30,7 +30,7 @@ On 16 December we checked the [companion](joined/) against [Problem 7.4](https:/
 
 ## Smaller groups near the corners
 
-For [version 3](joined/paper.pdf#page=19) we repeated the search on 16 December. We checked [Bárány and Kalai’s question](https://arxiv.org/pdf/2108.08804v2#page=32) and [Kim and Lew’s account of Nadler](https://link.springer.com/article/10.1007/s00493-023-00044-5) again. Both the depth and the ambient dimension matter here. The exact answer for twofold covers leaves the question for many covers in two dimensions open. We found no earlier match for the new estimate. The 36 in [equation (14)](joined/paper.pdf#page=25) belongs to a lower bound. We have no proof that it is necessary.
+For [version 3](joined/paper.pdf#page=19) we repeated the search on 16 December. We checked [Bárány and Kalai’s question](https://arxiv.org/pdf/2108.08804v2#page=32) and [Kim and Lew’s account of Nadler](https://link.springer.com/article/10.1007/s00493-023-00044-5) again. Both the depth and the ambient dimension matter here. The exact answer for twofold covers leaves the question for many covers in two dimensions open. We found no earlier match for the new estimate. The 36 in [equation (14)](joined/paper.pdf#page=25) belongs to a lower bound. [Theorem 8](joined/paper.pdf#page=26) proves necessity within an enlarged class of numerical scores. We have no proof that either coefficient is necessary for the original question about point sets.
 
 ## How we checked
 

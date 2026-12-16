@@ -44,3 +44,9 @@ Only the last case can reach $53{,}248+2390=55{,}638$. It needs $1280+608+136+23
 Chat pointed out which group actually supplies the low thresholds. The corner isolators can hit nearby interior points, so the estimate counts only the three guaranteed hits there. Videos checked the integer estimates and suggested stopping early. Skipping levels 1 to 8 saves 6,120 in depth and raises the margin at 54 groups from 54 to 1,536. The [two-label trim](trim.md#a-smaller-example) goes a little farther at one particular depth.
 
 The question that would change our next choice is whether a way of adding depth can also improve on the leading correction $18K/\log_2 K$. Neither the threshold nor either correction coefficient is known to be optimal for $F_K$.
+
+## Could selecting different counts lower either coefficient?
+
+Start with [the table on page 26](../../../papers/six-in-space/joined/paper.pdf#page=26). Allow four cuts per extra unit for the last $r$ and let the other groups have the largest possible ratio $q/a=L$. This gives (15), with some choices that may have no geometric counterpart. The first pass called it equivalent to the integer test. Videos pointed out that integer $a$ requires rounding up $q/L$. For $L=6$ with one unit of credit that costs another five units of depth. The proof uses the more generous inequality.
+
+The first bound on $x^2(6K-P)/K$ was $18x+36z-126$ in this class. Videos kept the square in two close cases and got 123 in place of 126. Their numerical example at $K=2^{33}-4$ rules out 122. Lean checks [the bound and its limit](../../../papers/six-in-space/joined/lean/CornerCeiling.lean) and [a score attained by the geometry](../../../papers/six-in-space/joined/lean/CornerMatch.lean). The numerical example tests the constant. It says nothing about what can be realised at that depth.

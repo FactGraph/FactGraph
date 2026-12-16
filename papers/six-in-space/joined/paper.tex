@@ -32,7 +32,7 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space/joined}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/ef2bf37592ef9e57f7ddcc85ade430fe656b7ed4/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/409718773c8cc50ebc3e31a482227e1e66882185/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\turnpage}{\clearpage\normalsize}
 
 \newcommand{\core}{\operatorname{core}}
@@ -42,7 +42,7 @@
 \definecolor{rust}{HTML}{A34621}
 \definecolor{mist}{HTML}{EFF6F4}
 \definecolor{sea}{HTML}{0B7664}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/ef2bf37592ef9e57f7ddcc85ade430fe656b7ed4/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/409718773c8cc50ebc3e31a482227e1e66882185/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -100,9 +100,9 @@ multiple always suffices.
 \linehead{A route through the proof.}
 Each cut forces us to keep one point in space. For the theorem
 read Sections~\ref{padding}--\ref{global}, then
-Sections~\ref{corners}--\ref{faster}. The intervening sections
-optimise two earlier formulas. A depth where even their best
-score misses by 19 gives a test of the new ideas.
+Sections~\ref{corners}--\ref{faster}. Sections~\ref{choices}--\ref{trim} explain
+how we recovered a shortfall of 19. Sections~\ref{class}--\ref{barrierproof}
+show why the two coefficients persist across a family of scores.
 \turnpage
 \section{One more unit of depth}\label{padding}
 Work on the plane $A+B+C=1$. Each test is an open half-plane,
@@ -1313,11 +1313,107 @@ Indeed $18\cdot4+282/16<90$.
 Replacing the integer logarithms by their real values as in
 Section~\ref{order} proves Theorem~\ref{main}.
 
-\linehead{What is still open?}
-We have reduced the second coefficient from 54 to 36 in a
-one-sided estimate. We do not know if either 18 or 36 is
-necessary for the best construction. We do not even have a
-linear upper bound for $F_K$.
+\linehead{Could other group counts do better?}
+The first two coefficients in the loss have gone from 18 and
+54 to 18 and 36. Perhaps a better choice of levels and repeats
+could lower them again. We can rule that out within a class
+of scores that even allows four cuts per spare unit.
+\turnpage
+\section{A limit on what changing the counts can do}\label{class}
+Give every group the efficiency of the largest level $L\ge1$.
+We will allow some scores that might not come from any polygon.
+An upper bound on these scores still limits all the choices we
+made in \eqref{score}, \eqref{bettereq} and \eqref{cornerbound}.
+
+\linehead{Separate depth from credit.}
+Record nonnegative integers $a,q,s$ with depth $6a+q+s$.
+Here $q$ counts lower cuts on one side and $H=2^{L-1}$.
+The count in space is three times this depth plus $3q$.
+Add the entries when combining lists.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Part of the construction & $a$ & $q$ & $s$\\
+\midrule
+Original groups without reserve & $bH$ & $bLH$ & $8H$\\
+One pair at level $i\le L$ & $2^i$ & $i2^i$ & $8\cdot2^i$\\
+One reserve unit & 0 & 0 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance the first depth is $3R+V$. Stopping early, repeating
+a pair or repeating the whole list preserves $q\le La$ and
+$s\ge8H$. Allow another $r$ units at up to four cuts per unit.
+Then $K=6a+q+s+r$ and the score $P$ satisfies
+\begin{equation}\label{relax}
+   (L+6)q+L(8H+r)\le LK,\qquad P\le3K+3q+r.
+\end{equation}
+Use these inequalities alone. This relaxes the integer condition
+on $a$. For example $L=6$, $K=258$, $q=1$, $r=0$ passes the
+first test but $a\ge1$ would need depth at least 263.
+
+\begin{theorem}\label{barrier}
+For $x,z$ as in Section~\ref{faster}, every choice of nonnegative
+integers $P,q,r$ and positive integer $L$ in \eqref{relax} satisfies
+\[
+         x^2(6K-P)\ \ge\ (18x+36z-123)K .
+\]
+The integer 123 cannot be decreased in this class.
+\end{theorem}
+Together with \eqref{second} this fixes both coefficients for the
+best score. The comparison leaves out trimming. It gives no
+upper bound on $F_K$.
+\turnpage
+\section{Why the two coefficients persist}\label{barrierproof}
+\begin{proof}[Proof of Theorem~\ref{barrier}]
+Write $\Delta=6K-P$. For $L\le3$ we have $3q+r\le K$, so
+$P\le4K$ suffices for the estimate. Otherwise \eqref{relax} gives
+\[
+       (L+6)\Delta\ge18K+24LH+(2L-6)r .
+\]
+Put $u=L-x+2z$. We have $x^2H/K\ge2^{u-2}$ by $2^z\le x$
+and $K<2^{x+1}$. Retain the square when dividing $x^2$ by
+$L+6$. This yields
+\[
+ \frac{x^2\Delta}{K}\ \ge\ 18x+36z-108-18u+
+ \frac{18(2z-u-6)^2+24L\cdot2^{u-2}}{L+6}.
+\]
+It suffices that the fraction on the right is at least $18u-15$.
+For $u\le0$ we are done. For $u\ge1$, $6z\le x$ and $x\ge32$
+give $L\ge23$. Also $z\ge5$.
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$u$ & Lower bound on the fraction & Needed\\
+\midrule
+1 & $12L/(L+6)\ge9$ & 3\\[2pt]
+2 & $(72+24L)/(L+6)\ge21$ & 21\\[2pt]
+3 & $(18+48L)/(L+6)\ge39$ since $L\ge25$ & 39\\[2pt]
+$\ge4$ & $18\cdot2^{u-2}\ge18u$ & $18u-15$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+To test 122 take $K=2^{33}-4$, $L=25$, $s=8H$,
+$a=(K-s)/31=272{,}765{,}060$, $q=25a$ and $r=0$.
+Set $P=3K+3q$. This satisfies both inequalities in
+\eqref{relax} with equality. At $x=32,z=5$,
+\[
+ \frac{x^2\Delta}{K}
+ =\frac{18432+1200\cdot 2^{33}/K}{31}
+ <634=18x+36z-122 .
+\]
+This is a numerical example only.
+\end{proof}
+
+\noindent\key{Where to try a different idea.}
+Can we reduce the $8H$ depth spent on ends, or earn more
+than four cuts per spare unit on these marks? Either would
+change an assumption in the count. A change would still have
+to be large enough to improve a coefficient. We do not know
+whether any fixed multiple of $K$ suffices in space.
 \turnpage
 \section{How to check the result}\label{checks}
 In the companion directory run
@@ -1373,7 +1469,7 @@ the counts and all the remainders in Section~\ref{fromhere}.
 Use \texttt{make proof-six} from the repository root after
 fetching the dependencies. The two new audits
 \src{TrimAudit}{TrimAudit} and \src{CornerAudit}{CornerAudit}
-check the axioms of 17 and 21 statements.
+check the axioms of 17 and 27 statements.
 \begin{center}
 \small
 \begin{tabular}{@{}ll@{}}
@@ -1387,6 +1483,7 @@ Reserve and lifting & \src{CornerFinish}{Possible.finish}, \src{CornerCount}{gro
 Stop early or repeat & \src{CornerDepth}{general}, \src{CornerDepth}{priced}\\
 The two bounds & \src{CornerFive}{omit\_eight}, \src{CornerFive}{permanent}\\
 The correction & \src{CornerGreedy}{loss\_bound}, \src{CornerOrder}{new\_order}\\
+Scores only & \src{CornerCeiling}{ceiling}, \src{CornerCeiling}{worst\_integer}, \src{CornerMatch}{match\_bounds}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1397,9 +1494,9 @@ The \gh{research/rounds/028/trim.py}{trimming check} keeps
 all cut lines fixed. The \gh{research/rounds/028/corners.py}{corner check}
 examines the full arrangement for Section~\ref{example} with two
 matchings. Lean proves the $57{,}397$ bound needed on page 24
-and the outer inequality in \eqref{second}. The tighter table
-entries, exact example counts and maximum cost of $55{,}638$
-are separate checks.
+and both inequalities in \eqref{second} for a score in
+\eqref{relax}. The table entries on page 24, the exact example
+counts and the maximum cost of $55{,}638$ are separate checks.
 
 \linehead{Context.}
 B\'ar\'any and Perles \cite{BP} studied these numbers.

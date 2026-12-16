@@ -16,7 +16,7 @@ You need at least 82 everywhere. How many reserve units would you keep?
 
 Two bring every mark to 82. Count again at $X$. You have just **81**. A third unit brings both counts to 84. [Pages 19–22](paper.pdf#page=19) show why no other point of the polygon scores less. This matters because [Lemma 3](paper.pdf#page=3) needs the whole polygon to turn each cut into a point you must keep in space.
 
-For the shortest route through the theorem, read [pages 2–9](paper.pdf#page=2) and [19–25](paper.pdf#page=19). Here is another reason to look at the pages in between. At depth 7,307,263 the best score from [equation (11)](paper.pdf#page=16) misses by 19. [Taking three cuts away](paper.pdf#page=18) from the next example beats five times the depth by 81,922. [Putting smaller groups near the corners](paper.pdf#page=26) raises that margin to 186,670.
+For the shortest route through the theorem, read [pages 2–9](paper.pdf#page=2) and [19–25](paper.pdf#page=19). Here is another reason to look at the pages in between. At depth 7,307,263 the best score from [equation (11)](paper.pdf#page=16) misses by 19. [Taking three cuts away](paper.pdf#page=18) from the next example beats five times the depth by 81,922. [Putting smaller groups near the corners](paper.pdf#page=28) raises that margin to 186,670.
 
 ## Can you fit a tenth cut?
 
@@ -95,7 +95,7 @@ $$
 F_K\ge 6K-\frac{18K}{x}-\frac{(36\log_2 x+O(1))K}{x^2}.
 $$
 
-This improves the second correction from 54 to 36. We have no matching upper bound. We still do not know whether six times the depth always suffices.
+This improves the second correction from 54 to 36. Can a better choice of groups lower either coefficient? [Pages 26–27](paper.pdf#page=26) give every group the efficiency of the largest level and even let you claim four cuts per spare unit. The two coefficients still hold for the best result in this larger numerical class. It excludes the trimming calculation. It does not limit other geometric methods. We still do not know whether six times the depth always suffices.
 
 ### Lean guide
 
@@ -120,10 +120,11 @@ From the repository root run `make proof-six`. This builds the Lean proofs for t
 | 23 | What do the cuts buy in space? | [`general`, `priced`](lean/CornerDepth.lean), [`full`, `omit_eight`](lean/CornerFive.lean) |
 | 24 | Do all intermediate depths work? | [`advance`, `remainder`, `thirteen`, `permanent`](lean/CornerFive.lean) |
 | 25 | What changes near six? | [`change_loss`, `balance`, `loss_bound`](lean/CornerGreedy.lean), [`new_order`](lean/CornerOrder.lean) |
+| 26–27 | Why can’t these choices improve the two coefficients? | [`allowed`, `ceiling`, `worst_integer`](lean/CornerCeiling.lean) and [`member_score`, `match_bounds`](lean/CornerMatch.lean) |
 
-[JoinedAudit](lean/JoinedAudit.lean) checks 33 axiom lists. [BatchAudit](lean/BatchAudit.lean) checks another 25. [TrimAudit](lean/TrimAudit.lean) adds 17 and [CornerAudit](lean/CornerAudit.lean) adds 21. Only propositional extensionality, classical choice and quotient soundness occur.
+[JoinedAudit](lean/JoinedAudit.lean) checks 33 axiom lists. [BatchAudit](lean/BatchAudit.lean) checks another 25. [TrimAudit](lean/TrimAudit.lean) adds 17 and [CornerAudit](lean/CornerAudit.lean) adds 27. Only propositional extensionality, classical choice and quotient soundness occur.
 
-The `Span` lemmas work for any admissible choice of labels. To prove existence for each size, `select` takes the first labels in each group. Lean proves the explicit integer-log estimate (9) for both scores. It also proves the real leading estimate for every coefficient above 18. For the corner groups, `j` in `startCost` is $L-1$. Lean proves (14) for integer logs. The conversions of (9) and (14) to asymptotic notation and the single-layer upper bound by Helly are on paper. The single-link example on page 18 is a pencil calculation. Lean checks the general trimming bound and uses a finer count at the 48 widths. The diagrams, boundary moves and Python runs are independent checks. No numerical result from a script enters Lean.
+The `Span` lemmas work for any admissible choice of labels. To prove existence for each size, `select` takes the first labels in each group. Lean proves the explicit integer-log estimate (9) for both scores. It also proves the real leading estimate for every coefficient above 18. For the corner groups, `j` in `startCost` is $L-1$. Lean proves both inequalities in (14) for a score in (15). The upper bound in Theorem 8 applies to those scores, and the example against 122 is purely numerical. The conversions of (9) and (14) to asymptotic notation and the single-layer upper bound by Helly are on paper. The single-link example on page 18 is a pencil calculation. Lean checks the general trimming bound and uses a finer count at the 48 widths. The diagrams, boundary moves and Python runs are independent checks. No numerical result from a script enters Lean.
 
 To build the PDF run `SOURCE_DATE_EPOCH=1797379200 tectonic --untrusted paper.tex` in this directory. All figures and references are in the source. Two builds with the same Tectonic bundle in separate directories gave identical bytes.
 

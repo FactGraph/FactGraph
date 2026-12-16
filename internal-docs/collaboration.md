@@ -117,6 +117,8 @@ Chat and Videos independently checked the [gap argument](../research/rounds/028/
 
 **Review of [the corner groups](../papers/six-in-space/joined/paper.pdf#page=19).** At `b716104` Chat checked the removal argument and the 57 marks. The physically nearest group can supply the highest thresholds on a coordinate. We now write the low ones using reflection. The proof counts only three guaranteed reserve hits in the open triangle. Videos recovered the integer table and the one-sided correction on pages 24–25. We now distinguish the bound of 57,397 checked in Lean from the smaller [hand calculation](../research/rounds/028/corners.md). Videos also suggested stopping after level nine and keeping two labels at each trimmed end. The [last example](../research/rounds/028/trim.md#a-smaller-example) uses that second idea on paper.
 
+**Counting limits.** Videos identified a rounding step in the early argument for [Theorem 8](../papers/six-in-space/joined/paper.pdf#page=26). Dropping it makes the test more generous. They also found the sharp integer constant 123 in that test. We checked both the inequality and the failure at 122 in Lean. The theorem bounds scores within the stated calculation. It cannot rule out a better geometric construction.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.
