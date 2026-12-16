@@ -32,7 +32,7 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/e564761f42fb499cfd36f778e53b05e7bc865d45/papers/six-in-space/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/f4a9a2d625bc1052fb6cb7ad2d7b824aa47d2a04/papers/six-in-space/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\cuts}[2]{\gh{papers/six-in-space/#1}{\texttt{#2}}}
 \newcommand{\core}{\operatorname{core}}
 \newcommand{\conv}{\operatorname{conv}}
@@ -41,7 +41,7 @@
 \definecolor{rust}{HTML}{A34621}
 \definecolor{mist}{HTML}{EFF6F4}
 \definecolor{sea}{HTML}{0B7664}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/e564761f42fb499cfd36f778e53b05e7bc865d45/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/f4a9a2d625bc1052fb6cb7ad2d7b824aa47d2a04/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -496,9 +496,11 @@ labels inside its interval, and each upper cut hits the opposite corner. By Lemm
 \clearpage
 \section{Move one line without changing any marked hit}\label{shift}
 
-Choose an internal gap $p=u_i$, $q=u_{i+1}$ in a block on $AB$.
-Write $a=u_0$, $z=u_{n+1}$ and take the crossing $X$ of chords
-$aq$ and $pz$. The endpoints alternate, so $X$ lies inside both
+For each internal gap $p=u_i$, $q=u_{i+1}$ on $AB$, take the
+crossing $X$ of chords $aq$ and $pz$, where $a=u_0$, $z=u_{n+1}$
+are the ends of its block. Choose the isolating cuts once to avoid
+all these crossings. Each mark is strictly exposed and there are only
+finitely many crossings. Now pick a gap. The endpoints alternate, so $X$ lies inside both
 segments and $C<0$. We have
 \[
  t=\frac{pz-aq}{p+z-a-q},\qquad p<t<q,\qquad
@@ -522,7 +524,7 @@ The coordinates of $X$ obey
 \]
 Use the interior of $aq$ for the comparisons with $q$ and the
 interior of $pz$ for those with $p$. Thus only this gap earns double
-hits. Choose the isolating cuts to avoid $X$. Its depth is exactly $k$.
+hits. The depth at $X$ is exactly $k$.
 
 Move one copy of $A>\alpha(q)$ to $A>A(X)$. Reflection gives
 the same empty gap in the $A$ values on $AC$. The opposite arc
@@ -530,6 +532,8 @@ has $A\le0$. Every marked hit indicator stays fixed, although zeros
 at two marks become negatives. The crossing loses one hit. Since
 no point can lose more, the new minimum is exactly $k-1$.
 The same holds at any new threshold $v$ with $A(X)\le v<\alpha(p)$.
+The marked answers stay fixed exactly for $\alpha(q)\le v<\alpha(p)$.
+If $v<\alpha(q)$ then $q$ gains a hit. If $v\ge\alpha(p)$ then $p$ loses one.
 
 \linehead{The example on page~\pageref{example}.}
 Here $b=1,L=2$. Subtracting $1/2$ from the parameters gives
@@ -673,10 +677,10 @@ Labels and gaps & \src{SixLabels}{Good.at\_label}, \src{SixLocal}{Good.near}\\
 Both shared hits on a shortfall & \src{SixPairs}{both}\\
 Coverage and exact marked counts & \src{SixDepth}{coverage}, \src{SixTight}{tight}\\
 Finite bound & \src{SixTight}{six\_finite}\\
-Moving one copy to or past $X$ & \src{SixMove}{move\_one}\\
+Moving one copy to or past $X$ & \src{SixMove}{move\_one}, \src{SixMove}{marked\_range}\\
 Every constant below six & \src{SixLimit}{eventually\_six}\\
 Limit, including possible divergence & \src{SixLimit}{six\_limit}\\
-Approach to six & \src{SixRate}{six\_rate}\\
+Approach to six & \src{SixRate}{scores\_near}, \src{SixRate}{six\_rate}\\
 Restriction on tuning & \src{SixRate}{rate\_barrier}, \src{SixRate}{scores\_far}\\
 \bottomrule\end{tabular}
 \end{center}
@@ -684,7 +688,7 @@ Restriction on tuning & \src{SixRate}{rate\_barrier}, \src{SixRate}{scores\_far}
 Lean proves the rate using bands of depths. The proof guide
 compares that choice of $L$ with the one on page~11.
 The script \cuts{check.py}{check.py} uses exact integer products and
-checks the original polygon and three single changes. It includes
+checks both shifts in each gap and both ends of the range. It includes
 each polygon edge and cut boundary in a line arrangement.
 At any vertex of a cell closure, a strict hit persists into the cell
 because the sign is fixed in its relative interior. Every cell has

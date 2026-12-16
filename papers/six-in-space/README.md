@@ -36,7 +36,7 @@ The [script](check.py) constructs the marks and cuts with rational coordinates. 
 | 2 and 3 | 6 | 10 | 32 | 47 |
 | 3 and 4 | 7 | 9 | 32 | 47 |
 
-We change one copy at a time and recompute the minimum. The script also checks that changing the order and multiplying the cut coefficients by seven leaves the count alone. Our [first guess](../../research/rounds/028/six.md#a-control-for-one-missing-hit) put the test at a midpoint. It got **50** in the middle gap. The script keeps that failed prediction alongside the repair.
+We change one copy at a time and recompute the minimum. We stop on $X$, then try halfway from $X$ to the next mark. Finally we go too far in each direction. Exactly two marks change, one on this side and its mirror on the next. The script also checks that changing the order and multiplying the cut coefficients by seven leaves the count alone. Our [first guess](../../research/rounds/028/six.md#a-control-for-one-missing-hit) put the test at a midpoint. It got **50** in the middle gap. The script keeps that failed prediction alongside the repair.
 
 ## Check the proof
 
@@ -64,13 +64,15 @@ This builds the Lean files for all six papers in a temporary directory. The [ver
 | 7 | When both shared tests hit | [`both` and `block_depth`](lean/SixPairs.lean) |
 | 8 | Real cuts, coverage everywhere and exact counts at marks | [`Good.paid`](lean/SixPanels.lean), [`deck_paid`](lean/SixDeck.lean), [`central`](lean/SixInside.lean), [`coverage`](lean/SixDepth.lean), [`tight` and `six_finite`](lean/SixTight.lean) |
 | 9 | The crossing and its exact depth | [`Good.panel_cross`](lean/SixCross.lean), [`meet_cross`](lean/SixIntersection.lean), [`Inside.paid`](lean/SixBalance.lean), [`Inside.at_cross`](lean/SixWitness.lean) |
-| 9 | Move just one copy while keeping all marked answers | [`Pull`](lean/SixPull.lean), [`list_at`](lean/SixProtect.lean), [`OneMove` and `move_one`](lean/SixMove.lean) |
+| 9 | Move just one copy while keeping all marked answers | [`shared_mem`](lean/SixPull.lean), [`list_at`](lean/SixProtect.lean), [`OneMove`, `move_one` and `marked_range`](lean/SixMove.lean) |
 | 10 | Repetition and the limiting lower bound | [`propagate`](../beyond-four/lean/RepeatCover.lean), [`least_needed`](../beyond-four/lean/Limit.lean), [`eventually_six` and `six_limit`](lean/SixLimit.lean) |
-| 11 | How quickly the bound approaches six | [`by_band`, `six_rate`, `rate_barrier` and `scores_far`](lean/SixRate.lean) |
+| 11 | How quickly the bound approaches six | [`by_band`, `scores_near`, `six_rate`, `rate_barrier` and `scores_far`](lean/SixRate.lean) |
 
-In Lean `Nested.mass L` is $Q$ and `Nested.depthK b L` is $k$. The ratio in `Bow` takes the deletion count $k-1$. [SixAudit](lean/SixAudit.lean) checks 23 axiom lists. The proof uses propositional extensionality, classical choice and quotient soundness.
+In Lean `Nested.mass L` is $Q$ and `Nested.depthK b L` is $k$. The ratio in `Bow` takes the deletion count $k-1$. [SixAudit](lean/SixAudit.lean) checks 25 axiom lists. The proof uses propositional extensionality, classical choice and quotient soundness.
 
-**What if several cuts lie on top of each other?** Choose any internal gap. In [`OneMove`](lean/SixMove.lean) the original list starts with one copy of the cut $A>u$. Its replacement starts with $A>v$. Both lists have exactly the same remaining cuts $L$. The crossing $X$ belongs to the hull and is unmarked. The original minimum is $k$. Every threshold from $A(X)$ up to but excluding the next marked coordinate gives minimum $k-1$. Both minima occur at $X$. The proof chooses the tiny cuts around the marks after choosing the gap so that none covers $X$. The Python example uses a single list for all three gaps.
+**Do we have to rebuild the list if you pick a different gap?** No. Choose the tiny cuts around the marks so that they avoid all the crossings. There are only finitely many. In [`move_one`](lean/SixMove.lean) we first choose the list $M$. Now pick any internal gap in any block on $AB$. The list splits into $L$, one copy of $A>u$ and $R$. Replace that copy by $A>v$. Every other entry keeps its position.
+
+If the gap runs from $p$ to $q$, then $u=\alpha(q)$. The marked answers stay fixed **exactly** for $u\le v<\alpha(p)$. Below $u$ the mark at $q$ gains a hit. At $\alpha(p)$ the mark at $p$ loses one. For $A(X)\le v<\alpha(p)$ the crossing $X$ attains both minima, $k$ before the move and $k-1$ after. The [Python example](check.py) also uses a single starting list for all three gaps.
 
 **Why 42?** Each extra group on every side increases the depth by $2^{L-1}(L+14)$. Its contribution to the shortfall from six is $42$ times $2^{L-1}$. Use as many groups as the target depth allows. In [SixRate](lean/SixRate.lean) we fix an accuracy parameter $n$ and take $L=nt$ when $\lfloor\log_2 K\rfloor$ lies between $(n+1)t$ and $(n+1)(t+1)-1$. This gives a whole band of depths with coefficient at most $42+85/n$ for large enough $t$. Letting $n$ grow gives the same estimate as [page 11](paper.pdf#page=11). The bound on what repetition can achieve applies only to this numerical recipe. It places no upper bound on $F_K$.
 
