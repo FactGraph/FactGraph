@@ -313,6 +313,12 @@ The [first proof for joined groups](https://github.com/FactGraph/FactGraph/commi
 
 The run took **899.140 seconds**. The forecast of 1,039 seconds was high by 139.860. Make traced 880.233 seconds. Geometry took 484.573 seconds. The rest of the trace fell by 111.215 seconds. Even with fourteen more Lean files the geometry step took less time. To measure the cost of the new files we would need to time both revisions under comparable conditions. Copying the duration gives **899 seconds** for the next full run.
 
+## Thirty-sixth run
+
+The [three-level proof](https://github.com/FactGraph/FactGraph/commit/be2c79ce4401c13ab59d4b011db10dff615f33e4) passed the full Linux check. The log opened at 01:30:36.435 UTC on 16 December. Fetching started at 01:30:56 and verification at 01:30:59. The log closed at 01:45:32.400.
+
+The run took **895.965 seconds**. The forecast of 899 was high by 3.035. Make traced 872.644 seconds. Geometry took 477.666 seconds. The rest took 394.978, just 0.682 less than before. Copying the duration gives **896 seconds** for the next comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
