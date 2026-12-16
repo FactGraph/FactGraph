@@ -6,6 +6,12 @@
 
 After any $k-1$ deletions your target still lies in the convex hull. Can you always keep just $5k$ points in advance? For every large enough $k$ the answer is no. The same holds for any constant below six. We still don't know whether any fixed constant works.
 
+### [When five times the depth falls short](six-in-space/joined/)
+
+16 December 2026 UTC · Companion preprint 1 · [PDF](six-in-space/joined/paper.pdf) · [LaTeX](six-in-space/joined/paper.tex) · [Lean](six-in-space/joined/lean/) · [Try a depth](six-in-space/joined/check.py)
+
+At depth 5,828,608 the new construction beats five times the depth by 4,096. Add 2,048 to the depth and the formula only ties. From 8,630,272 onwards it always wins. Three calculations suffice to find the best score from the formula.
+
 ## [Beyond the tetrahedron bound for cores in three dimensions](beyond-four/)
 
 15 December 2026 UTC · Preprint 1 · [PDF](beyond-four/paper.pdf) · [LaTeX](beyond-four/paper.tex) · [Lean](beyond-four/lean/) · [Integer points](beyond-four/points.csv) · [Prior work](beyond-four/prior-art.md)

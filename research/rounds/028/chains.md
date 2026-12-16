@@ -1,6 +1,6 @@
 # Join the groups
 
-16 December 2026 UTC · Paper proof and exact examples · [Separate groups](six.md) · [Paper, pp. 4–11](../../../papers/six-in-space/paper.pdf#page=4)
+16 December 2026 UTC · [Companion paper](../../../papers/six-in-space/joined/) · [Exact examples](chains.py) · [Separate groups](six.md) · [Original paper, pp. 4–11](../../../papers/six-in-space/paper.pdf#page=4)
 
 In the [sixth paper](../../../papers/six-in-space/) the coefficient 42 is the best possible for the numerical scores on page 11 and their repetitions. Can we change the scores? Each numbered dot uses two long chords. Join the corresponding dots of successive groups instead. One chord now does two jobs. A point in the space between groups could lose hits. We will check that space first.
 
@@ -118,4 +118,14 @@ The checker repeats the rotation separately for each gap between groups. It take
 | 4 | 2 | 57 | 324 | 1,488 | 1,398 | 92 | 91 |
 | 2 | 3 | 57 | 480 | 2,256 | 2,154 | 136 | 135 |
 
-Chat and Videos independently checked the argument at `fadb5bd` on paper. Chat asked which outside gap contributes the extra copies. Videos pointed out the condition at a label and supplied the shorter estimate using the common bordering gap. Videos suggested testing the first crossing. The second crossing and the computations came afterwards. The Lean proof in preprint 2 covers the separate groups.
+Chat and Videos independently checked the argument at `fadb5bd` on paper. Chat asked which outside gap contributes the extra copies. Videos pointed out the condition at a label and supplied the shorter estimate using the common bordering gap. Videos suggested testing the first crossing. The second crossing and the computations came afterwards. The Lean proof in preprint 2 covers the separate groups. The [new proof](../../../papers/six-in-space/joined/lean/) covers the joined groups.
+
+## We didn't need to spend a whole layer on one cut
+
+**First attempt.** Each spare unit of depth can buy one cut covering the polygon. For a list repeated $a$ times and $r$ spare units this gives $aE+r$. We proved [four candidate levels suffice](https://github.com/FactGraph/FactGraph/tree/8b20077daa611efac62f59f34f2464742cd5515c/papers/six-in-space/joined/). The score first beats $5K$ at 5,828,608 and stays ahead from 11,587,584.
+
+**What changed.** Suppose we want one extra hit everywhere, with exactly one at each mark. Choose $u>0$ small enough and set $f=1-A$. Take the cuts $f<u$, $B>u^2/2$ and $B<uf$. If the first two miss, $uf\ge u^2>B$. Each mark gets one extra hit by [Lemma 2](../../../papers/six-in-space/joined/paper.pdf#page=2). All three cuts have witnesses among the corners. This gives $aE+3r$.
+
+Try $u=1/10$ on the 21 marks in the first row. Move the third boundary to $B=uf-u^2$. The answers at the marks stay fixed. At $(9/10,0,1/10)$ the first and third tests tie. The second misses. The exact minimum drops from 27 to 26. This control is part of [the same script](chains.py).
+
+**What that buys.** For $K\ge1536$ we now need just [three candidate levels](../../../papers/six-in-space/joined/paper.pdf#page=10). All three can win. The first gain stays put, but now the last failure of the formula comes at 8,630,271. The new recipe appears in [the calculation](../../../papers/six-in-space/joined/check.py). The upper bound of three from Helly applies to one layer. We have not used it to limit what is possible with several layers at once.

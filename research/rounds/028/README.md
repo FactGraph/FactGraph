@@ -16,6 +16,8 @@ vertices on a circle that admits $m-4$ whole markers. Yet any placement on any $
 
 **What the missed points suggest.** A [second calculation](six.md) pays for them with cuts shared between two sides of a triangle. It gives a [Lean-checked lower bound of six](../../../papers/six-in-space/lean/SixLimit.lean) on the limiting ratio in space. The logarithmic statement here concerns the restriction to fans alone.
 
+**Can we connect adjacent groups?** One line now serves two groups. The [gap between them](chains.md) costs no extra cuts. The [companion paper](../../../papers/six-in-space/joined/) finds how soon that improvement forces more than five times the depth. You can check the last gap with three calculations.
+
 ## Which tests count?
 
 All vertices are extreme. We keep the mass in the polygon. A vertex has mass zero since we can cut it off alone. For a chord facing $d$ boundary steps the **open** side facing those steps has $d-1$ vertices. For $d\ge2$ its allowance is $d-2$. The line itself is free in this test. If starting with closed half-planes we get this condition by moving a parallel line up to the chord.

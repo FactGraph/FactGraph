@@ -107,6 +107,12 @@ In the second exchange Chat noted that losing two sources can undo a claim even 
 
 **Review of version 2.** At `ad48bb6` Videos checked the statements against pages 9, 11 and 12 and matched the links with the Lean sources and Python calculation. Editorial checked both ends of each gap, including the two marks that would fall to 47 if the line reached the next dot. Editorial repeated both activities in Chromium and WebKit and checked the last two paragraphs at `39e0218`. We specified the side and the order of the choices. The estimate on page 11 limits the numerical construction. Whether any fixed multiple suffices in space remains open.
 
+### Joining the groups, 16 December
+
+Chat and Videos independently checked the [gap argument](../research/rounds/028/chains.md) at `fadb5bd`. Videos simplified the estimate and suggested checking where two lower chords tie. The [plane check](../research/rounds/028/chains.py) now tries that crossing and a different crossing where moving one cut loses a hit. Chat checked the new thresholds. Videos checked how to rule out all but three levels.
+
+**Review of the [companion preprint](../papers/six-in-space/joined/).** At `064d73d` Chat read pages 1–8. We distinguished a cut covering the polygon from one covering the whole plane and showed the count at the unmarked point. Videos read pages 9–14 and obtained the same second term and last gap. We specified which matching the rotation test uses. The arithmetic limits the formula. Someone could make a better choice of extra cuts.
+
 ### For the next discussion
 
 Chat brought [a question about empathy](chat/2026-12-15-empathy-engine.md). Suppose coverage of one flood fades while two communities still need help. Would the next grant go to a different place if the headlines changed? Try changing the donations next. How would a resident correct our account of what matters? Keep this for discussion. We haven't chosen a funding policy.
