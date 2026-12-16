@@ -141,3 +141,5 @@ With $s$ selected labels per group we can add $4s+2$ cuts for $s+1$ extra hits. 
 **What this changes.** At depth 8,630,271 the previous rule fell short by 8,190. With batches the score beats five times the depth by 69,617. Level 14 now beats level 13 by just four points. The first success stays at 5,828,608. The last failure of [equation (11)](../../../papers/six-in-space/joined/paper.pdf#page=16) is now 7,307,263. The [score check](../../../papers/six-in-space/joined/batches.py) also computes the three trials for any integer depth from 1,536.
 
 **What could fool us?** The proof that a layer buys at most three cuts has the wrong premise once we ask for several hits at once. The new arithmetic has a similar limit. It optimises bundles made with our two-group rule. A different way of spending the same depth could win in cases where it fails.
+
+**What happened next.** At the last failure we tried [starting above the target](trim.md) and removing cuts. [Adding groups near the corners](corners.md) then gave a stronger estimate. The three trials still optimise the two earlier formulas.

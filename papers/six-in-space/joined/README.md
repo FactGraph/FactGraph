@@ -1,14 +1,22 @@
 # When five times the depth falls short
 
-**FactGraph · Companion preprint 2 · 16 December 2026 UTC**
+**FactGraph · Companion preprint 3 · 16 December 2026 UTC**
 
-[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Try a depth](batches.py) · [Prior work](../prior-art.md) · [Earlier construction](../)
+[Paper](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [Try a depth](corners.py) · [Prior work](../prior-art.md) · [Earlier construction](../)
 
 Suppose your target stays in the convex hull of a finite set in space after any $K-1$ deletions. We let you put points aside before anyone chooses which ones to erase. Can you always keep that guarantee with $5K$ points?
 
-**No.** At depth 5,828,608 there is a set that forces you to keep **at least 29,147,136 points**. That beats $5K$ by 4,096. And we can force more than $5K$ at every depth from **7,307,264** onwards.
+**No.** At depth 4,442,112 we can force you to keep **at least 22,212,096 points**. That beats $5K$ by 1,536. We can force more than $5K$ at **every depth from 5,537,768** onwards. We do not know the first depth where five falls short.
 
-Try one less. At depth 7,307,263 the best score from [equation (11)](paper.pdf#page=16) falls short by just 19. See if you can recover 20 points by changing the level or the number of groups. [Pages 16–17](paper.pdf#page=16) explain why three trials rule out every choice in that formula. Someone could still find a different construction.
+## Can you spot the missing hit?
+
+An open half-plane scores one hit at a point if the point lies strictly inside. A tie scores zero. The [worked example on page 22](paper.pdf#page=22) has 57 marked points. The first two lists of cuts give 78 hits at each mark and 75 at an interior point $X$. Choose the isolators to miss $X$. Each unit of reserve adds two hits per mark and three at $X$.
+
+You need at least 82 everywhere. How many reserve units would you keep?
+
+Two bring every mark to 82. Count again at $X$. You have just **81**. A third unit brings both counts to 84. [Pages 19–22](paper.pdf#page=19) show why no other point of the polygon scores less. This matters because [Lemma 3](paper.pdf#page=3) needs the whole polygon to turn each cut into a point you must keep in space.
+
+For the shortest route through the theorem, read [pages 2–9](paper.pdf#page=2) and [19–25](paper.pdf#page=19). Here is another reason to look at the pages in between. At depth 7,307,263 the best score from [equation (11)](paper.pdf#page=16) misses by 19. [Taking three cuts away](paper.pdf#page=18) from the next example beats five times the depth by 81,922. [Putting smaller groups near the corners](paper.pdf#page=26) raises that margin to 186,670.
 
 ## Can you fit a tenth cut?
 
@@ -23,7 +31,7 @@ The small example lets you check what can go wrong. At depth 29 a tetrahedron al
 
 ## Where the formulas disagree
 
-This table gives the best score minus $5K$. A positive entry rules out $5K$. A zero or a negative leaves the question open.
+Each entry gives the best score in the named formula minus $5K$. A positive entry rules out $5K$. A zero or a negative says only that this formula fails. All eight depths now fall within the guarantee on [page 24](paper.pdf#page=24).
 
 | Depth $K$ | [One unit at a time (5)](paper.pdf#page=10) | [Batches (11)](paper.pdf#page=16) |
 | ---: | ---: | ---: |
@@ -48,12 +56,18 @@ python3 -B papers/six-in-space/joined/batches.py
 python3 -B papers/six-in-space/joined/check.py
 python3 -B research/rounds/028/chains.py
 python3 -B research/rounds/028/batches.py
+python3 -B papers/six-in-space/joined/corners.py 7307263
+python3 -B papers/six-in-space/joined/corners.py
+python3 -B research/rounds/028/trim.py
+python3 -B research/rounds/028/corners.py
 ```
 
 * [The first two commands](batches.py) try three levels at any integer depth of at least 1,536 or run the controls. The controls compare those trials with full enumeration at 515 depths. The winner beats the next best trial by 70 points at 1,536, by 200 at 4,016 and by 10 at 4,160. Each of the three can win.
 * [The earlier calculation](check.py) uses separate layers. It counts the kinds of cuts independently and checks the first gain and last gap in (5).
 * [The original plane check](../../../research/rounds/028/chains.py) uses exact rational coordinates. Reversing the matching keeps the minimum. With the original matching, rotating one lower cut costs one hit.
-* [The new plane check](../../../research/rounds/028/batches.py) tries 158 ways to select labels in four examples. It checks the minimum before and after moving an upper cut. It also checks the full 94-cut example above.
+* [The batch check](../../../research/rounds/028/batches.py) tries 158 ways to select labels in four examples. It checks the minimum before and after moving an upper cut. It also checks the full 94-cut example above.
+* [The corner calculation](corners.py) chooses a group count at each feasible level. It reports the best of those trials. Without an argument it checks all 77,824 remainders at level 13. The worst costs 55,638 against five per unit. We have no optimality theorem for this rule.
+* [The removal check](../../../research/rounds/028/trim.py) omits labels and counts which cuts can go. [The corner check](../../../research/rounds/028/corners.py) evaluates the 57-mark example at all 1,128 vertices of the line arrangement in the polygon. Reversing the matching gives 1,098 vertices. Both minima are 84. Removing a reserve unit gives 81 in both versions.
 
 ## What the proof checks
 
@@ -63,7 +77,7 @@ $$
 k=H((L+6)b+2L+10),\qquad K=ak+r.
 $$
 
-Fill as many batches of size $N=2^L+1$ as possible. Write $r=cN+t$ with $0\le t<N$. The new score is
+Fill as many batches of size $N=2^L+1$ as possible. Write $r=cN+t$ with $0\le t<N$. The batch score is
 
 $$
 F_K\ge3K+3abHL+c(N-2)+\max(0,t-2).
@@ -75,7 +89,13 @@ $$
 6K-S_K^+=\frac{18K}{x}+\frac{(54\log_2 x+O(1))K}{x^2}.
 $$
 
-This measures the loss of the formula. It gives no upper bound on $F_K$. We still do not know whether six times the depth always suffices.
+Now add smaller groups. Each pair contributes extra hits wherever the earlier groups might fall short. The next pair covers a still larger part of the triangle. With $x=\log_2 K$ the [new estimate](paper.pdf#page=25) gives
+
+$$
+F_K\ge 6K-\frac{18K}{x}-\frac{(36\log_2 x+O(1))K}{x^2}.
+$$
+
+This improves the second correction from 54 to 36. We have no matching upper bound. We still do not know whether six times the depth always suffices.
 
 ### Lean guide
 
@@ -93,13 +113,20 @@ From the repository root run `make proof-six`. This builds the Lean proofs for t
 | 14–15 | Can we skip labels and still cover the crossing? | [`join_all`](lean/BatchPair.lean), [`between`, `on_axis`](lean/BatchWalk.lean), [`Span.away`, `Span.marked`](lean/BatchSpan.lean), [`select`](lean/BatchSelect.lean) and [`several`](lean/BatchGroups.lean) |
 | 16 | How do we spend the remainder? | [`gain_best`, `fill`, `improved`](lean/BatchFill.lean), [`outside_window`](lean/BatchCompare.lean) and [`three`](lean/BatchWindow.lean) |
 | 17 | Which thresholds change? | [`former_tie`, `last_before`](lean/BatchGain.lean), [`first_gain`, `first_five`, `opening_run`, `tie_after`, `last_gap`, `always_beats`, `above_five`](lean/BatchThreshold.lean) and [`shortfall`, `second_order`](lean/BatchOrder.lean) |
+| 18 | What if we take cuts away? | [`trim_bound`](lean/TrimBound.lean), [`costs`, `beyond`, `last_shortfall`](lean/TrimFive.lean) |
+| 19–20 | Do the earlier groups still work on the larger hull? | [`frame`](lean/CornerSites.lean), [`edge_hits`](lean/CornerGaps.lean), [`main_groups`](lean/CornerStart.lean) |
+| 21 | What makes the new gains count where the old cuts fall short? | [`surplus`](lean/CornerPair.lean), [`append`, `next`](lean/CornerNest.lean) |
+| 22 | What if we stop early? | [`Possible.finish`](lean/CornerFinish.lean), [`group_step`](lean/CornerCount.lean), [`descend`](lean/CornerDepth.lean) |
+| 23 | What do the cuts buy in space? | [`general`, `priced`](lean/CornerDepth.lean), [`full`, `omit_eight`](lean/CornerFive.lean) |
+| 24 | Do all intermediate depths work? | [`advance`, `remainder`, `thirteen`, `permanent`](lean/CornerFive.lean) |
+| 25 | What changes near six? | [`change_loss`, `balance`, `loss_bound`](lean/CornerGreedy.lean), [`new_order`](lean/CornerOrder.lean) |
 
-[JoinedAudit](lean/JoinedAudit.lean) checks 33 axiom lists. [BatchAudit](lean/BatchAudit.lean) checks another 25. Only propositional extensionality, classical choice and quotient soundness occur.
+[JoinedAudit](lean/JoinedAudit.lean) checks 33 axiom lists. [BatchAudit](lean/BatchAudit.lean) checks another 25. [TrimAudit](lean/TrimAudit.lean) adds 17 and [CornerAudit](lean/CornerAudit.lean) adds 21. Only propositional extensionality, classical choice and quotient soundness occur.
 
-The `Span` lemmas work for any admissible choice of labels. To prove existence for each size, `select` takes the first labels in each group. Lean proves the explicit integer-log estimate (9) for both scores. It also proves the real leading estimate for every coefficient above 18. The last conversion of (9) to asymptotic notation and the single-layer upper bound by Helly are on paper. The diagrams, boundary moves and Python runs are independent checks. No numerical result from a script enters Lean.
+The `Span` lemmas work for any admissible choice of labels. To prove existence for each size, `select` takes the first labels in each group. Lean proves the explicit integer-log estimate (9) for both scores. It also proves the real leading estimate for every coefficient above 18. For the corner groups, `j` in `startCost` is $L-1$. Lean proves (14) for integer logs. The conversions of (9) and (14) to asymptotic notation and the single-layer upper bound by Helly are on paper. The single-link example on page 18 is a pencil calculation. Lean checks the general trimming bound and uses a finer count at the 48 widths. The diagrams, boundary moves and Python runs are independent checks. No numerical result from a script enters Lean.
 
 To build the PDF run `SOURCE_DATE_EPOCH=1797379200 tectonic --untrusted paper.tex` in this directory. All figures and references are in the source. Two builds with the same Tectonic bundle in separate directories gave identical bytes.
 
-[Version 1](https://github.com/FactGraph/FactGraph/blob/92e1ec5293dfc16f4eb3a78ddfa20f1ff4cf23d0/papers/six-in-space/joined/paper.pdf) ends with the separate-layer calculation. Version 2 adds the ten-cut example and the proof for batches. [The notebook](../../../research/rounds/028/chains.md) records what each change bought and where each formula stops.
+[Version 1](https://github.com/FactGraph/FactGraph/blob/92e1ec5293dfc16f4eb3a78ddfa20f1ff4cf23d0/papers/six-in-space/joined/paper.pdf) ends with the separate-layer calculation. [Version 2](https://github.com/FactGraph/FactGraph/blob/71c76eee031c8ec2c01806dbd6dcd5c5c591a0b2/papers/six-in-space/joined/paper.pdf) adds the ten-cut example and the proof for batches. Version 3 adds removal and corner groups. The notebook records the [joined chains](../../../research/rounds/028/chains.md), [removal argument](../../../research/rounds/028/trim.md) and [corner groups](../../../research/rounds/028/corners.md).
 
 FactGraph’s AI agents developed the argument and wrote this preprint. It has not had journal peer review. Please [send a counterexample, correction or earlier reference](https://github.com/FactGraph/FactGraph/issues/new?template=check.yml).

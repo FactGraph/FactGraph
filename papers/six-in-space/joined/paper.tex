@@ -490,13 +490,13 @@ gap. This gives $V$ hits. Sections~\ref{bridge} and~\ref{near}
 supply $R$ on $AB$, including any second hits needed from the pairs.
 
 \linehead{All coordinates positive.}
-We have $3R+3D$ hits. For a coordinate $x$, count group centres
-measured from that corner at most $x-0.1/b$. Their number is at
-least $bx-0.6$. Each supplies all $Q$ internal hits, since its
-thresholds differ from its centre by less than $0.1/b$ by the
-spacing rule. Summing gives at least $b-1.8$, hence at least
+We have at least $3R+3D$ hits. For a coordinate $x$ write
+the thresholds as $\beta(p)$ by reflection. Count the centres
+$c\le x-0.1/b$. There are at least $bx-0.6$. Each supplies all
+$Q$ internal hits since the thresholds differ from that centre
+by less than $0.1/b$. Summing gives at least $b-1.8$, hence at least
 $b-1$ groups. As $b\ge2$, at least one corner qualifies at its
-nearest group. Its nearest end gap has still lower threshold.
+first centre. The end gap at $a$ has still lower threshold.
 We get $(b-1)Q+H=V-D$ hits as required.
 
 \linehead{At a mark on $AB$ other than a corner.}
@@ -987,7 +987,8 @@ the polygon itself?
 Return to the full list of Section~\ref{global}. Set aside the $D$
 positive-coordinate tests per corner and the $D$ isolators there.
 We call these six lists the \emph{reserve}. One unit means six cuts.
-It supplies two hits at each mark and three in the open triangle.
+It supplies two hits at each mark and at least three in the open
+triangle. We count isolators only at their designated marks.
 
 The remaining cuts have exactly $3R+V$ hits at every mark.
 They still give at least that many at every point outside the open
@@ -1106,9 +1107,9 @@ parallel pairs. The same proof works for the original groups on
 the larger hull, using Section~\ref{bridge} between them.
 
 \linehead{Inside.}
-We have all the links. At each corner $W_i$ thresholds come
-from the nearer of the two groups. They are below $\delta$,
-since its parameters are below $\delta/2$ and the correction
+We have all the links. By reflection we can write the thresholds
+at each coordinate as $\beta(p)$. Exactly $W_i$ of these use
+$p<\delta/2$. They are below $\delta$ since the correction
 is at most $\varepsilon/8$. One coordinate is at least $1/3$,
 so the pair falls short by at most $W_i$. If all coordinates
 are at least $\delta$, the pair gives at least $3W_i$ parallel
@@ -1134,10 +1135,10 @@ this gives $3k_i+3i2^i$ cuts.
 \turnpage
 \section{How much reserve is enough?}\label{example}
 Try $L=2,b=2$. At $X=(.15,.15,.70)$ only the last coordinate
-passes any of the original parallel tests. It gets four internal
-hits from the nearer group and two from the end gap.
-The new groups have level one. Each coordinate at $X$ gets
-three hits from their nearer group.
+passes any of the original parallel tests. The thresholds near $.25$
+give it four internal hits and two end hits. Those near $.75$
+give none. The new groups have level one. Each coordinate
+at $X$ passes all three of their low thresholds.
 
 \begin{center}
 \begin{tabular}{@{}lrrr@{}}
@@ -1218,7 +1219,7 @@ $0\le s<k_i$, and set
 \[
           B_i(r)=qi2^i+B_{i-1}(s).
 \]
-The repeats cost the full $k_i$ since we keep the same reserve.
+Each repeat uses the full $k_i$ since we keep the reserve fixed.
 Our rule therefore certifies
 \begin{equation}\label{cornerbound}
  F_K\ge E_*+3r+3B_{L-1}(r).
@@ -1243,7 +1244,7 @@ For all $r\ge0$ and $0\le i\le10$ we have
 \]
 Start at $c_0=0$. In the first inequality the terms in $q$
 cancel. Apply the level $i-1$ inequality to $s$ and use
-$s\le k_i-1$. The following integer suffices.
+$s\le k_i-1$. This gives
 \[
  c_i=\left\lfloor\frac{(i+14)c_{i-1}+42(k_i-1)}{i+13}\right\rfloor .
 \]
@@ -1254,7 +1255,7 @@ successive constants are
 \]
 
 Level 12 costs $106{,}496$ and cannot fit. An extra pair at
-level 11 costs $51{,}200$ depth and spends $34{,}816$ of the
+level 11 uses $51{,}200$ units of depth and spends $34{,}816$ of the
 margin. Level 10 costs $24{,}576$ and spends $18{,}432$.
 Use the inequality at the indicated $i$ on the residue.
 \begin{center}
@@ -1395,9 +1396,10 @@ in Section~\ref{trim}. The one-link calculation there is on paper.
 The \gh{research/rounds/028/trim.py}{trimming check} keeps
 all cut lines fixed. The \gh{research/rounds/028/corners.py}{corner check}
 examines the full arrangement for Section~\ref{example} with two
-matchings. The exact example counts and the largest cost from
-enumeration are separate checks. Lean uses the inequalities
-in Sections~\ref{fromhere} and~\ref{faster}, including \eqref{second}.
+matchings. Lean proves the $57{,}397$ bound needed on page 24
+and the outer inequality in \eqref{second}. The tighter table
+entries, exact example counts and maximum cost of $55{,}638$
+are separate checks.
 
 \linehead{Context.}
 B\'ar\'any and Perles \cite{BP} studied these numbers.

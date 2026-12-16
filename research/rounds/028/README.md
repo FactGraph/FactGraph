@@ -16,7 +16,9 @@ vertices on a circle that admits $m-4$ whole markers. Yet any placement on any $
 
 **What the missed points suggest.** A [second calculation](six.md) pays for them with cuts shared between two sides of a triangle. It gives a [Lean-checked lower bound of six](../../../papers/six-in-space/lean/SixLimit.lean) on the limiting ratio in space. The logarithmic statement here concerns the restriction to fans alone.
 
-**Can we connect adjacent groups?** One line now serves two groups. The [gap between them](chains.md) costs no extra cuts. The [companion paper](../../../papers/six-in-space/joined/) finds how soon that improvement forces more than five times the depth. You can check the last gap with three calculations. The [ten-cut example](../../../papers/six-in-space/joined/paper.pdf#page=14) shows why paying for the remaining hits one at a time misses part of the answer.
+**Can we connect adjacent groups?** One line now serves two groups. The [gap between them](chains.md) costs no extra cuts. The [companion paper](../../../papers/six-in-space/joined/) uses three trials to optimise two formulas for adding depth. The [ten-cut example](../../../papers/six-in-space/joined/paper.pdf#page=14) shows why paying for the remaining hits one at a time misses part of the answer.
+
+**What happens at the last gap?** The best batch score misses by 19 points. [Removing three cuts](trim.md) turns that into a gain of 81,922. [New groups near the corners](corners.md) raise it to 186,670. These groups also improve the second correction in the bound for large depths.
 
 ## Which tests count?
 

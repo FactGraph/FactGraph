@@ -28,6 +28,10 @@ On 16 December we checked the [companion](joined/) against [Problem 7.4](https:/
 
 [Equation (11)](joined/paper.pdf#page=16) allows many units together. We checked again for earlier bounds under multiple coverings, minimal covers, cores and half-space depth. We found no match for the finite guarantee in Theorem 1. The threshold on [page 17](joined/paper.pdf#page=17) belongs to (11). A better way of adding depth on those marks might change it again.
 
+## Smaller groups near the corners
+
+For [version 3](joined/paper.pdf#page=19) we repeated the search on 16 December. We checked [Bárány and Kalai’s question](https://arxiv.org/pdf/2108.08804v2#page=32) and [Kim and Lew’s account of Nadler](https://link.springer.com/article/10.1007/s00493-023-00044-5) again. Both the depth and the ambient dimension matter here. The exact answer for twofold covers leaves the question for many covers in two dimensions open. We found no earlier match for the new estimate. The 36 in [equation (14)](joined/paper.pdf#page=25) belongs to a lower bound. We have no proof that it is necessary.
+
 ## How we checked
 
 We looked under Carathéodory numbers for cores, Helly problems with tolerance, half-plane covers, positive spanning, deletion and half-space depth. We compared the direction of the quantifiers in each result. A bound as dimension grows for fixed $k$ need not control the growth for fixed dimension. A result about partitioning a cover can leave the size of a minimal subcover open.

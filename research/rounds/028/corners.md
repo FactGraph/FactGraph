@@ -1,0 +1,46 @@
+# Why the smaller groups go near the corners
+
+16 December 2026 UTC · [Paper, pages 19–25](../../../papers/six-in-space/joined/paper.pdf#page=19) · [Previous calculation](trim.md)
+
+Our earlier method spent six cuts for each two extra hits at a mark. It needed three hits in the middle. Could we put the next group of cuts somewhere that would let it cover the middle too?
+
+**A prediction.** At two levels with two groups per side we can replace six units of the original reserve by three if we put a pair of smaller groups close to the corners. Drop to two units and every mark will still have 82 hits. The point $(.15,.15,.70)$ should have just 81. Keep all the counts but reverse the links between groups. The same point should still expose the shortage.
+
+**The check.** [The exact arrangement](corners.py) has 1,128 vertices in one matching and 1,098 in the other. Both minima are 84. Removing one six-cut unit gives 82 at all 57 marks and a minimum of 81 in both arrangements. In the 84-hit example each mark forces us to preserve every cut that hits it. The 282 cuts therefore force at least 282 points in space. A tetrahedron already forces 336 at this depth. We use the smaller example to see the failure.
+
+## The order of choices
+
+On a bow from $A$ to $B$, a parameter $t$ near zero gives a point near $A$. But $A>\alpha(t)$ asks for almost one. The small thresholds in this coordinate come from the other end. By reflection we can list the thresholds on every coordinate as $\beta(p)$. This is why each coordinate of the test point clears the three low thresholds in the new pair.
+
+1. Keep the old parameters. Save a small distance $\delta$ less than half every positive-weight gap and smaller than every old distance to the ends.
+2. Set one new group strictly between $\delta/4$ and $\delta/2$. Use the same rule for splitting an interval at the new scale. Reflect the group to get the second one. There is no link from an old group to a new one.
+3. Repeat with a smaller $\delta$. Choose a common curvature last. All parameters must fit the absolute quadratic spacing rule. Make isolators only on the final list of marks. Earlier isolators could hit new marks.
+
+Outside the open triangle every group still works. In the triangle an earlier shortage needs all three coordinates above $\delta$. The next pair earns an extra $W_i=(i+2)2^{i-1}$ there. Everywhere else it can fall short by at most $W_i$. This turns a bound $d$ on the old shortage into $\max(d-W_i,W_i)$.
+
+The new groups reduce the second correction in the bound from 54 to 36. One part was missing from the first draft. Take the largest affordable number of original groups. The remainder can be as large as a whole group less one unit. Spending that remainder on triples would lose too much. We now repeat the pair sizes that fit. Each repeat needs fresh marks and goes immediately after the first pair of that size.
+
+## Both sides of the depth guarantee
+
+At level 13 the next original group costs 77,824. With 68 groups the margin starts at 57,398. The [paper](../../../papers/six-in-space/joined/paper.pdf#page=24) bounds the worst cost by 57,167. The [Lean statement](../../../papers/six-in-space/joined/lean/CornerFive.lean) only needs 57,397. Trying [all the remainders](../../../papers/six-in-space/joined/corners.py) gives 55,638. The margin never falls below 1,760. With 67 groups it can fall to $-2{,}336$. This only diagnoses the rule that adds pairs in decreasing order.
+
+### A pencil check of the exact worst case
+
+Videos found the following second argument. Let $C_i(r)=2r-3B_i(r)$ be the cost against five when the largest available extra pair has level $i$. Here $k_i=(i+14)2^i$ is the depth it uses and $w_i=(28-i)2^i$ is its cost against five. Let $P_i$ be the maximum of $C_i(r)$ for $0\le r<k_{i+1}$.
+
+For $0\le i\le10$ put $U_i=(60-2i)2^i-2$. Then $P_i\le U_i$. Indeed $P_0=58$. Since $k_{i+1}=2k_i+2^{i+1}$, using at most one pair gives at most $w_i+U_{i-1}\le U_i$. Using two gives at most $2w_i+2(2^{i+1}-1)=U_i$.
+
+For $0\le r<51{,}200$ this gives $U_{10}=40{,}958$. To check the next two ranges, a little more detail helps.
+
+* With two pairs at level 8 the tail is below 512. At most one level-4 pair fits. This costs at most $384+U_3=814$ for the tail. Thus $P_8\le\max(5120+U_7,10240+814)=11054$.
+* With two pairs at level 9 the tail is below 1,024. Try level 5 at 608, then level 4 at 288. After both there are fewer than 128 units. The cost of the tail is at most $\max(U_4,736+U_3,736+384+U_2)=1342$. Thus $P_9\le\max(9728+11054,19456+1342)=20798$.
+* For $51{,}200\le r<75{,}776$ the first pair uses 51,200 units, leaving less than 24,576. This costs at most $34{,}816+P_9\le55{,}614$.
+* For $75{,}776\le r<77{,}824$ take levels 11 and 10. The tail is below 2,048. Try levels 6, 5 and 3 in turn. The tail costs at most $\max(U_5,1408+U_4,1408+736+U_2,1408+736+200+46)=2390$. In the last case there are at most 23 units left for triples.
+
+Only the last case can reach $53{,}248+2390=55{,}638$. It needs $1280+608+136+23=2047$ units of tail, hence exactly $r=77{,}823$. This last calculation is on paper.
+
+## What changed in review
+
+Chat pointed out which group actually supplies the low thresholds. The corner isolators can hit nearby interior points, so the estimate counts only the three guaranteed hits there. Videos checked the integer estimates and suggested stopping early. Skipping levels 1 to 8 saves 6,120 in depth and raises the margin at 54 groups from 54 to 1,536. The [two-label trim](trim.md#a-smaller-example) goes a little farther at one particular depth.
+
+The question that would change our next choice is whether a way of adding depth can also improve on the leading correction $18K/\log_2 K$. Neither the threshold nor either correction coefficient is known to be optimal for $F_K$.
