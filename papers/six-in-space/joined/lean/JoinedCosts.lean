@@ -119,10 +119,10 @@ theorem turn_ends (hb : 0 < b) (h : ℕ) :
   have eq := (congrArg (column b h) e.symm).trans (col h j.rev)
   rw [eq,turn_cluster,(Tree.ends _).2,show column b h 1=cluster h j from col h j]
 
-theorem reflect (hb : 0 < b) (h : ℕ) (v : ℝ) :
-    charges b h v = fees b h (towardB (curve b h) v) := by
-  let F := towardA (curve b h) v
-  let G := towardB (curve b h) v
+theorem reflect_fees (e : ℝ) (hb : 0 < b) (h : ℕ) (v : ℝ) :
+    fees b h (towardA e v) = fees b h (towardB e v) := by
+  let F := towardA e v
+  let G := towardB e v
   let flip : Fin b ≃ Fin b := ⟨Fin.rev,Fin.rev,Fin.rev_rev,Fin.rev_rev⟩
   have eq : (∑ j : Fin b, (cluster h j).gaps F) = ∑ j : Fin b, (cluster h j).gaps G := by
     refine ((Equiv.sum_comp flip (fun j => (cluster h j).gaps F)).symm).trans ?_
@@ -142,6 +142,10 @@ theorem reflect (hb : 0 < b) (h : ℕ) (v : ℝ) :
     rw [edge_rev]
   rw [one,two]
   omega
+
+theorem reflect (hb : 0 < b) (h : ℕ) (v : ℝ) :
+    charges b h v = fees b h (towardB (curve b h) v) :=
+  reflect_fees _ hb h v
 
 end Joined
 
