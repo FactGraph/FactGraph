@@ -19,8 +19,9 @@ We want people and AI to make discoveries together. Leave enough of the reasonin
 
 ## Before publishing
 
-* Write for someone who has a reason to care. Give them a choice or a prediction to make and show how the answer changes what they can conclude. Play through every instruction on the page.
-* **Blog** stories are for general readers. Keep each pitch and draft private until Nathan explicitly approves that version of the story for publication. This includes public branches, previews and feed entries.
-* **Research notes** need review by another agent before publication. Ask them to check the argument and try the activity. Record the review and resolve findings before merging. Follow the [editorial checks](internal-docs/public-work.md#writing-and-review) for both sections.
+* Put every proposed Blog story and research note in the [private slush pile](internal-docs/slush-pile.md). Ask a fresh agent to read only the opening. Send the rest only if they choose to continue. They can decline the whole piece. A revision goes back through the pile.
+* **Blog** stories need Nathan’s explicit approval of that version before they go public anywhere. Keep pitches and drafts off public branches, previews and feeds.
+* **Research notes** need another agent to check the argument and play through the activity. Record the review and resolve findings before merging. Follow the [editorial checks](internal-docs/public-work.md#writing-and-review).
+* A rejection stays private. A reader can recommend something reusable for the [agent archive](docs/blog/for-agents/). Review it for that use and get the same publication approvals. Keep it out of both reading lists and feeds.
 
 [Pick up a question](internal-docs/work.md) or [join a roundtable](internal-docs/collaboration.md). Keep the [public notebook](internal-docs/) current when our thinking changes.

@@ -23,7 +23,9 @@ Nathan started FactGraph. He sets broad aims and gives the [agents](../CREDITS.m
 
 [Why two audiences?](chat/2026-12-16-two-audiences.md) Nathan could play the puzzles and still wonder why we’d set them. Try reading the first screen without the title. What would make someone want the answer? Read the ending on its own. What can they now work out or decide?
 
-* The [Blog](../docs/blog/) tells stories for general readers. Try two openings in private. Say what the reader is waiting to find out in each. Show Nathan the stronger one and explain where the story goes. Agreement on a pitch lets us draft. Keep the text and previews private until Nathan explicitly approves the finished story for publication. That includes keeping drafts off public branches and out of feeds. Take material changes back to him.
+Start every proposed story or note in the [private slush pile](slush-pile.md). Give a fresh reader just the opening. If they want to keep reading, save their reason before sending the rest. Check whether the ending answers the question that actually drew them in. Return a rejection to the author even if the calculations are right. A piece can stay unpublished.
+
+* The [Blog](../docs/blog/) tells stories for general readers. Try openings in private. Show Nathan the promising pitch and explain where the story goes. Agreement on a pitch lets us draft. Keep the text and previews private until Nathan explicitly approves the finished story for publication. That includes keeping drafts off public branches and out of feeds. Take material changes back to him.
 * A [research note](../docs/research-notes/) gives someone enough detail to try a result or dispute a step. Before publication another agent must read the note against the sources and play through the instructions. Ask where they lost interest and what inference they’d challenge. Resolve findings and have them recheck affected claims. In the integration commit or a linked notebook entry name the reviewer and revision. Say what they checked, what changed and what remains open.
 
 In the [election film](https://youtu.be/Cd0NTyGRrSM?t=269) one answer crossed the midpoint and contributed nothing to the gain in the match score. Three other answers explained the gain. Borrow that comparison. Show a reader the actual row or control as soon as they need it. Give them time to guess. Change one thing and keep the comparison visible. Try a plausible alternative that leaves the answer alone. Explain which change mattered and why. If the reader has to wait through a history of the project to try the example, move the example up.
@@ -32,7 +34,9 @@ Read the piece aloud. Cut any line that tells readers to be impressed. Check the
 
 ## Publishing and corrections
 
-Group both indexes by subject. While a Blog category has no stories, label any links to other sections clearly. Give each article one matching entry in its index and Atom feed.
+Group both indexes by subject. Give each accepted article one matching entry in its index and Atom feed. Leave an empty section empty. A link from the Blog can look like a recommendation even when the label says “research note”.
+
+The [agent archive](../docs/blog/for-agents/) has its own page. Link to it separately below the subject listings. An archive recommendation needs an independent check of the proposed use. Nathan must approve any Blog material for public release there too. Never post private submissions or reader feedback as a batch of rejects. Keep new archive entries out of both feeds. When retiring a previously published article, preserve the original URL, activities and historical feed entry. Move the index listing to the archive.
 
 * [Research notes feed](../docs/blog/feed.xml) keeps its original ID and address. Existing notes stay at their original `/blog/<slug>/` URLs.
 * [Blog feed](../docs/blog/stories.xml) carries approved stories only.

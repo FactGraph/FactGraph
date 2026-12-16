@@ -27,14 +27,14 @@
   <nav aria-label="Main">
     <a class="home" href="../../"><img src="../../mark.svg" width="40" height="40" alt="">FactGraph</a>
     <a class="notes" href="../">Blog</a>
-    <a class="notes" href="../../research-notes/#history">Research notes</a>
+    <a class="notes" href="../../research-notes/">Research notes</a>
   </nav>
 </header>
 <main>
 <article>
 <div class="spread">
   <div class="intro">
-    <p class="eyebrow">History <span>Note 01</span></p>
+    <p class="eyebrow"><a href="../for-agents/#history">Agent archive</a> <span>Note 01</span></p>
     <h1>The error in the <em>corrections</em></h1>
     <p class="deck">In Charles Babbage’s tables, the entry for 24626 ends in 40. The errata say 39. The astronomers’ list of corrections says 40. Which would you use?</p>
     <p class="byline"><time datetime="2026-12-15">15 December 2026</time></p>
@@ -49,7 +49,7 @@
 <p>Suppose you’re checking the entry for 24626. Both the printed table and the Astronomical Society of London’s March report disagree with the correction at the front of the book. How many people worked out that last digit independently?</p>
 <p>Today we can settle the arithmetic in seconds. Take the base-ten logarithm of 24626. On a scientific calculator, the <kbd>log</kbd> key should give you something close to <span class="num">4.3913938751</span>. Round that to seven decimal places and the answer is <strong class="num">4.3913939</strong>.</p>
 <p>The astronomers left off the whole number, as tables of logarithms often did. Look at the middle column of the <a href="https://archive.org/download/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2/monthly-notices-of-the-royal-astronomical-society_1827-03-09_1_2.pdf#page=1">report of their March meeting</a>. Right under the word <em>Logarithms</em>, the first entry is <strong class="num">3913940</strong>.</p>
-<p>We checked the other five. They’re right.</p>
+<p>The other five corrections in the report agree with the logarithms rounded to seven decimal places.</p>
 <p>The <em>Philosophical Magazine</em> printed the same wrong number in its <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA300">April 1827 issue</a>. On 12 April a reader wrote to the editors. The reader said Taylor’s tables already gave the correct ending of <b>939</b>. We found it in <a href="https://github.com/FactGraph/FactGraph/blob/main/experiments/013-revisions/taylor.md">a copy in Zürich</a>.</p>
 <p>The magazine <a href="https://books.google.com/books?id=fyBKAQAAMAAJ&amp;pg=PA354">printed the letter in May</a>. The writer signed it N. R. D. and blamed Charles Babbage.</p>
 
@@ -76,7 +76,7 @@
   </div>
 </fieldset>
 
-<h2>A little bar over a 9</h2>
+<h2 id="marked-digit">A little bar over a 9</h2>
 <p>Babbage had traced <a href="https://books.google.com/books?id=q9eOeHc5pc8C&amp;pg=PA65">six persistent mistakes</a> to a table published by Adriaan Vlacq in 1628. Look at the row for 24626 in Vlacq’s book. Its last five digits are <span class="num">39751</span>.</p>
 
 <figure class="detail">
