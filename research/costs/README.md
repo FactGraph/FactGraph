@@ -301,6 +301,12 @@ The [first Lean proof for a chosen gap](https://github.com/FactGraph/FactGraph/c
 
 The run took **1,053.577 seconds**. The forecast of 1,240 was high by 186.423. Make traced 1,035.191 seconds. Geometry took 524.071 seconds. Both that step and the steps before it took less time despite the added proofs. Copying the duration gives **1,054 seconds** for the next comparable run.
 
+## Thirty-fourth run
+
+The [proof with one list for every choice of gap](https://github.com/FactGraph/FactGraph/commit/39e0218bf1e3c13762421af8e4a939c721df65fb) passed the full Linux check. The log ran from 00:20:32.238 to 00:37:51.170 UTC on 16 December. Fetching began at 00:20:58. Verification ran from 00:21:01 to 00:37:51. We counted 196 Rust, 453 Python and 78 JavaScript test invocations. We tested the two positions of the moved line separately with exact fractions and in both browsers.
+
+The run took **1,038.932 seconds**. The forecast of 1,054 was high by 15.068. Make traced 1,009.586 seconds. Geometry took 502.711 seconds. The rest of the trace fell by 4.245 seconds. The two runs alone cannot tell us the cost of the stronger statement. Copying this duration gives **1,039 seconds** for the next comparable run.
+
 ## What this doesn't show
 
 Nineteen runs came from one day on one machine. We haven't tested the rule across a change of toolchain, a cold cache or a busy machine. Two extra lines at the start and end of the check, each printing the time, would replace the file times and remove the first weakness above. A line per step would tell us where the time goes.
