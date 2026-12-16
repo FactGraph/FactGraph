@@ -32,7 +32,7 @@
 \newcommand{\key}[1]{\textcolor{teal}{\textbf{#1}}}
 \newcommand{\linehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
 \newcommand{\repo}{https://github.com/FactGraph/FactGraph/tree/main/papers/six-in-space/joined}
-\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/70b3c881948ca4cf15ef743040c5f62506f3fc51/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
+\newcommand{\src}[2]{\href{https://github.com/FactGraph/FactGraph/blob/ef2bf37592ef9e57f7ddcc85ade430fe656b7ed4/papers/six-in-space/joined/lean/#1.lean}{\texttt{#2}}}
 \newcommand{\turnpage}{\clearpage\normalsize}
 
 \newcommand{\core}{\operatorname{core}}
@@ -42,7 +42,7 @@
 \definecolor{rust}{HTML}{A34621}
 \definecolor{mist}{HTML}{EFF6F4}
 \definecolor{sea}{HTML}{0B7664}
-\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/70b3c881948ca4cf15ef743040c5f62506f3fc51/#1}{#2}}
+\newcommand{\gh}[2]{\href{https://github.com/FactGraph/FactGraph/blob/ef2bf37592ef9e57f7ddcc85ade430fe656b7ed4/#1}{#2}}
 \newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
@@ -53,7 +53,7 @@
 \color{ink}
 
 \pdfbookmark[1]{Main results}{front}
-\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 16 DECEMBER 2026 \enspace / \enspace VERSION 2}\par
+\noindent{\sffamily\small\color{teal} PREPRINT \enspace / \enspace 16 DECEMBER 2026 \enspace / \enspace VERSION 3}\par
 \vspace{5mm}
 \noindent{\fontsize{22}{26}\selectfont\bfseries When five times the depth falls short\par}
 \smallskip
@@ -65,14 +65,13 @@
 An adversary may erase any $K-1$ points from a finite set in space.
 A target stays in the convex hull no matter which points disappear.
 How many points must we keep \emph{before} the adversary chooses?
-We give examples where $5K$ points are too few for every
-$K\ge 7{,}307{,}264$. Joining neighbouring groups of marks in
-the plane reduces a logarithmic error coefficient from 42 to 18.
-Adding three units of depth together buys ten cuts where separate
-steps buy nine. For $K\ge1536$ three trials suffice to optimise
-either formula.
+For every $K\ge5{,}537{,}768$ we give an example where $5K$
+points are too few. In the construction, open half-planes must
+cover an entire polygon. Groups of cuts near the corners pay
+for a shortage in the middle. Checking only the vertices would
+miss the shortage.
 
-\section{Where does the first gain go?}
+\section{How much do the corners buy?}
 For $X\subset\RR^3$ finite, let $\core_{K-1} X$ be the intersection of
 the convex hulls left after at most $K-1$ deletions. We say a point in
 it has depth at least $K$. Write $F_K$ for the least integer that works
@@ -84,28 +83,26 @@ This is $f(3,K-1)$ in the notation of B\'ar\'any and Kalai
 \begin{theorem}\label{main}
 For ordinary sets of distinct points,
 \[
- F_{5{,}828{,}608}\ge 29{,}147{,}136,\qquad
- F_K>5K\quad(K\ge7{,}307{,}264).
+ F_{4{,}442{,}112}\ge22{,}212{,}096,\qquad
+ F_K>5K\quad(K\ge5{,}537{,}768).
 \]
 As $K\to\infty$, with $x=\log_2 K$, we have
 \[
- F_K\ \ge\ 6K-\frac{18K}{x}-\frac{(54\log_2 x+O(1))K}{x^2}.
+ F_K\ \ge\ 6K-\frac{18K}{x}-\frac{(36\log_2 x+O(1))K}{x^2}.
 \]
 \end{theorem}
 
-Why give two thresholds? The first example beats $5K$ by 4,096.
-Raise the depth by 4,094 and \eqref{bettereq} certifies $5K$.
-The true requirement could still be higher. Section~\ref{newfive}
-finds the last gap in that formula. We do not know when $F_K$
-first exceeds $5K$ or whether any fixed multiple always suffices.
+The first example clears $5K$ by 1,536. The second result
+covers every depth from a larger threshold onwards. We do
+not know when $F_K$ first exceeds $5K$ or whether any fixed
+multiple always suffices.
 
-\linehead{The geometric idea.}
-We make a list of cuts in the plane. Each cut will force us to
-keep one point in space. In \cite{Six} each label used two
-lines to reach the ends of its group. Here one line joins
-labels in consecutive groups. A gap between groups now looks
-dangerous. Section~\ref{bridge} shows how the other lines on
-either side make up every missing hit.
+\linehead{A route through the proof.}
+Each cut forces us to keep one point in space. For the theorem
+read Sections~\ref{padding}--\ref{global}, then
+Sections~\ref{corners}--\ref{faster}. The intervening sections
+optimise two earlier formulas. A depth where even their best
+score misses by 19 gives a test of the new ideas.
 \turnpage
 \section{One more unit of depth}\label{padding}
 Work on the plane $A+B+C=1$. Each test is an open half-plane,
@@ -708,8 +705,7 @@ $O(1)$. With $u=\log_2 K$ this gives
 \[
  S_K=6K-\frac{18K}{u}-\frac{(54\log_2 u+O(1))K}{u^2}.
 \]
-Since $F_K\ge S_K$, this proves the asymptotic part of
-Theorem~\ref{main}. The earlier construction with separate groups
+The earlier construction with separate groups
 \cite[\S11]{Six} had leading coefficient 42. Both 18 and 54 are
 forced for the best score in \eqref{score}. The next construction
 improves the finite result while preserving both coefficients.
@@ -930,8 +926,7 @@ so $r-g_N(r)\le20$. The margin is at least
 \[
  4096(b-72)-r-20\ge81{,}920-77{,}823-20>0.
 \]
-This completes Theorem~\ref{main}. To see both endpoints of the
-calculation, use Theorem~\ref{better} with $M=11$.
+For the two boundary cases use Theorem~\ref{better} with $M=11$.
 \begin{center}
 \begin{tabular}{@{}rrrr@{}}
 \toprule
@@ -946,6 +941,382 @@ The loss of 19 rules out every choice in \eqref{bettereq}.
 Could other cuts recover 20 points at that depth? Equation
 \eqref{bettereq} restricts how we spend the remainder. We have no
 upper bound of four cuts per extra unit for arbitrary lists.
+\turnpage
+\section{Start one step too high}\label{trim}
+Set $K=7{,}307{,}263$. Instead of adding cuts, take the construction
+at depth $K+1$ with $L=13,b=92$. Remove the first link from $a$
+to the first label on $AB$. It misses exactly those two marks.
+Remove one isolator at each of them. Every mark loses one hit.
+Off the marks the coverage proof never counted those isolators.
+So the new depth is $K$. The old margin over five times the
+depth was $81{,}920$. Now it is \key{81,922}.
+
+\linehead{Several steps at once.}
+Match each group to the next in reverse order. In every group
+omit the first and last $u$ labels as marks, where $0<u<n/2$.
+Keep both outside ends and the corners. Leave all lines fixed.
+The $u$ links joining each omitted suffix to the next omitted
+prefix hit every retained mark. Their open sides therefore contain
+the smaller hull. Remove any $d\le3(b-1)u$ of these links.
+
+Discard any cut hitting no remaining mark. Its complement is
+convex, so this costs no hits anywhere on the smaller hull.
+Only isolators and lower cuts can disappear in this step.
+We discard $12bu$ isolators. For $u<64$, a vanished interval
+has size at most 32. At each of the five possible sizes its
+disjoint intervals use at most $2u$ labels per group. Thus at
+most $15bu$ lower cuts go. Lemma~\ref{chart} gives
+\[
+ F_{k-d}\ge E-d-27bu \qquad(k>d,\ u<64).
+\]
+
+\linehead{Apply both estimates.}
+Put $k_b=77{,}824b+147{,}456$. Between $k_{b-1}$ and $k_b$
+write $K=k_b-d$ with $89\le b\le92$ and $1\le d\le77{,}824$.
+From below, Section~\ref{newfive} gives a margin of at least
+$4096(b-73)-(77{,}824-d)-20\ge d-12{,}308$.
+For $d\le12{,}308$ take $u=\lceil d/264\rceil\le47$.
+Then $d\le3(b-1)u$. From above the margin is at least
+\[
+ 69{,}632+4d-27bu\ \ge\ 68{,}576-1428u\ \ge\ 1460.
+\]
+This gets us down to $k_{88}=6{,}995{,}968$. What if we change
+the polygon itself?
+\turnpage
+\section{What can we do without the reserve?}\label{corners}
+Return to the full list of Section~\ref{global}. Set aside the $D$
+positive-coordinate tests per corner and the $D$ isolators there.
+We call these six lists the \emph{reserve}. One unit means six cuts.
+It supplies two hits at each mark and three in the open triangle.
+
+The remaining cuts have exactly $3R+V$ hits at every mark.
+They still give at least that many at every point outside the open
+triangle. Inside, Section~\ref{global} bounds the shortfall by $D$.
+Even there we can locate the risk more precisely.
+
+\linehead{Where could the hits be missing?}
+Choose $\delta>0$ below $1/3$, every old noncorner parameter's
+distance to 0 or 1 and half the length of every positive-weight
+gap. When the common $\varepsilon$ satisfies \eqref{narrow},
+\[
+ \alpha(q)+\beta(p)\le1-(q-p)+\varepsilon/4<1-\delta
+\]
+for each such gap. If $C\le\delta$, then $A+B\ge1-\delta$.
+In the open triangle we get all links and at least $V$ shared hits.
+Cycle this argument. A shortfall requires \emph{all three}
+coordinates to exceed $\delta$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \coordinate (a) at (0,0);
+ \coordinate (b) at (5,0);
+ \coordinate (c) at (2.5,3.1);
+ \fill[mist] (a)--(b)--(c)--cycle;
+ \fill[rust!15] (.9,.372)--(4.1,.372)--(2.5,2.356)--cycle;
+ \draw[slate,thick] (a)--(b)--(c)--cycle;
+ \draw[rust] (.9,.372)--(4.1,.372)--(2.5,2.356)--cycle;
+ \node[below left] at (a) {$A$};
+ \node[below right] at (b) {$B$};
+ \node[above] at (c) {$C$};
+ \node[text=rust,align=center] at (2.5,1.08) {possible\\loss};
+ \draw[slate] (4,.37)--(5.4,.37) node[right] {$C=\delta$};
+ \node[anchor=west,align=left,text width=5.2cm] at (5.55,1.9)
+ {We can afford a new shortage in the outer strip if the same cuts
+ give us extra hits in the smaller triangle.};
+\end{tikzpicture}
+\end{center}
+The polygon extends beyond the sides shown here. We shall
+put new marks on the bows near the corners. We keep the old
+parameters, but the enlarged polygon may need a smaller
+$\varepsilon$. All earlier proofs allow any positive decrease
+in $\varepsilon$ before the cuts are drawn.
+\turnpage
+\section{Add two small groups on each side}\label{pairadd}
+Choose a level $i\ge1$. On $AB$ make a new group with centre
+$3\delta/8$ and starting scale $\delta/32$. Split $i$ times by
+Section~\ref{settings}. Give the group two ends at $5\delta/16$
+and $7\delta/16$. Reflect this whole list in $t=1/2$ for the
+second group. Repeat the pair on each bow.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[slate] (0,0)--(11,0);
+ \foreach \x in {0,11}{\fill[ink] (\x,0) circle (2pt);}
+ \draw[teal,thick] (2.6,.14)--(2.6,-.14) node[below] {$\delta$};
+ \draw[teal,thick] (8.4,.14)--(8.4,-.14) node[below] {$1-\delta$};
+ \foreach \x in {.34,8.66}{
+   \foreach \u in {0,2}{\draw[rust,thick] (\x+\u,-.12)--(\x+\u,.12);}
+   \foreach \u in {.55,.83,1.17,1.45}{\fill[rust] (\x+\u,0) circle (1.55pt);}
+   \draw[rust,thick] (\x,0) to[bend left=53] (\x+1.17,0)
+       to[bend left=53] (\x+2,0);
+   \node[text=rust,below] at (\x+1,-.24) {new};
+ }
+ \foreach \x in {3.25,4.75,6.25,7.75}{\fill[teal] (\x,0) circle (1.6pt);}
+ \node[above,text=teal] at (5.5,.1) {earlier groups};
+ \node[below] at (0,0) {$0$};
+ \node[below] at (11,0) {$1$};
+\end{tikzpicture}
+\end{center}
+\noindent The diagram expands both ends and shows one chain per group.
+Each new chain starts and finishes within its own group.
+There is no link across to an earlier mark or the other new group.
+
+\linehead{Order matters.}
+For each further pair take a new, smaller $\delta$ satisfying
+the same restrictions for \emph{all} earlier groups. Use the
+quadratic splitting rule afresh. Simply shrinking a fixed picture
+can violate \eqref{narrow}. Choose $\varepsilon$ last, small enough
+for every group and at most the final $\delta$.
+Make all isolators on the final set of marks.
+
+\linehead{Cuts of a new group.}
+Write $n_i=2^i$, $Q_i=i2^{i-1}$ and $W_i=Q_i+n_i$.
+Apply Section~\ref{fields} to each new group separately, with
+$n_i/2$ on \emph{each} end gap and no reserve. Each numbered
+label gets two isolators and each end gets $n_i$.
+For the two groups together, take the $2W_i$ parallel cuts
+at $A$ and rotate twice. Reflection supplies the matching cuts
+at $B$ for every gap in \eqref{pair}.
+
+\linehead{Nothing moves later.}
+All groups use the same bow. Section~\ref{settings} gives $y\ge0$
+on the enlarged hull. Equality still occurs only at marks on that
+bow. Every mark remains exposed.
+\turnpage
+\section{Repay the shortfall}\label{repay}
+The new pair has $4n_i$ links per side. Its contribution at
+each mark is
+\[
+        k_i=12n_i+2W_i=(i+14)2^i .
+\]
+At a new label or end use the count from Section~\ref{global}
+in its own group. Each group whose span misses the mark gives
+all its links and no lower hits. All links from the other two
+bows hit. At every noncorner mark the parallel pairs facing its
+bow each give one hit. At a corner one parallel family
+contributes its full $2W_i$.
+
+\linehead{Outside the open triangle.}
+Take $C\le0$ at an unmarked point. As before, $A,B>0$.
+Each parallel pair gives at least one hit.
+Only the group whose span contains $t$ can lose links.
+Section~\ref{near} applies to that group alone, including both
+end gaps. It pays any deficit from the second hits of its own
+parallel pairs. The same proof works for the original groups on
+the larger hull, using Section~\ref{bridge} between them.
+
+\linehead{Inside.}
+We have all the links. At each corner $W_i$ thresholds come
+from the nearer of the two groups. They are below $\delta$,
+since its parameters are below $\delta/2$ and the correction
+is at most $\varepsilon/8$. One coordinate is at least $1/3$,
+so the pair falls short by at most $W_i$. If all coordinates
+are at least $\delta$, the pair gives at least $3W_i$ parallel
+hits. This is a \emph{gain} of $W_i$.
+
+\begin{lemma}\label{transfer}
+If the previous shortage was at most $d$, adding a pair at
+level $i$ leaves a shortage at most
+\[
+                     \max(d-W_i,W_i).
+\]
+\end{lemma}
+\noindent
+Where the old cuts fall short the gain applies. Elsewhere
+only the new pair can fall short. The next, smaller $\delta$
+confines any remaining shortage by the same argument as in
+Section~\ref{corners}. This proves the lemma.
+
+\linehead{What does one pair cost?}
+Per side count $4n_i$ links, $2Q_i$ lower cuts, $2W_i$ parallel
+cuts and $8n_i$ isolators. All hit marks. In all three lists
+this gives $3k_i+3i2^i$ cuts.
+\turnpage
+\section{How much reserve is enough?}\label{example}
+Try $L=2,b=2$. At $X=(.15,.15,.70)$ only the last coordinate
+passes any of the original parallel tests. It gets four internal
+hits from the nearer group and two from the end gap.
+The new groups have level one. Each coordinate at $X$ gets
+three hits from their nearer group.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+List & Cuts & Hits at each mark & Hits at $X$\\
+\midrule
+Original groups without reserve &168&48&42\\
+Two new groups per side &96&30&33\\
+Three units of reserve &18&6&9\\
+\midrule
+Total &282&84&84\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choose the isolators small enough to avoid $X$. Now remove one
+reserve unit. Every one of the 57 marks has 82 hits but $X$ has
+only 81. No other point can have fewer, since off the marks the
+proof used at most three hits from that unit.
+
+\linehead{General rule.}
+Start at level $L$ and add one pair at each level $L-1$ down
+to 1, in that order. With $j$ levels still to go, allow a shortage
+\[
+                 d_j=H+(j+1)2^j .
+\]
+Initially $d_{L-1}=D$. Since $d_j=d_{j-1}+W_j$ and
+$d_{j-1}-W_j=H-2^j\ge0$ for $1\le j<L$, Lemma~\ref{transfer}
+gives $d_{j-1}$ after level $j$. Further pairs at that level
+also leave a shortage at most $d_{j-1}$.
+
+We can stop with $m$ levels unused, $0\le m<L$.
+Add $d_m$ reserve units. Every mark gains $2d_m$, and a point
+in the open triangle gains $3d_m$. Elsewhere the first two
+hits per unit suffice. Lemma~\ref{chart} now applies.
+
+\linehead{Why stop early?}
+A required pair at level $i$ saves $W_i$ reserve units.
+The net depth rises by $k_i-2W_i=12\cdot2^i$.
+The margin over five times the depth changes by
+$(3i-24)2^i$. Below level eight this costs us ground.
+\turnpage
+\section{The new count}\label{counts}
+First take one pair at every level below $L$ and no repeats.
+Let $k_*,E_*$ denote the resulting depth and count.
+Since $\sum_{i=1}^j i2^i=(j-1)2^{j+1}+2$,
+\begin{align}
+ k_* &= k+12(n-2)=H\big((L+6)b+2L+34\big)-24,\notag\\
+ E_* &= 3k_*+3bQ+6(Q-n+1),\label{star}\\
+ 6k_*-E_* &= 18Hb+114H-78,\notag\\
+ E_*-5k_* &= H\big((L-12)b+2L-80\big)+54.\notag
+\end{align}
+At $L=13,b=54$ this yields the first row. Use
+Section~\ref{example} for the others.
+
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Unused levels & Depth & Cuts & Gain over five\\
+\midrule
+None &4,448,232&22,241,214&54\\
+$1$ to $8$ &4,442,112&22,212,096&1,536\\
+$1$ to $9$ &4,435,968&22,179,840&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\linehead{Use the remainder.}
+For fixed $L$ take the largest $b\ge2$ with $k_*\le K$,
+when one exists. Put $r=K-k_*<H(L+6)$.
+Work down from level $L-1$ to level 1. At level $i$ add as
+many extra pairs as the remaining depth allows at cost $k_i$
+each. Place them just after the required pair at that level.
+Each uses fresh marks closer to the corners. Finish with
+Lemma~\ref{pad}.
+
+For $r\ge0$ set $B_0(r)=0$. For $i\ge1$ write $r=qk_i+s$,
+$0\le s<k_i$, and set
+\[
+          B_i(r)=qi2^i+B_{i-1}(s).
+\]
+The repeats cost the full $k_i$ since we keep the same reserve.
+Our rule therefore certifies
+\begin{equation}\label{cornerbound}
+ F_K\ge E_*+3r+3B_{L-1}(r).
+\end{equation}
+We make no claim that this rule maximises the count.
+\turnpage
+\section{All depths from 5,537,768}\label{fromhere}
+At level 13 the consecutive values of $k_*$ differ by $77{,}824$.
+For $K\ge5{,}537{,}768$ the rule selects $b\ge68$ at this level.
+The initial margin over five is
+\[
+        E_*-5k_*=4096(b-54)+54\ge57{,}398.
+\]
+We must pay $2r-3B_{12}(r)$ out of that margin.
+Here is a short check for all $77{,}824$ remainders.
+
+\linehead{Bound the cost after the first divisions.}
+For all $r\ge0$ and $0\le i\le10$ we have
+\[
+ 3ir\le 3(i+14) B_i(r)+c_i,\qquad
+ 2r-3B_i(r)\le\frac{(28-i)r+c_i}{i+14}.
+\]
+Start at $c_0=0$. In the first inequality the terms in $q$
+cancel. Apply the level $i-1$ inequality to $s$ and use
+$s\le k_i-1$. The following integer suffices.
+\[
+ c_i=\left\lfloor\frac{(i+14)c_{i-1}+42(k_i-1)}{i+13}\right\rfloor .
+\]
+Indeed the difference $3ir-3(i+14)B_i(r)$ is integral. The
+successive constants are
+\[
+ 87,\ 269,\ 640,\ 1386,\ 2879,\ 5857,\ 11792,\ 23615,\ 47167,\ 94093.
+\]
+
+Level 12 costs $106{,}496$ and cannot fit. An extra pair at
+level 11 costs $51{,}200$ depth and spends $34{,}816$ of the
+margin. Level 10 costs $24{,}576$ and spends $18{,}432$.
+Use the inequality at the indicated $i$ on the residue.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Initial $r$ & Spent & $i$ & Residue at most & Total at most\\
+\midrule
+$0$--$51{,}199$ &0&10&51,199&42,319\\
+$51{,}200$--$75{,}775$ &34,816&9&24,575&57,167\\
+$75{,}776$--$77{,}823$ &53,248&9&2,047&56,989\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three totals are below $57{,}398$. Thus $F_K>5K$
+throughout. Trying every remainder gives a maximum cost
+of $55{,}638$ at $77{,}823$. At $b=67$ this rule misses by
+$2{,}336$ there.
+\turnpage
+\section{A smaller second correction}\label{faster}
+Let $E'$ be the right side of \eqref{cornerbound}. An extra pair
+costs $6k_i-(3k_i+3i2^i)=42\cdot2^i$ in the difference $6K-E'$.
+Since $r<k_L$ and $k_{i+1}/k_i=2(i+15)/(i+14)<3$, at most
+two extra pairs fit at each level. At most 29 units remain for
+the three-cut rule, even when $L=1$. By \eqref{star},
+\[
+ \begin{aligned}
+ 6K-E' &\le 18Hb+114H-78+84(n-2)+87\\
+       &=18Hb+282H-159 .
+ \end{aligned}
+\]
+In \eqref{star} the cost outside $18Hb$ grows only as $H$.
+The same holds after filling any remainder. In the earlier
+estimate \eqref{delta} this cost grew as $HL$.
+
+\linehead{An explicit choice.}
+Put $x=\lfloor\log_2 K\rfloor\ge32$, $z=\lfloor\log_2 x\rfloor$
+and $L=x-2z-5$. We have $6z\le x$ and $z^2\le x$, since
+$6z,z^2\le2^z$ by induction from $z=5$. Thus $L\ge1$,
+\[
+           16Hx^2\le 2^x\le K,
+\]
+and even $b=2$ fits since $4L+46\le16x^2$.
+Take the largest fitting $b$. Then
+\[
+ Hb(L+6)\le K,\qquad
+ x^2\le(x+2z+4)(x-2z+1)=(x+2z+4)(L+6).
+\]
+For the middle inequality use $4z^2+6z\le5x$.
+We obtain
+\begin{equation}\label{second}
+ x^2(6K-F_K)\le x^2(6K-E')
+ \le (18x+36z+90)K .
+\end{equation}
+Indeed $18\cdot4+282/16<90$.
+Replacing the integer logarithms by their real values as in
+Section~\ref{order} proves Theorem~\ref{main}.
+
+\linehead{What is still open?}
+We have reduced the second coefficient from 54 to 36 in a
+one-sided estimate. We do not know if either 18 or 36 is
+necessary for the best construction. We do not even have a
+linear upper bound for $F_K$.
 \turnpage
 \section{How to check the result}\label{checks}
 In the companion directory run
@@ -985,9 +1356,48 @@ Loss with batches & \src{BatchOrder}{shortfall}, \src{BatchOrder}{second\_order}
 \end{center}
 Lean proves \eqref{error} with integer logs for both formulas
 and the real leading bound for every coefficient above 18.
-The last conversion to $O(1)$, Helly's upper bound in
+The conversion to $O(1)$, Helly's upper bound in
 Lemma~\ref{pad}, the diagrams and the boundary moves are
 separate from the formal proof.
+
+\linehead{Try the depth that missed by 19.}
+Run \gh{papers/six-in-space/joined/corners.py}{\texttt{python3 corners.py 7307263}}.
+At level 14 it takes $b=41$ and uses one extra pair at levels
+11, 10, 8, 4, 3, 2 and 1. The remaining 17 units take three
+cuts each. That gives $36{,}722{,}985$ cuts, a gain of
+$186{,}670$ over $5K$. With no argument the script checks
+the counts and all the remainders in Section~\ref{fromhere}.
+\turnpage
+\section{What the new proofs cover}\label{formal}
+Use \texttt{make proof-six} from the repository root after
+fetching the dependencies. The two new audits
+\src{TrimAudit}{TrimAudit} and \src{CornerAudit}{CornerAudit}
+check the axioms of 17 and 21 statements.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Declarations at the checked revision\\
+\midrule
+Remove cuts & \src{TrimBound}{trim\_bound}, \src{TrimFive}{beyond}, \src{TrimFive}{last\_shortfall}\\
+Enlarge the hull & \src{CornerSites}{frame}, \src{CornerStart}{main\_groups}\\
+Repay a shortage & \src{CornerPair}{surplus}, \src{CornerNest}{append}, \src{CornerNest}{next}\\
+Reserve and lifting & \src{CornerFinish}{Possible.finish}, \src{CornerCount}{group\_step}\\
+Stop early or repeat & \src{CornerDepth}{general}, \src{CornerDepth}{priced}\\
+The two bounds & \src{CornerFive}{omit\_eight}, \src{CornerFive}{permanent}\\
+The correction & \src{CornerGreedy}{loss\_bound}, \src{CornerOrder}{new\_order}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Lean proves the general trimming estimate by counting labels
+in whole intervals. It checks 48 integer cases for the threshold
+in Section~\ref{trim}. The one-link calculation there is on paper.
+The \gh{research/rounds/028/trim.py}{trimming check} keeps
+all cut lines fixed. The \gh{research/rounds/028/corners.py}{corner check}
+examines the full arrangement for Section~\ref{example} with two
+matchings. The exact example counts and the largest cost from
+enumeration are separate checks. Lean uses the inequalities
+in Sections~\ref{fromhere} and~\ref{faster}, including \eqref{second}.
 
 \linehead{Context.}
 B\'ar\'any and Perles \cite{BP} studied these numbers.
